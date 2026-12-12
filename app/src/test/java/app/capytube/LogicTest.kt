@@ -8,6 +8,7 @@ import app.capytube.data.FeedFilter
 import app.capytube.data.Line
 import app.capytube.data.Updater
 import app.capytube.data.VideoItem
+import app.capytube.data.auth.WebSession
 import app.capytube.data.innertube.FeedParser
 import app.capytube.data.innertube.InnerTube
 import app.capytube.data.local.Backup as SavedBackup
@@ -43,6 +44,31 @@ import org.schabi.newpipe.extractor.stream.StreamType
 import javax.xml.parsers.DocumentBuilderFactory
 
 class LogicTest {
+    private fun json(text: String) = Json.parseToJsonElement(text) as JsonObject
+
+    @Test fun `an answer meant for a stranger is noticed`() {
+        assertTrue(InnerTube.asStranger(json("""{"responseContext":{"mainAppWebResponseContext":{"loggedOut":true}}}""")))
+        assertTrue(InnerTube.asStranger(json("""{"responseContext":{"serviceTrackingParams":[{"params":[{"key":"logged_in","value":"0"}]}]}}""")))
+        assertFalse(InnerTube.asStranger(json("""{"responseContext":{"mainAppWebResponseContext":{"loggedOut":false},"serviceTrackingParams":[{"params":[{"key":"logged_in","value":"1"}]}]}}""")))
+        assertFalse(InnerTube.asStranger(json("""{"contents":{}}""")))
+
+        assertEquals(null, WebSession.read("""ytcfg.set({"LOGGED_IN":false,"VISITOR_DATA":"x"})"""))
+        assertEquals(WebSession("2", "10394"), WebSession.read("""ytcfg.set({"LOGGED_IN":true,"SESSION_INDEX":"2","DELEGATED_SESSION_ID":"10394"})"""))
+        assertEquals(WebSession("0", null), WebSession.read("""ytcfg.set({"LOGGED_IN":true,"SESSION_INDEX":0})"""))
+    }
+
+    @Test fun `the website's newer lists and the subscribed channels are read`() {
+        val more = """{"continuationItemViewModel":{"continuationCommand":{"innertubeCommand":{"continuationCommand":{"token":"%s"}}}}}"""
+        val one = """{"lockupViewModel":{"contentId":"abcdefghijk","contentType":"LOCKUP_CONTENT_TYPE_VIDEO","metadata":{"lockupMetadataViewModel":{"title":{"content":"Một"}}}}}"""
+        val page = FeedParser.parse(json("""{"contents":{"sectionListRenderer":{"contents":[{"itemSectionRenderer":{"contents":[$one,${more.format("list")}]}},${more.format("page")}]}}}"""))
+        assertEquals(listOf("v:abcdefghijk") to "list", page.items.map { it.key } to page.continuation)
+
+        val channels = FeedParser.channels(json("""{"a":[{"channelRenderer":{"channelId":"UC1","title":{"simpleText":"Kênh"},"thumbnail":{"thumbnails":[{"url":"//x/y"}]}}},
+            {"guideEntryRenderer":{"formattedTitle":{"simpleText":"Hai"},"navigationEndpoint":{"browseEndpoint":{"browseId":"UC2"}}}},
+            {"guideEntryRenderer":{"formattedTitle":{"simpleText":"Trang chủ"},"navigationEndpoint":{"browseEndpoint":{"browseId":"FEwhat_to_watch"}}}}]}"""))
+        assertEquals(listOf("Kênh" to "https://x/y", "Hai" to null), channels.map { it.name to it.avatar })
+    }
+
     @Test fun `messages to a TV survive the way there and back`() {
         val long = CastMessage("sender-1", "receiver-0", "urn:x-cast:test", "{\"title\":\"${"Đậu ".repeat(90)}\"}")
         assertEquals(long, CastMessage.decode(long.encode()))

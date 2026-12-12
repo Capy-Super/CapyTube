@@ -62,6 +62,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.coerceAtLeast
@@ -99,6 +102,9 @@ fun AppRoot(state: AppState, full: Boolean, pip: Boolean, onFullscreen: (Boolean
     LaunchedEffect(state.player.hasEnded) { if (state.player.hasEnded) state.onEnded() }
 
     val seen by state.seen.collectAsStateWithLifecycle()
+    // Settings and signing in are visits, not places to move on from: only a playing video stays below.
+    val tabless = state.stack.last().run { this is Screen.Settings || this is Screen.Blocked || this is Screen.WebSignIn }
+    val tabs by animateDpAsState(if (tabless) 0.dp else TabsHeight, spring(0.9f, 420f), label = "tabs")
     CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground, LocalSeen provides seen) {
         Box(Modifier.fillMaxSize().background(window)) {
             if (!pip && !full) {
@@ -111,7 +117,8 @@ fun AppRoot(state: AppState, full: Boolean, pip: Boolean, onFullscreen: (Boolean
                 val shorts = top is Screen.Shorts
                 val padding = PaddingValues(
                     top = bars.calculateTopPadding(),
-                    bottom = if (shorts) bars.calculateBottomPadding() else TabsHeight + gap + 14.dp + if (watching != null) MiniHeight else 0.dp,
+                    bottom = if (shorts) bars.calculateBottomPadding()
+                    else gap + (if (tabless) 0.dp else TabsHeight + 14.dp) + if (watching != null) MiniHeight + (if (tabless) 14.dp else 0.dp) else 0.dp,
                 )
                 Box(Modifier.fillMaxSize().layerBackdrop(page).ambience()) {
                     AnimatedContent(
@@ -142,6 +149,9 @@ fun AppRoot(state: AppState, full: Boolean, pip: Boolean, onFullscreen: (Boolean
                         exit = fadeOut(spring(stiffness = 600f)) + scaleOut(targetScale = 0.95f, transformOrigin = TransformOrigin(0.9f, 0f)),
                     ) { last?.let { SearchScreen(it, state, padding) } }
                 }
+                // A browser drawn a second time, for the glass to look at, loses parts of its page or all of
+                // it. So this one lies on top of what the glass sees.
+                if (top is Screen.WebSignIn) WebSignInScreen(state, padding)
                 AnimatedVisibility(
                     top.isInner(), Modifier.padding(top = bars.calculateTopPadding() + 6.dp, start = 14.dp),
                     enter = fadeIn() + scaleIn(bouncy(), 0.6f), exit = fadeOut() + scaleOut(targetScale = 0.6f),
@@ -151,11 +161,11 @@ fun AppRoot(state: AppState, full: Boolean, pip: Boolean, onFullscreen: (Boolean
                     enter = fadeIn() + scaleIn(bouncy(), 0.6f), exit = fadeOut() + scaleOut(targetScale = 0.6f),
                 ) { GlassButton(Icons.Search, stringResource(R.string.search), page, onClick = state::openSearch) }
                 AnimatedVisibility(
-                    !shorts, Modifier.align(Alignment.BottomCenter),
+                    !shorts && !(tabless && watching == null), Modifier.align(Alignment.BottomCenter),
                     enter = fadeIn() + slideInVertically(bouncy()) { it }, exit = fadeOut() + slideOutVertically(spring(1f, 500f)) { it },
-                ) { Dock(state, page, Modifier.padding(start = DockMargin, end = DockMargin, bottom = gap)) }
+                ) { Dock(state, page, tabs.coerceAtLeast(0.dp), Modifier.padding(start = DockMargin, end = DockMargin, bottom = gap)) }
             }
-            if (watching != null) WatchSheet(watching, state, details, full, pip, TabsHeight + gap, onFullscreen)
+            if (watching != null) WatchSheet(watching, state, details, full, pip, tabs + gap, onFullscreen)
             if (!pip) {
                 VideoMenu(state, if (state.expanded) details else page)
                 Notices(state, Modifier.align(Alignment.TopCenter).padding(top = bars.calculateTopPadding() + 8.dp))
@@ -181,13 +191,13 @@ private fun ScreenContent(screen: Screen, state: AppState, padding: PaddingValue
     is Screen.Library -> LibraryScreen(state, padding)
     is Screen.Settings -> SettingsScreen(state, padding)
     is Screen.Blocked -> BlockedScreen(state, padding)
-    is Screen.WebSignIn -> WebSignInScreen(state, padding)
+    is Screen.WebSignIn -> Unit // see AppRoot
 }
 
 private class Tab(val icon: ImageVector, val chosen: ImageVector, val label: Int, val open: () -> Unit, val owns: (Screen) -> Boolean)
 
 @Composable
-private fun Dock(state: AppState, page: Backdrop, modifier: Modifier) {
+private fun Dock(state: AppState, page: Backdrop, height: Dp, modifier: Modifier) {
     val switches by state.app.settings.switches.collectAsStateWithLifecycle()
     val hideShorts = switches.getValue(Switch.HideShorts)
     val tabs = remember(hideShorts) {
@@ -203,11 +213,12 @@ private fun Dock(state: AppState, page: Backdrop, modifier: Modifier) {
     val player by animateDpAsState(if (state.watching != null) MiniHeight else 0.dp, spring(0.82f, 380f), label = "dock")
     val dark = isSystemInDarkTheme()
 
-    Box(modifier.fillMaxWidth().height(TabsHeight + player.coerceAtLeast(0.dp)).glass(page, RoundedRectangle(DockCorner), opacity = 0.56f)) {
-        if (player > 4.dp) HorizontalDivider(
-            Modifier.align(Alignment.BottomCenter).padding(start = 20.dp, end = 20.dp, bottom = TabsHeight), 0.5.dp, MaterialTheme.colorScheme.outlineVariant,
+    Box(modifier.fillMaxWidth().height(height + player.coerceAtLeast(0.dp)).glass(page, RoundedRectangle(DockCorner), opacity = 0.56f)) {
+        if (height == 0.dp) return@Box
+        if (player > 4.dp && height > 4.dp) HorizontalDivider(
+            Modifier.align(Alignment.BottomCenter).padding(start = 20.dp, end = 20.dp, bottom = height), 0.5.dp, MaterialTheme.colorScheme.outlineVariant,
         )
-        BoxWithConstraints(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(TabsHeight).padding(5.dp)) {
+        BoxWithConstraints(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(height).alpha((height / TabsHeight).coerceIn(0f, 1f)).clipToBounds().padding(5.dp)) {
             val width = maxWidth / tabs.size
             val x by animateDpAsState(width * selected, bouncy(), label = "tab")
             Box(

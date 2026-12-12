@@ -1,9 +1,16 @@
 package app.capytube
 
+import android.app.PendingIntent
 import android.app.PictureInPictureParams
+import android.app.RemoteAction
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+import android.graphics.Rect
+import android.graphics.drawable.Icon
 import android.os.Bundle
 import android.util.Rational
 import android.widget.Toast
@@ -33,15 +40,29 @@ class MainActivity : ComponentActivity() {
     private var pip by mutableStateOf(false)
     private var portraitFullscreen by mutableStateOf(false)
 
+    /** The user chose to only listen: the small window goes away, the sound stays. */
+    private var listening = false
+    private val smallWindow = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val player = state.player.controller ?: return
+            when (intent.action) {
+                LISTEN -> { listening = true; player.play(); moveTaskToBack(true) }
+                TOGGLE -> state.player.togglePlay()
+                FORWARD -> player.seekForward()
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) handle(intent)
         addOnNewIntentListener(::handle)
+        registerReceiver(smallWindow, IntentFilter().apply { listOf(LISTEN, TOGGLE, FORWARD).forEach(::addAction) }, RECEIVER_NOT_EXPORTED)
         addOnPictureInPictureModeChangedListener { info ->
             pip = info.isInPictureInPictureMode
             // Leaving the small window while the app is not visible means the user closed it.
-            if (!pip && !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) state.player.controller?.pause()
+            if (!pip && !listening && !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) state.player.controller?.pause()
         }
         setContent {
             val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -50,15 +71,21 @@ class MainActivity : ComponentActivity() {
             // Shorts are dark in either theme, so the clock has to be light there.
             val darkPage = isSystemInDarkTheme() || (state.stack.last() is Screen.Shorts && !state.expanded)
             LaunchedEffect(darkPage) { WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !darkPage }
-            LaunchedEffect(state.player.isPlaying, state.expanded, state.player.videoSize) { updatePip() }
+            LaunchedEffect(state.player.isPlaying, state.expanded, state.player.videoSize, state.app.tuning.soundOnly, full) { updatePip(full) }
             LaunchedEffect(state.expanded) { if (!state.expanded) setFullscreen(false) }
             val glass by state.app.settings.switches.collectAsStateWithLifecycle()
             CapyTheme(glass.getValue(Switch.Glass)) { AppRoot(state, full, pip, ::setFullscreen) }
         }
     }
 
+    override fun onDestroy() {
+        unregisterReceiver(smallWindow)
+        super.onDestroy()
+    }
+
     override fun onStart() {
         super.onStart()
+        listening = false
         state.player.setOnScreen(true)
         state.app.account.inFront = true
         state.onVisible()
@@ -102,19 +129,46 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Android itself opens the small window when the user leaves while a video is playing. */
-    private fun updatePip() {
+    private fun updatePip(full: Boolean) {
         val size = state.player.videoSize
         val ratio = if (size.width > 0 && size.height > 0) (size.width / size.height.toFloat()).coerceIn(0.42f, 2.38f) else 16 / 9f
         setPictureInPictureParams(
             PictureInPictureParams.Builder()
                 .setAspectRatio(Rational((ratio * 1000).toInt(), 1000))
-                .setAutoEnterEnabled(state.player.isPlaying && state.expanded && state.app.tv.current.value == null)
+                // Nothing to look at when only the sound is wanted or the picture is on the TV.
+                .setAutoEnterEnabled(state.player.isPlaying && state.expanded && !state.app.tuning.soundOnly && state.app.tv.current.value == null)
+                .setSourceRectHint(if (full) null else videoPlace(ratio))
+                .setActions(
+                    listOf(
+                        action(R.drawable.ic_headphones, R.string.listen_only, LISTEN),
+                        if (state.player.isPlaying) action(R.drawable.ic_pause, R.string.pause, TOGGLE) else action(R.drawable.ic_play, R.string.play, TOGGLE),
+                        action(R.drawable.ic_forward, R.string.seek_forward, FORWARD),
+                    ),
+                )
                 .setSeamlessResizeEnabled(true)
                 .build(),
         )
     }
 
+    /** Where the picture is, so that it shrinks straight into the small window instead of jumping there. */
+    private fun videoPlace(ratio: Float): Rect {
+        val window = windowManager.currentWindowMetrics
+        val top = window.windowInsets.getInsets(android.view.WindowInsets.Type.statusBars()).top
+        val width = window.bounds.width()
+        val height = width * 9 / 16
+        val w = minOf(width, (height * ratio).toInt())
+        val h = minOf(height, (width / ratio).toInt())
+        return Rect((width - w) / 2, top + (height - h) / 2, (width + w) / 2, top + (height + h) / 2)
+    }
+
+    private fun action(icon: Int, label: Int, action: String) = getString(label).let { text ->
+        RemoteAction(Icon.createWithResource(this, icon), text, text, PendingIntent.getBroadcast(this, 0, Intent(action).setPackage(packageName), PendingIntent.FLAG_IMMUTABLE))
+    }
+
     companion object {
+        private const val LISTEN = "app.capytube.LISTEN"
+        private const val TOGGLE = "app.capytube.TOGGLE"
+        private const val FORWARD = "app.capytube.FORWARD"
         const val EXTRA_OPEN_PLAYER = "open_player"
     }
 }

@@ -9,6 +9,7 @@ import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.IBinder
+import androidx.core.content.edit
 import app.capytube.data.attempt
 import com.google.android.auth.IAuthManagerService
 import kotlinx.coroutines.CompletableDeferred
@@ -34,12 +35,17 @@ class MicroG(private val context: Context) {
         data class Refused(val reason: String) : Answer
     }
 
+    /** The user said that the microG on this phone, signed by someone else, is theirs. */
+    var trusted: Boolean
+        get() = context.getSharedPreferences("microg", Context.MODE_PRIVATE).getBoolean("trusted", false)
+        set(value) = context.getSharedPreferences("microg", Context.MODE_PRIVATE).edit { putBoolean("trusted", value) }
+
     fun install(): Install {
         val packages = context.packageManager
         if (attempt { packages.getPackageInfo(PACKAGE, 0) }.isFailure) return Install.Missing
         // Another app could take this package name and collect the account, so check who signed it.
         val official = packages.hasSigningCertificate(PACKAGE, CERTIFICATE, PackageManager.CERT_INPUT_SHA256)
-        return if (official) Install.Ready else Install.Unofficial
+        return if (official || trusted) Install.Ready else Install.Unofficial
     }
 
     /** Android's own account list. It may add a new account, which opens microG's sign-in. */

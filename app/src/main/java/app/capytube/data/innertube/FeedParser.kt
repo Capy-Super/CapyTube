@@ -3,6 +3,7 @@ package app.capytube.data.innertube
 import app.capytube.data.FeedItem
 import app.capytube.data.PlaylistItem
 import app.capytube.data.VideoItem
+import app.capytube.data.local.Followed
 import app.capytube.data.thumbnailOf
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -48,6 +49,9 @@ object FeedParser {
                         key == "continuations" -> continuation = continuation ?: value[0]["nextContinuationData"]["continuation"].text
                         key == "continuationItemRenderer" ->
                             continuation = value["continuationEndpoint"]["continuationCommand"]["token"].text ?: continuation
+                        // The newer form. The list's own comes first; one that follows is for the page around it.
+                        key == "continuationItemViewModel" ->
+                            continuation = continuation ?: value["continuationCommand"]["innertubeCommand"]["continuationCommand"]["token"].text
                     }
                 }
                 else -> Unit
@@ -110,6 +114,20 @@ object FeedParser {
             v.findAll("thumbnails").firstOrNull().list.lastOrNull()["url"].text, count ?: -1,
         )
     }
+
+    /** Subscribed channels, from their own page or from the side menu. */
+    fun channels(root: JsonObject): List<Followed> {
+        val cards = (root.findAll("channelRenderer") + root.findAll("gridChannelRenderer") + root.findAll("compactChannelRenderer")).mapNotNull { c ->
+            Followed(channelUrl(c["channelId"].text ?: return@mapNotNull null), (c["title"] ?: c["displayName"]).label ?: return@mapNotNull null, picture(c["thumbnail"]))
+        }
+        val menu = root.findAll("guideEntryRenderer").mapNotNull { e ->
+            val id = e["navigationEndpoint"]["browseEndpoint"]["browseId"].text?.takeIf { it.startsWith("UC") } ?: return@mapNotNull null
+            Followed(channelUrl(id), e["formattedTitle"].label ?: return@mapNotNull null, picture(e["thumbnail"]))
+        }
+        return (cards + menu).toList()
+    }
+
+    private fun picture(p: JsonElement?) = p["thumbnails"].list.lastOrNull()["url"].text?.let { if (it.startsWith("//")) "https:$it" else it }
 
     /** The Shorts sequence. Only entries that are a plain short are taken; ads carry an ad block. */
     fun shorts(root: JsonObject): FeedPage = FeedPage(

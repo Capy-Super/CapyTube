@@ -62,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -199,7 +200,9 @@ fun WatchSheet(
             }
             Box(
                 Modifier.layoutId("video").graphicsLayer {
-                    shape = RoundedCornerShape(if (whole) 0.dp else 15.dp * (1f - progress.value).coerceIn(0f, 1f))
+                    // Drawn smaller together with the video, so it has to start out larger.
+                    val scale = lerp((MiniHeight - MiniInset * 2).toPx() * 16 / 9 / size.width, 1f, progress.value).coerceAtLeast(0.01f)
+                    shape = RoundedCornerShape(if (whole) 0.dp else 15.dp * (1f - progress.value).coerceIn(0f, 1f) / scale)
                     clip = true
                 }.background(Color.Black),
             ) {
@@ -247,7 +250,8 @@ fun WatchSheet(
         val miniX = x + 2 * inset + videoMini * 16 / 9
 
         // Invisible content still catches taps, and the details would lie on top of the dock.
-        val placed = measurables.filter { it.layoutId != "details" || p > DetailsFrom }.map { m ->
+        val shown = measurables.filter { it.layoutId != "details" || p > DetailsFrom }
+        val placed = shown.map { m ->
             when (m.layoutId) {
                 "back" -> Triple(m.measure(Constraints.fixed(sheetW, sheetH)), x, y)
                 // Always measured at its final size, so text does not reflow while the sheet moves.
@@ -258,10 +262,21 @@ fun WatchSheet(
                     Triple(m.measure(Constraints.fixed((w - 2 * margin).coerceAtLeast(0), mini)), margin, h - bottomBar.roundToPx() - mini)
                 }
                 "panel" -> Triple(m.measure(Constraints.fixed(w, h)), 0, 0)
-                else -> Triple(m.measure(Constraints.fixed(videoW, videoH)), videoX, videoY)
+                // Always the same size too. The video is a window of its own, which changes size a moment
+                // later than everything around it; scaled while drawing, the two stay together.
+                else -> Triple(m.measure(if (whole) Constraints.fixed(w, h) else Constraints.fixed(w, w * 9 / 16)), videoX, videoY)
             }
         }
-        layout(w, h) { placed.forEach { (placeable, left, top) -> placeable.place(left, top) } }
+        layout(w, h) {
+            placed.forEachIndexed { i, (placeable, left, top) ->
+                if (whole || shown[i].layoutId != "video") placeable.place(left, top)
+                else placeable.placeWithLayer(left, top) {
+                    transformOrigin = TransformOrigin(0f, 0f)
+                    scaleX = videoW / w.toFloat()
+                    scaleY = videoH / (w * 9 / 16).toFloat()
+                }
+            }
+        }
     }
 }
 
@@ -375,8 +390,8 @@ private fun Details(watching: Watching, state: AppState, onOptions: (Options) ->
         when (tab) {
             0 -> feed(related.filter { filter.allows(it) }, state, compact = true)
             1 -> {
-                if (state.app.account.state != Account.State.SignedOut) item(key = "write") { WriteComment(watching, state) }
-                items(watching.comments.items, key = { it.commentId ?: it.hashCode() }, contentType = { "comment" }) { Comment(it, watching, state) }
+                if (state.app.account.state != Account.State.SignedOut) item(key = "write") { WriteComment(watching.video.id, watching.comments, state) }
+                items(watching.comments.items, key = { it.commentId ?: it.hashCode() }, contentType = { "comment" }) { Comment(it, watching.video.id, state) }
                 footer(watching.comments)
             }
             else -> transcript(watching, state, find) { find = it }
@@ -498,15 +513,15 @@ private fun ChannelLine(info: StreamInfo, state: AppState) {
 }
 
 @Composable
-private fun WriteComment(watching: Watching, state: AppState) {
+fun WriteComment(videoId: String, comments: Paged<CommentsInfoItem>, state: AppState) {
     val scope = rememberCoroutineScope()
-    var text by rememberSaveable(watching.video.id) { mutableStateOf("") }
+    var text by rememberSaveable(videoId) { mutableStateOf("") }
     fun send() {
         val written = text.trim()
         if (written.isEmpty()) return
         scope.launch {
-            attempt { state.app.innerTube.comment(watching.video.id, written) }
-                .onSuccess { text = ""; watching.comments.refresh() }
+            attempt { state.app.innerTube.comment(videoId, written) }
+                .onSuccess { text = ""; comments.refresh() }
                 .onFailure { state.app.notices.emit(Notice.Text(R.string.comment_failed)) }
         }
     }
@@ -516,7 +531,7 @@ private fun WriteComment(watching: Watching, state: AppState) {
 }
 
 @Composable
-private fun Comment(comment: CommentsInfoItem, watching: Watching, state: AppState, nested: Boolean = false) {
+fun Comment(comment: CommentsInfoItem, videoId: String, state: AppState, nested: Boolean = false) {
     val secondary = MaterialTheme.colorScheme.onSurfaceVariant
     var replies by remember(comment) { mutableStateOf<List<CommentsInfoItem>?>(null) }
     val scope = rememberCoroutineScope()
@@ -536,13 +551,13 @@ private fun Comment(comment: CommentsInfoItem, watching: Watching, state: AppSta
                     }
                     if (comment.replyCount > 0 && replies == null) Text(
                         stringResource(R.string.replies, compact(comment.replyCount.toLong())),
-                        Modifier.pressable { scope.launch { replies = attempt { state.app.youtube.comments(watching.video.id, comment.replies).items }.getOrNull() } },
+                        Modifier.pressable { scope.launch { replies = attempt { state.app.youtube.comments(videoId, comment.replies).items }.getOrNull() } },
                         MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelMedium,
                     )
                 }
             }
         }
-        replies?.forEach { Comment(it, watching, state, nested = true) }
+        replies?.forEach { Comment(it, videoId, state, nested = true) }
     }
 }
 

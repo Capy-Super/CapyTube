@@ -64,7 +64,7 @@ class App : Application(), SingletonImageLoader.Factory {
     val dao by lazy { Room.databaseBuilder(this, Db::class.java, "capytube.db").build().dao() }
     val homeCache by lazy { FeedCache(File(filesDir, "home.json")) }
 
-    val account by lazy { Account(this, settings) }
+    val account by lazy { Account(this, settings, http) }
     val innerTube by lazy { InnerTube(http, account) }
     val youtube by lazy { YouTubeRepository(innerTube) }
     val actions by lazy { Actions(dao, innerTube, account) }

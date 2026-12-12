@@ -12,7 +12,8 @@ The interface is currently available in Vietnamese only.
 
 **Playback**
 - Adaptive quality up to 4K, live streams and Shorts
-- Background playback, picture-in-picture, a queue and autoplay
+- Background playback, a queue and autoplay
+- Picture-in-picture with a listen-only button that hides the window and keeps the sound, even with the screen off
 - Playback speed, A–B loop, sleep timer, silence skipping and volume levelling
 - Chapters, the most replayed parts on the seek bar, frame previews while seeking and screenshots
 - Casting to Chromecast and Google TV, without Google Play services
@@ -36,6 +37,8 @@ The interface is currently available in Vietnamese only.
 ## Signing in
 
 You do not need an account to watch. If you want one, you can sign in through [MicroG RE](https://github.com/MorpheApp/MicroG-RE) or Google's own sign-in page. CapyTube only contacts microG while the app is on screen, so **microG does not need permission to run in the background**.
+
+Once signed in, recommendations, subscriptions, playlists, Watch later, likes and history come from your account. Settings has a check that shows which of these work.
 
 Signing in is experimental. CapyTube is an unofficial client and using it may put your account at risk, so try it with a secondary account first.
 

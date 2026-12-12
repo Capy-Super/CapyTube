@@ -57,6 +57,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.util.lerp
+import app.capytube.data.auth.Account
+import org.schabi.newpipe.extractor.comments.CommentsInfoItem
 import app.capytube.R
 import app.capytube.data.VideoItem
 import app.capytube.data.attempt
@@ -66,6 +79,9 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.schabi.newpipe.extractor.stream.StreamInfo
+
+/** How much of the screen the comments take. */
+private const val SheetShare = 0.6f
 
 /** Shorts, one per page. A single player moves along with the page that is in view. */
 @Composable
@@ -114,7 +130,21 @@ private fun Short(video: VideoItem, active: Boolean, state: AppState, padding: P
     val found by produceState<Result<StreamInfo>?>(null, video.id) { value = attempt { state.app.resolver.info(video.id) } }
     val info = found?.getOrNull()
     val playing = active && state.player.currentId == video.id
-    Box(Modifier.fillMaxSize()) {
+    var talking by remember { mutableStateOf(false) }
+    if (!active) talking = false
+    // The short moves up and goes on playing above its comments.
+    val up by animateFloatAsState(if (talking) 1f else 0f, spring(0.9f, 320f), label = "up")
+    val top = padding.calculateTopPadding()
+    if (talking) ShortComments(video.id, state) { talking = false }
+    Box(
+        Modifier.fillMaxSize().graphicsLayer {
+            val scale = lerp(1f, 1f - SheetShare - 0.07f, up)
+            scaleX = scale
+            scaleY = scale
+            translationY = top.toPx() * up
+            transformOrigin = TransformOrigin(0.5f, 0f)
+        },
+    ) {
         if (playing) {
             val controller = state.player.controller
             AndroidView(
@@ -142,12 +172,12 @@ private fun Short(video: VideoItem, active: Boolean, state: AppState, padding: P
                 style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
             )
         }
-        info?.let { Overlay(it, video, state, Modifier.align(Alignment.BottomStart).padding(bottom = padding.calculateBottomPadding())) }
+        if (!talking) info?.let { Overlay(it, video, state, { talking = true }, Modifier.align(Alignment.BottomStart).padding(bottom = padding.calculateBottomPadding())) }
     }
 }
 
 @Composable
-private fun Overlay(info: StreamInfo, video: VideoItem, state: AppState, modifier: Modifier) {
+private fun Overlay(info: StreamInfo, video: VideoItem, state: AppState, onComments: () -> Unit, modifier: Modifier) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val item = remember(info) { info.asItem(video) }
@@ -173,9 +203,33 @@ private fun Overlay(info: StreamInfo, video: VideoItem, state: AppState, modifie
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
             SideButton(Icons.LikeSolid, if (info.likeCount >= 0) compact(info.likeCount) else stringResource(R.string.like), liked) { rate(if (liked) null else true) }
             SideButton(Icons.DislikeSolid, stringResource(R.string.dislike), disliked) { rate(if (disliked) null else false) }
-            SideButton(Icons.CommentSolid, stringResource(R.string.comments)) { state.watch(item) }
+            SideButton(Icons.CommentSolid, stringResource(R.string.comments), onClick = onComments)
             SideButton(Icons.SaveSolid, stringResource(if (later) R.string.saved else R.string.save), later) { state.saveForLater(item, !later) }
             SideButton(Icons.ShareSolid, stringResource(R.string.share)) { share(context, info.id) }
+        }
+    }
+}
+
+/** What others say, over the lower part of the short. */
+@kotlin.OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ShortComments(id: String, state: AppState, onClose: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    val comments = remember(id) { Paged<CommentsInfoItem>(scope, { it.commentId ?: it }) { state.app.youtube.comments(id, it) }.also { it.refresh() } }
+    val list = rememberLazyListState()
+    LoadMore(list, comments)
+    val colors = MaterialTheme.colorScheme
+    ModalBottomSheet(
+        onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
+        containerColor = colors.background, contentColor = colors.onBackground, scrimColor = Color.Transparent,
+    ) {
+        Column(Modifier.fillMaxWidth().fillMaxHeight(SheetShare)) {
+            Text(stringResource(R.string.comments), Modifier.padding(20.dp, 0.dp, 20.dp, 10.dp), style = MaterialTheme.typography.titleLarge)
+            if (state.app.account.state != Account.State.SignedOut) WriteComment(id, comments, state)
+            LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 20.dp)) {
+                items(comments.items, key = { it.commentId ?: it.hashCode() }, contentType = { "comment" }) { Comment(it, id, state) }
+                footer(comments)
+            }
         }
     }
 }

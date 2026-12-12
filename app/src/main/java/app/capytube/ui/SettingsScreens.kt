@@ -28,6 +28,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,12 +45,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.capytube.BuildConfig
 import app.capytube.Notice
@@ -58,6 +62,8 @@ import app.capytube.data.Updater
 import app.capytube.data.attempt
 import app.capytube.data.auth.Account
 import app.capytube.data.auth.MicroG
+import app.capytube.data.innertube.HttpError
+import app.capytube.data.innertube.InnerTube
 import app.capytube.data.local.Switch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -197,6 +203,13 @@ private fun AccountGroup(state: AppState) {
         val name = result.data?.getStringExtra(AccountManager.KEY_ACCOUNT_NAME) ?: return@rememberLauncherForActivityResult
         scope.launch { if (account.signInWithMicroG(name)) state.onAccountChanged() }
     }
+    var trust by rememberSaveable { mutableStateOf(false) }
+    if (trust) AlertDialog(
+        onDismissRequest = { trust = false }, shape = GroupShape, containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        text = { Text(stringResource(R.string.microg_unofficial_ask), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface) },
+        confirmButton = { TextButton({ trust = false; account.microG.trusted = true; choose.launch(account.microG.chooseAccount()) }) { Text(stringResource(R.string.microg_use)) } },
+        dismissButton = { TextButton({ trust = false; uri.openUri(MicroG.DOWNLOAD) }) { Text(stringResource(R.string.microg_get)) } },
+    )
     Column {
         Group {
             when (val who = account.state) {
@@ -209,7 +222,13 @@ private fun AccountGroup(state: AppState) {
                     }
                     SettingRow(
                         Icons.Person, stringResource(R.string.sign_in_microg),
-                        Modifier.pressable(scale = 0.98f) { if (install == MicroG.Install.Ready) choose.launch(account.microG.chooseAccount()) else uri.openUri(MicroG.DOWNLOAD) },
+                        Modifier.pressable(scale = 0.98f) {
+                            when (install) {
+                                MicroG.Install.Ready -> choose.launch(account.microG.chooseAccount())
+                                MicroG.Install.Unofficial -> trust = true
+                                MicroG.Install.Missing -> uri.openUri(MicroG.DOWNLOAD)
+                            }
+                        },
                         stringResource(detail),
                     ) { Arrow() }
                     RowDivider()
@@ -219,8 +238,10 @@ private fun AccountGroup(state: AppState) {
                     ) { Arrow() }
                 }
                 else -> {
-                    val name = if (who is Account.State.MicroG) who.name else stringResource(R.string.signed_in_web)
-                    SettingRow(Icons.Person, name, detail = stringResource(R.string.signed_in))
+                    val name = (who as? Account.State.MicroG)?.name ?: (who as? Account.State.Web)?.name?.ifEmpty { null } ?: stringResource(R.string.signed_in_web)
+                    SettingRow(Icons.Person, name, detail = stringResource(if (account.problem == null) R.string.signed_in else R.string.signed_in_broken))
+                    RowDivider()
+                    AccountCheck(state)
                     RowDivider()
                     SettingRow(
                         Icons.Close, stringResource(R.string.sign_out),
@@ -233,6 +254,38 @@ private fun AccountGroup(state: AppState) {
         AccountProblem(state)
         Text(stringResource(R.string.account_risk), Modifier.padding(30.dp, 10.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
     }
+}
+
+/** Asks for each part of the account once and says what came back, so that a failure has a name. */
+@Composable
+private fun AccountCheck(state: AppState) {
+    val scope = rememberCoroutineScope()
+    val words = LocalResources.current
+    var results by remember { mutableStateOf<List<String>>(emptyList()) }
+    var busy by remember { mutableStateOf(false) }
+    val steps = listOf(
+        R.string.check_home to InnerTube.HOME, R.string.following_tab to InnerTube.SUBSCRIPTIONS, R.string.history to InnerTube.HISTORY,
+        R.string.watch_later to InnerTube.LATER, R.string.liked to InnerTube.LIKED, R.string.my_playlists to InnerTube.PLAYLISTS,
+    )
+    fun run() {
+        if (busy) return
+        busy = true
+        results = emptyList()
+        scope.launch {
+            val found = if (state.app.account.auth() == null) listOf(words.getString(R.string.check_no_access, (state.app.account.problem as? Account.Problem.Refused)?.reason ?: "–"))
+            else steps.map { (name, id) ->
+                val answer = attempt { state.app.innerTube.feed(id).items.size }
+                val text = answer.fold(
+                    { words.getString(R.string.check_items, it) },
+                    { if ((it as? HttpError)?.code == 401) words.getString(R.string.check_stranger) else it.message ?: it.javaClass.simpleName },
+                )
+                "${words.getString(name)}: $text".also { results += it }
+            }
+            results = found
+            busy = false
+        }
+    }
+    SettingRow(Icons.Refresh, stringResource(R.string.check_account), Modifier.pressable(scale = 0.98f, onClick = ::run), results.joinToString("\n").ifEmpty { stringResource(R.string.check_account_about) }) { Arrow() }
 }
 
 /** What to do when the account cannot be reached. A card in the page, never in the way of anything. */
@@ -251,7 +304,8 @@ fun AccountProblem(state: AppState) {
         is Account.Problem.Refused -> R.string.problem_refused
         Account.Problem.WebExpired -> R.string.problem_web
     }
-    HintCard(Icons.Person, stringResource(text), { scope.launch { account.dismissProblem() } }) {
+    val reason = (problem as? Account.Problem.Refused)?.reason?.let { " ($it)" }.orEmpty()
+    HintCard(Icons.Person, stringResource(text) + reason, { scope.launch { account.dismissProblem() } }) {
         when (problem) {
             is Account.Problem.Ask -> PillButton(stringResource(R.string.go_on), filled = true) { confirm.launch(problem.screen) }
             Account.Problem.Blocked -> PillButton(stringResource(R.string.open_microg_settings), filled = true) { openAppSettings(context, MicroG.PACKAGE) }
@@ -400,18 +454,26 @@ fun Field(value: String, onChange: (String) -> Unit, hint: String, modifier: Mod
 @Composable
 fun WebSignInScreen(state: AppState, padding: PaddingValues) {
     val scope = rememberCoroutineScope()
+    var done by remember { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(true) }
     Box(Modifier.fillMaxSize().padding(top = padding.calculateTopPadding() + 60.dp, bottom = padding.calculateBottomPadding()).imePadding()) {
         AndroidView(
             factory = { context ->
                 WebView(context).apply {
+                    // The page already ends above the keyboard, so the browser need not make room for it too.
+                    ViewCompat.setOnApplyWindowInsetsListener(this) { _, _ -> WindowInsetsCompat.CONSUMED }
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     CookieManager.getInstance().setAcceptCookie(true)
                     webViewClient = object : WebViewClient() {
+                        override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) { loading = true }
                         override fun onPageFinished(view: WebView, url: String) {
+                            loading = false
                             if (!url.startsWith(Account.ORIGIN) && !url.startsWith("https://m.youtube.com")) return
                             scope.launch {
-                                if (state.app.account.signedInOnWeb()) {
+                                // Several pages may finish one after the other.
+                                if (!done && state.app.account.signedInOnWeb() && !done) {
+                                    done = true
                                     state.back()
                                     state.onAccountChanged()
                                 }
@@ -424,5 +486,6 @@ fun WebSignInScreen(state: AppState, padding: PaddingValues) {
             modifier = Modifier.fillMaxSize(),
             onRelease = { it.destroy() },
         )
+        if (loading) CircularProgressIndicator(Modifier.align(Alignment.Center))
     }
 }

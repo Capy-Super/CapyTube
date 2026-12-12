@@ -43,7 +43,6 @@ fun LibraryScreen(state: AppState, padding: PaddingValues) {
     val downloaded by remember { state.app.dao.saved(Saved.DOWNLOADED) }.collectAsStateWithLifecycle(emptyList())
     val signedIn = state.app.account.state != Account.State.SignedOut
     val unfinished = remember(history) { history.filter { it.durationSec > 0 && it.positionMs in 10_000..it.durationSec * 950 }.take(12) }
-    val playlists = stringResource(R.string.my_playlists)
     val mine by remember { state.app.dao.playlists() }.collectAsStateWithLifecycle(emptyList())
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
@@ -62,9 +61,21 @@ fun LibraryScreen(state: AppState, padding: PaddingValues) {
                 Entry(Icons.Download, R.string.downloads, downloaded.size) { state.openMine(Saved.DOWNLOADED, R.string.downloads) }
                 RowDivider()
                 Entry(Icons.History, R.string.history, history.size) { state.openMine(HISTORY, R.string.history) }
-                if (signedIn) {
-                    RowDivider()
-                    Entry(Icons.Queue, R.string.my_playlists, 0) { state.openAccountFeed(InnerTube.PLAYLISTS, playlists) }
+            }
+        }
+        if (signedIn) {
+            item { SectionTitle(stringResource(R.string.youtube_account)) }
+            item {
+                Group {
+                    val feeds = listOf(
+                        Triple(Icons.Queue, R.string.my_playlists, InnerTube.PLAYLISTS), Triple(Icons.Clock, R.string.watch_later, InnerTube.LATER),
+                        Triple(Icons.Like, R.string.liked, InnerTube.LIKED), Triple(Icons.History, R.string.history, InnerTube.HISTORY),
+                    )
+                    feeds.forEachIndexed { i, (icon, title, id) ->
+                        if (i > 0) RowDivider()
+                        val name = stringResource(title)
+                        Entry(icon, title, 0) { state.openAccountFeed(id, name) }
+                    }
                 }
             }
         }

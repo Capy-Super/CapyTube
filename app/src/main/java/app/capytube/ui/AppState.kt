@@ -111,7 +111,8 @@ sealed class Screen(parent: CoroutineScope) {
 
     class Home(app: App, parent: CoroutineScope) : Screen(parent) {
         val feed = Paged<FeedItem>(scope, FeedItem::key) { page ->
-            val signedIn = app.account.state != Account.State.SignedOut
+            // An account that is out of reach must not leave the page emptier than none at all.
+            val signedIn = app.account.auth() != null && app.account.problem == null
             val result = app.youtube.home(app.dao.followed().first().map { it.url }, app.dao.history().first().map { it.id }, page, signedIn)
             if (page == null) app.homeCache.write(result.items.filterIsInstance<VideoItem>())
             result
@@ -550,11 +551,29 @@ class AppState(application: Application) : AndroidViewModel(application) {
     /** Back on screen: the moment to renew the token and to send what had to wait. */
     fun onVisible() {
         if (app.account.state == Account.State.SignedOut) return
-        viewModelScope.launch { attempt { app.actions.flush() } }
+        viewModelScope.launch {
+            attempt { app.actions.flush() }
+            if (!synced) syncChannels()
+        }
+    }
+
+    private var synced = false
+
+    /** Channels subscribed to elsewhere appear here as well. */
+    private suspend fun syncChannels() {
+        // Something still waiting to be sent may be the end of a subscription. Do not bring it back.
+        if (app.dao.pending().isNotEmpty()) return
+        attempt { app.innerTube.subscriptions() }.onSuccess { theirs ->
+            synced = true
+            val ours = app.dao.followed().first().mapTo(HashSet()) { it.url }
+            app.dao.followAll(theirs.filter { it.url !in ours })
+        }
     }
 
     /** After signing in or out the personal pages are no longer right. */
     fun onAccountChanged() {
+        synced = false
+        if (app.account.state is Account.State.Web) viewModelScope.launch { attempt { app.innerTube.accountName() }.getOrNull()?.let { app.account.named(it) } }
         (stack.first() as Screen.Home).feed.refresh()
         onVisible()
     }

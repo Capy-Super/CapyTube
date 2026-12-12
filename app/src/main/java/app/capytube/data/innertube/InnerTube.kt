@@ -2,6 +2,8 @@ package app.capytube.data.innertube
 
 import app.capytube.data.attempt
 import app.capytube.data.auth.Account
+import app.capytube.data.auth.Auth
+import app.capytube.data.local.Followed
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runInterruptible
 import kotlinx.serialization.json.Json
@@ -44,8 +46,27 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
 
     /** Personal when signed in, general otherwise. */
     suspend fun feed(browseId: String, continuation: String? = null): FeedPage = FeedParser.parse(
-        call("browse", signedIn = true) { if (continuation != null) put("continuation", continuation) else put("browseId", browseId) },
+        call("browse", signedIn = true, required = browseId in PERSONAL) { if (continuation != null) put("continuation", continuation) else put("browseId", browseId) },
     )
+
+    /** Every channel the account is subscribed to. */
+    suspend fun subscriptions(): List<Followed> {
+        val found = LinkedHashMap<String, Followed>()
+        var next: String? = null
+        // ponytail: 40 pages are well over a thousand channels.
+        for (page in 0 until 40) {
+            val at = next
+            val answer = call("browse", signedIn = true, required = true) { if (at != null) put("continuation", at) else put("browseId", CHANNELS) }
+            FeedParser.channels(answer).forEach { found.putIfAbsent(it.url, it) }
+            next = FeedParser.parse(answer).continuation ?: break
+        }
+        // Not every client has that page, but all have the list in the side menu.
+        if (found.isEmpty()) FeedParser.channels(call("guide", signedIn = true, required = true) {}).forEach { found.putIfAbsent(it.url, it) }
+        return found.values.toList()
+    }
+
+    suspend fun accountName(): String? = call("account/account_menu", signedIn = true, required = true) {}
+        .findAll("activeAccountHeaderRenderer").firstOrNull()["accountName"].label
 
     suspend fun shorts(continuation: String?): FeedPage = FeedParser.shorts(
         call("reel/reel_watch_sequence", Client.WEB) {
@@ -94,8 +115,8 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
      */
     suspend fun player(videoId: String): JsonObject {
         // Without a visitor id, the answer is "sign in to confirm you're not a bot".
-        if (visitors[Client.VISION] == null) attempt { send("visitor_id", Client.VISION, emptyMap()) {} }
-        return send("player", Client.VISION, emptyMap()) {
+        if (visitors[Client.VISION] == null) attempt { send("visitor_id", Client.VISION, null) {} }
+        return send("player", Client.VISION, null) {
             put("videoId", videoId)
             put("contentCheckOk", true)
             put("racyCheckOk", true)
@@ -117,16 +138,16 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         val auth = if (signedIn) account.auth() else null
         if (required && auth == null) throw Account.Unavailable()
         return try {
-            send(endpoint, auth?.client ?: client, auth?.headers.orEmpty(), body)
+            send(endpoint, auth?.client ?: client, auth, body)
         } catch (e: HttpError) {
             if (e.code != 401 || auth == null) throw e
             // The token was withdrawn before its time. One new one, then the error is real.
-            val renewed = account.auth(renew = true) ?: throw e
-            send(endpoint, renewed.client, renewed.headers, body)
+            val renewed = account.auth(renew = true) ?: throw e.also { account.notRecognised() }
+            attempt { send(endpoint, renewed.client, renewed, body) }.onFailure { if ((it as? HttpError)?.code == 401) account.notRecognised() }.getOrThrow()
         }
     }
 
-    private suspend fun send(endpoint: String, client: Client, headers: Map<String, String>, body: JsonObjectBuilder.() -> Unit): JsonObject {
+    private suspend fun send(endpoint: String, client: Client, auth: Auth?, body: JsonObjectBuilder.() -> Unit): JsonObject {
         val locale = Locale.getDefault()
         val json = buildJsonObject {
             putJsonObject("context") {
@@ -138,19 +159,23 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
                     client.device.forEach { (name, value) -> put(name, value) }
                     visitors[client]?.let { put("visitorData", it) }
                 }
+                auth?.channel?.let { putJsonObject("user") { put("onBehalfOfUser", it) } }
             }
             body()
         }
         val request = Request.Builder().url("https://www.youtube.com/youtubei/v1/$endpoint?prettyPrint=false")
             .header("User-Agent", client.userAgent).post(json.toString().toRequestBody(JSON))
         visitors[client]?.let { request.header("X-Goog-Visitor-Id", it) }
-        headers.forEach(request::header)
+        auth?.headers?.forEach(request::header)
         val answer = runInterruptible(Dispatchers.IO) {
             http.newCall(request.build()).execute().use { response ->
                 if (!response.isSuccessful) throw HttpError(response.code)
+                if (client == Client.WEB && auth != null) account.keep(response.headers("Set-Cookie"))
                 Json.parseToJsonElement(response.body.string()) as JsonObject
             }
         }
+        // To YouTube this is not an error, so it has to be made one here.
+        if (auth != null && asStranger(answer)) throw HttpError(401)
         if (client != Client.WEB) answer["responseContext"]["visitorData"].text?.let { visitors.putIfAbsent(client, it) }
         return answer
     }
@@ -160,6 +185,19 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         const val SUBSCRIPTIONS = "FEsubscriptions"
         const val HISTORY = "FEhistory"
         const val PLAYLISTS = "FEplaylist_aggregation"
+        const val CHANNELS = "FEchannels"
+        const val LATER = "VLWL"
+        const val LIKED = "VLLL"
+
+        /** These mean nothing without an account. */
+        private val PERSONAL = setOf(SUBSCRIPTIONS, HISTORY, PLAYLISTS, CHANNELS, LATER, LIKED)
+
+        fun asStranger(answer: JsonObject): Boolean {
+            val context = answer["responseContext"]
+            return context["mainAppWebResponseContext"]["loggedOut"].text == "true" ||
+                context.findAll("params").any { list -> list.list.any { it["key"].text == "logged_in" && it["value"].text == "0" } }
+        }
+
         private val JSON = "application/json".toMediaType()
         private val CPN = ('a'..'z') + ('A'..'Z') + ('0'..'9')
 
