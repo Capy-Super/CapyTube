@@ -56,13 +56,21 @@ object Icons {
         solid("M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H16V12.5L12 22a3.13 3.13 0 0 1-3-3.88Z")
         solid("M18 2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2z")
     }
+    // The solid set for Shorts, where icons stand on moving pictures without a background.
+    val CommentSolid by icon {
+        solid(
+            "M6 2.5h12A4.5 4.5 0 0 1 22.500 7v7A4.5 4.5 0 0 1 18 18.5h-5.200l-4.700 3.500A1 1 0 0 1 6.500 21.200V18.500H6A4.500 4.500 0 0 1 1.500 14V7A4.500 4.500 0 0 1 6 2.5z " +
+                "M6.200 10.500a1.400 1.400 0 1 0 2.800 0a1.400 1.400 0 1 0-2.800 0z M10.600 10.500a1.400 1.400 0 1 0 2.800 0a1.400 1.400 0 1 0-2.800 0z M15 10.500a1.400 1.400 0 1 0 2.800 0a1.400 1.400 0 1 0-2.800 0z",
+        )
+    }
+    val ShareSolid by icon { solid("M13.200 4.300c0-1.100 1.300-1.700 2.200-.9l7.100 6.500a1.700 1.700 0 0 1 0 2.500l-7.100 6.500c-.9.800-2.200.2-2.200-1v-3.300c-4.700 0-8 1.300-10.200 4.500-.5.700-1.600.4-1.500-.5C2 12.500 6 8.300 13.200 7.800z") }
+    val SaveSolid by icon { solid("M7 2h10a3 3 0 0 1 3 3v15.300a1.400 1.400 0 0 1-2.200 1.100L12 17.300l-5.800 4.100A1.400 1.400 0 0 1 4 20.300V5a3 3 0 0 1 3-3z") }
     private const val PHONE = "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"
     val Shorts by line(PHONE, "M10.5 9.2v5.6l4-2.8z")
     val ShortsSolid by icon { solid("$PHONE M10.3 8.8v6.4l4.8-3.2z") }
     val Following by line("M10.3 21a2 2 0 0 0 3.4 0", BELL)
     val FollowingSolid by icon { stroke("M10.3 21a2 2 0 0 0 3.4 0"); solid(BELL); stroke(BELL) }
     val Bell get() = Following
-    val SearchSolid by icon { stroke("m21 21-4.34-4.34", 2.8f); stroke("M19 11a8 8 0 1 1-16 0a8 8 0 1 1 16 0z", 2.8f) }
     val Clock by line("M12 6v6l4 2", "M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0z")
     val History by line("M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", "M3 3v5h5", "M12 7v5l4 2")
     val Download by line("M12 15V3", "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "m7 10 5 5 5-5")
@@ -96,6 +104,28 @@ object Icons {
         solid("M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z")
         solid("M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z")
     }
+    val SkipBack by icon {
+        solid("M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z")
+        solid("M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z")
+    }
+    val Sun by line(
+        "M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0z", "M12 2v2", "M12 20v2", "m4.93 4.93 1.41 1.41", "m17.66 17.66 1.41 1.41", "M2 12h2", "M20 12h2",
+        "m6.34 17.66-1.41 1.41", "m19.07 4.93-1.41 1.41",
+    )
+    private const val SPEAKER =
+        "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
+    val Volume by line(SPEAKER, "M16 9a5 5 0 0 1 0 6", "M19.364 18.364a9 9 0 0 0 0-12.728")
+    val Muted by line(SPEAKER, "m22 9-6 6", "m16 9 6 6")
+    val Mic by line("M12 19v3", "M19 10v2a7 7 0 0 1-14 0v-2", "M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z")
+    val Shuffle by line("m18 14 4 4-4 4", "m18 2 4 4-4 4", "M2 18h1.973a4 4 0 0 0 3.300-1.700l5.454-8.600a4 4 0 0 1 3.300-1.700H22", "M2 6h1.972a4 4 0 0 1 3.600 2.200", "M22 18h-6.041a4 4 0 0 1-3.300-1.800l-.359-.450")
+    val PlaylistAdd by line("M16 5H3", "M11 12H3", "M16 19H3", "M18 9v6", "M21 12h-6")
+    val Ghost by line("M9 10h.01", "M15 10h.01", "M12 2a8 8 0 0 0-8 8v12l3-3 2.500 2.500L12 19l2.500 2.500L17 19l3 3V10a8 8 0 0 0-8-8z")
+    val Lock by line("M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z", "M7 11V7a5 5 0 0 1 10 0v4")
+    val Unlock by line("M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z", "M7 11V7a5 5 0 0 1 9.900-1")
+    val Fill by line("M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z", "m9 9.500-2.500 2.500L9 14.500", "m15 9.500 2.500 2.500-2.500 2.500")
+    val Tv by line("M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M8 21h8")
+    val SaveToPhone by line("M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z", "M12 7v7", "m9 11.500 3 3 3-3", "M10 18h4")
+    val List by line("M3 5h.01", "M3 12h.01", "M3 19h.01", "M8 5h13", "M8 12h13", "M8 19h13")
     val Drop by icon { solid("M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z") }
 
     private val ink = SolidColor(Color.White)

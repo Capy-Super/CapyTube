@@ -1,10 +1,10 @@
 package app.capytube.ui
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.accounts.AccountManager
+import android.annotation.SuppressLint
+import android.app.UiModeManager
 import android.content.Intent
-import androidx.core.net.toUri
 import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -41,7 +41,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -50,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.capytube.BuildConfig
 import app.capytube.Notice
@@ -63,12 +63,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val Green = Color(0xFF34C759)
-private val Blue = Color(0xFF0A84FF)
-private val Orange = Color(0xFFFF9F0A)
-private val Red = Color(0xFFFF453A)
-private val Purple = Color(0xFFAF52DE)
-private val Gray = Color(0xFF8E8E93)
 
 @Composable
 fun SettingsScreen(state: AppState, padding: PaddingValues) {
@@ -81,8 +75,8 @@ fun SettingsScreen(state: AppState, padding: PaddingValues) {
     var askClear by rememberSaveable { mutableStateOf(false) }
 
     @Composable
-    fun Toggle(s: Switch, icon: ImageVector, tile: Color, title: Int, detail: Int? = null, onChange: (Boolean) -> Unit = {}) =
-        SwitchRow(icon, tile, stringResource(title), detail?.let { stringResource(it) }, switches.getValue(s)) { on ->
+    fun Toggle(s: Switch, icon: ImageVector, title: Int, detail: Int? = null, onChange: (Boolean) -> Unit = {}) =
+        SwitchRow(icon, stringResource(title), detail?.let { stringResource(it) }, switches.getValue(s)) { on ->
             scope.launch { app.settings.set(s, on) }
             onChange(on)
         }
@@ -109,37 +103,37 @@ fun SettingsScreen(state: AppState, padding: PaddingValues) {
         item { Label(R.string.playback) }
         item {
             Group {
-                Toggle(Switch.SponsorBlock, Icons.Skip, Green, R.string.sponsorblock, R.string.sponsorblock_about)
+                Toggle(Switch.SponsorBlock, Icons.Skip, R.string.sponsorblock, R.string.sponsorblock_about)
                 RowDivider()
-                Toggle(Switch.Autoplay, Icons.Play, Blue, R.string.autoplay)
+                Toggle(Switch.Autoplay, Icons.Play, R.string.autoplay)
                 RowDivider()
-                Toggle(Switch.RememberChannel, Icons.Pin, Orange, R.string.remember_channel, R.string.remember_channel_about)
+                Toggle(Switch.RememberChannel, Icons.Pin, R.string.remember_channel, R.string.remember_channel_about)
                 RowDivider()
-                Toggle(Switch.SkipSilence, Icons.Sound, Purple, R.string.skip_silence)
+                Toggle(Switch.SkipSilence, Icons.Sound, R.string.skip_silence)
                 RowDivider()
-                Toggle(Switch.EvenVolume, Icons.Headphones, Red, R.string.even_volume, R.string.even_volume_about)
+                Toggle(Switch.EvenVolume, Icons.Headphones, R.string.even_volume, R.string.even_volume_about)
                 RowDivider()
-                Toggle(Switch.TranslateCaptions, Icons.Translate, Blue, R.string.translate_captions, R.string.translate_captions_about)
+                Toggle(Switch.TranslateCaptions, Icons.Translate, R.string.translate_captions, R.string.translate_captions_about)
             }
         }
 
         item { Label(R.string.content) }
         item {
             Group {
-                Toggle(Switch.HideShorts, Icons.Shorts, Red, R.string.hide_shorts)
+                Toggle(Switch.HideShorts, Icons.Shorts, R.string.hide_shorts)
                 RowDivider()
-                Toggle(Switch.HideWatched, Icons.History, Blue, R.string.hide_watched)
+                Toggle(Switch.HideWatched, Icons.History, R.string.hide_watched)
                 RowDivider()
-                Toggle(Switch.Dislikes, Icons.Like, Orange, R.string.show_dislikes, R.string.show_dislikes_about)
+                Toggle(Switch.Dislikes, Icons.Like, R.string.show_dislikes, R.string.show_dislikes_about)
                 RowDivider()
-                Toggle(Switch.HonestTitles, Icons.Captions, Green, R.string.honest_titles, R.string.honest_titles_about)
+                Toggle(Switch.HonestTitles, Icons.Captions, R.string.honest_titles, R.string.honest_titles_about)
                 RowDivider()
-                SettingRow(Icons.Block, Gray, stringResource(R.string.blocked), Modifier.pressable(scale = 0.98f, onClick = state::openBlocked)) { Arrow() }
+                SettingRow(Icons.Block, stringResource(R.string.blocked), Modifier.pressable(scale = 0.98f, onClick = state::openBlocked)) { Arrow() }
                 RowDivider()
                 // One tap goes to the next step, so no separate page is needed for five choices.
                 val steps = listOf(0, 30, 60, 120, 180)
                 SettingRow(
-                    Icons.Moon, Purple, stringResource(R.string.daily_limit),
+                    Icons.Moon, stringResource(R.string.daily_limit),
                     Modifier.pressable(scale = 0.98f) { scope.launch { app.settings.setDailyLimit(steps[(steps.indexOf(limit) + 1) % steps.size]) } },
                     stringResource(R.string.daily_limit_about),
                 ) { Text(if (limit == 0) stringResource(R.string.off) else stringResource(R.string.minutes, limit), color = colors.onSurfaceVariant) }
@@ -149,23 +143,32 @@ fun SettingsScreen(state: AppState, padding: PaddingValues) {
         item { Label(R.string.downloads_and_news) }
         item {
             Group {
-                Toggle(Switch.AutoDownload, Icons.Download, Green, R.string.auto_download, R.string.auto_download_about)
+                Toggle(Switch.AutoDownload, Icons.Download, R.string.auto_download, R.string.auto_download_about)
                 RowDivider()
-                Toggle(Switch.NewVideos, Icons.Bell, Red, R.string.new_videos, R.string.new_videos_about) { if (it) allowNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }
+                Toggle(Switch.NewVideos, Icons.Bell, R.string.new_videos, R.string.new_videos_about) { if (it) allowNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }
             }
         }
 
         item { Label(R.string.data) }
+        item {
+            Group(Modifier.padding(bottom = 10.dp)) { Toggle(Switch.Incognito, Icons.Ghost, R.string.incognito, R.string.incognito_about) }
+        }
         item { BackupGroup(state) { askClear = true } }
 
         item { Label(R.string.app) }
         item {
             Group {
-                Toggle(Switch.Glass, Icons.Drop, Blue, R.string.glass, R.string.glass_about)
+                val night by app.settings.night.collectAsStateWithLifecycle(UiModeManager.MODE_NIGHT_AUTO)
+                val modes = listOf(UiModeManager.MODE_NIGHT_AUTO, UiModeManager.MODE_NIGHT_NO, UiModeManager.MODE_NIGHT_YES)
+                Column(Modifier.padding(16.dp, 14.dp, 16.dp, 10.dp)) {
+                    Segmented(listOf(stringResource(R.string.theme_auto), stringResource(R.string.theme_light), stringResource(R.string.theme_dark)), modes.indexOf(night).coerceAtLeast(0), { scope.launch { app.settings.setNight(modes[it]) } })
+                }
+                RowDivider(0.dp)
+                Toggle(Switch.Glass, Icons.Drop, R.string.glass, R.string.glass_about)
                 RowDivider()
                 UpdateRow(state)
                 RowDivider()
-                SettingRow(Icons.Code, Gray, stringResource(R.string.source_code), Modifier.pressable(scale = 0.98f) { uri.openUri("https://github.com/${BuildConfig.REPOSITORY}") }, "GPL-3.0") { Arrow() }
+                SettingRow(Icons.Code, stringResource(R.string.source_code), Modifier.pressable(scale = 0.98f) { uri.openUri("https://github.com/${BuildConfig.REPOSITORY}") }, "GPL-3.0") { Arrow() }
             }
         }
         item {
@@ -205,22 +208,22 @@ private fun AccountGroup(state: AppState) {
                         MicroG.Install.Unofficial -> R.string.microg_unofficial
                     }
                     SettingRow(
-                        Icons.Person, Blue, stringResource(R.string.sign_in_microg),
+                        Icons.Person, stringResource(R.string.sign_in_microg),
                         Modifier.pressable(scale = 0.98f) { if (install == MicroG.Install.Ready) choose.launch(account.microG.chooseAccount()) else uri.openUri(MicroG.DOWNLOAD) },
                         stringResource(detail),
                     ) { Arrow() }
                     RowDivider()
                     SettingRow(
-                        Icons.Globe, Gray, stringResource(R.string.sign_in_web), Modifier.pressable(scale = 0.98f, onClick = state::openWebSignIn),
+                        Icons.Globe, stringResource(R.string.sign_in_web), Modifier.pressable(scale = 0.98f, onClick = state::openWebSignIn),
                         stringResource(R.string.sign_in_web_about),
                     ) { Arrow() }
                 }
                 else -> {
                     val name = if (who is Account.State.MicroG) who.name else stringResource(R.string.signed_in_web)
-                    SettingRow(Icons.Person, Green, name, detail = stringResource(R.string.signed_in))
+                    SettingRow(Icons.Person, name, detail = stringResource(R.string.signed_in))
                     RowDivider()
                     SettingRow(
-                        Icons.Close, Red, stringResource(R.string.sign_out),
+                        Icons.Close, stringResource(R.string.sign_out),
                         Modifier.pressable(scale = 0.98f) { scope.launch { account.signOut(); state.app.dao.clearPending(); state.onAccountChanged() } },
                         titleColor = MaterialTheme.colorScheme.error,
                     )
@@ -299,11 +302,11 @@ private fun BackupGroup(state: AppState, onClear: () -> Unit) {
         }
     }
     Group {
-        SettingRow(Icons.Share, Blue, stringResource(R.string.backup), Modifier.pressable(scale = 0.98f) { save.launch("capytube.json") }, stringResource(R.string.backup_about)) { Arrow() }
+        SettingRow(Icons.Share, stringResource(R.string.backup), Modifier.pressable(scale = 0.98f) { save.launch("capytube.json") }, stringResource(R.string.backup_about)) { Arrow() }
         RowDivider()
-        SettingRow(Icons.Download, Green, stringResource(R.string.restore), Modifier.pressable(scale = 0.98f) { load.launch(arrayOf("application/json", "application/octet-stream")) }, stringResource(R.string.restore_about)) { Arrow() }
+        SettingRow(Icons.Download, stringResource(R.string.restore), Modifier.pressable(scale = 0.98f) { load.launch(arrayOf("application/json", "application/octet-stream")) }, stringResource(R.string.restore_about)) { Arrow() }
         RowDivider()
-        SettingRow(Icons.Delete, Red, stringResource(R.string.clear_history), Modifier.pressable(scale = 0.98f, onClick = onClear), titleColor = MaterialTheme.colorScheme.error)
+        SettingRow(Icons.Delete, stringResource(R.string.clear_history), Modifier.pressable(scale = 0.98f, onClick = onClear), titleColor = MaterialTheme.colorScheme.error)
     }
 }
 
@@ -321,7 +324,7 @@ private fun UpdateRow(state: AppState) {
         is Updater.State.Failed -> stringResource(R.string.update_failed)
     }
     SettingRow(
-        Icons.Refresh, Green, stringResource(R.string.update),
+        Icons.Refresh, stringResource(R.string.update),
         Modifier.pressable(scale = 0.98f) { state.viewScope.launch { if (now is Updater.State.Available) updater.install(now.release) else updater.check(quiet = false) } },
         detail,
     ) { Arrow() }
@@ -363,7 +366,7 @@ fun BlockedScreen(state: AppState, padding: PaddingValues) {
         if (blocked.isEmpty()) item { Message(stringResource(R.string.empty_blocked)) }
         items(blocked, key = { it.value }) { item ->
             Group(Modifier.padding(bottom = 8.dp)) {
-                SettingRow(if (item.isChannel) Icons.Person else Icons.Captions, Gray, item.label) {
+                SettingRow(if (item.isChannel) Icons.Person else Icons.Captions, item.label) {
                     IconAction(Icons.Close, stringResource(R.string.remove), size = 19.dp, tint = colors.onSurfaceVariant) { scope.launch { state.app.dao.unblock(item.value) } }
                 }
             }

@@ -1,22 +1,28 @@
 package app.capytube.ui
 
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -28,25 +34,35 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.capytube.Notice
 import app.capytube.R
+import app.capytube.data.VideoItem
+import app.capytube.data.attempt
 import app.capytube.data.extractor.best
 import coil3.compose.AsyncImage
+import kotlinx.coroutines.launch
 import org.schabi.newpipe.extractor.channel.ChannelInfo
 import org.schabi.newpipe.extractor.channel.tabs.ChannelTabs
 
@@ -63,7 +79,7 @@ fun HomeScreen(screen: Screen.Home, state: AppState, padding: PaddingValues) {
     val context = LocalContext.current
     Refreshable(screen.feed, padding) {
         FeedList(screen.feed, state, padding, hero = true) {
-            item(key = "title") { LargeTitle(stringResource(R.string.home)) }
+            item(key = "title") { Brand() }
             item(key = "hints") {
                 Column {
                     UpdateCard(state)
@@ -77,6 +93,17 @@ fun HomeScreen(screen: Screen.Home, state: AppState, padding: PaddingValues) {
     }
 }
 
+/** The app's own mark and name, where other pages have their title. */
+@Composable
+private fun Brand() {
+    Row(Modifier.padding(18.dp, 12.dp, 20.dp, 12.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically) {
+        // The drawing has wide margins because launchers cut it to shape; here only the head counts.
+        Image(painterResource(R.drawable.ic_capy), null, Modifier.size(40.dp).scale(1.95f))
+        Text(stringResource(R.string.app_name), Modifier.padding(start = 12.dp), style = MaterialTheme.typography.headlineLarge.copy(fontSize = 28.sp))
+    }
+}
+
+/** Lies over the blurred page: a field at the top, and under it suggestions or results. */
 @Composable
 fun SearchScreen(screen: Screen.Search, state: AppState, padding: PaddingValues) {
     val colors = MaterialTheme.colorScheme
@@ -84,47 +111,70 @@ fun SearchScreen(screen: Screen.Search, state: AppState, padding: PaddingValues)
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     fun submit(text: String) { focusManager.clearFocus(); keyboard?.hide(); screen.submit(text) }
-    LaunchedEffect(Unit) { if (screen.results == null) focus.requestFocus() }
+    LaunchedEffect(screen) { if (screen.results == null) focus.requestFocus() }
 
-    Column(Modifier.fillMaxSize().padding(top = padding.calculateTopPadding())) {
-        LargeTitle(stringResource(R.string.search))
-        Row(
-            Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 12.dp).height(48.dp).background(colors.surfaceVariant, Pill).padding(start = 15.dp, end = 3.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Search, null, Modifier.size(22.dp), colors.onSurfaceVariant)
-            Spacer(Modifier.width(9.dp))
-            BasicTextField(
-                screen.query, screen::type, Modifier.weight(1f).focusRequester(focus), singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
-                cursorBrush = SolidColor(colors.primary),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions { submit(screen.query) },
-                decorationBox = { field ->
-                    if (screen.query.isEmpty()) OneLine(stringResource(R.string.search_hint), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
-                    field()
-                },
-            )
-            if (screen.query.isNotEmpty()) {
-                IconAction(Icons.Close, stringResource(R.string.clear), size = 20.dp, tint = colors.onSurfaceVariant) { screen.type(""); focus.requestFocus() }
-            }
-        }
-        val bottom = PaddingValues(bottom = padding.calculateBottomPadding())
-        val results = screen.results
-        when {
-            results != null -> FeedList(results, state, PaddingValues(top = 4.dp, bottom = bottom.calculateBottomPadding()), browsing = true)
-            screen.suggestions.isEmpty() -> Message(stringResource(R.string.search_start))
-            else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = bottom) {
-                item {
-                    Group {
-                        screen.suggestions.forEachIndexed { i, text ->
-                            if (i > 0) RowDivider(50.dp)
-                            Row(Modifier.fillMaxWidth().pressable { submit(text) }.padding(16.dp, 13.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Search, null, Modifier.size(19.dp), colors.onSurfaceVariant)
-                                OneLine(text, Modifier.padding(start = 15.dp), MaterialTheme.typography.bodyLarge)
-                            }
-                        }
+    val searches by state.app.settings.searches.collectAsStateWithLifecycle(emptyList())
+    val scope = rememberCoroutineScope()
+    val listen = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { heard ->
+        heard.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let(::submit)
+    }
+    // Results have pictures and small text of their own, so there the page steps back further.
+    val veil by animateFloatAsState(if (screen.results != null) 0.86f else 0.66f, label = "veil")
+    Column(
+        Modifier.fillMaxSize().background(colors.background.copy(veil))
+            // An empty spot closes the search, like clicking beside a window.
+            .pointerInput(Unit) { detectTapGestures { state.back() } }.padding(top = padding.calculateTopPadding() + 8.dp),
+    ) {
+        Row(Modifier.padding(start = 16.dp, end = 4.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.weight(1f).height(50.dp).shadow(14.dp, Pill, ambientColor = Color.Black.copy(.12f), spotColor = Color.Black.copy(.2f))
+                    .background(colors.surfaceContainerHigh, Pill).padding(start = 15.dp, end = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Search, null, Modifier.size(21.dp), colors.primary)
+                BasicTextField(
+                    screen.query, screen::type, Modifier.weight(1f).padding(start = 10.dp).focusRequester(focus), singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
+                    cursorBrush = SolidColor(colors.primary),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions { submit(screen.query) },
+                    decorationBox = { field ->
+                        if (screen.query.isEmpty()) OneLine(stringResource(R.string.search_hint), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
+                        field()
+                    },
+                )
+                if (screen.query.isEmpty()) {
+                    IconAction(Icons.Mic, stringResource(R.string.voice_search), size = 20.dp, tint = colors.onSurfaceVariant) {
+                        // Not every phone has something that listens.
+                        attempt { listen.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)) }
+                            .onFailure { state.app.notices.tryEmit(Notice.Text(R.string.voice_missing)) }
                     }
+                } else {
+                    IconAction(Icons.Close, stringResource(R.string.clear), size = 18.dp, tint = colors.onSurfaceVariant) { screen.type(""); focus.requestFocus() }
+                }
+            }
+            Text(
+                stringResource(R.string.close), Modifier.pressable(onClick = state::back).padding(14.dp, 13.dp), colors.secondary,
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+        val bottom = PaddingValues(top = 4.dp, bottom = padding.calculateBottomPadding())
+        val results = screen.results
+        if (results != null) {
+            Row(Modifier.horizontalScroll(rememberScrollState()).padding(16.dp, 0.dp, 16.dp, 8.dp), Arrangement.spacedBy(8.dp)) {
+                Screen.Search.KINDS.zip(listOf(R.string.kind_all, R.string.tab_videos, R.string.kind_channels, R.string.tab_playlists)).forEach { (kind, name) ->
+                    PillButton(stringResource(name), filled = kind == screen.kind) { screen.submit(screen.query, kind) }
+                }
+            }
+            FeedList(results, state, bottom, browsing = true)
+        } else LazyColumn(Modifier.fillMaxSize(), contentPadding = bottom) {
+            // Before anything is typed, what was searched before.
+            val past = screen.query.isEmpty()
+            items(if (past) searches else screen.suggestions) { text ->
+                Row(Modifier.fillMaxWidth().pressable { submit(text) }.padding(start = 31.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(if (past) Icons.History else Icons.Search, null, Modifier.size(18.dp), colors.onSurfaceVariant)
+                    OneLine(text, Modifier.weight(1f).padding(start = 16.dp, top = 12.dp, bottom = 12.dp), MaterialTheme.typography.titleMedium)
+                    if (past) IconAction(Icons.Close, stringResource(R.string.remove), size = 16.dp, tint = colors.onSurfaceVariant) { scope.launch { state.app.settings.removeSearch(text) } }
                 }
             }
         }
@@ -198,5 +248,15 @@ fun PlaylistScreen(screen: Screen.Playlist, state: AppState, padding: PaddingVal
         compact = true, browsing = true,
     ) {
         item(key = "title") { LargeTitle(screen.title) }
+        val videos = screen.videos.items.filterIsInstance<VideoItem>()
+        if (videos.size > 1) item(key = "play") { PlayAll(videos, state) }
+    }
+}
+
+@Composable
+fun PlayAll(videos: List<VideoItem>, state: AppState) {
+    Row(Modifier.padding(16.dp, 0.dp, 16.dp, 12.dp), Arrangement.spacedBy(9.dp)) {
+        PillButton(stringResource(R.string.play_all), icon = Icons.Play, filled = true) { state.playAll(videos) }
+        PillButton(stringResource(R.string.shuffle), icon = Icons.Shuffle) { state.playAll(videos, shuffled = true) }
     }
 }

@@ -102,6 +102,9 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         }
     }
 
+    /** How often each part of a video is watched again, from 0 to 1. Empty for videos with few views. */
+    suspend fun mostReplayed(videoId: String): List<Float> = replayed(call("next", Client.WEB) { put("videoId", videoId) })
+
     private val visitors = ConcurrentHashMap<Client, String>()
 
     private suspend fun act(endpoint: String, body: JsonObjectBuilder.() -> Unit) {
@@ -159,6 +162,10 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         const val PLAYLISTS = "FEplaylist_aggregation"
         private val JSON = "application/json".toMediaType()
         private val CPN = ('a'..'z') + ('A'..'Z') + ('0'..'9')
+
+        fun replayed(json: JsonObject): List<Float> =
+            json.findAll("markersList").firstOrNull { it["markerType"].text == "MARKER_TYPE_HEATMAP" }["markers"].list
+                .map { it["intensityScoreNormalized"].text?.toFloatOrNull() ?: 0f }
 
         /** A tiny protobuf message: field 2 is the video, 5.1 the sort order, 10 a constant the website sends. */
         fun commentParams(videoId: String): String {

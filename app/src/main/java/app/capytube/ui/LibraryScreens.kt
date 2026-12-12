@@ -20,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -45,6 +44,7 @@ fun LibraryScreen(state: AppState, padding: PaddingValues) {
     val signedIn = state.app.account.state != Account.State.SignedOut
     val unfinished = remember(history) { history.filter { it.durationSec > 0 && it.positionMs in 10_000..it.durationSec * 950 }.take(12) }
     val playlists = stringResource(R.string.my_playlists)
+    val mine by remember { state.app.dao.playlists() }.collectAsStateWithLifecycle(emptyList())
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
         item {
@@ -55,16 +55,27 @@ fun LibraryScreen(state: AppState, padding: PaddingValues) {
         }
         item {
             Group {
-                Entry(Icons.Clock, Color(0xFFFF9F0A), R.string.watch_later, later.size) { state.openMine(Saved.LATER, R.string.watch_later) }
+                Entry(Icons.Clock, R.string.watch_later, later.size) { state.openMine(Saved.LATER, R.string.watch_later) }
                 RowDivider()
-                Entry(Icons.Like, Color(0xFFFF375F), R.string.liked, liked.size) { state.openMine(Saved.LIKED, R.string.liked) }
+                Entry(Icons.Like, R.string.liked, liked.size) { state.openMine(Saved.LIKED, R.string.liked) }
                 RowDivider()
-                Entry(Icons.Download, Color(0xFF34C759), R.string.downloads, downloaded.size) { state.openMine(Saved.DOWNLOADED, R.string.downloads) }
+                Entry(Icons.Download, R.string.downloads, downloaded.size) { state.openMine(Saved.DOWNLOADED, R.string.downloads) }
                 RowDivider()
-                Entry(Icons.History, Color(0xFF0A84FF), R.string.history, history.size) { state.openMine(HISTORY, R.string.history) }
+                Entry(Icons.History, R.string.history, history.size) { state.openMine(HISTORY, R.string.history) }
                 if (signedIn) {
                     RowDivider()
-                    Entry(Icons.Queue, Color(0xFFAF52DE), R.string.my_playlists, 0) { state.openAccountFeed(InnerTube.PLAYLISTS, playlists) }
+                    Entry(Icons.Queue, R.string.my_playlists, 0) { state.openAccountFeed(InnerTube.PLAYLISTS, playlists) }
+                }
+            }
+        }
+        if (mine.isNotEmpty()) {
+            item { SectionTitle(stringResource(R.string.my_playlists)) }
+            item {
+                Group {
+                    mine.forEachIndexed { i, list ->
+                        if (i > 0) RowDivider()
+                        SettingRow(Icons.Queue, list.title, Modifier.pressable(scale = 0.98f) { state.openMine(list.name, list.title) }) { Count(list.count) }
+                    }
                 }
             }
         }
@@ -82,12 +93,14 @@ fun LibraryScreen(state: AppState, padding: PaddingValues) {
 }
 
 @Composable
-private fun Entry(icon: ImageVector, tile: Color, title: Int, count: Int, onClick: () -> Unit) {
+private fun Entry(icon: ImageVector, title: Int, count: Int, onClick: () -> Unit) =
+    SettingRow(icon, stringResource(title), Modifier.pressable(scale = 0.98f, onClick = onClick)) { Count(count) }
+
+@Composable
+private fun Count(count: Int) {
     val secondary = MaterialTheme.colorScheme.onSurfaceVariant
-    SettingRow(icon, tile, stringResource(title), Modifier.pressable(scale = 0.98f, onClick = onClick)) {
-        if (count > 0) Text("$count", Modifier.padding(end = 6.dp), secondary, style = MaterialTheme.typography.bodyMedium)
-        Icon(Icons.Next, null, Modifier.size(19.dp), secondary)
-    }
+    if (count > 0) Text("$count", Modifier.padding(end = 6.dp), secondary, style = MaterialTheme.typography.bodyMedium)
+    Icon(Icons.Next, null, Modifier.size(19.dp), secondary)
 }
 
 /** One of the lists kept on this phone. */
@@ -102,8 +115,9 @@ fun MineScreen(screen: Screen.Mine, state: AppState, padding: PaddingValues) {
     }.collectAsStateWithLifecycle(null)
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = inside) {
-        item { LargeTitle(stringResource(screen.title)) }
+        item { LargeTitle(screen.title) }
         val list = videos ?: return@LazyColumn
+        if (list.size > 1) item { PlayAll(list, state) }
         if (list.isEmpty()) item { Message(stringResource(if (screen.list == Saved.DOWNLOADED) R.string.empty_downloads else R.string.empty)) }
         items(list, key = { it.id }) { video ->
             val done = progress[video.id]
@@ -115,6 +129,15 @@ fun MineScreen(screen: Screen.Mine, state: AppState, padding: PaddingValues) {
             VideoRow(video, note, { state.menu = video }) {
                 // Tapping a failed download tries again.
                 if (done == -1f && screen.list == Saved.DOWNLOADED) scope.launch { state.download(video, 1080) } else state.open(video)
+            }
+        }
+        if (screen.list.startsWith(Saved.PLAYLIST) && list.isNotEmpty()) item {
+            Group(Modifier.padding(top = 18.dp)) {
+                SettingRow(
+                    Icons.Delete, stringResource(R.string.delete_playlist),
+                    Modifier.pressable(scale = 0.98f) { state.app.background.launch { state.app.dao.dropList(screen.list) }; state.back() },
+                    titleColor = MaterialTheme.colorScheme.error,
+                )
             }
         }
     }

@@ -108,7 +108,7 @@ class MainActivity : ComponentActivity() {
         setPictureInPictureParams(
             PictureInPictureParams.Builder()
                 .setAspectRatio(Rational((ratio * 1000).toInt(), 1000))
-                .setAutoEnterEnabled(state.player.isPlaying && state.expanded)
+                .setAutoEnterEnabled(state.player.isPlaying && state.expanded && state.app.tv.current.value == null)
                 .setSeamlessResizeEnabled(true)
                 .build(),
         )

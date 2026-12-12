@@ -1,6 +1,9 @@
 package app.capytube.ui
 
 import androidx.annotation.OptIn
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -9,8 +12,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Icon
@@ -20,18 +27,29 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -45,6 +63,7 @@ import app.capytube.data.attempt
 import app.capytube.data.extractor.best
 import app.capytube.data.local.Saved
 import coil3.compose.AsyncImage
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.schabi.newpipe.extractor.stream.StreamInfo
 
@@ -60,6 +79,7 @@ fun ShortsScreen(screen: Screen.Shorts, state: AppState, padding: PaddingValues)
                 error != null -> Box(Modifier.fillMaxSize(), Alignment.Center) { ErrorMessage(error, videos::retry) }
                 else -> Box(Modifier.fillMaxSize(), Alignment.Center) { Loading() }
             }
+            IconAction(Icons.Previous, stringResource(R.string.back), Modifier.padding(top = padding.calculateTopPadding() + 4.dp, start = 8.dp), 30.dp, onClick = state::back)
         }
     }
 }
@@ -91,7 +111,8 @@ private fun Pages(screen: Screen.Shorts, state: AppState, padding: PaddingValues
 @OptIn(UnstableApi::class)
 @Composable
 private fun Short(video: VideoItem, active: Boolean, state: AppState, padding: PaddingValues) {
-    val info by produceState<StreamInfo?>(null, video.id) { value = attempt { state.app.resolver.info(video.id) }.getOrNull() }
+    val found by produceState<Result<StreamInfo>?>(null, video.id) { value = attempt { state.app.resolver.info(video.id) } }
+    val info = found?.getOrNull()
     val playing = active && state.player.currentId == video.id
     Box(Modifier.fillMaxSize()) {
         if (playing) {
@@ -103,7 +124,7 @@ private fun Short(video: VideoItem, active: Boolean, state: AppState, padding: P
         }
         if (!playing || state.player.videoSize.width == 0) AsyncImage(video.thumbnail, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Box(
-            Modifier.fillMaxSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to Color.Black.copy(.75f)))
+            Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(.35f), 0.14f to Color.Transparent, 0.6f to Color.Transparent, 1f to Color.Black.copy(.75f)))
                 .pointerInput(playing) {
                     detectTapGestures(
                         onTap = { if (playing) state.player.togglePlay() },
@@ -113,6 +134,13 @@ private fun Short(video: VideoItem, active: Boolean, state: AppState, padding: P
         )
         if (playing && !state.player.isPlaying && !state.player.isBuffering) {
             Icon(Icons.Play, null, Modifier.align(Alignment.Center).background(Color.Black.copy(.4f), Pill).padding(20.dp).size(40.dp), Color.White)
+        }
+        if (playing) Progress(state, Modifier.align(Alignment.BottomCenter).padding(bottom = padding.calculateBottomPadding()))
+        found?.exceptionOrNull()?.takeIf { active && !playing }?.let {
+            Text(
+                stringResource(explain(it)), Modifier.align(Alignment.Center).padding(40.dp).background(Color.Black.copy(.6f), GroupShape).padding(20.dp, 14.dp),
+                style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+            )
         }
         info?.let { Overlay(it, video, state, Modifier.align(Alignment.BottomStart).padding(bottom = padding.calculateBottomPadding())) }
     }
@@ -125,33 +153,86 @@ private fun Overlay(info: StreamInfo, video: VideoItem, state: AppState, modifie
     val item = remember(info) { info.asItem(video) }
     val lists by remember(info.id) { state.app.dao.listsOf(info.id) }.collectAsStateWithLifecycle(emptyList())
     val liked = lists.any { it.list == Saved.LIKED }
+    val disliked = lists.any { it.list == Saved.DISLIKED }
     val later = lists.any { it.list == Saved.LATER }
     val avatar = info.uploaderAvatars.best(100)
-    Row(modifier.padding(start = 18.dp, end = 10.dp), Arrangement.spacedBy(12.dp), Alignment.Bottom) {
-        Column(Modifier.weight(1f).padding(bottom = 10.dp), Arrangement.spacedBy(9.dp)) {
-            Row(Modifier.pressable { state.openChannel(info.uploaderUrl, info.uploaderName.orEmpty()) }, verticalAlignment = Alignment.CenterVertically) {
-                Avatar(avatar, 36.dp)
-                OneLine(info.uploaderName.orEmpty(), Modifier.padding(start = 10.dp), MaterialTheme.typography.titleSmall)
+    val name = info.uploaderName.orEmpty()
+    fun rate(like: Boolean?) { scope.launch { state.app.actions.rate(item, like) } }
+
+    Row(modifier.padding(start = 16.dp, end = 6.dp, bottom = 14.dp), Arrangement.spacedBy(10.dp), Alignment.Bottom) {
+        Column(Modifier.weight(1f).padding(bottom = 4.dp), Arrangement.spacedBy(11.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1f, fill = false).pressable { state.openChannel(info.uploaderUrl, name) }, verticalAlignment = Alignment.CenterVertically) {
+                    Avatar(avatar, 38.dp)
+                    OneLine(name, Modifier.padding(horizontal = 10.dp), MaterialTheme.typography.titleSmall)
+                }
+                info.uploaderUrl?.let { Follow(state, it, name, avatar) }
             }
             Text(info.name, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SideButton(if (liked) Icons.LikeSolid else Icons.Like, R.string.like, if (info.likeCount >= 0) compact(info.likeCount) else null) {
-                scope.launch { state.app.actions.rate(item, if (liked) null else true) }
-            }
-            SideButton(Icons.Comment, R.string.comments, null) { state.watch(item) }
-            SideButton(if (later) Icons.Check else Icons.Clock, R.string.save_later, null) { state.saveForLater(item, !later) }
-            SideButton(Icons.Share, R.string.share, null) { share(context, info.id) }
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            SideButton(Icons.LikeSolid, if (info.likeCount >= 0) compact(info.likeCount) else stringResource(R.string.like), liked) { rate(if (liked) null else true) }
+            SideButton(Icons.DislikeSolid, stringResource(R.string.dislike), disliked) { rate(if (disliked) null else false) }
+            SideButton(Icons.CommentSolid, stringResource(R.string.comments)) { state.watch(item) }
+            SideButton(Icons.SaveSolid, stringResource(if (later) R.string.saved else R.string.save), later) { state.saveForLater(item, !later) }
+            SideButton(Icons.ShareSolid, stringResource(R.string.share)) { share(context, info.id) }
         }
     }
 }
 
 @Composable
-private fun SideButton(icon: ImageVector, label: Int, text: String?, onClick: () -> Unit) {
-    Column(Modifier.pressable(scale = 0.85f, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(48.dp).background(Color(0x73141416), Pill), Alignment.Center) { Icon(icon, stringResource(label), Modifier.size(24.dp), Color.White) }
-        if (text != null) Text(text, Modifier.padding(top = 3.dp), style = MaterialTheme.typography.labelMedium)
+private fun Follow(state: AppState, url: String, name: String, avatar: String?) {
+    val followed by remember(url) { state.app.dao.isFollowed(url) }.collectAsStateWithLifecycle(false)
+    Text(
+        stringResource(if (followed) R.string.following else R.string.follow),
+        Modifier.pressable { state.toggleFollow(url, name, avatar, followed) }
+            .background(if (followed) Color.White.copy(.22f) else Color.White, Pill).padding(13.dp, 7.dp),
+        if (followed) Color.White else Color.Black, style = MaterialTheme.typography.labelLarge, maxLines = 1,
+    )
+}
+
+/**
+ * A solid icon straight on the picture, with a soft shadow so it also shows on white. Once chosen
+ * it turns tangerine and gives a little jump.
+ */
+@Composable
+private fun SideButton(icon: ImageVector, label: String, chosen: Boolean = false, onClick: () -> Unit) {
+    val color by animateColorAsState(if (chosen) Tangerine else Color.White, label = "side")
+    val jump = remember { Animatable(1f) }
+    var before by remember { mutableStateOf(chosen) }
+    LaunchedEffect(chosen) {
+        if (chosen && !before) {
+            jump.snapTo(0.6f)
+            jump.animateTo(1f, spring(dampingRatio = 0.38f, stiffness = 420f))
+        }
+        before = chosen
     }
+    Column(Modifier.width(64.dp).pressable(scale = 0.82f, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.graphicsLayer { scaleX = jump.value; scaleY = jump.value }) {
+            Icon(icon, null, Modifier.size(32.dp).offset(y = 1.dp).blur(3.dp, BlurredEdgeTreatment.Unbounded), Color.Black.copy(.45f))
+            Icon(icon, null, Modifier.size(32.dp), color)
+        }
+        Text(
+            label, Modifier.padding(top = 5.dp), maxLines = 1,
+            style = MaterialTheme.typography.labelMedium.copy(shadow = Shadow(Color.Black.copy(.6f), Offset(0f, 1f), 6f)),
+        )
+    }
+}
+
+/** How far the short is, as a thin line on the very edge. */
+@Composable
+private fun Progress(state: AppState, modifier: Modifier) {
+    var part by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(state.player.controller) {
+        while (true) {
+            state.player.controller?.let { part = if (it.duration > 0) (it.currentPosition / it.duration.toFloat()).coerceIn(0f, 1f) else 0f }
+            delay(50)
+        }
+    }
+    Box(modifier.fillMaxWidth().height(2.5.dp).drawBehind {
+        drawRect(Color.White.copy(.25f))
+        drawRect(Tangerine, size = Size(size.width * part, size.height))
+    })
 }
 
 private fun StreamInfo.asItem(video: VideoItem) = video.copy(

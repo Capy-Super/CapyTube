@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,6 +28,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
@@ -44,6 +47,9 @@ import com.kyant.backdrop.Backdrop
  */
 @Composable
 fun Panel(open: Boolean, page: Backdrop, full: Boolean, onClose: () -> Unit, content: @Composable () -> Unit) {
+    val focus = LocalFocusManager.current
+    // The keyboard must not outlive the field it was opened for.
+    LaunchedEffect(open) { if (!open) focus.clearFocus() }
     Box(Modifier.fillMaxSize()) {
         AnimatedVisibility(open, enter = fadeIn(), exit = fadeOut()) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(.28f)).pointerInput(Unit) { detectTapGestures { onClose() } })
@@ -54,10 +60,10 @@ fun Panel(open: Boolean, page: Backdrop, full: Boolean, onClose: () -> Unit, con
             enter = fadeIn() + scaleIn(bouncy(), 0.86f, origin) + if (full) slideInHorizontally(bouncy()) { it / 3 } else slideInVertically(bouncy()) { it / 3 },
             exit = fadeOut() + scaleOut(targetScale = 0.9f, transformOrigin = origin) + if (full) slideOutHorizontally { it / 3 } else slideOutVertically { it / 3 },
         ) {
-            val surface = if (full) Modifier.background(Color(0xF21E1E21), PanelShape) else Modifier.glass(page, PanelShape, opacity = 0.78f)
+            val surface = if (full) Modifier.background(Color(0xF21E1E21), PanelShape) else Modifier.glass(page, PanelShape, opacity = 0.7f)
             CompositionLocalProvider(LocalContentColor provides if (full) Color.White else MaterialTheme.colorScheme.onSurface) {
                 Box(
-                    Modifier.navigationBarsPadding().padding(12.dp).widthIn(max = if (full) 340.dp else 520.dp).fillMaxWidth().then(surface).clip(PanelShape)
+                    Modifier.imePadding().navigationBarsPadding().padding(12.dp).widthIn(max = if (full) 340.dp else 520.dp).fillMaxWidth().then(surface).clip(PanelShape)
                         .pointerInput(Unit) { detectTapGestures { } }.animateContentSize(spring(0.85f, 420f)),
                 ) { content() }
             }

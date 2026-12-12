@@ -1,47 +1,79 @@
 # CapyTube
 
-Ứng dụng xem YouTube cho Android: không quảng cáo, nhẹ, giao diện kính trong. Viết mới hoàn toàn bằng Kotlin và Jetpack Compose, không vá APK của YouTube.
+An ad-free, lightweight YouTube client for Android with a liquid glass interface. It is a native app written from scratch in Kotlin and Jetpack Compose, not a patched YouTube APK.
 
-**[Tải bản mới nhất](https://github.com/CodeForFee/CapyTube/releases/latest)** (Android 13 trở lên, arm64). App tự báo và tải khi có bản mới.
+**[Download the latest release](https://github.com/CodeForFee/CapyTube/releases/latest)** (Android 13 or later, arm64). The app checks for new versions and can update itself.
 
-## Có gì
+The interface is currently available in Vietnamese only.
 
-- **Không quảng cáo.** App không gọi quảng cáo, và chỉ hiện những loại nội dung nó biết: video, Shorts, kênh, playlist. Đoạn tài trợ trong video được bỏ qua nhờ [SponsorBlock](https://sponsor.ajay.app).
-- **Xem:** tự đổi chất lượng tới 4K, live, Shorts, phát nền, cửa sổ nhỏ, hàng đợi, tốc độ, lặp một đoạn, hẹn giờ tắt, bỏ khoảng lặng, chụp khung hình.
-- **Phụ đề song ngữ** và tìm chữ trong lời thoại, gõ không dấu cũng được.
-- **Tải về** để xem khi không có mạng.
-- **Feed của bạn:** chặn kênh và từ khóa, ẩn Shorts, ẩn video đã xem, nhắc nghỉ.
-- **Nhớ theo từng kênh:** tốc độ, chất lượng, phụ đề.
-- Số dislike, tiêu đề không giật tít, sao lưu, nhập kênh từ NewPipe.
+## Features
 
-## Đăng nhập
+**No ads.** CapyTube never requests ads, and it only displays content types it recognises: videos, Shorts, channels and playlists. Sponsored segments inside videos are skipped using [SponsorBlock](https://sponsor.ajay.app).
 
-Không cần đăng nhập để xem. Nếu muốn, có thể dùng [MicroG RE](https://github.com/MorpheApp/MicroG-RE) hoặc trang đăng nhập của Google. App chỉ gọi microG khi đang mở trên màn hình, nên **không cần cho microG chạy nền**.
+**Playback**
+- Adaptive quality up to 4K, live streams and Shorts
+- Background playback, picture-in-picture, a queue and autoplay
+- Playback speed, A–B loop, sleep timer, silence skipping and volume levelling
+- Chapters, the most replayed parts on the seek bar, frame previews while seeking and screenshots
+- Casting to Chromecast and Google TV, without Google Play services
 
-Phần này còn thử nghiệm. Đây không phải ứng dụng chính thức, tài khoản có thể gặp rủi ro, nên hãy thử với tài khoản phụ.
+**Gestures**
+- Swipe up or down on the right for volume, on the left for brightness
+- Drag sideways to seek, double-tap either side to skip 10 seconds
+- Hold for 2x speed, pinch to fill the screen, and lock the controls in full screen
 
-## Giới hạn
+**Subtitles.** Show the original and a translation together, and search the transcript to jump to a line.
 
-- Chưa phát được video dành cho trẻ em, riêng tư hoặc giới hạn tuổi.
-- Không mở được nội dung phải trả tiền: video hội viên, phim, 1080p Premium.
-- YouTube thay đổi thường xuyên. App có hai nguồn phát độc lập, nhưng vẫn có thể hỏng tới khi có bản cập nhật.
+**Library**
+- Offline downloads (video or audio only) that can also be saved to the phone's gallery
+- Local playlists, Watch later, likes and watch history
+- Incognito mode, backup and restore, and channel import from NewPipe
 
-## Quyền riêng tư
+**A feed you control.** Block channels and keywords, hide Shorts or watched videos, and get a reminder after a set viewing time each day. Speed, quality and subtitles are remembered per channel.
 
-Không có máy chủ riêng, không theo dõi. App kết nối tới YouTube; SponsorBlock và DeArrow (chỉ gửi 4 ký tự đầu của mã băm); Return YouTube Dislike (mã video); GitHub (kiểm tra cập nhật); và Google Translate khi bật phụ đề song ngữ.
+**Extras.** Dislike counts from [Return YouTube Dislike](https://returnyoutubedislike.com) and less sensational titles from [DeArrow](https://dearrow.ajay.app).
 
-## Tự build
+## Signing in
 
-Cần JDK 21 và Android SDK 37.
+You do not need an account to watch. If you want one, you can sign in through [MicroG RE](https://github.com/MorpheApp/MicroG-RE) or Google's own sign-in page. CapyTube only contacts microG while the app is on screen, so **microG does not need permission to run in the background**.
+
+Signing in is experimental. CapyTube is an unofficial client and using it may put your account at risk, so try it with a secondary account first.
+
+## Limitations
+
+- Private and age-restricted videos, and videos made for kids, cannot be played yet.
+- Paid content is not available: members-only videos, films and 1080p Premium.
+- YouTube changes often. CapyTube has two independent playback sources, but it may still break until an update is released.
+
+## Privacy
+
+CapyTube has no server of its own and does no tracking. It connects to:
+
+| Service | When | What is sent |
+|---|---|---|
+| YouTube | Always | Whatever is needed to browse and play |
+| SponsorBlock and DeArrow | When enabled | The first 4 characters of a hash of the video ID |
+| Return YouTube Dislike | When enabled | The video ID |
+| Google Translate | When translated subtitles are on | The subtitle text |
+| GitHub | When checking for updates | Nothing about you or what you watch |
+| Your TV | While casting | The title and cover of the video; the video itself passes through your phone |
+
+## Building from source
+
+You need JDK 21 and Android SDK 37.
 
 ```sh
 ./gradlew assembleDebug
 ./gradlew testDebugUnitTest
-CAPY_LIVE=1 ./gradlew testDebugUnitTest --tests '*LiveYouTubeTest*'   # kiểm tra với YouTube thật
+
+# Test against the real YouTube
+CAPY_LIVE=1 ./gradlew testDebugUnitTest --tests '*LiveYouTubeTest*'
 ```
 
-Bản phát hành do GitHub Actions build khi có tag `v*`.
+GitHub Actions builds and publishes a release whenever a `v*` tag is pushed.
 
-## Giấy phép
+## Licence
 
-[GPL-3.0](LICENSE). Thành phần của bên thứ ba: [NOTICE](NOTICE). CapyTube không liên kết với YouTube hay Google.
+CapyTube is released under the [GPL-3.0](LICENSE). Third-party components are listed in [NOTICE](NOTICE).
+
+CapyTube is not affiliated with YouTube or Google.

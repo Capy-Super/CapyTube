@@ -1,5 +1,6 @@
 package app.capytube.ui
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
@@ -38,6 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -56,6 +58,8 @@ private val Disc = Color(0x73141416)
 fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions: () -> Unit, onFullscreen: (Boolean) -> Unit) {
     val player = state.player
     val haptics = LocalHapticFeedback.current
+    val context = LocalContext.current
+    val activity = LocalActivity.current
     var visible by remember { mutableStateOf(false) }
     var touched by remember { mutableIntStateOf(0) }
     var boosted by remember { mutableStateOf(false) }
@@ -71,6 +75,7 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
         }
     }
     LaunchedEffect(visible, player.controller) {
+        if (visible && !player.isLive) watching.loadReplayed()
         while (visible) {
             player.controller?.let {
                 position = it.currentPosition
@@ -80,6 +85,15 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
             delay(200)
         }
     }
+    val gestures = remember(activity) { PlayerGestures(activity ?: context) }
+    DisposableEffect(gestures) { onDispose { gestures.release() } }
+
+    var locked by remember { mutableStateOf(false) }
+    // With an error on top there would be no way to reach the key.
+    if (!full || watching.error != null || player.error != null) locked = false
+    if (locked) return LockedScreen { locked = false; visible = true }
+    val frames = remember(watching.info) { watching.info?.previewFrames?.maxByOrNull { it.frameWidth } }
+
     fun skip(forward: Boolean) {
         player.controller?.run { if (forward) seekForward() else seekBack() }
         haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
@@ -92,10 +106,11 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
                 detectTapGestures(
                     onTap = { visible = !visible },
                     onDoubleTap = { at ->
-                        when {
-                            at.x < size.width * 0.35f -> skip(forward = false)
-                            at.x > size.width * 0.65f -> skip(forward = true)
-                            else -> player.togglePlay()
+                        // Left half back, right half forward. More double taps in a row add up.
+                        val forward = at.x >= size.width / 2
+                        if (!player.isLive) {
+                            skip(forward)
+                            gestures.skip(if (forward) 10 else -10)
                         }
                     },
                     onLongPress = {
@@ -109,7 +124,13 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
                         boosted = false
                     },
                 )
-            },
+            }.playerSwipes(
+                gestures, full, position = { player.controller?.currentPosition ?: 0 },
+                duration = { if (player.isLive) 0 else player.controller?.duration?.coerceAtLeast(0) ?: 0 },
+                // A slow start may have been taken for a long press. Moving means something else.
+                onStart = { boosted = false; visible = false },
+                onSeek = { position = it; player.controller?.seekTo(it) },
+            ).pinch { state.fill = it },
         ) {
             if (boosted) BoostSpeed(state)
             AnimatedVisibility(visible, Modifier.fillMaxSize(), enter = fadeIn(), exit = fadeOut()) {
@@ -123,6 +144,10 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
                         } else {
                             IconAction(Icons.Down, stringResource(R.string.collapse), size = 30.dp) { state.expanded = false }
                             Spacer(Modifier.weight(1f))
+                        }
+                        if (full) {
+                            IconAction(Icons.Lock, stringResource(R.string.lock)) { locked = true }
+                            IconAction(Icons.Fill, stringResource(R.string.fill_screen), tint = if (state.fill) Tangerine else Color.White) { state.fill = !state.fill; touched++ }
                         }
                         IconAction(Icons.Tune, stringResource(R.string.options), onClick = onOptions)
                     }
@@ -154,6 +179,7 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
                             SeekBar(
                                 dragging ?: (position / duration.toFloat()), buffered, stringResource(R.string.seek),
                                 marks = remember(watching.info, duration) { watching.info?.streamSegments.orEmpty().map { it.startTimeSeconds * 1000f / duration } },
+                                peaks = watching.replayed.orEmpty(),
                                 onChange = { dragging = it },
                                 onDone = {
                                     position = (it * duration).toLong()
@@ -164,14 +190,16 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
                         }
                     }
                     dragging?.let {
-                        Text(
-                            clockTime((it * duration).toLong()), Modifier.align(Alignment.Center).background(Disc, RoundedRectangle(16.dp)).padding(18.dp, 10.dp),
-                            style = MaterialTheme.typography.headlineSmall,
-                        )
+                        val to = (it * duration).toLong()
+                        Column(Modifier.align(Alignment.Center).background(Disc, RoundedRectangle(18.dp)).padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            FramePreview(frames, to)
+                            Text(clockTime(to), Modifier.padding(10.dp, 3.dp), style = MaterialTheme.typography.titleMedium)
+                        }
                     }
                 }
             }
-            if (player.isBuffering) Spinner(Modifier.align(Alignment.Center))
+            if (player.isBuffering && gestures.active == null) Spinner(Modifier.align(Alignment.Center))
+            GestureDisplay(gestures, frames)
             PlayerError(state, Modifier.align(Alignment.Center))
         }
     }

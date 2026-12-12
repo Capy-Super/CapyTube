@@ -54,9 +54,12 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -95,16 +98,25 @@ fun AppRoot(state: AppState, full: Boolean, pip: Boolean, onFullscreen: (Boolean
     LaunchedEffect(state.player.currentId) { state.player.currentId?.let(state::onPlayerMoved) }
     LaunchedEffect(state.player.hasEnded) { if (state.player.hasEnded) state.onEnded() }
 
-    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground) {
+    val seen by state.seen.collectAsStateWithLifecycle()
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground, LocalSeen provides seen) {
         Box(Modifier.fillMaxSize().background(window)) {
             if (!pip && !full) {
                 val top = state.stack.last()
+                // Search lies over the page it was opened from, which stays visible out of focus.
+                val search = top as? Screen.Search
+                val under = if (search != null) state.stack[state.stack.lastIndex - 1] else top
+                val blur by animateDpAsState(if (search != null) 22.dp else 0.dp, spring(1f, 260f), label = "blur")
+                // Shorts have the whole screen; the way out is the back button or gesture.
+                val shorts = top is Screen.Shorts
                 val padding = PaddingValues(
-                    top = bars.calculateTopPadding(), bottom = TabsHeight + gap + 14.dp + if (watching != null) MiniHeight else 0.dp,
+                    top = bars.calculateTopPadding(),
+                    bottom = if (shorts) bars.calculateBottomPadding() else TabsHeight + gap + 14.dp + if (watching != null) MiniHeight else 0.dp,
                 )
-                Box(Modifier.fillMaxSize().layerBackdrop(page)) {
+                Box(Modifier.fillMaxSize().layerBackdrop(page).ambience()) {
                     AnimatedContent(
-                        top,
+                        under,
+                        Modifier.blur(blur.coerceAtLeast(0.dp)),
                         transitionSpec = {
                             // New pages come from the right, going back returns them there.
                             val sign = if (state.stack.any { it.id == initialState.id }) 1 else -1
@@ -118,16 +130,30 @@ fun AppRoot(state: AppState, full: Boolean, pip: Boolean, onFullscreen: (Boolean
                         saved.SaveableStateProvider(screen.id) { ScreenContent(screen, state, padding) }
                     }
                     // The page fades out under the clock instead of being cut off.
-                    if (top !is Screen.Shorts) Box(
-                        Modifier.fillMaxWidth().height(bars.calculateTopPadding() + 14.dp)
-                            .background(Brush.verticalGradient(0.6f to window.copy(.95f), 1f to window.copy(0f))),
+                    if (!shorts) Box(
+                        Modifier.fillMaxWidth().height(bars.calculateTopPadding() + 14.dp).background(
+                            lerp(window, Tangerine, if (isSystemInDarkTheme()) .05f else .10f).let { Brush.verticalGradient(0.55f to it.copy(.88f), 1f to it.copy(0f)) },
+                        ),
                     )
+                    var last by remember { mutableStateOf(search) }
+                    if (search != null) last = search
+                    AnimatedVisibility(
+                        search != null, enter = fadeIn(spring(stiffness = 400f)) + scaleIn(spring(0.85f, 380f), 0.92f, TransformOrigin(0.9f, 0f)),
+                        exit = fadeOut(spring(stiffness = 600f)) + scaleOut(targetScale = 0.95f, transformOrigin = TransformOrigin(0.9f, 0f)),
+                    ) { last?.let { SearchScreen(it, state, padding) } }
                 }
                 AnimatedVisibility(
                     top.isInner(), Modifier.padding(top = bars.calculateTopPadding() + 6.dp, start = 14.dp),
                     enter = fadeIn() + scaleIn(bouncy(), 0.6f), exit = fadeOut() + scaleOut(targetScale = 0.6f),
                 ) { GlassButton(Icons.Previous, stringResource(R.string.back), page, onClick = state::back) }
-                Dock(state, page, Modifier.align(Alignment.BottomCenter).padding(start = DockMargin, end = DockMargin, bottom = gap))
+                AnimatedVisibility(
+                    top is Screen.Home, Modifier.align(Alignment.TopEnd).padding(top = bars.calculateTopPadding() + 10.dp, end = 16.dp),
+                    enter = fadeIn() + scaleIn(bouncy(), 0.6f), exit = fadeOut() + scaleOut(targetScale = 0.6f),
+                ) { GlassButton(Icons.Search, stringResource(R.string.search), page, onClick = state::openSearch) }
+                AnimatedVisibility(
+                    !shorts, Modifier.align(Alignment.BottomCenter),
+                    enter = fadeIn() + slideInVertically(bouncy()) { it }, exit = fadeOut() + slideOutVertically(spring(1f, 500f)) { it },
+                ) { Dock(state, page, Modifier.padding(start = DockMargin, end = DockMargin, bottom = gap)) }
             }
             if (watching != null) WatchSheet(watching, state, details, full, pip, TabsHeight + gap, onFullscreen)
             if (!pip) {
@@ -148,7 +174,7 @@ private fun ScreenContent(screen: Screen, state: AppState, padding: PaddingValue
     is Screen.Home -> HomeScreen(screen, state, padding)
     is Screen.Shorts -> ShortsScreen(screen, state, padding)
     is Screen.Following -> FollowingScreen(screen, state, padding)
-    is Screen.Search -> SearchScreen(screen, state, padding)
+    is Screen.Search -> Unit // Drawn over the page, see AppRoot.
     is Screen.Channel -> ChannelScreen(screen, state, padding)
     is Screen.Playlist -> PlaylistScreen(screen, state, padding)
     is Screen.Mine -> MineScreen(screen, state, padding)
@@ -170,7 +196,6 @@ private fun Dock(state: AppState, page: Backdrop, modifier: Modifier) {
             if (hideShorts) null else Tab(Icons.Shorts, Icons.ShortsSolid, R.string.shorts, state::openShorts) { it is Screen.Shorts },
             Tab(Icons.Following, Icons.FollowingSolid, R.string.following_tab, state::openFollowing) { it is Screen.Following },
             Tab(Icons.Library, Icons.LibrarySolid, R.string.library, state::openLibrary) { it is Screen.Library },
-            Tab(Icons.Search, Icons.SearchSolid, R.string.search, state::openSearch) { it is Screen.Search },
         )
     }
     val root = state.stack.getOrNull(1) ?: state.stack.first()
@@ -178,7 +203,7 @@ private fun Dock(state: AppState, page: Backdrop, modifier: Modifier) {
     val player by animateDpAsState(if (state.watching != null) MiniHeight else 0.dp, spring(0.82f, 380f), label = "dock")
     val dark = isSystemInDarkTheme()
 
-    Box(modifier.fillMaxWidth().height(TabsHeight + player.coerceAtLeast(0.dp)).glass(page, RoundedRectangle(DockCorner), opacity = 0.7f)) {
+    Box(modifier.fillMaxWidth().height(TabsHeight + player.coerceAtLeast(0.dp)).glass(page, RoundedRectangle(DockCorner), opacity = 0.56f)) {
         if (player > 4.dp) HorizontalDivider(
             Modifier.align(Alignment.BottomCenter).padding(start = 20.dp, end = 20.dp, bottom = TabsHeight), 0.5.dp, MaterialTheme.colorScheme.outlineVariant,
         )
@@ -187,7 +212,7 @@ private fun Dock(state: AppState, page: Backdrop, modifier: Modifier) {
             val x by animateDpAsState(width * selected, bouncy(), label = "tab")
             Box(
                 Modifier.offset { IntOffset(x.roundToPx(), 0) }.width(width).fillMaxHeight()
-                    .background(if (dark) Color.White.copy(.13f) else Color.White.copy(.75f), Pill),
+                    .background(if (dark) Color.White.copy(.10f) else Color.White.copy(.62f), Pill),
             )
             Row { tabs.forEachIndexed { i, tab -> DockTab(tab, i == selected, Modifier.width(width)) } }
         }

@@ -12,28 +12,35 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+/** The one colour of the app: the tangerine on the capybara's head, softened until it never shouts. */
+val Tangerine = Color(0xFFF2B27A)
+
 /*
- * The neutral greys of macOS, so that the only strong colours on screen come from the videos.
- * How the Material names are used here:
+ * Warm neutrals and one quiet accent, the same by day and by night. How the Material names are
+ * used here:
  *   background = window, surface = card, surfaceVariant = grey fill of fields and buttons,
- *   onSurfaceVariant = secondary text, outlineVariant = separators, primary = accent.
+ *   onSurfaceVariant = secondary text, outlineVariant = separators,
+ *   primary = icons and lines in the accent, primaryContainer = a faint wash of it behind a button,
+ *   onPrimaryContainer = the words on that, secondary = words in the accent elsewhere.
  */
 private val Light = lightColorScheme(
-    primary = Color(0xFF0071E3), onPrimary = Color.White,
-    background = Color(0xFFF5F5F7), onBackground = Color(0xFF1D1D1F),
-    surface = Color.White, onSurface = Color(0xFF1D1D1F),
-    surfaceVariant = Color(0x14767680), onSurfaceVariant = Color(0xFF6A6A70),
-    surfaceContainerHigh = Color.White, surfaceContainerHighest = Color(0xFFE9E9EC),
-    outlineVariant = Color(0x1F3C3C43), error = Color(0xFFD70015),
+    primary = Color(0xFFBF7135), onPrimary = Color.White,
+    primaryContainer = Color(0xFFF5E1CF), onPrimaryContainer = Color(0xFF6B3A12), secondary = Color(0xFF96521C),
+    background = Color(0xFFFAF7F4), onBackground = Color(0xFF1F1C1A),
+    surface = Color(0xE6FFFFFF), onSurface = Color(0xFF1F1C1A),
+    surfaceVariant = Color(0x12806A58), onSurfaceVariant = Color(0xFF6C655F),
+    surfaceContainerHigh = Color(0xFFFFFEFD), surfaceContainerHighest = Color(0xFFE9E4DF),
+    outlineVariant = Color(0x1A4A3A2C), error = Color(0xFFB3423A),
 )
 
 private val Dark = darkColorScheme(
-    primary = Color(0xFF0A84FF), onPrimary = Color.White,
-    background = Color(0xFF131315), onBackground = Color(0xFFF5F5F7),
-    surface = Color(0xFF202023), onSurface = Color(0xFFF5F5F7),
-    surfaceVariant = Color(0x2E8E8E99), onSurfaceVariant = Color(0xFF9F9FA6),
-    surfaceContainerHigh = Color(0xFF2A2A2E), surfaceContainerHighest = Color(0xFF38383D),
-    outlineVariant = Color(0x3D8E8E99), error = Color(0xFFFF6961),
+    primary = Color(0xFFE3A876), onPrimary = Color(0xFF2A1708),
+    primaryContainer = Color(0xFF43321F), onPrimaryContainer = Color(0xFFF4D5B8), secondary = Color(0xFFE8B88D),
+    background = Color(0xFF121110), onBackground = Color(0xFFF3F0ED),
+    surface = Color(0xCC211F1D), onSurface = Color(0xFFF3F0ED),
+    surfaceVariant = Color(0x269C8E82), onSurfaceVariant = Color(0xFFA39A93),
+    surfaceContainerHigh = Color(0xFF292623), surfaceContainerHighest = Color(0xFF393531),
+    outlineVariant = Color(0x2E9C8E82), error = Color(0xFFE58E84),
 )
 
 /** Large text is set tighter and heavier, small text slightly looser, as Apple does. */

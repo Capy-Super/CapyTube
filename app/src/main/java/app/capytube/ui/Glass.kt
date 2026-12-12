@@ -50,9 +50,12 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -90,20 +93,21 @@ fun <T> bouncy() = spring<T>(dampingRatio = 0.68f, stiffness = 420f)
  * mini player, round buttons, panels), never for rows of a list: each surface costs a shader pass.
  */
 @Composable
-fun Modifier.glass(backdrop: Backdrop, shape: Shape, opacity: Float = 0.64f): Modifier {
+fun Modifier.glass(backdrop: Backdrop, shape: Shape, opacity: Float = 0.5f): Modifier {
     val dark = isSystemInDarkTheme()
     if (!LocalGlassEnabled.current) {
         return shadow(16.dp, shape, ambientColor = Color.Black.copy(.2f), spotColor = Color.Black.copy(.25f))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh, shape)
     }
-    val tint = (if (dark) Color(0xFF1B1B1E) else Color(0xFFFBFBFD)).copy(alpha = opacity)
+    val tint = (if (dark) Color(0xFF1D1A18) else Color(0xFFFFFCFA)).copy(alpha = opacity)
     return drawBackdrop(
         backdrop = backdrop,
         shape = { shape },
         effects = {
             vibrancy()
-            blur(10.dp.toPx())
-            lens(18.dp.toPx(), 30.dp.toPx())
+            // Wide enough that colours run into each other and no outline of what is behind remains.
+            blur(22.dp.toPx())
+            lens(20.dp.toPx(), 36.dp.toPx())
         },
         onDrawSurface = { drawRect(tint) },
     )
@@ -134,9 +138,9 @@ fun GlassButton(icon: ImageVector, label: String, backdrop: Backdrop, modifier: 
 @Composable
 fun PillButton(text: String, modifier: Modifier = Modifier, icon: ImageVector? = null, filled: Boolean = false, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val content = if (filled) colors.background else colors.onSurface
+    val content = if (filled) colors.onPrimaryContainer else colors.onSurface
     Row(
-        modifier.pressable(onClick = onClick).background(if (filled) colors.onBackground else colors.surfaceVariant, Pill)
+        modifier.pressable(onClick = onClick).background(if (filled) colors.primaryContainer else colors.surfaceVariant, Pill)
             .heightIn(min = 38.dp).padding(horizontal = 16.dp, vertical = 8.dp),
         Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
     ) {
@@ -175,16 +179,16 @@ fun Group(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> 
     Column(modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(GroupShape).background(MaterialTheme.colorScheme.surface), content = content)
 
 @Composable
-fun RowDivider(start: Dp = 60.dp) = HorizontalDivider(Modifier.padding(start = start), 0.5.dp, MaterialTheme.colorScheme.outlineVariant)
+fun RowDivider(start: Dp = 59.dp) = HorizontalDivider(Modifier.padding(start = start), 0.5.dp, MaterialTheme.colorScheme.outlineVariant)
 
-/** One line in a [Group]: a coloured tile, a title with an explanation, and something at the end. */
+/** One line in a [Group]: an icon in the accent, a title with an explanation, and something at the end. */
 @Composable
 fun SettingRow(
-    icon: ImageVector, tile: Color, title: String, modifier: Modifier = Modifier, detail: String? = null,
-    titleColor: Color = LocalContentColor.current, end: @Composable RowScope.() -> Unit = {},
+    icon: ImageVector, title: String, modifier: Modifier = Modifier, detail: String? = null,
+    titleColor: Color = Color.Unspecified, end: @Composable RowScope.() -> Unit = {},
 ) {
     Row(modifier.fillMaxWidth().heightIn(min = 56.dp).padding(14.dp, 9.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(32.dp).background(tile, RoundedRectangle(9.dp)), Alignment.Center) { Icon(icon, null, Modifier.size(19.dp), Color.White) }
+        Icon(icon, null, Modifier.padding(horizontal = 4.dp).size(23.dp), if (titleColor.isSpecified) titleColor else MaterialTheme.colorScheme.primary)
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, color = titleColor)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -195,13 +199,13 @@ fun SettingRow(
 
 /** Part of a [SettingRow] that is itself the switch, so the whole row can be tapped. */
 @Composable
-fun SwitchRow(icon: ImageVector, tile: Color, title: String, detail: String?, on: Boolean, onChange: (Boolean) -> Unit) {
+fun SwitchRow(icon: ImageVector, title: String, detail: String?, on: Boolean, onChange: (Boolean) -> Unit) {
     val x by animateDpAsState(if (on) 22.dp else 2.dp, bouncy(), label = "switch")
     val track by androidx.compose.animation.animateColorAsState(
-        if (on) Color(0xFF34C759) else MaterialTheme.colorScheme.surfaceContainerHighest, label = "track",
+        if (on) (if (isSystemInDarkTheme()) Color(0xFFB98A60) else Color(0xFFE6B48A)) else MaterialTheme.colorScheme.surfaceContainerHighest, label = "track",
     )
     SettingRow(
-        icon, tile, title, Modifier.toggleable(on, remember { MutableInteractionSource() }, null, role = Role.Switch, onValueChange = onChange), detail,
+        icon, title, Modifier.toggleable(on, remember { MutableInteractionSource() }, null, role = Role.Switch, onValueChange = onChange), detail,
     ) {
         Box(Modifier.size(50.dp, 30.dp).background(track, Pill)) {
             Box(Modifier.offset { androidx.compose.ui.unit.IntOffset(x.roundToPx(), 2.dp.roundToPx()) }.size(26.dp).shadow(3.dp, Pill).background(Color.White, Pill))
@@ -215,7 +219,7 @@ fun SwitchRow(icon: ImageVector, tile: Color, title: String, detail: String?, on
  */
 @Composable
 fun SeekBar(
-    value: Float, buffered: Float, label: String, modifier: Modifier = Modifier, marks: List<Float> = emptyList(),
+    value: Float, buffered: Float, label: String, modifier: Modifier = Modifier, marks: List<Float> = emptyList(), peaks: List<Float> = emptyList(),
     onChange: (Float) -> Unit, onDone: (Float) -> Unit,
 ) {
     var held by remember { mutableStateOf(false) }
@@ -249,9 +253,27 @@ fun SeekBar(
                 val h = thickness.toPx()
                 val top = Offset(0f, (size.height - h) / 2)
                 val round = CornerRadius(h / 2)
+                // The parts people watch again rise out of the line.
+                if (peaks.size > 1) {
+                    val rise = top.y - 1.dp.toPx()
+                    val hills = Path().apply {
+                        moveTo(0f, top.y)
+                        var before = Offset(0f, top.y - rise * peaks[0])
+                        lineTo(before.x, before.y)
+                        for (i in 1 until peaks.size) {
+                            val next = Offset(size.width * i / (peaks.size - 1), top.y - rise * peaks[i])
+                            val middle = (before.x + next.x) / 2
+                            cubicTo(middle, before.y, middle, next.y, next.x, next.y)
+                            before = next
+                        }
+                        lineTo(size.width, top.y)
+                        close()
+                    }
+                    drawPath(hills, Color.White.copy(.26f))
+                }
                 drawRoundRect(Color.White.copy(.28f), top, Size(size.width, h), round)
                 drawRoundRect(Color.White.copy(.3f), top, Size(size.width * buffered.coerceIn(0f, 1f), h), round)
-                drawRoundRect(Color.White, top, Size(size.width * value.coerceIn(0f, 1f), h), round)
+                drawRoundRect(Tangerine, top, Size(size.width * value.coerceIn(0f, 1f), h), round)
                 // Where a chapter starts, the line is cut.
                 for (mark in marks) if (mark > 0.005f && mark < 0.995f) {
                     drawRect(Color.Black.copy(.75f), Offset(size.width * mark - 1.dp.toPx(), top.y), Size(2.dp.toPx(), h))
@@ -271,3 +293,18 @@ fun OnVideo(content: @Composable () -> Unit) = CompositionLocalProvider(LocalCon
 @Composable
 fun OneLine(text: String, modifier: Modifier = Modifier, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.bodyMedium, color: Color = Color.Unspecified) =
     Text(text, modifier, color, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+
+/** Soft light that runs across the window behind everything, like colour in water. */
+@Composable
+fun Modifier.ambience(): Modifier {
+    val strength = if (isSystemInDarkTheme()) 0.13f else 0.30f
+    return drawBehind {
+        fun drop(x: Float, y: Float, radius: Float, color: Color, alpha: Float) {
+            val center = Offset(size.width * x, size.height * y)
+            drawRect(Brush.radialGradient(listOf(color.copy(alpha), color.copy(alpha * .45f), Color.Transparent), center, size.width * radius))
+        }
+        drop(0.95f, 0.02f, 0.95f, Tangerine, strength)
+        drop(0.02f, 0.20f, 0.75f, Color(0xFFE9C9C0), strength * .75f)
+        drop(0.75f, 0.92f, 0.90f, Color(0xFFCFD9DE), strength * .60f)
+    }
+}

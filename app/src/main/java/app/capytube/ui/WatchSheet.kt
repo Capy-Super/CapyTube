@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -84,6 +85,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.createBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import app.capytube.Notice
 import app.capytube.R
@@ -129,6 +131,7 @@ private val Settle = spring<Float>(dampingRatio = 0.84f, stiffness = 330f)
 fun WatchSheet(
     watching: Watching, state: AppState, details: LayerBackdrop, full: Boolean, pip: Boolean, bottomBar: Dp, onFullscreen: (Boolean) -> Unit,
 ) {
+    val tv by state.app.tv.current.collectAsStateWithLifecycle()
     val progress = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     val statusBar = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -200,11 +203,12 @@ fun WatchSheet(
                     clip = true
                 }.background(Color.Black),
             ) {
-                Video(state) { view = it }
+                Video(state, fill = full && state.fill) { view = it }
                 // Until the first picture arrives the cover stands in for it.
-                if (state.player.videoSize.width == 0 || state.app.tuning.soundOnly) AsyncImage(
+                if (state.player.videoSize.width == 0 || state.app.tuning.soundOnly || tv != null) AsyncImage(
                     "https://i.ytimg.com/vi/${watching.video.id}/mqdefault.jpg", null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit,
                 )
+                tv?.let { if (state.expanded && !pip) OnTv(it.name, Modifier.align(Alignment.TopCenter)) }
                 if (state.expanded || pip) CaptionOverlay(watching, state, full, Modifier.align(Alignment.BottomCenter))
                 if (!pip && state.expanded) PlayerControls(watching, state, full, { options = Options.Root }, onFullscreen)
                 val failed = watching.error
@@ -281,9 +285,15 @@ private fun Glow(watching: Watching) {
     }
 }
 
+@Composable
+private fun OnTv(name: String, modifier: Modifier) = Row(modifier.padding(top = 12.dp).background(Color(0xB3141416), Pill).padding(14.dp, 7.dp), verticalAlignment = Alignment.CenterVertically) {
+    Icon(Icons.Tv, null, Modifier.size(17.dp), Color.White)
+    OneLine(stringResource(R.string.on_tv, name), Modifier.padding(start = 8.dp).widthIn(max = 220.dp), MaterialTheme.typography.labelMedium, Color.White)
+}
+
 @OptIn(UnstableApi::class)
 @Composable
-private fun Video(state: AppState, onView: (PlayerView?) -> Unit) {
+private fun Video(state: AppState, fill: Boolean, onView: (PlayerView?) -> Unit) {
     val player = state.player.controller
     val keepOn = state.player.isPlaying && state.expanded
     AndroidView(
@@ -299,6 +309,7 @@ private fun Video(state: AppState, onView: (PlayerView?) -> Unit) {
         update = {
             it.player = player
             it.keepScreenOn = keepOn
+            it.resizeMode = if (fill) AspectRatioFrameLayout.RESIZE_MODE_ZOOM else AspectRatioFrameLayout.RESIZE_MODE_FIT
         },
         onRelease = { it.player = null; onView(null) },
     )
@@ -382,7 +393,7 @@ private fun LazyListScope.transcript(watching: Watching, state: AppState, find: 
     if (found.isEmpty()) item(key = "nothing") { Message(stringResource(R.string.empty)) }
     itemsIndexed(found, contentType = { _, _ -> "line" }) { _, line ->
         Row(Modifier.fillMaxWidth().pressable(scale = 0.98f) { state.player.controller?.seekTo(line.startMs) }.padding(20.dp, 8.dp)) {
-            Text(clockTime(line.startMs), Modifier.width(58.dp), MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+            Text(clockTime(line.startMs), Modifier.width(58.dp), MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelLarge)
             Column {
                 Text(line.text, style = MaterialTheme.typography.bodyMedium)
                 line.translation?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
@@ -410,7 +421,7 @@ private fun CaptionOverlay(watching: Watching, state: AppState, full: Boolean, m
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(now.text, color = Color.White, style = style, textAlign = TextAlign.Center)
-        now.translation?.let { Text(it, color = Color(0xFFFFD60A), style = style, textAlign = TextAlign.Center) }
+        now.translation?.let { Text(it, color = Color(0xFFF6D3B0), style = style, textAlign = TextAlign.Center) }
     }
 }
 
@@ -449,7 +460,7 @@ private fun DescriptionCard(text: Description, id: String, state: AppState) {
         Column(Modifier.animateContentSize(spring(0.9f, 400f)).padding(16.dp, 13.dp)) {
             RichText(text, state, maxLines = if (open) Int.MAX_VALUE else 3)
             Text(
-                stringResource(if (open) R.string.less else R.string.more), Modifier.padding(top = 6.dp), MaterialTheme.colorScheme.primary,
+                stringResource(if (open) R.string.less else R.string.more), Modifier.padding(top = 6.dp), MaterialTheme.colorScheme.secondary,
                 style = MaterialTheme.typography.labelLarge,
             )
         }
@@ -515,7 +526,7 @@ private fun Comment(comment: CommentsInfoItem, watching: Watching, state: AppSta
             Column(Modifier.padding(start = 13.dp)) {
                 Text(
                     listOfNotNull(comment.uploaderName?.ifEmpty { null }, comment.textualUploadDate).joinToString(" · "),
-                    color = if (comment.isChannelOwner) MaterialTheme.colorScheme.primary else secondary, style = MaterialTheme.typography.labelMedium,
+                    color = if (comment.isChannelOwner) MaterialTheme.colorScheme.secondary else secondary, style = MaterialTheme.typography.labelMedium,
                 )
                 RichText(comment.commentText, state, Modifier.padding(top = 3.dp))
                 Row(Modifier.padding(top = 7.dp), Arrangement.spacedBy(5.dp), Alignment.CenterVertically) {
@@ -526,7 +537,7 @@ private fun Comment(comment: CommentsInfoItem, watching: Watching, state: AppSta
                     if (comment.replyCount > 0 && replies == null) Text(
                         stringResource(R.string.replies, compact(comment.replyCount.toLong())),
                         Modifier.pressable { scope.launch { replies = attempt { state.app.youtube.comments(watching.video.id, comment.replies).items }.getOrNull() } },
-                        MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium,
+                        MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelMedium,
                     )
                 }
             }
@@ -560,7 +571,7 @@ private suspend fun saveFrame(view: PlayerView, context: Context, state: AppStat
 @Composable
 private fun RichText(text: Description, state: AppState, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
     val uriHandler = LocalUriHandler.current
-    val color = MaterialTheme.colorScheme.primary
+    val color = MaterialTheme.colorScheme.secondary
     val content = remember(text, color) {
         if (text.type() != Description.Type.HTML) {
             AnnotatedString(text.content())

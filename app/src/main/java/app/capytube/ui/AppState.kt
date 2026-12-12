@@ -32,6 +32,8 @@ import app.capytube.data.local.Saved
 import app.capytube.data.local.Switch
 import app.capytube.data.thumbnailOf
 import app.capytube.player.PlayerConnection
+import java.util.Locale
+import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -41,6 +43,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
@@ -49,9 +52,8 @@ import org.schabi.newpipe.extractor.ServiceList.YouTube
 import org.schabi.newpipe.extractor.StreamingService.LinkType
 import org.schabi.newpipe.extractor.channel.ChannelInfo
 import org.schabi.newpipe.extractor.comments.CommentsInfoItem
+import org.schabi.newpipe.extractor.services.youtube.linkHandler.YoutubeSearchQueryHandlerFactory as Filters
 import org.schabi.newpipe.extractor.stream.StreamInfo
-import java.util.Locale
-import java.util.UUID
 
 /** A list that loads page by page. Used by every screen that scrolls. */
 class Paged<T>(
@@ -153,12 +155,21 @@ sealed class Screen(parent: CoroutineScope) {
             }
         }
 
-        fun submit(text: String) {
+        /** What to look for: everything, or only videos, channels or playlists. */
+        var kind by mutableStateOf(KINDS.first()); private set
+
+        fun submit(text: String, only: String = kind) {
             if (text.isBlank()) return
             typing?.cancel()
-            query = text
+            query = text.trim()
+            kind = only
             suggestions = emptyList()
-            results = Paged(scope, FeedItem::key) { app.youtube.search(text, it) }.also { it.refresh() }
+            if (!app.settings.isOn(Switch.Incognito)) app.background.launch { app.settings.addSearch(query) }
+            results = Paged(scope, FeedItem::key) { app.youtube.search(query, only, it) }.also { it.refresh() }
+        }
+
+        companion object {
+            val KINDS = listOf(Filters.ALL, Filters.VIDEOS, Filters.CHANNELS, Filters.PLAYLISTS)
         }
     }
 
@@ -201,7 +212,7 @@ sealed class Screen(parent: CoroutineScope) {
     }
 
     /** One of the lists kept on this phone, see [Saved]. "history" is the watch history. */
-    class Mine(parent: CoroutineScope, val list: String, val title: Int) : Screen(parent)
+    class Mine(parent: CoroutineScope, val list: String, val title: String) : Screen(parent)
 
     class Library(parent: CoroutineScope) : Screen(parent)
     class Settings(parent: CoroutineScope) : Screen(parent)
@@ -226,6 +237,7 @@ class Watching(private val app: App, parent: CoroutineScope, first: VideoItem) {
     var captions by mutableStateOf<CaptionTrack?>(null); private set
     var lines by mutableStateOf<List<Line>>(emptyList()); private set
     var transcript by mutableStateOf<List<Line>?>(null); private set
+    var replayed by mutableStateOf<List<Float>?>(null); private set
     val comments = Paged<CommentsInfoItem>(scope, { it.commentId ?: it }) { app.youtube.comments(video.id, it) }
     val title get() = honestTitle ?: info?.name ?: video.title
 
@@ -250,6 +262,13 @@ class Watching(private val app: App, parent: CoroutineScope, first: VideoItem) {
         }
         if (app.settings.isOn(Switch.Dislikes)) scope.launch { dislikes = app.community.dislikes(video.id) }
         if (app.settings.isOn(Switch.HonestTitles)) scope.launch { honestTitle = app.community.title(video.id) }
+    }
+
+    /** Only asked for once the seek bar is on screen: the answer is large. */
+    fun loadReplayed() {
+        if (replayed != null) return
+        replayed = emptyList()
+        scope.launch { attempt { app.innerTube.mostReplayed(video.id) }.onSuccess { replayed = it } }
     }
 
     private var captionJob: Job? = null
@@ -324,6 +343,14 @@ class AppState(application: Application) : AndroidViewModel(application) {
         FeedFilter.of(blocked, switches.getValue(Switch.HideShorts), watched)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, FeedFilter())
 
+    /** By video id, how much of it has been watched, for the line on its cover. */
+    val seen: StateFlow<Map<String, Float>> = app.dao.history().map { list ->
+        list.filter { it.durationSec > 0 }.associate { it.id to (it.positionMs / (it.durationSec * 1000f)).coerceIn(0f, 1f) }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
+    /** The picture covers the whole screen in full screen, even if its edges are lost. */
+    var fill by mutableStateOf(false)
+
     init {
         viewModelScope.launch { app.updater.check(quiet = true) }
         viewModelScope.launch { cutOff = app.wasCutOff() }
@@ -348,13 +375,14 @@ class AppState(application: Application) : AndroidViewModel(application) {
     fun openHome() = openTab({ error("Home is always at the bottom") }) { it is Screen.Home }
     fun openShorts() = openTab({ stopWatching(); Screen.Shorts(app, viewModelScope) }) { it is Screen.Shorts }
     fun openFollowing() = openTab({ Screen.Following(app, viewModelScope) }) { it is Screen.Following }
-    fun openSearch() = openTab({ Screen.Search(app, viewModelScope) }) { it is Screen.Search }
+    fun openSearch() = open(Screen.Search(app, viewModelScope))
     fun openLibrary() = openTab({ Screen.Library(viewModelScope) }) { it is Screen.Library }
 
     fun openSettings() = open(Screen.Settings(viewModelScope))
     fun openBlocked() = open(Screen.Blocked(viewModelScope))
     fun openWebSignIn() = open(Screen.WebSignIn(viewModelScope))
-    fun openMine(list: String, title: Int) = open(Screen.Mine(viewModelScope, list, title))
+    fun openMine(list: String, title: Int) = openMine(list, app.getString(title))
+    fun openMine(list: String, title: String) = open(Screen.Mine(viewModelScope, list, title))
     fun openAccountFeed(browseId: String, title: String) = open(Screen.Playlist(app, viewModelScope, title, null, browseId))
 
     fun open(item: FeedItem) {
@@ -369,7 +397,16 @@ class AppState(application: Application) : AndroidViewModel(application) {
         if (url != null) open(ChannelItem(url, name, null))
     }
 
-    fun watch(video: VideoItem, startMs: Long? = null) {
+    fun playAll(videos: List<VideoItem>, shuffled: Boolean = false) {
+        val list = (if (shuffled) videos.shuffled() else videos).filterNot { it.isLive }.take(200)
+        val first = list.firstOrNull() ?: return
+        // Started anew even if its first video is the one playing.
+        watching?.close()
+        watching = null
+        watch(first, startMs = 0, next = list.drop(1))
+    }
+
+    fun watch(video: VideoItem, startMs: Long? = null, next: List<VideoItem>? = null) {
         if (stack.last() is Screen.Shorts) back()
         expanded = true
         if (watching?.video?.id == video.id) {
@@ -382,7 +419,7 @@ class AppState(application: Application) : AndroidViewModel(application) {
             val resume = saved?.positionMs?.takeIf { it < saved.durationSec * 950 } ?: 0
             val prefs = prefsOf(video.channelUrl)
             // A second tap may have come in while we were reading.
-            if (watching?.video?.id == video.id) player.play(video.id, startMs ?: resume, prefs?.speed ?: 1f, prefs?.height ?: 0)
+            if (watching?.video?.id == video.id) player.play(video.id, startMs ?: resume, prefs?.speed ?: 1f, prefs?.height ?: 0, next)
         }
     }
 
@@ -408,17 +445,22 @@ class AppState(application: Application) : AndroidViewModel(application) {
     fun onEnded() {
         val now = watching ?: return
         if (!app.settings.isOn(Switch.Autoplay) || app.tuning.stopAfterVideo) return
-        val next = now.info?.relatedItems?.toFeed().orEmpty().filterIsInstance<VideoItem>()
-            .firstOrNull { filter.value.allows(it) && !it.isShort && !it.isLive } ?: return
-        val open = expanded
-        watch(next)
-        expanded = open
+        val candidates = now.info?.relatedItems?.toFeed().orEmpty().filterIsInstance<VideoItem>()
+            .filter { filter.value.allows(it) && !it.isShort && !it.isLive }.take(8)
+        viewModelScope.launch {
+            // Some videos cannot be played, and nobody may be looking: take the first that can.
+            val next = candidates.firstOrNull { attempt { app.resolver.playable(it.id) }.isSuccess } ?: return@launch
+            if (watching !== now || !player.hasEnded) return@launch
+            val open = expanded
+            watch(next)
+            expanded = open
+        }
     }
 
     fun enqueue(video: VideoItem, next: Boolean) {
         if (watching == null) return watch(video)
         viewModelScope.launch {
-            attempt { player.enqueue(video.id, next) }
+            attempt { player.enqueue(video, next) }
             app.notices.emit(Notice.Text(R.string.queued))
         }
     }
@@ -454,6 +496,26 @@ class AppState(application: Application) : AndroidViewModel(application) {
                     Log.w("CapyTube", "Download failed", it)
                     app.notices.emit(Notice.Text(R.string.download_failed))
                 }
+        }
+    }
+
+    /** Leaves a normal file in the phone's gallery. */
+    fun saveToPhone(video: VideoItem) {
+        app.background.launch {
+            app.notices.emit(Notice.Text(R.string.saving_to_phone))
+            attempt { app.offline.saveToPhone(video) }
+                .onSuccess { app.notices.emit(Notice.Text(R.string.saved_to_phone)) }
+                .onFailure {
+                    Log.w("CapyTube", "Not saved to the phone", it)
+                    app.notices.emit(Notice.Text(R.string.save_to_phone_failed))
+                }
+        }
+    }
+
+    fun addToPlaylist(video: VideoItem, name: String) {
+        app.background.launch {
+            app.dao.save(Saved.of(Saved.PLAYLIST + name.trim(), video))
+            app.notices.emit(Notice.Text(R.string.added_to_playlist))
         }
     }
 

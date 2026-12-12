@@ -27,6 +27,7 @@ import app.capytube.player.BackupSource
 import app.capytube.player.Offline
 import app.capytube.player.StreamResolver
 import app.capytube.player.Tuning
+import app.capytube.player.Tv
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -70,6 +71,7 @@ class App : Application(), SingletonImageLoader.Factory {
     val resolver by lazy { StreamResolver(youtube::streamInfo, { BackupSource.read(innerTube.player(it), ::hasHardwareDecoder) }, ::hasHardwareDecoder) }
     val offline by lazy { Offline(this) }
     val tuning = Tuning()
+    val tv by lazy { Tv(this) }
 
     val sponsorBlock by lazy { SponsorBlock(http) }
     val community by lazy { Community(http) }
@@ -95,6 +97,7 @@ class App : Application(), SingletonImageLoader.Factory {
     }
 
     suspend fun saveProgress(id: String, positionMs: Long) {
+        if (settings.isOn(Switch.Incognito)) return
         val known = dao.watched(id)
         if (known != null) return dao.saveWatched(known.copy(positionMs = positionMs, watchedAt = System.currentTimeMillis()))
         val info = attempt { resolver.info(id) }.getOrNull() ?: return

@@ -3,6 +3,7 @@ package app.capytube.player
 import android.app.ActivityManager
 import android.app.PendingIntent
 import android.content.Intent
+import android.util.Log
 import androidx.annotation.OptIn
 import androidx.core.net.toUri
 import androidx.media3.common.AudioAttributes
@@ -26,6 +27,7 @@ import app.capytube.App
 import app.capytube.BuildConfig
 import app.capytube.MainActivity
 import app.capytube.Notice
+import app.capytube.R
 import app.capytube.data.SkipSegment
 import app.capytube.data.attempt
 import app.capytube.data.extractor.best
@@ -39,9 +41,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException
 
 /** Owns the player, so sound keeps going when the app is not on screen. */
 @OptIn(UnstableApi::class)
@@ -51,7 +55,11 @@ class PlaybackService : MediaSessionService() {
     private val recovery = Recovery()
     private val evenVolume = EvenVolume()
     private lateinit var player: ExoPlayer
+
+    /** The phone's player, or the TV while the video is shown there. */
+    private lateinit var active: Player
     private var session: MediaSession? = null
+    private val events = Events()
     private var ticker: Job? = null
     private var skips: List<SkipSegment> = emptyList()
 
@@ -77,7 +85,8 @@ class PlaybackService : MediaSessionService() {
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
             .setPreferredVideoMimeTypes(MimeTypes.VIDEO_AV1, MimeTypes.VIDEO_VP9, MimeTypes.VIDEO_H264)
             .build()
-        player.addListener(Events())
+        active = player
+        player.addListener(events)
         if (BuildConfig.DEBUG) player.addAnalyticsListener(EventLogger("CapyPlayer"))
         scope.launch {
             app.settings.switches.collect {
@@ -91,6 +100,35 @@ class PlaybackService : MediaSessionService() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         session = MediaSession.Builder(this, player).setCallback(Callback()).setSessionActivity(open).build()
+        scope.launch { app.tv.target.collectLatest(::moveTo) }
+    }
+
+    /** Carries the queue and the position over to a TV, or back to the phone, where it waits for play. */
+    private suspend fun moveTo(device: TvDevice?) {
+        if (device == app.tv.current.value) return
+        val next = if (device == null) player else attempt { TvPlayer.open(app, device) { app.tv.target.value = null } }.getOrElse {
+            Log.w("CapyTube", "No connection to the TV", it)
+            app.notices.tryEmit(Notice.Text(R.string.tv_failed))
+            app.tv.target.value = app.tv.current.value
+            return
+        }
+        val before = active
+        val items = (0 until before.mediaItemCount).map(before::getMediaItemAt)
+        val index = before.currentMediaItemIndex
+        val position = before.currentPosition
+        savePosition()
+        before.stop()
+        before.clearMediaItems()
+        if (next !== player) next.addListener(events)
+        active = next
+        session?.player = next
+        app.tv.current.value = device
+        if (items.isNotEmpty()) {
+            next.setMediaItems(items, index, position)
+            next.prepare()
+            next.playWhenReady = device != null
+        }
+        if (before !== player) before.release()
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo) = session
@@ -100,7 +138,10 @@ class PlaybackService : MediaSessionService() {
         scope.cancel()
         evenVolume.release()
         session?.release()
+        if (active !== player) active.release()
         player.release()
+        app.tv.target.value = null
+        app.tv.current.value = null
         session = null
         super.onDestroy()
     }
@@ -112,7 +153,7 @@ class PlaybackService : MediaSessionService() {
         ): ListenableFuture<List<MediaItem>> {
             val result = SettableFuture.create<List<MediaItem>>()
             scope.launch {
-                attempt { mediaItems.map { playableItem(it.mediaId) } }.onSuccess(result::set).onFailure(result::setException)
+                attempt { mediaItems.map { if (it.mediaMetadata.title == null) playableItem(it.mediaId) else waitingItem(it) } }.onSuccess(result::set).onFailure(result::setException)
             }
             return result
         }
@@ -135,6 +176,11 @@ class PlaybackService : MediaSessionService() {
             .build()
     }
 
+    /** One for later comes with its title. It is looked up when its turn comes, so long lists start at once. */
+    private suspend fun waitingItem(item: MediaItem): MediaItem =
+        (app.offline.item(item.mediaId)?.buildUpon() ?: item.buildUpon().setUri(Offline.address(item.mediaId, hls = false)).setMimeType(MimeTypes.APPLICATION_MPD))
+            .setMediaId(item.mediaId).setMediaMetadata(item.mediaMetadata).build()
+
     private fun metadata(title: String, channel: String?, picture: String?) =
         MediaMetadata.Builder().setTitle(title).setArtist(channel).setArtworkUri(picture?.toUri()).build()
 
@@ -146,10 +192,10 @@ class PlaybackService : MediaSessionService() {
             val id = mediaItem?.mediaId ?: return
             if (app.settings.isOn(Switch.SponsorBlock)) scope.launch {
                 val found = attempt { app.sponsorBlock.segments(id) }.getOrDefault(emptyList())
-                if (player.currentMediaItem?.mediaId == id) skips = found
+                if (active.currentMediaItem?.mediaId == id) skips = found
             }
             // Failing to note it in the account must never disturb playback.
-            app.background.launch { attempt { app.innerTube.markWatched(id) } }
+            if (!app.settings.isOn(Switch.Incognito)) app.background.launch { attempt { app.innerTube.markWatched(id) } }
         }
 
         override fun onAudioSessionIdChanged(audioSessionId: Int) = evenVolume.apply(audioSessionId, app.settings.isOn(Switch.EvenVolume))
@@ -161,9 +207,19 @@ class PlaybackService : MediaSessionService() {
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            if (active !== player) return
             val id = player.currentMediaItem?.mediaId ?: return
-            val action = recovery.onError(error.errorCode, Recovery.httpStatus(error))
-            if (action == Recovery.Action.GiveUp) return
+            // YouTube said no for good, such as for children's videos. Trying again will not help.
+            val refused = generateSequence<Throwable>(error) { it.cause }.any { it is ContentNotAvailableException }
+            val action = if (refused) Recovery.Action.GiveUp else recovery.onError(error.errorCode, Recovery.httpStatus(error))
+            if (action == Recovery.Action.GiveUp) {
+                // A queue does not stop at one video that cannot be played.
+                if (player.hasNextMediaItem()) {
+                    player.seekToNextMediaItem()
+                    player.prepare()
+                }
+                return
+            }
             scope.launch {
                 delay(recovery.delayMs())
                 if (action == Recovery.Action.RefreshAndRetry) app.resolver.invalidate(id)
@@ -184,21 +240,21 @@ class PlaybackService : MediaSessionService() {
         while (scope.isActive) {
             delay(250)
             n++
-            val now = player.currentPosition
+            val now = active.currentPosition
             val tuning = app.tuning
             val loopStart = tuning.loopStart
             val loopEnd = tuning.loopEnd
-            if (loopStart != null && loopEnd != null && now >= loopEnd) player.seekTo(loopStart)
+            if (loopStart != null && loopEnd != null && now >= loopEnd) active.seekTo(loopStart)
             skips.firstOrNull { now >= it.startMs && now < it.endMs - 250 }?.let { segment ->
                 // Once only: going back into a part on purpose must be possible.
                 skips = skips - segment
-                player.seekTo(segment.endMs)
+                active.seekTo(segment.endMs)
                 app.notices.tryEmit(Notice.Skipped(segment.category))
             }
             if (player.pauseAtEndOfMediaItems != tuning.stopAfterVideo) player.pauseAtEndOfMediaItems = tuning.stopAfterVideo
             if (tuning.sleepAt in 1..System.currentTimeMillis()) {
                 tuning.sleepAt = 0
-                player.pause()
+                active.pause()
             }
             if (n % 20 == 0) savePosition()
             if (n == 40) recovery.onProgress()
@@ -213,9 +269,9 @@ class PlaybackService : MediaSessionService() {
     }
 
     private fun savePosition() {
-        val id = player.currentMediaItem?.mediaId ?: return
-        val position = player.currentPosition
-        if (position < 1000 || player.isCurrentMediaItemLive) return
+        val id = active.currentMediaItem?.mediaId ?: return
+        val position = active.currentPosition
+        if (position < 1000 || active.isCurrentMediaItemLive) return
         app.background.launch { app.saveProgress(id, position) }
     }
 

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,19 +64,27 @@ private fun Picture(url: String?, shape: Shape, modifier: Modifier, badge: @Comp
 }
 
 @Composable
-private fun BoxScope.Badge(text: String, color: Color = Color.Black.copy(alpha = .62f)) {
+private fun BoxScope.Badge(text: String, color: Color = Color.Black.copy(alpha = .62f), ink: Color = Color.White) {
     Text(
         text, Modifier.align(Alignment.BottomEnd).padding(8.dp).background(color, RoundedRectangle(7.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
-        color = Color.White, style = MaterialTheme.typography.labelMedium,
+        color = ink, style = MaterialTheme.typography.labelMedium,
     )
 }
 
 @Composable
-private fun BoxScope.LengthBadge(video: VideoItem) = when {
-    video.isLive -> Badge(stringResource(R.string.live), Color(0xFFE5342B))
-    video.durationSec > 0 -> Badge(clockTime(video.durationSec * 1000))
-    else -> Unit
+private fun BoxScope.LengthBadge(video: VideoItem) {
+    when {
+        video.isLive -> Badge(stringResource(R.string.live), Tangerine, Color(0xFF3A2008))
+        video.durationSec > 0 -> Badge(clockTime(video.durationSec * 1000))
+    }
+    val seen = LocalSeen.current[video.id] ?: return
+    Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(3.5.dp).background(Color.White.copy(.35f))) {
+        Box(Modifier.fillMaxWidth(seen.coerceAtLeast(0.02f)).height(3.5.dp).background(Tangerine))
+    }
 }
+
+/** By video id, how much of it was watched. */
+val LocalSeen = compositionLocalOf<Map<String, Float>> { emptyMap() }
 
 @Composable
 private fun Meta(text: String, modifier: Modifier = Modifier, lines: Int = 2) =
@@ -147,7 +156,7 @@ fun ResumeCard(video: VideoItem, progress: Float, onHold: () -> Unit, onClick: (
     Column(Modifier.width(220.dp).pressable(onHold = onHold, onClick = onClick)) {
         Picture(video.thumbnail, CardShape, Modifier.fillMaxWidth()) {
             Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(10.dp).height(4.dp).clip(Pill).background(Color.White.copy(.4f))) {
-                Box(Modifier.fillMaxWidth(progress.coerceIn(0.02f, 1f)).height(4.dp).background(Color.White))
+                Box(Modifier.fillMaxWidth(progress.coerceIn(0.02f, 1f)).height(4.dp).background(Tangerine))
             }
         }
         OneLine(video.title, Modifier.padding(top = 9.dp), MaterialTheme.typography.titleSmall)

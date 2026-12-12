@@ -1,5 +1,6 @@
 package app.capytube.data.local
 
+import android.app.UiModeManager
 import android.content.Context
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -34,6 +35,7 @@ enum class Switch(val key: String, val default: Boolean) {
     AutoDownload("auto_download", false),
     NewVideos("new_videos", false),
     TranslateCaptions("translate_captions", false),
+    Incognito("incognito", false),
 }
 
 class Settings(private val context: Context, scope: CoroutineScope) {
@@ -60,6 +62,21 @@ class Settings(private val context: Context, scope: CoroutineScope) {
             it[WATCH_SECONDS] = before + seconds
         }
         return after[WATCH_SECONDS] ?: 0
+    }
+
+    /** Newest first. */
+    val searches: Flow<List<String>> = data.map { it[SEARCHES]?.split('\n').orEmpty().filter(String::isNotEmpty) }
+    suspend fun addSearch(text: String) = editSearches { listOf(text) + (it - text) }
+    suspend fun removeSearch(text: String) = editSearches { it - text }
+    private suspend fun editSearches(change: (List<String>) -> List<String>) {
+        context.store.edit { it[SEARCHES] = change(it[SEARCHES]?.split('\n').orEmpty()).take(15).joinToString("\n") }
+    }
+
+    /** One of UiModeManager's MODE_NIGHT values. Android itself remembers and applies it. */
+    val night: Flow<Int> = data.map { it[NIGHT] ?: UiModeManager.MODE_NIGHT_AUTO }
+    suspend fun setNight(mode: Int) {
+        write(NIGHT, mode)
+        context.getSystemService(UiModeManager::class.java).setApplicationNightMode(mode)
     }
 
     suspend fun account(): String? = data.first()[ACCOUNT]
@@ -91,6 +108,8 @@ class Settings(private val context: Context, scope: CoroutineScope) {
     }
 
     private companion object {
+        val SEARCHES = stringPreferencesKey("searches")
+        val NIGHT = intPreferencesKey("night")
         val DAILY_LIMIT = intPreferencesKey("daily_limit")
         val WATCH_DAY = longPreferencesKey("watch_day")
         val WATCH_SECONDS = intPreferencesKey("watch_seconds")

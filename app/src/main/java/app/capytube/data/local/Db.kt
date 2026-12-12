@@ -60,8 +60,16 @@ data class Saved(
         const val DISLIKED = "disliked"
         const val DOWNLOADED = "downloaded"
 
+        /** Put before the name the user gave a playlist. */
+        const val PLAYLIST = "pl:"
+
         fun of(list: String, v: VideoItem) = Saved(list, v.id, v.title, v.channel, v.channelUrl, v.thumbnail, v.durationSec)
     }
+}
+
+/** [name] starts with "pl:". */
+data class ListSize(val name: String, val count: Int) {
+    val title get() = name.removePrefix(Saved.PLAYLIST)
 }
 
 /** Something the user does not want to see: a channel (by address) or a word in a title. */
@@ -98,8 +106,12 @@ interface LocalDao {
     @Upsert suspend fun saveWatched(video: Watched)
     @Upsert suspend fun saveAllWatched(videos: List<Watched>)
     @Query("DELETE FROM history") suspend fun clearHistory()
+    @Query("DELETE FROM history WHERE id = :id") suspend fun forget(id: String)
 
     @Query("SELECT * FROM saved WHERE list = :list ORDER BY addedAt DESC") fun saved(list: String): Flow<List<Saved>>
+    /** The playlists the user made. One exists as long as there is something in it. */
+    @Query("SELECT list AS name, COUNT(*) AS count FROM saved WHERE list LIKE 'pl:%' GROUP BY list ORDER BY list") fun playlists(): Flow<List<ListSize>>
+    @Query("DELETE FROM saved WHERE list = :list") suspend fun dropList(list: String)
     @Query("SELECT * FROM saved WHERE id = :id") fun listsOf(id: String): Flow<List<Saved>>
     @Query("SELECT * FROM saved WHERE list = :list AND id = :id") suspend fun savedOne(list: String, id: String): Saved?
     @Query("SELECT * FROM saved WHERE list != 'downloaded'") suspend fun allSaved(): List<Saved>

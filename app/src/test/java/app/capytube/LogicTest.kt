@@ -14,6 +14,8 @@ import app.capytube.data.local.Backup as SavedBackup
 import app.capytube.data.local.Blocked
 import app.capytube.player.Backup
 import app.capytube.player.BackupSource
+import app.capytube.player.CastMessage
+import app.capytube.player.TvBridge
 import app.capytube.player.Playable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -25,6 +27,9 @@ import app.capytube.player.Recovery.Action
 import app.capytube.player.StreamResolver
 import app.capytube.player.Track
 import app.capytube.player.dashManifest
+import app.capytube.ui.Swipe
+import app.capytube.ui.seekSpan
+import app.capytube.ui.swipeOf
 import kotlinx.coroutines.runBlocking
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.junit.Assert.assertEquals
@@ -38,6 +43,28 @@ import org.schabi.newpipe.extractor.stream.StreamType
 import javax.xml.parsers.DocumentBuilderFactory
 
 class LogicTest {
+    @Test fun `messages to a TV survive the way there and back`() {
+        val long = CastMessage("sender-1", "receiver-0", "urn:x-cast:test", "{\"title\":\"${"Đậu ".repeat(90)}\"}")
+        assertEquals(long, CastMessage.decode(long.encode()))
+        // As another program writes it: version 0, "a" to "b" about "c", text, "d".
+        assertEquals(CastMessage("a", "b", "c", "d"), CastMessage.decode(byteArrayOf(8, 0, 0x12, 1, 97, 0x1A, 1, 98, 0x22, 1, 99, 0x28, 0, 0x32, 1, 100)))
+    }
+
+    @Test fun `a TV gets common formats and only addresses that lead through the phone`() {
+        fun track(id: String, mime: String, codecs: String) = Track(id, "https://r1.googlevideo.com/v?id=$id&x=1&capytrack=abc/$id", mime, codecs, 1, 0..1, 2..3)
+        val avc = track("v137", "video/mp4", "avc1.640028")
+        val aac = track("a140-", "audio/mp4", "mp4a.40.2")
+        val vp9 = track("v248", "video/webm", "vp9")
+        val shown = TvBridge.forTv(dashManifest(1000, listOf(vp9, avc), listOf(aac))) { "http://phone/${it.substringAfter('?')}" }
+        assertTrue("avc1" in shown && "mp4a" in shown && "vp9" !in shown)
+        assertTrue(shown, "<BaseURL>http://phone/id=v137&x=1</BaseURL>" in shown)
+        assertTrue("vp9" in TvBridge.forTv(dashManifest(1000, listOf(vp9), listOf(aac))) { it })
+
+        val at = "https://manifest.googlevideo.com/a/list.m3u8".toHttpUrl()
+        assertEquals("#EXT-X-MAP:URI=\"[https://manifest.googlevideo.com/a/i.mp4]\"\n[https://r1.googlevideo.com/s.ts]", TvBridge.playlist("#EXT-X-MAP:URI=\"i.mp4\"\nhttps://r1.googlevideo.com/s.ts", at) { "[$it]" })
+        assertFalse(TvBridge.mayPass("https://192.168.1.1/".toHttpUrl()) || TvBridge.mayPass("https://evilgooglevideo.com/".toHttpUrl()))
+    }
+
     @Test fun `ad addresses are blocked and video addresses are not`() {
         listOf(
             "https://googleads.g.doubleclick.net/pagead/id", "https://www.youtube.com/pagead/adview?x=1",
@@ -187,5 +214,19 @@ class LogicTest {
         assertEquals("UCabc-1", Actions.channelId("https://www.youtube.com/channel/UCabc-1"))
         assertEquals("Calm title for GPU", Community.bestTitle(Json.parseToJsonElement("""{"titles":[{"title":"LOUD","original":true,"votes":0},{"title":"Calm title for >GPU","original":false,"votes":1,"locked":false}]}""")))
         assertEquals(listOf("https://y/c"), SavedBackup.newPipe("""{"subscriptions":[{"service_id":0,"url":"https://y/c","name":"C"},{"service_id":1,"url":"https://s","name":"S"}]}""").map { it.url })
+    }
+
+    @Test fun `a swipe over the video means what its place and direction say`() {
+        fun full(x: Float, dx: Float, dy: Float) = swipeOf(x, dx, dy, full = true, canSeek = true)
+        fun page(x: Float, dx: Float, dy: Float) = swipeOf(x, dx, dy, full = false, canSeek = true)
+        assertEquals(Swipe.Brightness, full(0.4f, 1f, 9f))
+        assertEquals(Swipe.Volume, full(0.6f, 1f, -9f))
+        assertEquals(Swipe.Seek, full(0.1f, -9f, 1f))
+        assertEquals(Swipe.Brightness, page(0.1f, 0f, 9f))
+        assertEquals(Swipe.Volume, page(0.9f, 0f, 9f))
+        // The middle still pulls the video down, and a live stream cannot be moved through.
+        assertEquals(null, page(0.5f, 0f, 9f))
+        assertEquals(null, swipeOf(0.5f, 9f, 0f, full = true, canSeek = false))
+        assertEquals(listOf(30_000L, 90_000L, 120_000L, 300_000L), listOf(30_000L, 600_000L, 1_200_000L, 9_000_000L).map(::seekSpan))
     }
 }

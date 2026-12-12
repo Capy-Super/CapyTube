@@ -9,21 +9,26 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -33,6 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.capytube.R
 import app.capytube.data.local.Switch
 import app.capytube.player.TrackOption
+import app.capytube.player.TvDevice
 import com.kyant.backdrop.Backdrop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -41,6 +47,7 @@ import kotlin.math.max
 /** The pages of the playback menu. [Root] lists the others. */
 enum class Options(val title: Int, val icon: ImageVector) {
     Root(R.string.options, Icons.Tune),
+    Chapters(R.string.chapters, Icons.List),
     Quality(R.string.quality, Icons.Tune),
     Speed(R.string.speed, Icons.Speed),
     Subtitles(R.string.subtitles, Icons.Captions),
@@ -48,6 +55,7 @@ enum class Options(val title: Int, val icon: ImageVector) {
     Sleep(R.string.sleep_timer, Icons.Moon),
     Queue(R.string.queue, Icons.Queue),
     Download(R.string.download, Icons.Download),
+    Tv(R.string.tv, Icons.Tv),
 }
 
 private val Speeds = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.5f, 3f)
@@ -75,6 +83,7 @@ fun OptionsPanel(open: Options?, watching: Watching, state: AppState, page: Back
                 when (target) {
                     Options.Root -> RootPage(watching, state, onScreenshot, onOpen)
                     Options.Queue -> QueuePage(state, onOpen)
+                    Options.Tv -> TvPage(state, onOpen)
                     else -> ListPage(target, watching, state, onOpen)
                 }
             }
@@ -89,11 +98,13 @@ private fun RootPage(watching: Watching, state: AppState, onScreenshot: () -> Un
     val switches by state.app.settings.switches.collectAsStateWithLifecycle()
     fun flip(s: Switch) { scope.launch { state.app.settings.set(s, !switches.getValue(s)) } }
 
-    for (page in listOf(Options.Quality, Options.Speed, Options.Subtitles, Options.Audio, Options.Sleep, Options.Queue)) {
+    for (page in listOf(Options.Chapters, Options.Quality, Options.Speed, Options.Subtitles, Options.Audio, Options.Sleep, Options.Queue)) {
         val value = if (page == Options.Queue) state.player.queue.size.takeIf { it > 0 }?.toString() ?: continue
         else choices(page, watching, state).takeIf { it.size > 1 }?.firstOrNull { it.selected }?.label ?: continue
         PanelItem(page.icon, page.title, value, opens = true) { onOpen(page) }
     }
+    val tv by state.app.tv.current.collectAsStateWithLifecycle()
+    PanelItem(Icons.Tv, R.string.tv, tv?.name, opens = true) { onOpen(Options.Tv) }
     if (!state.player.isLive) {
         val step = when {
             tuning.loopStart == null -> stringResource(R.string.loop_set_start)
@@ -149,6 +160,37 @@ private fun QueuePage(state: AppState, onOpen: (Options?) -> Unit) {
     }
 }
 
+/** TVs on the same Wi-Fi. Some routers hide devices from each other, so an address can be typed in as well. */
+@Composable
+private fun TvPage(state: AppState, onOpen: (Options?) -> Unit) {
+    val tv = state.app.tv
+    val found by tv.found.collectAsStateWithLifecycle()
+    val current by tv.current.collectAsStateWithLifecycle()
+    val target by tv.target.collectAsStateWithLifecycle()
+    var address by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) { tv.search() }
+    fun choose(device: TvDevice?) { tv.target.value = device; onOpen(null) }
+    fun typed() { address.trim().takeIf { it.isNotEmpty() }?.let { choose(TvDevice(it, it)) } }
+
+    Header(Options.Tv, onOpen)
+    if (current != null) PanelItem(Icons.Close, R.string.tv_stop) { choose(null) }
+    (found + listOfNotNull(target)).distinctBy { it.host }.forEach { device ->
+        PanelLine({ choose(device) }) {
+            Icon(Icons.Tv, null, Modifier.size(22.dp))
+            OneLine(device.name, Modifier.weight(1f).padding(start = 15.dp), MaterialTheme.typography.bodyLarge)
+            if (device == current) Icon(Icons.Check, null, Modifier.size(21.dp), MaterialTheme.colorScheme.primary)
+            else if (device == target) CircularProgressIndicator(Modifier.size(19.dp), strokeWidth = 2.dp)
+        }
+    }
+    if (found.isEmpty() && current == null) Row(Modifier.padding(20.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        CircularProgressIndicator(Modifier.size(19.dp), strokeWidth = 2.dp)
+        Text(stringResource(R.string.tv_searching), Modifier.padding(start = 15.dp), style = MaterialTheme.typography.bodyMedium)
+    }
+    Field(address, { address = it }, stringResource(R.string.tv_address), Modifier.padding(16.dp, 8.dp), ::typed) {
+        if (address.isNotBlank()) IconAction(Icons.Check, stringResource(R.string.tv), size = 21.dp, tint = MaterialTheme.colorScheme.primary) { typed() }
+    }
+}
+
 @Composable
 private fun Header(page: Options, onOpen: (Options?) -> Unit) = PanelLine({ onOpen(Options.Root) }) {
     Icon(Icons.Previous, stringResource(R.string.back), Modifier.size(22.dp))
@@ -160,7 +202,12 @@ private fun choices(page: Options, watching: Watching, state: AppState): List<Tr
     val player = state.player
     val tuning = state.app.tuning
     return when (page) {
-        Options.Root, Options.Queue -> emptyList()
+        Options.Root, Options.Queue, Options.Tv -> emptyList()
+        Options.Chapters -> {
+            val chapters = watching.info?.streamSegments.orEmpty()
+            val now = chapters.indexOfLast { it.startTimeSeconds * 1000L <= (player.controller?.currentPosition ?: 0) }.coerceAtLeast(0)
+            chapters.mapIndexed { i, c -> TrackOption("${clockTime(c.startTimeSeconds * 1000L)}   ${c.title}", i == now) { player.controller?.seekTo(c.startTimeSeconds * 1000L) } }
+        }
         Options.Quality -> player.qualities(stringResource(R.string.auto)).map { o -> o.copy(select = { o.select(); state.remember { copy(height = player.height) } }) }
         Options.Speed -> Speeds.map { s ->
             TrackOption(speedLabel(s), s == player.speed) { player.controller?.setPlaybackSpeed(s); state.remember { copy(speed = s) } }

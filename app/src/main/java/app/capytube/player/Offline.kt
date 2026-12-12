@@ -20,6 +20,8 @@ import androidx.media3.datasource.cache.NoOpCacheEvictor
 import androidx.media3.datasource.cache.SimpleCache
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.offline.DefaultDownloadIndex
+import androidx.media3.exoplayer.offline.DefaultDownloaderFactory
 import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadHelper
 import androidx.media3.exoplayer.offline.DownloadManager
@@ -57,9 +59,14 @@ class Offline(private val app: App) {
 
     /**
      * Addresses change every time, so what is stored is filed under "video/track", which we put in
-     * the address ourselves and take out again before anything is sent.
+     * the address ourselves and take out again before anything is sent. Up to 0.2.0 the whole
+     * address was used by mistake; what was stored that way is still found.
      */
-    private val keys = CacheKeyFactory { spec -> spec.key ?: spec.uri.takeIf { it.isHierarchical }?.getQueryParameter(MARK) ?: spec.uri.toString() }
+    private val keys = CacheKeyFactory { spec ->
+        val address = spec.key ?: spec.uri.toString()
+        val mark = spec.uri.takeIf { it.isHierarchical }?.getQueryParameter(MARK)
+        if (mark == null || cache.getCachedSpans(address).isNotEmpty()) address else mark
+    }
 
     /**
      * "capy://dash/ID" is looked up when it is opened. After an error, preparing again is therefore
@@ -95,7 +102,8 @@ class Offline(private val app: App) {
     }
 
     val manager: DownloadManager by lazy {
-        DownloadManager(app, database, cache, writing, Executors.newFixedThreadPool(4)).apply {
+        // The shorter constructor would put a second cache in between, which files things its own way.
+        DownloadManager(app, DefaultDownloadIndex(database), DefaultDownloaderFactory(writing, Executors.newFixedThreadPool(4))).apply {
             maxParallelDownloads = 2
             addListener(object : DownloadManager.Listener {
                 override fun onDownloadChanged(m: DownloadManager, download: Download, e: Exception?) {
@@ -166,6 +174,8 @@ class Offline(private val app: App) {
             if (height > 0) setMaxVideoSize(Int.MAX_VALUE, height) else setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
             // Plays in hardware nearly everywhere and is half the size of H.264.
             setPreferredVideoMimeTypes(MimeTypes.VIDEO_VP9, MimeTypes.VIDEO_H264)
+            // One quality, the best allowed. Otherwise every quality is downloaded, to switch between.
+            setForceHighestSupportedBitrate(true)
         }.build()
         val item = MediaItem.Builder().setMediaId(video.id).setUri(address(video.id, false)).setMimeType(MimeTypes.APPLICATION_MPD).build()
         val request: DownloadRequest = withContext(Dispatchers.Main) {
@@ -185,6 +195,8 @@ class Offline(private val app: App) {
         app.dao.unsave(Saved.DOWNLOADED, id)
         withContext(Dispatchers.Main) { DownloadService.sendRemoveDownload(app, Downloads::class.java, id, false) }
     }
+
+    suspend fun saveToPhone(video: VideoItem) = withContext(Dispatchers.IO) { exportDownload(app, cache, video.id, video.title) }
 
     private suspend fun DownloadHelper.prepared(): DownloadHelper = suspendCancellableCoroutine { next ->
         prepare(object : DownloadHelper.Callback {

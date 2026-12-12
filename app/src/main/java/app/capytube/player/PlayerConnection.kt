@@ -8,9 +8,11 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
@@ -19,11 +21,12 @@ import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import app.capytube.data.VideoItem
 import com.google.common.util.concurrent.ListenableFuture
-import kotlinx.coroutines.suspendCancellableCoroutine
 import java.util.concurrent.ExecutionException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 /** One entry of a playback menu. */
 data class TrackOption(val label: String, val selected: Boolean, val select: () -> Unit)
@@ -86,10 +89,10 @@ class PlayerConnection(private val context: Context) {
         if (waiting != queue) queue = waiting
     }
 
-    /** Replaces what is playing. The queue behind it stays. */
-    suspend fun play(videoId: String, startMs: Long, speed: Float = 1f, height: Int = 0) {
+    /** Replaces what is playing. [next] becomes the queue; null keeps the one there is. */
+    suspend fun play(videoId: String, startMs: Long, speed: Float = 1f, height: Int = 0, next: List<VideoItem>? = null) {
         val c = connect()
-        val waiting = queue.filter { it.id != videoId }.map { item(it.id) }
+        val waiting = next?.map(::waiting) ?: (c.currentMediaItemIndex + 1 until c.mediaItemCount).map(c::getMediaItemAt).filter { it.mediaId != videoId }
         // If the new video cannot be loaded, the old one must not go on playing behind the message.
         c.stop()
         c.clearMediaItems()
@@ -97,21 +100,23 @@ class PlayerConnection(private val context: Context) {
         this.height = height
         c.trackSelectionParameters = c.trackSelectionParameters.buildUpon().clearOverrides().build()
         c.setPlaybackSpeed(speed)
-        c.setMediaItem(item(videoId), startMs)
+        c.setMediaItem(MediaItem.Builder().setMediaId(videoId).build(), startMs)
         if (waiting.isNotEmpty()) c.addMediaItems(waiting)
         c.prepare()
         c.play()
     }
 
-    suspend fun enqueue(videoId: String, next: Boolean) {
+    suspend fun enqueue(video: VideoItem, next: Boolean) {
         val c = connect()
-        if (next) c.addMediaItem(c.currentMediaItemIndex + 1, item(videoId)) else c.addMediaItem(item(videoId))
+        if (next) c.addMediaItem(c.currentMediaItemIndex + 1, waiting(video)) else c.addMediaItem(waiting(video))
     }
+
+    private fun waiting(video: VideoItem) = MediaItem.Builder().setMediaId(video.id).setMediaMetadata(
+        MediaMetadata.Builder().setTitle(video.title).setArtist(video.channel).setArtworkUri(video.thumbnail.toUri()).build(),
+    ).build()
 
     fun jumpTo(queued: Queued) { controller?.run { seekTo(queued.index, 0); play() } }
     fun dropFromQueue(queued: Queued) { controller?.removeMediaItem(queued.index) }
-
-    private fun item(id: String) = MediaItem.Builder().setMediaId(id).build()
 
     fun togglePlay() {
         val c = controller ?: return

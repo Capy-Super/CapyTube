@@ -45,8 +45,9 @@ class YouTubeRepository(private val tube: InnerTube) {
 
     suspend fun suggestions(query: String): List<String> = io { YouTube.suggestionExtractor.suggestionList(query) }
 
-    suspend fun search(query: String, page: Page?): PageOf<FeedItem> = io {
-        val handler = YouTube.searchQHFactory.fromQuery(query)
+    /** [kind] is one of the content filters of YoutubeSearchQueryHandlerFactory. */
+    suspend fun search(query: String, kind: String, page: Page?): PageOf<FeedItem> = io {
+        val handler = YouTube.searchQHFactory.fromQuery(query, listOf(kind), "")
         if (page == null) {
             SearchInfo.getInfo(YouTube, handler).let { PageOf(it.relatedItems.toFeed(), it.nextPage) }
         } else {
