@@ -1,5 +1,16 @@
 package app.capytube.ui
 
+import kotlin.math.sin
+import kotlin.math.PI
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.State
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.FloatState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -219,13 +230,14 @@ fun SwitchRow(icon: ImageVector, title: String, detail: String?, on: Boolean, on
  */
 @Composable
 fun SeekBar(
-    value: Float, buffered: Float, label: String, modifier: Modifier = Modifier, marks: List<Float> = emptyList(), peaks: List<Float> = emptyList(),
+    value: Float, buffered: Float, label: String, modifier: Modifier = Modifier, marks: List<Float> = emptyList(), peaks: List<Float> = emptyList(), playing: Boolean = false,
     onChange: (Float) -> Unit, onDone: (Float) -> Unit,
 ) {
     var held by remember { mutableStateOf(false) }
     val thickness by animateDpAsState(if (held) 11.dp else 5.dp, bouncy(), label = "seek")
     val change by rememberUpdatedState(onChange)
     val done by rememberUpdatedState(onDone)
+    val wave = rememberRipple(playing && !held)
     Box(
         modifier.fillMaxWidth().height(36.dp)
             .semantics {
@@ -271,15 +283,51 @@ fun SeekBar(
                     }
                     drawPath(hills, Color.White.copy(.26f))
                 }
-                drawRoundRect(Color.White.copy(.28f), top, Size(size.width, h), round)
-                drawRoundRect(Color.White.copy(.3f), top, Size(size.width * buffered.coerceIn(0f, 1f), h), round)
-                drawRoundRect(Tangerine, top, Size(size.width * value.coerceIn(0f, 1f), h), round)
+                val at = size.width * value.coerceIn(0f, 1f)
+                fun rest(to: Float, alpha: Float) { if (to > at) drawRoundRect(Color.White.copy(alpha), Offset(at, top.y), Size(to - at, h), round) }
+                rest(size.width, .28f)
+                rest(size.width * buffered.coerceIn(0f, 1f), .3f)
+                with(wave) { ripple(at, size.height / 2, h, Tangerine, 3.2.dp.toPx(), 30.dp.toPx()) }
+                val knob = 18.dp.toPx()
+                drawRoundRect(Tangerine, Offset((at - 2.dp.toPx()).coerceIn(0f, size.width - 4.dp.toPx()), (size.height - knob) / 2), Size(4.dp.toPx(), knob), CornerRadius(2.dp.toPx()))
                 // Where a chapter starts, the line is cut.
-                for (mark in marks) if (mark > 0.005f && mark < 0.995f) {
+                for (mark in marks) if (mark > 0.005f && mark < 0.995f && size.width * mark > at) {
                     drawRect(Color.Black.copy(.75f), Offset(size.width * mark - 1.dp.toPx(), top.y), Size(2.dp.toPx(), h))
                 }
             },
     )
+}
+
+/** The ripple of a line that shows something playing: it runs while there is sound and calms down with it. */
+class Ripple(private val strength: State<Float>, private val phase: FloatState) {
+    /** Draws the part from the left edge to [end], around the height [y]. */
+    fun DrawScope.ripple(end: Float, y: Float, thickness: Float, color: Color, height: Float, length: Float) {
+        val swing = height * strength.value
+        val start = thickness / 2
+        if (end <= start) return
+        val path = Path().apply {
+            var x = start
+            // It runs out towards the end, where the line has to meet the rest of itself.
+            fun at(x: Float) = y + swing * ((end - x) / (length * 0.7f)).coerceIn(0f, 1f) * sin((x / length - phase.floatValue) * 2 * PI.toFloat())
+            moveTo(x, at(x))
+            while (x < end) { x = minOf(x + 3f, end); lineTo(x, at(x)) }
+        }
+        drawPath(path, color, style = Stroke(thickness, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    }
+}
+
+@Composable
+fun rememberRipple(moving: Boolean): Ripple {
+    val strength = animateFloatAsState(if (moving) 1f else 0f, spring(1f, 160f), label = "ripple")
+    val phase = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(moving) {
+        var before = 0L
+        while (moving) withFrameNanos { now ->
+            if (before != 0L) phase.floatValue = (phase.floatValue + (now - before) / 1.5e9f) % 1f
+            before = now
+        }
+    }
+    return remember { Ripple(strength, phase) }
 }
 
 /** Hairline that keeps pictures from melting into a background of the same colour. */

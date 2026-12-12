@@ -31,6 +31,7 @@ import app.capytube.data.local.Followed
 import app.capytube.data.local.Saved
 import app.capytube.data.local.Switch
 import app.capytube.data.thumbnailOf
+import app.capytube.player.PlaybackService
 import app.capytube.player.PlayerConnection
 import java.util.Locale
 import java.util.UUID
@@ -355,6 +356,11 @@ class AppState(application: Application) : AndroidViewModel(application) {
     init {
         viewModelScope.launch { app.updater.check(quiet = true) }
         viewModelScope.launch { cutOff = app.wasCutOff() }
+        // The screen was thrown away while the sound went on: pick up what is playing.
+        if (PlaybackService.running) viewModelScope.launch {
+            val item = attempt { player.connect() }.getOrNull()?.currentMediaItem ?: return@launch
+            if (watching == null) show(VideoItem(item.mediaId, item.mediaMetadata.title?.toString().orEmpty(), item.mediaMetadata.artist?.toString().orEmpty()))
+        }
     }
 
     fun open(screen: Screen) {
@@ -420,7 +426,7 @@ class AppState(application: Application) : AndroidViewModel(application) {
             val resume = saved?.positionMs?.takeIf { it < saved.durationSec * 950 } ?: 0
             val prefs = prefsOf(video.channelUrl)
             // A second tap may have come in while we were reading.
-            if (watching?.video?.id == video.id) player.play(video.id, startMs ?: resume, prefs?.speed ?: 1f, prefs?.height ?: 0, next)
+            if (watching?.video?.id == video.id) player.play(video.id, startMs ?: resume, prefs?.speed ?: 1f, prefs?.height?.takeIf { it > 0 } ?: app.settings.quality.first(), next)
         }
     }
 

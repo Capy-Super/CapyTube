@@ -89,6 +89,9 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import app.capytube.Notice
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
 import app.capytube.R
 import app.capytube.data.Captions
 import app.capytube.data.Line
@@ -345,8 +348,12 @@ private fun MiniBar(watching: Watching, state: AppState) {
         Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
             OneLine(watching.title, style = MaterialTheme.typography.titleSmall)
             OneLine(watching.info?.uploaderName ?: watching.video.channel, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-            Box(Modifier.padding(top = 3.dp, end = 8.dp).fillMaxWidth().height(3.dp).background(colors.surfaceVariant, Pill)) {
-                Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(3.dp).background(colors.primary, Pill))
+            val wave = rememberRipple(state.player.isPlaying)
+            Canvas(Modifier.padding(top = 1.dp, end = 8.dp).fillMaxWidth().height(9.dp)) {
+                val at = size.width * fraction.coerceIn(0f, 1f)
+                val thick = 3.dp.toPx()
+                drawLine(colors.onBackground.copy(.16f), Offset(at.coerceAtLeast(thick / 2), size.height / 2), Offset(size.width - thick / 2, size.height / 2), thick, StrokeCap.Round)
+                with(wave) { ripple(at, size.height / 2, thick, colors.primary, 2.dp.toPx(), 20.dp.toPx()) }
             }
         }
         PlayButton(state)

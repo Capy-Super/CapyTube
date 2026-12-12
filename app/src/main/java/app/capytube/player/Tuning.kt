@@ -22,6 +22,9 @@ class Tuning {
 
     var soundOnly by mutableStateOf(false)
 
+    /** The user sent the small window away to only listen. */
+    @Volatile var listening = false
+
     /** Off, then a start, then a start and an end, then off again. */
     fun nextLoopStep(position: Long) {
         val start = loopStart

@@ -179,7 +179,7 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
                             SeekBar(
                                 dragging ?: (position / duration.toFloat()), buffered, stringResource(R.string.seek),
                                 marks = remember(watching.info, duration) { watching.info?.streamSegments.orEmpty().map { it.startTimeSeconds * 1000f / duration } },
-                                peaks = watching.replayed.orEmpty(),
+                                peaks = watching.replayed.orEmpty(), playing = player.isPlaying,
                                 onChange = { dragging = it },
                                 onDone = {
                                     position = (it * duration).toLong()

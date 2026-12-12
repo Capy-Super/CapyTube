@@ -6,6 +6,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.os.PowerManager
 import android.util.Log
 import androidx.annotation.OptIn
 import androidx.core.net.toUri
@@ -21,6 +23,9 @@ import androidx.media3.datasource.HttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.trackselection.AdaptiveTrackSelection
+import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
+import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import androidx.media3.exoplayer.util.EventLogger
@@ -47,9 +52,13 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException
 
 /** Owns the player, so sound keeps going when the app is not on screen. */
@@ -60,6 +69,7 @@ class PlaybackService : MediaSessionService() {
     private val recovery = Recovery()
     private val evenVolume = EvenVolume()
     private lateinit var player: ExoPlayer
+    private lateinit var speed: DefaultBandwidthMeter
 
     /** The phone's player, or the TV while the video is shown there. */
     private lateinit var active: Player
@@ -70,7 +80,20 @@ class PlaybackService : MediaSessionService() {
 
     override fun onCreate() {
         super.onCreate()
+        running = true
+        // A short read of what is already in memory. The player needs it now.
+        val (wifi, mobile) = runBlocking { app.settings.speed(wifi = true) to app.settings.speed(wifi = false) }
+        speed = DefaultBandwidthMeter.Builder(this)
+            .setInitialBitrateEstimate(C.NETWORK_TYPE_WIFI, startingSpeed(wifi, 12_000_000))
+            .setInitialBitrateEstimate(C.NETWORK_TYPE_5G_NSA, startingSpeed(mobile, 12_000_000))
+            .setInitialBitrateEstimate(C.NETWORK_TYPE_5G_SA, startingSpeed(mobile, 12_000_000))
+            .setInitialBitrateEstimate(C.NETWORK_TYPE_4G, startingSpeed(mobile, 7_000_000))
+            .build()
         player = ExoPlayer.Builder(this)
+            .setBandwidthMeter(speed)
+            // Left alone, the player would first show everything it had loaded in a low quality, up to a
+            // minute of it. This way it changes after a few seconds and throws the blurred rest away.
+            .setTrackSelector(DefaultTrackSelector(this, AdaptiveTrackSelection.Factory(3_000, 20_000, 5_000, 1919, 1079, 0.8f)))
             .setMediaSourceFactory(DefaultMediaSourceFactory(app.offline.playing).setLoadErrorHandlingPolicy(FailFastOnExpired))
             .setLoadControl(
                 // Start quickly, then keep up to a minute ahead, never more than 64 MB of 4K video.
@@ -81,7 +104,7 @@ class PlaybackService : MediaSessionService() {
                     .setBackBuffer(15_000, true)
                     .build(),
             )
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
             .setHandleAudioBecomingNoisy(true)
             .setWakeMode(C.WAKE_MODE_NETWORK)
             .setSeekBackIncrementMs(10_000)
@@ -109,9 +132,10 @@ class PlaybackService : MediaSessionService() {
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             },
         )
-        setMediaNotificationProvider(
-            DefaultMediaNotificationProvider.Builder(this).setChannelId(CHANNEL).setChannelName(R.string.now_playing).build().apply { setSmallIcon(R.drawable.ic_notification) },
-        )
+        val standard = DefaultMediaNotificationProvider.Builder(this).setChannelId(CHANNEL).setChannelName(R.string.now_playing).build()
+        standard.setSmallIcon(R.drawable.ic_notification)
+        setMediaNotificationProvider(OwnCard(this, standard) { app.settings.isOn(Switch.OwnCard) })
+        scope.launch { app.settings.switches.map { it.getValue(Switch.OwnCard) }.distinctUntilChanged().drop(1).collect { triggerNotificationUpdate() } }
 
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_OPEN_PLAYER, true),
@@ -162,6 +186,7 @@ class PlaybackService : MediaSessionService() {
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo) = session
 
     override fun onDestroy() {
+        running = false
         note(playing = false)
         scope.cancel()
         evenVolume.release()
@@ -285,9 +310,22 @@ class PlaybackService : MediaSessionService() {
                 active.pause()
             }
             if (n % 20 == 0) savePosition()
+            keepControls(n)
             if (n == 40) recovery.onProgress()
             if (n % 120 == 0) countTime(30)
+            if (n % 80 == 0 && active === player) app.settings.setSpeed(!getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered, speed.bitrateEstimate)
         }
+    }
+
+    private var heard = false
+
+    /** Some phones take the controls away when the app is left, though the sound goes on. Put them back. */
+    private fun keepControls(n: Int) {
+        val justLeft = app.tuning.listening && !heard
+        heard = app.tuning.listening
+        val own = app.settings.isOn(Switch.OwnCard) && n % 4 == 0 && getSystemService(PowerManager::class.java).isInteractive
+        val gone = n % 12 == 0 && getSystemService(NotificationManager::class.java).activeNotifications.none { it.id == DefaultMediaNotificationProvider.DEFAULT_NOTIFICATION_ID }
+        if (justLeft || own || gone) triggerNotificationUpdate()
     }
 
     private suspend fun countTime(seconds: Int) {
@@ -303,7 +341,15 @@ class PlaybackService : MediaSessionService() {
         app.background.launch { app.saveProgress(id, position) }
     }
 
-    private companion object { const val CHANNEL = "playing" }
+    companion object {
+        const val CHANNEL = "playing"
+
+        /** What to expect of the connection: what it gave last time, within reason, or else a decent one. */
+        fun startingSpeed(last: Long?, otherwise: Long) = (last ?: otherwise).coerceIn(2_500_000, 40_000_000)
+
+        /** True while there is something to come back to, even if the app's screen was thrown away. */
+        @Volatile var running = false; private set
+    }
 
     /** An expired address fails for every quality, so go straight to [Recovery] instead of trying them all. */
     private object FailFastOnExpired : DefaultLoadErrorHandlingPolicy() {

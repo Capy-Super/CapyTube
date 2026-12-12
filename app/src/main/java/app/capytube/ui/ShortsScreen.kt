@@ -57,19 +57,31 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.util.lerp
 import app.capytube.data.auth.Account
 import org.schabi.newpipe.extractor.comments.CommentsInfoItem
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animate
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.Velocity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import app.capytube.R
 import app.capytube.data.VideoItem
 import app.capytube.data.attempt
@@ -77,11 +89,13 @@ import app.capytube.data.extractor.best
 import app.capytube.data.local.Saved
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.schabi.newpipe.extractor.stream.StreamInfo
 
 /** How much of the screen the comments take. */
 private const val SheetShare = 0.6f
+private val SheetShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
 
 /** Shorts, one per page. A single player moves along with the page that is in view. */
 @Composable
@@ -112,7 +126,7 @@ private fun Pages(screen: Screen.Shorts, state: AppState, padding: PaddingValues
         if (pager.settledPage >= videos.size - 4) screen.videos.more()
         // Looking the next one up now is what makes the swipe feel instant.
         videos.getOrNull(pager.settledPage + 1)?.let { next -> launch { attempt { state.app.resolver.info(next.id) } } }
-        attempt { state.player.play(video.id, 0) }
+        attempt { state.player.play(video.id, 0, height = state.app.settings.quality.first()) }
         state.player.repeatOne(true)
     }
     DisposableEffect(Unit) {
@@ -121,27 +135,38 @@ private fun Pages(screen: Screen.Shorts, state: AppState, padding: PaddingValues
             if (state.watching == null) state.player.stop()
         }
     }
-    VerticalPager(pager, Modifier.fillMaxSize(), key = { videos[it].id }) { index -> Short(videos[index], index == pager.settledPage, state, padding) }
+    val scope = rememberCoroutineScope()
+    val talk = remember { Talk(scope) }
+    val still = remember { Talk(scope) }
+    BackHandler(talk.open) { talk.go(false) }
+    Box(Modifier.fillMaxSize()) {
+        VerticalPager(pager, Modifier.fillMaxSize(), key = { videos[it].id }, userScrollEnabled = !talk.visible) { index ->
+            val active = index == pager.settledPage
+            Short(videos[index], active, if (active) talk else still, state, padding)
+        }
+        if (talk.visible && current != null) {
+            // A touch on the short itself closes them too.
+            Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { talk.go(false) } })
+            ShortComments(current.id, talk, state, Modifier.align(Alignment.BottomCenter))
+        }
+    }
 }
 
 @OptIn(UnstableApi::class)
 @Composable
-private fun Short(video: VideoItem, active: Boolean, state: AppState, padding: PaddingValues) {
+private fun Short(video: VideoItem, active: Boolean, talk: Talk, state: AppState, padding: PaddingValues) {
     val found by produceState<Result<StreamInfo>?>(null, video.id) { value = attempt { state.app.resolver.info(video.id) } }
     val info = found?.getOrNull()
     val playing = active && state.player.currentId == video.id
-    var talking by remember { mutableStateOf(false) }
-    if (!active) talking = false
-    // The short moves up and goes on playing above its comments.
-    val up by animateFloatAsState(if (talking) 1f else 0f, spring(0.9f, 320f), label = "up")
     val top = padding.calculateTopPadding()
-    if (talking) ShortComments(video.id, state) { talking = false }
+    val covered by remember(talk) { derivedStateOf { talk.up >= 1f } }
+    // The short moves up and goes on playing above its comments.
     Box(
         Modifier.fillMaxSize().graphicsLayer {
-            val scale = lerp(1f, 1f - SheetShare - 0.07f, up)
+            val scale = lerp(1f, 1f - SheetShare - 0.07f, talk.up)
             scaleX = scale
             scaleY = scale
-            translationY = top.toPx() * up
+            translationY = top.toPx() * talk.up
             transformOrigin = TransformOrigin(0.5f, 0f)
         },
     ) {
@@ -172,7 +197,7 @@ private fun Short(video: VideoItem, active: Boolean, state: AppState, padding: P
                 style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
             )
         }
-        if (!talking) info?.let { Overlay(it, video, state, { talking = true }, Modifier.align(Alignment.BottomStart).padding(bottom = padding.calculateBottomPadding())) }
+        if (!covered) info?.let { Overlay(it, video, state, { talk.go(true) }, Modifier.graphicsLayer { alpha = 1f - (talk.up * 3f).coerceAtMost(1f) }.align(Alignment.BottomStart).padding(bottom = padding.calculateBottomPadding())) }
     }
 }
 
@@ -210,23 +235,80 @@ private fun Overlay(info: StreamInfo, video: VideoItem, state: AppState, onComme
     }
 }
 
+/**
+ * Where the comments are, from 0, out of sight, to 1, open. The finger, the sheet and the short all go
+ * by this one number, so they move together and nothing waits for something else to finish.
+ */
+private class Talk(private val scope: CoroutineScope) {
+    var up by mutableFloatStateOf(0f); private set
+    var open by mutableStateOf(false); private set
+    val visible by derivedStateOf { open || up > 0f }
+    private var moving: Job? = null
+
+    fun go(to: Boolean, velocity: Float = 0f) {
+        open = to
+        moving?.cancel()
+        moving = scope.launch {
+            animate(up, if (to) 1f else 0f, velocity, spring(if (to) 0.9f else 1f, if (to) 480f else 620f)) { value, _ -> up = value.coerceIn(0f, 1f) }
+        }
+    }
+
+    /** [dy] and [height] in pixels. Returns what was used of it. */
+    fun drag(dy: Float, height: Float): Float {
+        moving?.cancel()
+        val before = up
+        up = (up - dy / height).coerceIn(0f, 1f)
+        return (before - up) * height
+    }
+
+    fun settle(velocity: Float, height: Float) = go(velocity < 800 && (up > 0.72f || velocity < -800), -velocity / height)
+}
+
 /** What others say, over the lower part of the short. */
-@kotlin.OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ShortComments(id: String, state: AppState, onClose: () -> Unit) {
+private fun ShortComments(id: String, talk: Talk, state: AppState, modifier: Modifier) {
     val scope = rememberCoroutineScope()
     val comments = remember(id) { Paged<CommentsInfoItem>(scope, { it.commentId ?: it }) { state.app.youtube.comments(id, it) }.also { it.refresh() } }
     val list = rememberLazyListState()
     LoadMore(list, comments)
     val colors = MaterialTheme.colorScheme
-    ModalBottomSheet(
-        onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
-        containerColor = colors.background, contentColor = colors.onBackground, scrimColor = Color.Transparent,
-    ) {
-        Column(Modifier.fillMaxWidth().fillMaxHeight(SheetShare)) {
-            Text(stringResource(R.string.comments), Modifier.padding(20.dp, 0.dp, 20.dp, 10.dp), style = MaterialTheme.typography.titleLarge)
+    var height by remember { mutableFloatStateOf(1f) }
+    // At its top the list hands the finger over to the sheet, and takes it back on the way up.
+    val hand = remember(talk) {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource) =
+                if (available.y < 0 && talk.up < 1f && source == NestedScrollSource.UserInput) Offset(0f, talk.drag(available.y, height)) else Offset.Zero
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                if (available.y > 0 && source == NestedScrollSource.UserInput) talk.drag(available.y, height)
+                return available // nothing is left over for the pager behind
+            }
+            override suspend fun onPreFling(available: Velocity): Velocity {
+                if (talk.up >= 1f) return Velocity.Zero
+                talk.settle(available.y, height)
+                return available
+            }
+            override suspend fun onPostFling(consumed: Velocity, available: Velocity) = available
+        }
+    }
+    CompositionLocalProvider(LocalContentColor provides colors.onBackground) {
+        Column(
+            modifier.fillMaxWidth().fillMaxHeight(SheetShare).onSizeChanged { height = it.height.toFloat().coerceAtLeast(1f) }
+                .graphicsLayer { translationY = size.height * (1f - talk.up); shape = SheetShape; clip = true }
+                .background(colors.background).nestedScroll(hand).imePadding(),
+        ) {
+            Column(
+                Modifier.fillMaxWidth().draggable(
+                    rememberDraggableState { talk.drag(it, height) }, Orientation.Vertical, onDragStopped = { talk.settle(it, height) },
+                ),
+            ) {
+                Box(Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp, bottom = 6.dp).size(36.dp, 4.dp).background(colors.onSurfaceVariant.copy(.4f), Pill))
+                Row(Modifier.padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.comments), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    IconAction(Icons.Close, stringResource(R.string.close), size = 21.dp, tint = colors.onSurfaceVariant) { talk.go(false) }
+                }
+            }
             if (state.app.account.state != Account.State.SignedOut) WriteComment(id, comments, state)
-            LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 20.dp)) {
+            LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(top = 4.dp, bottom = 24.dp)) {
                 items(comments.items, key = { it.commentId ?: it.hashCode() }, contentType = { "comment" }) { Comment(it, id, state) }
                 footer(comments)
             }

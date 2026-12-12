@@ -15,6 +15,7 @@ import app.capytube.data.local.Backup as SavedBackup
 import app.capytube.data.local.Blocked
 import app.capytube.player.Backup
 import app.capytube.player.BackupSource
+import app.capytube.player.PlaybackService
 import app.capytube.player.CastMessage
 import app.capytube.player.TvBridge
 import app.capytube.player.Playable
@@ -55,6 +56,18 @@ class LogicTest {
         assertEquals(null, WebSession.read("""ytcfg.set({"LOGGED_IN":false,"VISITOR_DATA":"x"})"""))
         assertEquals(WebSession("2", "10394"), WebSession.read("""ytcfg.set({"LOGGED_IN":true,"SESSION_INDEX":"2","DELEGATED_SESSION_ID":"10394"})"""))
         assertEquals(WebSession("0", null), WebSession.read("""ytcfg.set({"LOGGED_IN":true,"SESSION_INDEX":0})"""))
+    }
+
+    @Test fun `large places get large covers and a video starts as sharp as the connection allows`() {
+        val sharp = "https://i.ytimg.com/vi/aqz-KE-bpKQ/hq720.jpg"
+        listOf("https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg?sqp=x", "https://i9.ytimg.com/vi_webp/aqz-KE-bpKQ/mqdefault.webp", "https://i.ytimg.com/vi/aqz-KE-bpKQ/hq720.jpg?sqp=small")
+            .forEach { assertEquals(sharp, SharpCovers.sharp(it, 1200)) }
+        assertEquals(null, SharpCovers.sharp(sharp, 380))
+        // Tall covers of Shorts, live pictures and avatars have no such twin.
+        listOf("https://i.ytimg.com/vi/aqz-KE-bpKQ/oar2.jpg", "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault_live.jpg", "https://yt3.ggpht.com/abc").forEach { assertEquals(null, SharpCovers.sharp(it, 1200)) }
+
+        assertEquals(12_000_000, PlaybackService.startingSpeed(null, 12_000_000))
+        assertEquals(listOf(2_500_000L, 9_000_000L, 40_000_000L), listOf(100_000L, 9_000_000L, 900_000_000L).map { PlaybackService.startingSpeed(it, 1) })
     }
 
     @Test fun `cards of the phone app are read and its ads are not`() {

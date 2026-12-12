@@ -31,8 +31,12 @@ import app.capytube.player.Tv
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
+import coil3.intercept.Interceptor
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.ImageResult
+import coil3.request.SuccessResult
 import coil3.request.crossfade
+import coil3.size.Dimension
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -52,6 +56,23 @@ sealed interface Notice {
     data class Skipped(val category: String) : Notice
     data object DailyLimit : Notice
     data class Text(val id: Int) : Notice
+}
+
+/**
+ * YouTube's lists name covers of 480 pixels and less, which look blurred across a whole screen. For
+ * a large place this asks for the 1280 pixel one first, which only very old videos do not have.
+ */
+internal object SharpCovers : Interceptor {
+    private val cover = Regex("https://i\\d?\\.ytimg\\.com/vi(?:_webp)?/([\\w-]{11})/(?:(?:hq|mq|sd|maxres)?default|hq720)\\.")
+
+    fun sharp(address: String, width: Int): String? =
+        if (width <= 500) null else cover.find(address)?.let { "https://i.ytimg.com/vi/${it.groupValues[1]}/hq720.jpg" }
+
+    override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
+        val better = sharp(chain.request.data.toString(), (chain.size.width as? Dimension.Pixels)?.px ?: 0) ?: return chain.proceed()
+        val found = chain.withRequest(chain.request.newBuilder().data(better).build()).proceed()
+        return if (found is SuccessResult) found else chain.proceed()
+    }
 }
 
 /** Holds the few objects that live as long as the app. */
@@ -125,7 +146,7 @@ class App : Application(), SingletonImageLoader.Factory {
     }
 
     override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(context)
-        .components { add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
+        .components { add(SharpCovers); add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
         .crossfade(150)
         .build()
 

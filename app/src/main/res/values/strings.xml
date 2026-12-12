@@ -182,6 +182,11 @@
     <string name="loop">Lặp một đoạn</string>
     <string name="loop_set_start">Chạm để đặt điểm đầu</string>
     <string name="loop_set_end">Chạm để đặt điểm cuối</string>
+    <string name="default_quality">Chất lượng mặc định</string>
+    <string name="own_card">Thẻ điều khiển của CapyTube</string>
+    <string name="own_card_about">Bật nếu máy không hiện trình phát khi nghe nền</string>
+    <string name="lock_screen_controls">Hiện ở màn hình khóa</string>
+    <string name="lock_screen_controls_about">Mở cài đặt thông báo của máy để cho phép</string>
     <string name="now_playing">Đang phát</string>
     <string name="allow_notifications">Hãy bật thông báo cho CapyTube để có nút điều khiển ở thanh trạng thái và màn hình khóa</string>
     <string name="listen_only">Chỉ nghe, ẩn cửa sổ</string>

@@ -111,6 +111,14 @@ fun SettingsScreen(state: AppState, padding: PaddingValues) {
             Group {
                 Toggle(Switch.SponsorBlock, Icons.Skip, R.string.sponsorblock, R.string.sponsorblock_about)
                 RowDivider()
+                val quality by app.settings.quality.collectAsStateWithLifecycle(0)
+                val choices = listOf(0, 720, 1080, 1440, 2160)
+                SettingRow(
+                    Icons.Tune, stringResource(R.string.default_quality),
+                    Modifier.pressable(scale = 0.98f) { scope.launch { app.settings.setQuality(choices[(choices.indexOf(quality) + 1) % choices.size]) } },
+                    stringResource(R.string.daily_limit_about),
+                ) { Text(if (quality == 0) stringResource(R.string.auto) else "${quality}p", Modifier.padding(end = 6.dp), colors.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
+                RowDivider()
                 Toggle(Switch.Autoplay, Icons.Play, R.string.autoplay)
                 RowDivider()
                 Toggle(Switch.RememberChannel, Icons.Pin, R.string.remember_channel, R.string.remember_channel_about)
@@ -152,6 +160,17 @@ fun SettingsScreen(state: AppState, padding: PaddingValues) {
                 Toggle(Switch.AutoDownload, Icons.Download, R.string.auto_download, R.string.auto_download_about)
                 RowDivider()
                 Toggle(Switch.NewVideos, Icons.Bell, R.string.new_videos, R.string.new_videos_about) { if (it) allowNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }
+                RowDivider()
+                Toggle(Switch.OwnCard, Icons.Headphones, R.string.own_card, R.string.own_card_about)
+                RowDivider()
+                val context = LocalContext.current
+                SettingRow(
+                    Icons.Lock, stringResource(R.string.lock_screen_controls),
+                    Modifier.pressable(scale = 0.98f) {
+                        attempt { context.startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)) }
+                    },
+                    stringResource(R.string.lock_screen_controls_about),
+                ) { Arrow() }
             }
         }
 

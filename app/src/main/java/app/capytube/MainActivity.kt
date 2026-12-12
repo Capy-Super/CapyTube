@@ -54,6 +54,7 @@ class MainActivity : ComponentActivity() {
             when (intent.action) {
                 LISTEN -> {
                     listening = true
+                    state.app.tuning.listening = true
                     player.play()
                     moveTaskToBack(true)
                     // Some phones show no controls outside the app without this.
@@ -102,6 +103,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         listening = false
+        state.app.tuning.listening = false
         state.player.setOnScreen(true)
         state.app.account.inFront = true
         state.onVisible()

@@ -168,7 +168,7 @@ object FeedParser {
             val reel = entry["command"]["reelWatchEndpoint"]
             val id = reel["videoId"].text ?: return@mapNotNull null
             if (reel["adClientParams"]["isAd"].text == "true") return@mapNotNull null
-            VideoItem(id, title = "", thumbnail = reel["thumbnail"]["thumbnails"][0]["url"].text ?: thumbnailOf(id), isShort = true)
+            VideoItem(id, title = "", thumbnail = reel["thumbnail"]["thumbnails"].list.lastOrNull()["url"].text ?: thumbnailOf(id), isShort = true)
         },
         root["continuationEndpoint"]["continuationCommand"]["token"].text,
     )

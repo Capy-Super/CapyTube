@@ -11,7 +11,7 @@ The interface is currently available in Vietnamese only.
 **No ads.** CapyTube never requests ads, and it only displays content types it recognises: videos, Shorts, channels and playlists. Sponsored segments inside videos are skipped using [SponsorBlock](https://sponsor.ajay.app).
 
 **Playback**
-- Adaptive quality up to 4K, live streams and Shorts
+- Adaptive quality up to 4K with an optional default, live streams and Shorts
 - Background playback, a queue and autoplay
 - Picture-in-picture with a listen-only button that hides the window and keeps the sound, even with the screen off
 - Playback speed, A–B loop, sleep timer, silence skipping and volume levelling

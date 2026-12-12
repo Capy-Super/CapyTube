@@ -2,6 +2,7 @@ package app.capytube.data.local
 
 import android.app.UiModeManager
 import android.content.Context
+import android.os.Build
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -20,6 +21,8 @@ import java.time.LocalDate
 
 private val Context.store by preferencesDataStore("settings")
 
+private val KEEP_CONTROLS = setOf("", "unknown", "google", "samsung", "sony", "motorola", "nothing", "fairphone", "hmd global", "asus")
+
 /** The switches of the settings page. Saved by [key], so renaming a property is safe. */
 enum class Switch(val key: String, val default: Boolean) {
     SponsorBlock("sponsor_block", true),
@@ -36,6 +39,8 @@ enum class Switch(val key: String, val default: Boolean) {
     NewVideos("new_videos", false),
     TranslateCaptions("translate_captions", false),
     Incognito("incognito", false),
+    /** On by default where makers are known to hide Android's own media controls behind their own. */
+    OwnCard("own_card", Build.MANUFACTURER.orEmpty().lowercase() !in KEEP_CONTROLS),
 }
 
 class Settings(private val context: Context, scope: CoroutineScope) {
@@ -48,6 +53,14 @@ class Settings(private val context: Context, scope: CoroutineScope) {
 
     fun isOn(switch: Switch): Boolean = switches.value.getValue(switch)
     suspend fun set(switch: Switch, on: Boolean) = write(booleanPreferencesKey(switch.key), on)
+
+    /** The quality to start every video with, by its short side. 0 leaves it to the player. */
+    val quality: Flow<Int> = data.map { it[QUALITY] ?: 0 }
+    suspend fun setQuality(height: Int) = write(QUALITY, height)
+
+    /** Bits per second the connection gave last time. Knowing it, a video can start sharp. */
+    suspend fun speed(wifi: Boolean): Long? = data.first()[if (wifi) SPEED_WIFI else SPEED_MOBILE]
+    suspend fun setSpeed(wifi: Boolean, bits: Long) = write(if (wifi) SPEED_WIFI else SPEED_MOBILE, bits)
 
     /** Minutes a day after which the app suggests a break. 0 means never. */
     val dailyLimit: Flow<Int> = data.map { it[DAILY_LIMIT] ?: 0 }
@@ -117,6 +130,9 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         val WATCH_DAY = longPreferencesKey("watch_day")
         val WATCH_SECONDS = intPreferencesKey("watch_seconds")
         val ACCOUNT = stringPreferencesKey("account")
+        val QUALITY = intPreferencesKey("quality")
+        val SPEED_WIFI = longPreferencesKey("speed_wifi")
+        val SPEED_MOBILE = longPreferencesKey("speed_mobile")
         val NOTIFICATIONS_ASKED = booleanPreferencesKey("notifications_asked")
         val TOKEN = stringPreferencesKey("token")
         val TOKEN_UNTIL = longPreferencesKey("token_until")
