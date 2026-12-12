@@ -97,7 +97,7 @@ class Account(context: Context, private val settings: Settings, private val http
                 token = null
             }
             val value = token?.takeIf { System.currentTimeMillis() < expires } ?: if (inFront) fetch(who.name) else null
-            value?.let { Auth(Client.VR, mapOf("Authorization" to "Bearer $it")) }
+            value?.let { Auth(Client.PHONE, mapOf("Authorization" to "Bearer $it")) }
         }
     }
 

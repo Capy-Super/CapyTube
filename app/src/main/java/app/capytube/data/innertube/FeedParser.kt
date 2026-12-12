@@ -9,7 +9,8 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
-class FeedPage(val items: List<FeedItem>, val continuation: String?)
+/** [unknown] names what was passed over, to tell an empty list from one that could not be read. */
+class FeedPage(val items: List<FeedItem>, val continuation: String?, val unknown: Set<String> = emptySet())
 
 /**
  * Reads a feed by walking only through [containers] we know and picking up only [readers] we know.
@@ -30,13 +31,14 @@ object FeedParser {
     )
     private val readers: Map<String, (JsonElement) -> FeedItem?> = mapOf(
         "videoRenderer" to ::video, "compactVideoRenderer" to ::video, "gridVideoRenderer" to ::video, "playlistVideoRenderer" to ::video,
-        "lockupViewModel" to ::lockup,
+        "lockupViewModel" to ::lockup, "elementRenderer" to ::element,
         "gridPlaylistRenderer" to ::playlist, "compactPlaylistRenderer" to ::playlist, "playlistRenderer" to ::playlist,
     )
 
     fun parse(root: JsonObject): FeedPage {
         val found = ArrayList<FeedItem>()
         var continuation: String? = null
+        val unknown = LinkedHashSet<String>()
 
         fun walk(node: JsonElement) {
             when (node) {
@@ -44,7 +46,7 @@ object FeedParser {
                 is JsonObject -> for ((key, value) in node) {
                     val reader = readers[key]
                     when {
-                        reader != null -> reader(value)?.let(found::add)
+                        reader != null -> reader(value)?.let(found::add) ?: unknown.add(modelOf(value)?.keys?.firstOrNull() ?: key)
                         key in containers -> walk(value)
                         key == "continuations" -> continuation = continuation ?: value[0]["nextContinuationData"]["continuation"].text
                         key == "continuationItemRenderer" ->
@@ -52,13 +54,14 @@ object FeedParser {
                         // The newer form. The list's own comes first; one that follows is for the page around it.
                         key == "continuationItemViewModel" ->
                             continuation = continuation ?: value["continuationCommand"]["innertubeCommand"]["continuationCommand"]["token"].text
+                        key.endsWith("Renderer") || key.endsWith("ViewModel") -> unknown += key
                     }
                 }
                 else -> Unit
             }
         }
         walk(root)
-        return FeedPage(found.distinctBy { it.key }, continuation)
+        return FeedPage(found.distinctBy { it.key }, continuation, unknown)
     }
 
     private fun video(v: JsonElement): VideoItem? {
@@ -106,6 +109,31 @@ object FeedParser {
         }
     }
 
+    private fun modelOf(element: JsonElement) = element["newElement"]["type"]["componentType"]["model"] as? JsonObject
+
+    /** A card of the phone app. Most kinds are ads, buttons and decoration; only the two for videos are read. */
+    private fun element(e: JsonElement): VideoItem? {
+        if (e["compatibilityOptions"]["adLoggingData"] != null) return null
+        val model = modelOf(e)
+        val card = model["videoWithContextModel"]["videoWithContextData"] ?: model["compactVideoModel"]["compactVideoData"] ?: return null
+        val data = card["videoData"]
+        val id = card["onTap"].findAll("watchEndpoint").firstNotNullOfOrNull { it["videoId"].text } ?: return null
+        val meta = data["lockupMetadata"]["lockupMetadataViewModel"]
+        // "Channel · 12 N lượt xem · 3 ngày trước", or the same with wide gaps where newer versions draw icons.
+        val line = meta["metadata"]["contentMetadataViewModel"]["metadataRows"].list
+            .flatMap { row -> row["metadataParts"].list.mapNotNull { it["text"].label } }.joinToString(" · ")
+            .split(Regex("\\s·\\s|[\\s\\p{Z}\\uFFFC]{2,}")).filter { it.isNotBlank() }
+        val avatar = data["avatar"]
+        return VideoItem(
+            id = id, title = meta["title"].label ?: return null, channel = line.firstOrNull().orEmpty(),
+            channelUrl = avatar["endpoint"].findAll("browseId").firstOrNull().text?.let(::channelUrl),
+            channelAvatar = avatar["image"]["sources"].list.lastOrNull()["url"].text,
+            durationSec = data["thumbnail"]["timestampText"].text?.let(::seconds) ?: 0,
+            published = line.drop(1).joinToString(" · ").ifEmpty { null },
+            isLive = "LIVE" in data["thumbnail"]["timestampStyle"].text.orEmpty(),
+        )
+    }
+
     private fun playlist(v: JsonElement): PlaylistItem? {
         val id = v["playlistId"].text ?: return null
         val count = (v["videoCountText"].label ?: v["videoCountShortText"].label ?: v["videoCount"].text)?.filter(Char::isDigit)?.toLongOrNull()
@@ -124,10 +152,15 @@ object FeedParser {
             val id = e["navigationEndpoint"]["browseEndpoint"]["browseId"].text?.takeIf { it.startsWith("UC") } ?: return@mapNotNull null
             Followed(channelUrl(id), e["formattedTitle"].label ?: return@mapNotNull null, picture(e["thumbnail"]))
         }
-        return (cards + menu).toList()
+        val phone = root.findAll("compactChannelData").mapNotNull { c ->
+            val id = c["onTap"].findAll("browseId").firstOrNull().text?.takeIf { it.startsWith("UC") } ?: return@mapNotNull null
+            Followed(channelUrl(id), c["title"].text ?: return@mapNotNull null, c["avatar"]["image"]["sources"].list.lastOrNull()["url"].text?.let(::whole))
+        }
+        return (cards + menu + phone).toList()
     }
 
-    private fun picture(p: JsonElement?) = p["thumbnails"].list.lastOrNull()["url"].text?.let { if (it.startsWith("//")) "https:$it" else it }
+    private fun picture(p: JsonElement?) = p["thumbnails"].list.lastOrNull()["url"].text?.let(::whole)
+    private fun whole(url: String) = if (url.startsWith("//")) "https:$url" else url
 
     /** The Shorts sequence. Only entries that are a plain short are taken; ads carry an ad block. */
     fun shorts(root: JsonObject): FeedPage = FeedPage(

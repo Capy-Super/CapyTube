@@ -94,6 +94,9 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         context.store.edit { it[TOKEN] = sealed; it[TOKEN_UNTIL] = until }
     }
 
+    /** True only the first time. */
+    suspend fun firstAskForNotifications(): Boolean = (data.first()[NOTIFICATIONS_ASKED] == null).also { if (it) write(NOTIFICATIONS_ASKED, true) }
+
     suspend fun accountMuted() = data.first()[ACCOUNT_MUTED] ?: false
     suspend fun setAccountMuted(on: Boolean) = write(ACCOUNT_MUTED, on)
 
@@ -114,6 +117,7 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         val WATCH_DAY = longPreferencesKey("watch_day")
         val WATCH_SECONDS = intPreferencesKey("watch_seconds")
         val ACCOUNT = stringPreferencesKey("account")
+        val NOTIFICATIONS_ASKED = booleanPreferencesKey("notifications_asked")
         val TOKEN = stringPreferencesKey("token")
         val TOKEN_UNTIL = longPreferencesKey("token_until")
         val ACCOUNT_MUTED = booleanPreferencesKey("account_muted")

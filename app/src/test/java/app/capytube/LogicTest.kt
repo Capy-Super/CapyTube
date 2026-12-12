@@ -57,6 +57,22 @@ class LogicTest {
         assertEquals(WebSession("0", null), WebSession.read("""ytcfg.set({"LOGGED_IN":true,"SESSION_INDEX":0})"""))
     }
 
+    @Test fun `cards of the phone app are read and its ads are not`() {
+        fun card(id: String, line: String, extra: String = "") = """{"elementRenderer":{$extra"newElement":{"type":{"componentType":{"model":{"videoWithContextModel":{"videoWithContextData":{
+            "videoData":{"thumbnail":{"timestampText":"5:04","timestampStyle":"DEFAULT"},"avatar":{"image":{"sources":[{"url":"https://a/b"}]},"endpoint":{"innertubeCommand":{"browseEndpoint":{"browseId":"UC1"}}}},
+            "lockupMetadata":{"lockupMetadataViewModel":{"title":{"content":"Mèo"},"metadata":{"contentMetadataViewModel":{"metadataRows":[{},{"metadataParts":[{"text":{"content":"$line"}}]}]}}}}},
+            "onTap":{"innertubeCommand":{"x":{"watchEndpoint":{"watchEndpoint":{"videoId":"$id"}}}}}}}}}}}}}"""
+        val ad = card("adadadadada", "Shop · Ad", """"compatibilityOptions":{"adLoggingData":{}},""")
+        val other = """{"elementRenderer":{"newElement":{"type":{"componentType":{"model":{"carouselHeaderedLayoutModel":{}}}}}}}"""
+        val page = FeedParser.parse(json("""{"contents":{"sectionListRenderer":{"contents":[{"itemSectionRenderer":{"contents":[
+            ${card("aaaaaaaaaaa", "Kênh · 211\u00A0N lượt xem · 6 ngày trước")},$ad,$other,${card("bbbbbbbbbbb", "Kênh \u00A0  289\u00A0N   2 ngày trước")}]}}]}}}"""))
+        val videos = page.items.filterIsInstance<VideoItem>()
+        assertEquals(listOf("aaaaaaaaaaa", "bbbbbbbbbbb"), videos.map { it.id })
+        assertEquals(listOf("211\u00A0N lượt xem · 6 ngày trước", "289\u00A0N · 2 ngày trước"), videos.map { it.published })
+        assertEquals(listOf("Kênh", "https://www.youtube.com/channel/UC1", "https://a/b", 304L), videos[0].run { listOf(channel, channelUrl, channelAvatar, durationSec) })
+        assertEquals(setOf("videoWithContextModel", "carouselHeaderedLayoutModel"), page.unknown)
+    }
+
     @Test fun `the website's newer lists and the subscribed channels are read`() {
         val more = """{"continuationItemViewModel":{"continuationCommand":{"innertubeCommand":{"continuationCommand":{"token":"%s"}}}}}"""
         val one = """{"lockupViewModel":{"contentId":"abcdefghijk","contentType":"LOCKUP_CONTENT_TYPE_VIDEO","metadata":{"lockupMetadataViewModel":{"title":{"content":"Một"}}}}}"""

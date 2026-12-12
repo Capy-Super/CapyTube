@@ -274,14 +274,16 @@ private fun AccountCheck(state: AppState) {
         scope.launch {
             val found = if (state.app.account.auth() == null) listOf(words.getString(R.string.check_no_access, (state.app.account.problem as? Account.Problem.Refused)?.reason ?: "–"))
             else steps.map { (name, id) ->
-                val answer = attempt { state.app.innerTube.feed(id).items.size }
+                val answer = attempt { state.app.innerTube.feed(id) }
                 val text = answer.fold(
-                    { words.getString(R.string.check_items, it) },
+                    { page -> words.getString(R.string.check_items, page.items.size) + if (page.items.isEmpty()) page.unknown.take(4).joinToString(prefix = " (", postfix = ")") else "" },
                     { if ((it as? HttpError)?.code == 401) words.getString(R.string.check_stranger) else it.message ?: it.javaClass.simpleName },
                 )
                 "${words.getString(name)}: $text".also { results += it }
             }
-            results = found
+            results = if (state.app.account.auth() == null) found else found + attempt { state.app.innerTube.subscriptions().size }.fold(
+                { "${words.getString(R.string.check_channels)}: ${words.getString(R.string.check_items, it)}" }, { "${words.getString(R.string.check_channels)}: ${it.message}" },
+            )
             busy = false
         }
     }

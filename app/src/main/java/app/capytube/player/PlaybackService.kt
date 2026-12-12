@@ -1,6 +1,9 @@
 package app.capytube.player
 
 import android.app.ActivityManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
 import android.util.Log
@@ -21,6 +24,8 @@ import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import androidx.media3.exoplayer.util.EventLogger
+import androidx.media3.session.CommandButton
+import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import app.capytube.App
@@ -95,13 +100,36 @@ class PlaybackService : MediaSessionService() {
             }
         }
 
+        // Made here and not by the library, which would make it one that phones may hide from the lock screen.
+        getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(CHANNEL, getString(R.string.now_playing), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                setSound(null, null)
+                enableVibration(false)
+                setShowBadge(false)
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+            },
+        )
+        setMediaNotificationProvider(
+            DefaultMediaNotificationProvider.Builder(this).setChannelId(CHANNEL).setChannelName(R.string.now_playing).build().apply { setSmallIcon(R.drawable.ic_notification) },
+        )
+
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_OPEN_PLAYER, true),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        session = MediaSession.Builder(this, player).setCallback(Callback()).setSessionActivity(open).build()
+        session = MediaSession.Builder(this, player).setCallback(Callback()).setSessionActivity(open)
+            .setMediaButtonPreferences(
+                listOf(
+                    button(CommandButton.ICON_SKIP_BACK_10, Player.COMMAND_SEEK_BACK, R.string.seek_back, CommandButton.SLOT_BACK_SECONDARY),
+                    button(CommandButton.ICON_SKIP_FORWARD_10, Player.COMMAND_SEEK_FORWARD, R.string.seek_forward, CommandButton.SLOT_FORWARD_SECONDARY),
+                ),
+            )
+            .build()
         scope.launch { app.tv.target.collectLatest(::moveTo) }
     }
+
+    private fun button(icon: Int, command: Int, name: Int, slot: Int) =
+        CommandButton.Builder(icon).setPlayerCommand(command).setDisplayName(getString(name)).setSlots(slot, CommandButton.SLOT_OVERFLOW).build()
 
     /** Carries the queue and the position over to a TV, or back to the phone, where it waits for play. */
     private suspend fun moveTo(device: TvDevice?) {
@@ -274,6 +302,8 @@ class PlaybackService : MediaSessionService() {
         if (position < 1000 || active.isCurrentMediaItemLive) return
         app.background.launch { app.saveProgress(id, position) }
     }
+
+    private companion object { const val CHANNEL = "playing" }
 
     /** An expired address fails for every quality, so go straight to [Recovery] instead of trying them all. */
     private object FailFastOnExpired : DefaultLoadErrorHandlingPolicy() {

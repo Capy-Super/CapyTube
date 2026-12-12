@@ -121,6 +121,7 @@
     <string name="check_account">Kiểm tra tài khoản</string>
     <string name="check_account_about">Xem phần nào của tài khoản đang dùng được</string>
     <string name="check_home">Gợi ý trang chủ</string>
+    <string name="check_channels">Kênh đăng ký</string>
     <string name="check_items">được, %d mục</string>
     <string name="check_stranger">YouTube không nhận ra tài khoản</string>
     <string name="check_no_access">Không lấy được quyền truy cập: %s</string>
@@ -181,6 +182,8 @@
     <string name="loop">Lặp một đoạn</string>
     <string name="loop_set_start">Chạm để đặt điểm đầu</string>
     <string name="loop_set_end">Chạm để đặt điểm cuối</string>
+    <string name="now_playing">Đang phát</string>
+    <string name="allow_notifications">Hãy bật thông báo cho CapyTube để có nút điều khiển ở thanh trạng thái và màn hình khóa</string>
     <string name="listen_only">Chỉ nghe, ẩn cửa sổ</string>
     <string name="sound_only">Chỉ âm thanh</string>
     <string name="screenshot">Chụp khung hình</string>

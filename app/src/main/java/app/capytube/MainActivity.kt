@@ -1,5 +1,6 @@
 package app.capytube
 
+import android.Manifest
 import android.app.PendingIntent
 import android.app.PictureInPictureParams
 import android.app.RemoteAction
@@ -8,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Rect
 import android.graphics.drawable.Icon
@@ -16,6 +18,7 @@ import android.util.Rational
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -42,11 +45,20 @@ class MainActivity : ComponentActivity() {
 
     /** The user chose to only listen: the small window goes away, the sound stays. */
     private var listening = false
+    private val askToNotify = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    private fun mayNotify() = checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
     private val smallWindow = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val player = state.player.controller ?: return
             when (intent.action) {
-                LISTEN -> { listening = true; player.play(); moveTaskToBack(true) }
+                LISTEN -> {
+                    listening = true
+                    player.play()
+                    moveTaskToBack(true)
+                    // Some phones show no controls outside the app without this.
+                    if (!mayNotify()) Toast.makeText(this@MainActivity, R.string.allow_notifications, Toast.LENGTH_LONG).show()
+                }
                 TOGGLE -> state.player.togglePlay()
                 FORWARD -> player.seekForward()
             }
@@ -73,6 +85,10 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(darkPage) { WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !darkPage }
             LaunchedEffect(state.player.isPlaying, state.expanded, state.player.videoSize, state.app.tuning.soundOnly, full) { updatePip(full) }
             LaunchedEffect(state.expanded) { if (!state.expanded) setFullscreen(false) }
+            LaunchedEffect(state.player.isPlaying) {
+                // Asked for when it becomes useful: something plays that could be controlled from outside.
+                if (state.player.isPlaying && !mayNotify() && state.app.settings.firstAskForNotifications()) askToNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
             val glass by state.app.settings.switches.collectAsStateWithLifecycle()
             CapyTheme(glass.getValue(Switch.Glass)) { AppRoot(state, full, pip, ::setFullscreen) }
         }

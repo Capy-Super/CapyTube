@@ -1,5 +1,6 @@
 package app.capytube.data.innertube
 
+import app.capytube.data.VideoItem
 import app.capytube.data.attempt
 import app.capytube.data.auth.Account
 import app.capytube.data.auth.Auth
@@ -26,10 +27,22 @@ import java.util.Base64
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
-/** Who we say we are. Account tokens work with the VR app, website cookies with the website. */
+/**
+ * Who we say we are. A token from microG belongs to YouTube's phone app and is refused from any
+ * other; website cookies belong to the website.
+ */
 enum class Client(val id: String, val version: String, val userAgent: String, val device: Map<String, String> = emptyMap()) {
-    /** Answers with plain JSON both signed out and with a token; the phone app gets a compiled layout instead. */
+    /** The simplest answers, for everything that needs no account. */
     VR("ANDROID_VR", "1.64.34", "com.google.android.apps.youtube.vr.pico/1.64.34 (Linux; U; Android 10) gzip"),
+    PHONE(
+        "ANDROID", "20.10.38", "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip",
+        mapOf("osName" to "Android", "osVersion" to "11", "androidSdkVersion" to "30"),
+    ),
+    /** For when YouTube stops talking to the one above. */
+    NEWER_PHONE(
+        "ANDROID", "21.45.35", "com.google.android.youtube/21.45.35 (Linux; U; Android 15) gzip",
+        mapOf("osName" to "Android", "osVersion" to "15", "androidSdkVersion" to "35"),
+    ),
     WEB("WEB", "2.20261119.07.00", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"),
 
     /** The only one whose files can be read to the end without a proof of origin. It knows no accounts. */
@@ -39,7 +52,7 @@ enum class Client(val id: String, val version: String, val userAgent: String, va
     ),
 }
 
-class HttpError(val code: Int) : IOException("YouTube answered $code")
+class HttpError(val code: Int, reason: String? = null) : IOException("YouTube answered $code" + if (reason != null) ": $reason" else "")
 
 /** YouTube's own API, for what NewPipeExtractor does not cover: personal feeds and account actions. */
 class InnerTube(private val http: OkHttpClient, private val account: Account) {
@@ -56,12 +69,15 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         // ponytail: 40 pages are well over a thousand channels.
         for (page in 0 until 40) {
             val at = next
-            val answer = call("browse", signedIn = true, required = true) { if (at != null) put("continuation", at) else put("browseId", CHANNELS) }
+            val answer = attempt { call("browse", signedIn = true, required = true) { if (at != null) put("continuation", at) else put("browseId", CHANNELS) } }
+                .getOrElse { if (it is HttpError && it.code == 400) null else throw it } ?: break
             FeedParser.channels(answer).forEach { found.putIfAbsent(it.url, it) }
             next = FeedParser.parse(answer).continuation ?: break
         }
         // Not every client has that page, but all have the list in the side menu.
         if (found.isEmpty()) FeedParser.channels(call("guide", signedIn = true, required = true) {}).forEach { found.putIfAbsent(it.url, it) }
+        // The phone app has neither. The newest videos at least name the channels that made them.
+        if (found.isEmpty()) feed(SUBSCRIPTIONS).items.filterIsInstance<VideoItem>().forEach { v -> v.channelUrl?.let { found.putIfAbsent(it, Followed(it, v.channel, v.channelAvatar)) } }
         return found.values.toList()
     }
 
@@ -138,13 +154,30 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         val auth = if (signedIn) account.auth() else null
         if (required && auth == null) throw Account.Unavailable()
         return try {
-            send(endpoint, auth?.client ?: client, auth, body)
+            if (auth == null) send(endpoint, client, null, body) else asOneOf(auth, endpoint, body)
         } catch (e: HttpError) {
             if (e.code != 401 || auth == null) throw e
             // The token was withdrawn before its time. One new one, then the error is real.
             val renewed = account.auth(renew = true) ?: throw e.also { account.notRecognised() }
-            attempt { send(endpoint, renewed.client, renewed, body) }.onFailure { if ((it as? HttpError)?.code == 401) account.notRecognised() }.getOrThrow()
+            attempt { asOneOf(renewed, endpoint, body) }.onFailure { if ((it as? HttpError)?.code == 401) account.notRecognised() }.getOrThrow()
         }
+    }
+
+    /** The version that answered last is asked first. 400 means YouTube does not want to hear from it with this token. */
+    private var welcome = PHONES.first()
+
+    private suspend fun asOneOf(auth: Auth, endpoint: String, body: JsonObjectBuilder.() -> Unit): JsonObject {
+        if (auth.client !in PHONES) return send(endpoint, auth.client, auth, body)
+        var refusal: HttpError? = null
+        for (phone in listOf(welcome) + (PHONES - welcome)) {
+            try {
+                return send(endpoint, phone, auth, body).also { welcome = phone }
+            } catch (e: HttpError) {
+                if (e.code != 400) throw e
+                refusal = refusal ?: e
+            }
+        }
+        throw refusal!!
     }
 
     private suspend fun send(endpoint: String, client: Client, auth: Auth?, body: JsonObjectBuilder.() -> Unit): JsonObject {
@@ -169,7 +202,9 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         auth?.headers?.forEach(request::header)
         val answer = runInterruptible(Dispatchers.IO) {
             http.newCall(request.build()).execute().use { response ->
-                if (!response.isSuccessful) throw HttpError(response.code)
+                if (!response.isSuccessful) throw HttpError(
+                    response.code, attempt { Json.parseToJsonElement(response.body.string())["error"]["message"].text }.getOrNull(),
+                )
                 if (client == Client.WEB && auth != null) account.keep(response.headers("Set-Cookie"))
                 Json.parseToJsonElement(response.body.string()) as JsonObject
             }
@@ -188,6 +223,8 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         const val CHANNELS = "FEchannels"
         const val LATER = "VLWL"
         const val LIKED = "VLLL"
+
+        private val PHONES = listOf(Client.PHONE, Client.NEWER_PHONE, Client.VR)
 
         /** These mean nothing without an account. */
         private val PERSONAL = setOf(SUBSCRIPTIONS, HISTORY, PLAYLISTS, CHANNELS, LATER, LIKED)
