@@ -1,0 +1,46 @@
+# compose-bom, backdrop and coil are one step behind: the next releases need compileSdk 37.1.
+[versions]
+agp = "9.5.3"
+kotlin = "2.5.0"
+ksp = "2.3.15"
+composeBom = "2026.09.00"
+media3 = "1.11.1"
+room = "2.8.5"
+
+[libraries]
+activity-compose = "androidx.activity:activity-compose:1.13.0"
+core-ktx = "androidx.core:core-ktx:1.19.1"
+lifecycle-compose = "androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1"
+lifecycle-runtime-compose = "androidx.lifecycle:lifecycle-runtime-compose:2.11.1"
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+media3-dash = { module = "androidx.media3:media3-exoplayer-dash", version.ref = "media3" }
+media3-hls = { module = "androidx.media3:media3-exoplayer-hls", version.ref = "media3" }
+media3-okhttp = { module = "androidx.media3:media3-datasource-okhttp", version.ref = "media3" }
+media3-session = { module = "androidx.media3:media3-session", version.ref = "media3" }
+media3-ui = { module = "androidx.media3:media3-ui", version.ref = "media3" }
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+work = "androidx.work:work-runtime-ktx:2.11.2"
+datastore = "androidx.datastore:datastore-preferences:1.3.0"
+coil-compose = "io.coil-kt.coil3:coil-compose:3.6.3"
+coil-okhttp = "io.coil-kt.coil3:coil-network-okhttp:3.6.3"
+okhttp = "com.squareup.okhttp3:okhttp:5.5.1"
+serialization-json = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0"
+coroutines-android = "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0"
+backdrop = "io.github.kyant0:backdrop:2.0.1"
+shapes = "io.github.kyant0:shapes:1.2.1"
+newpipe-extractor = "com.github.TeamNewPipe:NewPipeExtractor:v0.27.1"
+junit = "junit:junit:4.13.2"
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+
+[bundles]
+media3 = ["media3-exoplayer", "media3-dash", "media3-hls", "media3-okhttp", "media3-session", "media3-ui"]

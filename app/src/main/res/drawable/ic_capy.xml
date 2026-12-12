@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CapyTube's own mark: a capybara in a hot spring, with a tangerine on its head that plays. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- ears -->
+    <path android:fillColor="#FF7C4B2A" android:pathData="M29.5,47.500a6.500,6.500 0 1,1 13,0a6.500,6.500 0 1,1 -13,0z" />
+    <path android:fillColor="#FF7C4B2A" android:pathData="M65.500,47.500a6.500,6.500 0 1,1 13,0a6.500,6.500 0 1,1 -13,0z" />
+    <path android:fillColor="#FF5A341C" android:pathData="M33,47.500a3,3 0 1,1 6,0a3,3 0 1,1 -6,0z" />
+    <path android:fillColor="#FF5A341C" android:pathData="M69,47.500a3,3 0 1,1 6,0a3,3 0 1,1 -6,0z" />
+    <!-- head -->
+    <path android:pathData="M54,41c13,0 21,7 21,19v22c0,10 -8,14 -21,14s-21,-4 -21,-14v-22c0,-12 8,-19 21,-19z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="41" android:endX="54" android:endY="90"
+                android:startColor="#FFBD8250" android:endColor="#FF935C33" />
+        </aapt:attr>
+    </path>
+    <!-- muzzle -->
+    <path android:fillColor="#FFD9A877" android:pathData="M54,60c9.500,0 15,4.500 15,11.500s-5.500,12.500 -15,12.500s-15,-5.500 -15,-12.500s5.500,-11.500 15,-11.500z" />
+    <path android:fillColor="#FF5A341C" android:pathData="M47.200,66.500a2,2.600 0 1,1 4,0a2,2.600 0 1,1 -4,0z" />
+    <path android:fillColor="#FF5A341C" android:pathData="M56.800,66.500a2,2.600 0 1,1 4,0a2,2.600 0 1,1 -4,0z" />
+    <path android:strokeColor="#FF5A341C" android:strokeWidth="1.700" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M48.500,73.300c1.600,2.200 4.200,2.200 5.500,0c1.300,2.200 3.900,2.200 5.500,0" />
+    <!-- calm eyes -->
+    <path android:strokeColor="#FF3A2012" android:strokeWidth="2.300" android:strokeLineCap="round" android:pathData="M39.500,56.500c1.300,1.700 4,1.700 5.300,0" />
+    <path android:strokeColor="#FF3A2012" android:strokeWidth="2.300" android:strokeLineCap="round" android:pathData="M63.200,56.500c1.300,1.700 4,1.700 5.300,0" />
+    <!-- tangerine -->
+    <path android:fillColor="#FF3FA65A" android:pathData="M55,23.500c1,-4.500 5,-6 9,-5c-0.500,4 -4,6.500 -9,5z" />
+    <path android:pathData="M43.500,33.500a10.500,10.500 0 1,1 21,0a10.500,10.500 0 1,1 -21,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="50" android:startY="23" android:endX="58" android:endY="44"
+                android:startColor="#FFFFC14A" android:endColor="#FFFF8A1E" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.600" android:strokeLineJoin="round"
+        android:pathData="M51.600,29.700v7.600l6.200,-3.800z" />
+    <!-- water -->
+    <path android:fillColor="#FF4FA8FA" android:pathData="M0,83c9,-4 18,-4 27,0s18,4 27,0s18,-4 27,0s18,4 27,0v25h-108z" />
+    <path android:fillColor="#FF2C8DF3" android:pathData="M0,89c9,4 18,4 27,0s18,-4 27,0s18,4 27,0s18,-4 27,0v19h-108z" />
+</vector>

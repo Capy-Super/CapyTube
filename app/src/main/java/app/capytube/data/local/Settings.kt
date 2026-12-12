@@ -1,0 +1,104 @@
+package app.capytube.data.local
+
+import android.content.Context
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import java.time.LocalDate
+
+private val Context.store by preferencesDataStore("settings")
+
+/** The switches of the settings page. Saved by [key], so renaming a property is safe. */
+enum class Switch(val key: String, val default: Boolean) {
+    SponsorBlock("sponsor_block", true),
+    Glass("glass", true),
+    Dislikes("dislikes", true),
+    HonestTitles("dearrow", false),
+    HideShorts("hide_shorts", false),
+    HideWatched("hide_watched", false),
+    Autoplay("autoplay", true),
+    RememberChannel("remember_channel", true),
+    SkipSilence("skip_silence", false),
+    EvenVolume("even_volume", false),
+    AutoDownload("auto_download", false),
+    NewVideos("new_videos", false),
+    TranslateCaptions("translate_captions", false),
+}
+
+class Settings(private val context: Context, scope: CoroutineScope) {
+    private val data = context.store.data
+
+    /** All switches at once, always readable without waiting. */
+    val switches: StateFlow<Map<Switch, Boolean>> = data.map(::read).stateIn(scope, SharingStarted.Eagerly, Switch.entries.associateWith { it.default })
+
+    private fun read(p: Preferences) = Switch.entries.associateWith { p[booleanPreferencesKey(it.key)] ?: it.default }
+
+    fun isOn(switch: Switch): Boolean = switches.value.getValue(switch)
+    suspend fun set(switch: Switch, on: Boolean) = write(booleanPreferencesKey(switch.key), on)
+
+    /** Minutes a day after which the app suggests a break. 0 means never. */
+    val dailyLimit: Flow<Int> = data.map { it[DAILY_LIMIT] ?: 0 }
+    suspend fun setDailyLimit(minutes: Int) = write(DAILY_LIMIT, minutes)
+
+    /** Adds watching time and returns the seconds watched today. */
+    suspend fun addWatched(seconds: Int): Int {
+        val today = LocalDate.now().toEpochDay()
+        val after = context.store.edit {
+            val before = if (it[WATCH_DAY] == today) it[WATCH_SECONDS] ?: 0 else 0
+            it[WATCH_DAY] = today
+            it[WATCH_SECONDS] = before + seconds
+        }
+        return after[WATCH_SECONDS] ?: 0
+    }
+
+    suspend fun account(): String? = data.first()[ACCOUNT]
+    suspend fun setAccount(name: String?) {
+        context.store.edit {
+            it.remove(TOKEN)
+            it.remove(TOKEN_UNTIL)
+            if (name == null) it.remove(ACCOUNT) else it[ACCOUNT] = name
+        }
+    }
+
+    /** Encrypted before it gets here, see Vault. */
+    suspend fun token(): Pair<String, Long>? = data.first().let { p -> p[TOKEN]?.let { it to (p[TOKEN_UNTIL] ?: 0) } }
+    suspend fun setToken(sealed: String, until: Long) {
+        context.store.edit { it[TOKEN] = sealed; it[TOKEN_UNTIL] = until }
+    }
+
+    suspend fun accountMuted() = data.first()[ACCOUNT_MUTED] ?: false
+    suspend fun setAccountMuted(on: Boolean) = write(ACCOUNT_MUTED, on)
+
+    suspend fun skippedUpdate(): String? = data.first()[SKIPPED_UPDATE]
+    suspend fun skipUpdate(version: String) = write(SKIPPED_UPDATE, version)
+
+    suspend fun batteryHintShown() = data.first()[BATTERY_HINT] ?: 0L
+    suspend fun setBatteryHintShown(at: Long) = write(BATTERY_HINT, at)
+
+    private suspend fun <T> write(key: Preferences.Key<T>, value: T) {
+        context.store.edit { it[key] = value }
+    }
+
+    private companion object {
+        val DAILY_LIMIT = intPreferencesKey("daily_limit")
+        val WATCH_DAY = longPreferencesKey("watch_day")
+        val WATCH_SECONDS = intPreferencesKey("watch_seconds")
+        val ACCOUNT = stringPreferencesKey("account")
+        val TOKEN = stringPreferencesKey("token")
+        val TOKEN_UNTIL = longPreferencesKey("token_until")
+        val ACCOUNT_MUTED = booleanPreferencesKey("account_muted")
+        val SKIPPED_UPDATE = stringPreferencesKey("skipped_update")
+        val BATTERY_HINT = longPreferencesKey("battery_hint")
+    }
+}

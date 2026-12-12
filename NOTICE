@@ -1,0 +1,18 @@
+CapyTube
+Licensed under the GNU General Public License v3.0 (see LICENSE).
+
+This program includes or is built with:
+
+- NewPipeExtractor, Copyright (C) Team NewPipe and contributors, GPL-3.0
+  https://github.com/TeamNewPipe/NewPipeExtractor
+- Lucide icons, Copyright (c) Lucide Contributors, ISC licence
+  https://lucide.dev/license
+  Permission to use, copy, modify, and/or distribute this software for any purpose with or without
+  fee is hereby granted, provided that the above copyright notice and this permission notice appear
+  in all copies. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES.
+- AndroidLiquidGlass (Backdrop) and Shapes, Copyright Kyant, Apache-2.0
+  https://github.com/Kyant0/AndroidLiquidGlass
+- SponsorBlock and DeArrow data, CC BY-NC-SA 4.0, https://sponsor.ajay.app
+- Dislike estimates from Return YouTube Dislike, https://returnyoutubedislike.com
+
+CapyTube is not affiliated with YouTube or Google.

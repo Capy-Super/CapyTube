@@ -1,0 +1,133 @@
+package app.capytube.data.innertube
+
+import app.capytube.data.FeedItem
+import app.capytube.data.PlaylistItem
+import app.capytube.data.VideoItem
+import app.capytube.data.thumbnailOf
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+
+class FeedPage(val items: List<FeedItem>, val continuation: String?)
+
+/**
+ * Reads a feed by walking only through [containers] we know and picking up only [readers] we know.
+ * Anything else is skipped without being looked into, which is how ads stay out: an ad slot is not
+ * on the list, and neither is any new kind of ad YouTube may come up with.
+ */
+object FeedParser {
+    private val containers = setOf(
+        // Page
+        "contents", "content", "tabs", "tabRenderer", "singleColumnBrowseResultsRenderer", "twoColumnBrowseResultsRenderer",
+        // Lists
+        "sectionListRenderer", "itemSectionRenderer", "shelfRenderer", "verticalListRenderer", "horizontalListRenderer",
+        "richGridRenderer", "richItemRenderer", "richSectionRenderer", "gridRenderer", "items",
+        "playlistVideoListRenderer", "expandedShelfContentsRenderer",
+        // Next pages
+        "continuationContents", "sectionListContinuation", "itemSectionContinuation", "gridContinuation", "playlistVideoListContinuation",
+        "onResponseReceivedActions", "appendContinuationItemsAction", "reloadContinuationItemsCommand", "continuationItems",
+    )
+    private val readers: Map<String, (JsonElement) -> FeedItem?> = mapOf(
+        "videoRenderer" to ::video, "compactVideoRenderer" to ::video, "gridVideoRenderer" to ::video, "playlistVideoRenderer" to ::video,
+        "lockupViewModel" to ::lockup,
+        "gridPlaylistRenderer" to ::playlist, "compactPlaylistRenderer" to ::playlist, "playlistRenderer" to ::playlist,
+    )
+
+    fun parse(root: JsonObject): FeedPage {
+        val found = ArrayList<FeedItem>()
+        var continuation: String? = null
+
+        fun walk(node: JsonElement) {
+            when (node) {
+                is JsonArray -> node.forEach(::walk)
+                is JsonObject -> for ((key, value) in node) {
+                    val reader = readers[key]
+                    when {
+                        reader != null -> reader(value)?.let(found::add)
+                        key in containers -> walk(value)
+                        key == "continuations" -> continuation = continuation ?: value[0]["nextContinuationData"]["continuation"].text
+                        key == "continuationItemRenderer" ->
+                            continuation = value["continuationEndpoint"]["continuationCommand"]["token"].text ?: continuation
+                    }
+                }
+                else -> Unit
+            }
+        }
+        walk(root)
+        return FeedPage(found.distinctBy { it.key }, continuation)
+    }
+
+    private fun video(v: JsonElement): VideoItem? {
+        val id = v["videoId"].text ?: return null
+        val badges = v["badges"].list.mapNotNull { it["metadataBadgeRenderer"]["style"].text }
+        if (badges.any { "_AD" in it }) return null
+        val byline = v["ownerText"] ?: v["longBylineText"] ?: v["shortBylineText"]
+        val avatar = v["channelThumbnail"] ?: v["channelThumbnailSupportedRenderers"]["channelThumbnailWithLinkRenderer"]["thumbnail"]
+        return VideoItem(
+            id = id,
+            title = v["title"].label ?: return null,
+            channel = byline.label.orEmpty(),
+            channelUrl = byline["runs"][0]["navigationEndpoint"]["browseEndpoint"]["browseId"].text?.let(::channelUrl),
+            channelAvatar = avatar["thumbnails"].list.lastOrNull()["url"].text,
+            durationSec = v["lengthText"].label?.let(::seconds) ?: 0,
+            views = v["viewCountText"].label?.filter(Char::isDigit)?.toLongOrNull() ?: -1,
+            published = v["publishedTimeText"].label,
+            isLive = badges.any { "LIVE" in it },
+        )
+    }
+
+    /** The shape the website uses now, for videos and playlists alike. */
+    private fun lockup(v: JsonElement): FeedItem? {
+        val id = v["contentId"].text ?: return null
+        val meta = v["metadata"]["lockupMetadataViewModel"]
+        val title = meta["title"].label ?: return null
+        val rows = meta["metadata"]["contentMetadataViewModel"]["metadataRows"].list.map { row -> row["metadataParts"].list.mapNotNull { it["text"].label } }
+        val picture = v["contentImage"]
+        return when (v["contentType"].text) {
+            "LOCKUP_CONTENT_TYPE_VIDEO" -> {
+                val labels = picture.findAll("thumbnailBadgeViewModel").mapNotNull { it["text"].text }.toList()
+                VideoItem(
+                    id = id, title = title, channel = rows.getOrNull(0)?.firstOrNull().orEmpty(),
+                    channelUrl = meta["image"].findAll("browseId").firstOrNull().text?.let(::channelUrl),
+                    channelAvatar = meta["image"].findAll("sources").firstOrNull()[0]["url"].text,
+                    durationSec = labels.firstNotNullOfOrNull { seconds(it).takeIf { s -> s > 0 } } ?: 0,
+                    published = rows.getOrNull(1)?.joinToString(" · "),
+                    isLive = picture.findAll("badgeStyle").any { "LIVE" in it.text.orEmpty() },
+                )
+            }
+            "LOCKUP_CONTENT_TYPE_PLAYLIST" -> PlaylistItem(
+                playlistUrl(id), title, rows.firstOrNull()?.firstOrNull(), picture.findAll("sources").firstOrNull()[0]["url"].text,
+            )
+            else -> null
+        }
+    }
+
+    private fun playlist(v: JsonElement): PlaylistItem? {
+        val id = v["playlistId"].text ?: return null
+        val count = (v["videoCountText"].label ?: v["videoCountShortText"].label ?: v["videoCount"].text)?.filter(Char::isDigit)?.toLongOrNull()
+        return PlaylistItem(
+            playlistUrl(id), v["title"].label ?: return null, v["shortBylineText"].label,
+            v.findAll("thumbnails").firstOrNull().list.lastOrNull()["url"].text, count ?: -1,
+        )
+    }
+
+    /** The Shorts sequence. Only entries that are a plain short are taken; ads carry an ad block. */
+    fun shorts(root: JsonObject): FeedPage = FeedPage(
+        root["entries"].list.mapNotNull { entry ->
+            val reel = entry["command"]["reelWatchEndpoint"]
+            val id = reel["videoId"].text ?: return@mapNotNull null
+            if (reel["adClientParams"]["isAd"].text == "true") return@mapNotNull null
+            VideoItem(id, title = "", thumbnail = reel["thumbnail"]["thumbnails"][0]["url"].text ?: thumbnailOf(id), isShort = true)
+        },
+        root["continuationEndpoint"]["continuationCommand"]["token"].text,
+    )
+
+    private fun channelUrl(id: String) = "https://www.youtube.com/channel/$id"
+    fun playlistUrl(id: String) = "https://www.youtube.com/playlist?list=$id"
+
+    /** "1:31:18" to 5478, and 0 for anything that is not a time. */
+    fun seconds(clock: String): Long {
+        if (':' !in clock) return 0
+        return clock.split(':').fold(0L) { sum, part -> sum * 60 + (part.trim().toLongOrNull() ?: return 0) }
+    }
+}

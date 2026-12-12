@@ -1,0 +1,191 @@
+package app.capytube
+
+import androidx.media3.common.PlaybackException
+import app.capytube.data.AdBlock
+import app.capytube.data.Captions
+import app.capytube.data.Community
+import app.capytube.data.FeedFilter
+import app.capytube.data.Line
+import app.capytube.data.Updater
+import app.capytube.data.VideoItem
+import app.capytube.data.innertube.FeedParser
+import app.capytube.data.innertube.InnerTube
+import app.capytube.data.local.Backup as SavedBackup
+import app.capytube.data.local.Blocked
+import app.capytube.player.Backup
+import app.capytube.player.BackupSource
+import app.capytube.player.Playable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import app.capytube.data.SponsorBlock
+import app.capytube.data.extractor.toFeed
+import app.capytube.data.interleave
+import app.capytube.player.Recovery
+import app.capytube.player.Recovery.Action
+import app.capytube.player.StreamResolver
+import app.capytube.player.Track
+import app.capytube.player.dashManifest
+import kotlinx.coroutines.runBlocking
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.schabi.newpipe.extractor.InfoItem
+import org.schabi.newpipe.extractor.stream.StreamInfo
+import org.schabi.newpipe.extractor.stream.StreamInfoItem
+import org.schabi.newpipe.extractor.stream.StreamType
+import javax.xml.parsers.DocumentBuilderFactory
+
+class LogicTest {
+    @Test fun `ad addresses are blocked and video addresses are not`() {
+        listOf(
+            "https://googleads.g.doubleclick.net/pagead/id", "https://www.youtube.com/pagead/adview?x=1",
+            "https://www.youtube.com/api/stats/ads?ver=2", "https://www.youtube.com/get_midroll_info", "https://pagead2.googlesyndication.com/x",
+        ).forEach { assertTrue(it, AdBlock.isAd(it.toHttpUrl())) }
+        listOf(
+            "https://www.youtube.com/youtubei/v1/player", "https://rr5---sn-x.googlevideo.com/videoplayback?id=1",
+            "https://i.ytimg.com/vi/a/hqdefault.jpg", "https://notdoubleclick.net/", "https://www.youtube.com/api/timedtext?v=a",
+        ).forEach { assertFalse(it, AdBlock.isAd(it.toHttpUrl())) }
+    }
+
+    @Test fun `unknown kinds of feed items are dropped`() {
+        val video = StreamInfoItem(0, "https://www.youtube.com/watch?v=aqz-KE-bpKQ", "Video", StreamType.VIDEO_STREAM)
+        val unknown = object : InfoItem(InfoType.COMMENT, 0, "https://example.com/promoted", "Buy now") {}
+        assertEquals(listOf("v:aqz-KE-bpKQ"), listOf(unknown, video, unknown).toFeed().map { it.key })
+    }
+
+    @Test fun `only segments of this video are skipped`() {
+        val body = """[{"videoID":"other","segments":[{"segment":[1,2],"category":"sponsor","actionType":"skip"}]},
+            {"videoID":"mine","segments":[{"segment":[20.5,30],"category":"sponsor","actionType":"skip","UUID":"x"},
+            {"segment":[5,9],"category":"selfpromo","actionType":"skip"},{"segment":[0,9],"category":"sponsor","actionType":"mute"}]}]"""
+        assertEquals(listOf(5000L to 9000L, 20500L to 30000L), SponsorBlock.parse(body, "mine").map { it.startMs to it.endMs })
+        assertEquals(4, SponsorBlock.hashPrefix("aqz-KE-bpKQ").length)
+    }
+
+    @Test fun `expired addresses are renewed and recovery gives up in the end`() {
+        val recovery = Recovery()
+        val http = PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS
+        repeat(Recovery.MAX_TRIES) { assertEquals(Action.RefreshAndRetry, recovery.onError(http, 403)) }
+        assertEquals(Action.GiveUp, recovery.onError(http, 403))
+        recovery.onProgress()
+        assertEquals(Action.Retry, recovery.onError(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED, null))
+        assertEquals(Action.GiveUp, recovery.onError(PlaybackException.ERROR_CODE_DECODING_FAILED, null))
+    }
+
+    @Test fun `a video is looked up once until it expires or is refused`() = runBlocking {
+        var calls = 0
+        var now = 0L
+        val resolver = StreamResolver({ calls++; StreamInfo(0, it, it, StreamType.VIDEO_STREAM, it, it, 0) }, { error("unused") }, { true }, { now })
+        resolver.info("a"); resolver.info("a")
+        assertEquals(1, calls)
+        resolver.invalidate("a"); resolver.info("a")
+        assertEquals(2, calls)
+        now += 6 * 60 * 60 * 1000L
+        resolver.info("a")
+        assertEquals(3, calls)
+    }
+
+    @Test fun `the manifest is valid xml with one set per codec and language`() {
+        fun video(id: String, codec: String, h: Int) =
+            Track(id, "https://x/?a=1&b=2", "video/mp4", codec, 1000 * h, 0..99, 100..199, h * 16 / 9, h, 30)
+        fun audio(id: String, lang: String, original: Boolean) =
+            Track(id, "https://x/a", "audio/webm", "opus", 128000, 0..9, 10..19, sampleRate = 48000, language = lang, label = "\"$lang\" <1>", isOriginal = original)
+        val xml = dashManifest(
+            61_500, listOf(video("1", "av01.0.08M.08", 720), video("2", "av01.0.09M.08", 1080), video("3", "vp9", 720)),
+            listOf(audio("4", "en", true), audio("5", "vi", false)),
+        )
+        val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml.byteInputStream())
+        assertEquals("PT61.500S", doc.documentElement.getAttribute("mediaPresentationDuration"))
+        assertEquals(4, doc.getElementsByTagName("AdaptationSet").length)
+        assertEquals("https://x/?a=1&b=2", doc.getElementsByTagName("BaseURL").item(0).textContent)
+        val roles = doc.getElementsByTagName("Role").let { l -> (0 until l.length).map { l.item(it).attributes.getNamedItem("value").nodeValue } }
+        assertEquals(listOf("main", "dub"), roles)
+    }
+
+    @Test fun `no source fills the top of the page`() =
+        assertEquals(listOf(1, 4, 6, 2, 5, 3), interleave(listOf(listOf(1, 2, 3), listOf(4, 5), listOf(6))))
+
+    @Test fun `the second source takes over when the first fails or is refused`() = runBlocking {
+        val dash = Playable.Dash("second")
+        val second = Backup(dash, VideoItem("a", "A"))
+        val broken = StreamResolver({ error("changed again") }, { second }, { true })
+        assertEquals(dash, broken.playable("a"))
+
+        // The first source answers with a live address, so the two can be told apart.
+        val refused = StreamResolver({ live(it) }, { second }, { true })
+        assertEquals(Playable.Hls("https://x/live"), refused.playable("a"))
+        refused.invalidate("a")
+        assertEquals(Playable.Hls("https://x/live"), refused.playable("a"))
+        refused.invalidate("a")
+        assertEquals(dash, refused.playable("a"))
+    }
+
+    private fun live(id: String) = StreamInfo(0, id, id, StreamType.LIVE_STREAM, id, id, 0).apply { hlsUrl = "https://x/live"; audioStreams = emptyList(); videoOnlyStreams = emptyList() }
+
+    @Test fun `the player answer is read without drc sound and refusals are errors`() {
+        val json = Json.parseToJsonElement("""{"playabilityStatus":{"status":"OK"},"videoDetails":{"videoId":"abc","title":"T","author":"C","channelId":"UC1","lengthSeconds":"10"},
+            "adPlacements":[{"adPlacementRenderer":{}}],"streamingData":{"adaptiveFormats":[
+            {"itag":303,"url":"https://x/v?a=1","mimeType":"video/webm; codecs=\"vp9\"","bitrate":1,"width":1920,"height":1080,"fps":60,"initRange":{"start":"0","end":"9"},"indexRange":{"start":"10","end":"19"}},
+            {"itag":251,"url":"https://x/a?a=1","mimeType":"audio/webm; codecs=\"opus\"","bitrate":1,"initRange":{"start":"0","end":"9"},"indexRange":{"start":"10","end":"19"}},
+            {"itag":250,"url":"https://x/drc","mimeType":"audio/webm; codecs=\"opus\"","bitrate":1,"isDrc":true,"initRange":{"start":"0","end":"9"},"indexRange":{"start":"10","end":"19"}}]}}""")
+        val read = BackupSource.read(json) { true }
+        val manifest = (read.playable as Playable.Dash).manifest
+        assertTrue("https://x/v?a=1&amp;capytrack=abc/v303" in manifest)
+        assertFalse("drc" in manifest)
+        assertEquals("T", read.video.title)
+        assertTrue(runCatching { BackupSource.read(Json.parseToJsonElement("""{"playabilityStatus":{"status":"LOGIN_REQUIRED"}}""")) { true } }.isFailure)
+    }
+
+    @Test fun `ads in a feed are never read, whatever they are called`() {
+        fun video(id: String, extra: String = "") = """{"videoRenderer":{"videoId":"$id","title":{"runs":[{"text":"V $id"}]},"lengthText":{"simpleText":"1:02:03"}$extra}}"""
+        val feed = """{"contents":{"twoColumnBrowseResultsRenderer":{"tabs":[{"tabRenderer":{"content":{"richGridRenderer":{"contents":[
+            {"richItemRenderer":{"content":${video("good1")}}},
+            {"richItemRenderer":{"content":{"adSlotRenderer":{"fulfillmentContent":{"inFeedAdLayoutRenderer":{"content":${video("ad1")}}}}}}},
+            {"richItemRenderer":{"content":{"promotedVideoRenderer":{"videoId":"ad2","title":{"simpleText":"Buy"}}}}},
+            {"richItemRenderer":{"content":{"somethingNewRenderer":{"contents":[${video("ad3")}]}}}},
+            {"richItemRenderer":{"content":${video("ad4", ""","badges":[{"metadataBadgeRenderer":{"style":"BADGE_STYLE_TYPE_AD"}}]""")}}},
+            {"richItemRenderer":{"content":{"lockupViewModel":{"contentId":"good2","contentType":"LOCKUP_CONTENT_TYPE_VIDEO","metadata":{"lockupMetadataViewModel":{"title":{"content":"L"}}}}}}},
+            {"continuationItemRenderer":{"continuationEndpoint":{"continuationCommand":{"token":"next"}}}}]}}}}]}}}"""
+        val page = FeedParser.parse(Json.parseToJsonElement(feed) as JsonObject)
+        assertEquals(listOf("v:good1", "v:good2"), page.items.map { it.key })
+        assertEquals("next", page.continuation)
+        assertEquals(3723L, (page.items[0] as VideoItem).durationSec)
+        val shorts = """{"entries":[{"command":{"reelWatchEndpoint":{"videoId":"s1"}}},{"command":{"reelWatchEndpoint":{"videoId":"s2","adClientParams":{"isAd":true}}}},{"command":{"adSlot":{"videoId":"s3"}}}]}"""
+        assertEquals(listOf("v:s1"), FeedParser.shorts(Json.parseToJsonElement(shorts) as JsonObject).items.map { it.key })
+    }
+
+    @Test fun `the filter hides what was blocked but not what was opened on purpose`() {
+        val filter = FeedFilter.of(listOf(Blocked("https://c/1", "C", true), Blocked("Giật Tít", "Giật Tít", false)), hideShorts = true, watched = setOf("seen"))
+        fun v(id: String, title: String = "x", channel: String? = null, short: Boolean = false) = VideoItem(id, title, channelUrl = channel, isShort = short)
+        assertTrue(filter.allows(v("a")))
+        assertFalse(filter.allows(v("a", channel = "https://c/1")))
+        assertFalse(filter.allows(v("a", "Tin GIAT TIT hôm nay")))
+        assertFalse(filter.allows(v("seen")))
+        assertTrue(filter.allows(v("seen"), browsing = true))
+        assertFalse(filter.allows(v("s", short = true)))
+    }
+
+    @Test fun `captions are cut where the next begins, found without accents and paired by time`() {
+        val lines = Captions.parse(Json.parseToJsonElement("""{"events":[{"tStartMs":0,"dDurationMs":5000,"segs":[{"utf8":"Xin "},{"utf8":"chào"}]},{"tStartMs":100,"segs":[{"utf8":"\n"}]},{"tStartMs":2000,"dDurationMs":1000,"segs":[{"utf8":"Đi thôi"}]}]}"""))
+        assertEquals(listOf(Line(0, 2000, "Xin chào"), Line(2000, 3000, "Đi thôi")), lines)
+        assertEquals("Đi thôi", Captions.at(lines, 2500)?.text)
+        assertEquals(null, Captions.at(lines, 3500))
+        assertEquals(1, Captions.search(lines, "di thoi").size)
+        assertEquals("Hello", Captions.pair(lines, listOf(Line(0, 1900, "Hello")))[0].translation)
+    }
+
+    @Test fun `versions compare by number`() {
+        assertTrue(Updater.isNewer("0.10.0", "0.9.3"))
+        assertTrue(Updater.isNewer("1.0", "0.9.9"))
+        assertFalse(Updater.isNewer("0.2.0", "0.2.0"))
+        assertFalse(Updater.isNewer("0.2.0-beta", "0.2.0"))
+    }
+
+    @Test fun `small readers`() {
+        assertEquals("EgthcXotS0UtYnBLUSoCCABQBw%3D%3D", InnerTube.commentParams("aqz-KE-bpKQ"))
+        assertEquals("UCabc-1", Actions.channelId("https://www.youtube.com/channel/UCabc-1"))
+        assertEquals("Calm title for GPU", Community.bestTitle(Json.parseToJsonElement("""{"titles":[{"title":"LOUD","original":true,"votes":0},{"title":"Calm title for >GPU","original":false,"votes":1,"locked":false}]}""")))
+        assertEquals(listOf("https://y/c"), SavedBackup.newPipe("""{"subscriptions":[{"service_id":0,"url":"https://y/c","name":"C"},{"service_id":1,"url":"https://s","name":"S"}]}""").map { it.url })
+    }
+}
