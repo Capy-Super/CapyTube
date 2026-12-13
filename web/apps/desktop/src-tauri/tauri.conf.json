@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CapyTube",
+  "version": "0.1.0",
+  "identifier": "app.capytube.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm --filter @capytube/site dev:desktop",
+    "devUrl": "http://localhost:5174",
+    "beforeBuildCommand": "pnpm --filter @capytube/site build:desktop",
+    "frontendDist": "../../site/dist-desktop"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "CapyTube",
+        "width": 1400,
+        "height": 880,
+        "minWidth": 1080,
+        "minHeight": 680,
+        "center": true,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "YouTube without ads, on your computer",
+    "category": "Video",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE1QzkzOTA5NEVGOEFBMTUKUldRVnF2aE9DVG5KRlQ5WWhNY2x1NDVwZHRNZjUrblFjS3hSVm1HZSt1c2p1cnNRK1pBS2R3U3gK",
+      "endpoints": [
+        "https://github.com/CodeForFee/CapyTube/releases/download/desktop-latest/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

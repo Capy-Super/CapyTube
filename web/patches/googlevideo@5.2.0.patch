@@ -1,0 +1,14 @@
+diff --git a/dist/src/core/SabrUmpProcessor.js b/dist/src/core/SabrUmpProcessor.js
+index 98463b4fe8b4abafc90ede0f087ccbaaeb5844fa..1fb1d69ef57ccd6b284de16f7620625935778dfc 100644
+--- a/dist/src/core/SabrUmpProcessor.js
++++ b/dist/src/core/SabrUmpProcessor.js
+@@ -96,7 +96,8 @@ export class SabrUmpProcessor {
+         if (!mediaHeader) {
+             return undefined;
+         }
+-        const targetFormatKey = createFormatKey(this.requestMetadata.format);
++        // CapyTube: requests that follow a redirect carry no format; only SABR requests need its key.
++        const targetFormatKey = this.requestMetadata.format ? createFormatKey(this.requestMetadata.format) : undefined;
+         const segmentFormatKey = createFormatKey(mediaHeader);
+         if (!this.requestMetadata.isSABR || segmentFormatKey === targetFormatKey) {
+             const segmentObj = {

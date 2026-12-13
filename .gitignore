@@ -11,3 +11,14 @@ keystore.properties
 captures/
 .agent/
 .claude/
+node_modules/
+web/**/dist/
+web/**/.output/
+web/**/.wxt/
+web/**/test-results/
+web/**/playwright-report/
+web/apps/site/dist-desktop/
+web/apps/desktop/src-tauri/target/
+web/apps/desktop/src-tauri/gen/
+web/apps/desktop/src-tauri/minter/
+web/apps/desktop/release/

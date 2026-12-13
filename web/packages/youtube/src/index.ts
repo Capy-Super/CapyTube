@@ -1,0 +1,13 @@
+export type { Transport } from './transport'
+export { YouTube } from './client'
+export { home, search, suggestions, related, profile, subscriptionsFeed, watchHistory, guideChannels, accountPlaylists, type SearchKind } from './feeds'
+export { details } from './watch'
+export { channelPage, channelTab, exploreTopic, type ChannelTab } from './channel'
+export { playlistPage } from './playlist'
+export { comments, type CommentSort } from './comments'
+export { latestFrom, parseFeed, ago, type FeedVideo } from './subscriptions'
+export { nextPage } from './pages'
+export { toItem, toItems } from './mappers'
+// Playback is its own entry, @capytube/youtube/playback: the site loads it only to watch.
+export { segments, SKIPPED_BY_DEFAULT, type Segment, type SegmentCategory } from './community/sponsorblock'
+export { dislikes } from './community/dislikes'

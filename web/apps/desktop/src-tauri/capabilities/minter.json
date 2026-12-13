@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "minter",
+  "description": "The hidden youtube.com window: it may only hear requests for tokens and answer them.",
+  "windows": ["minter"],
+  "remote": { "urls": ["https://www.youtube.com/*"] },
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "core:event:allow-emit-to"]
+}

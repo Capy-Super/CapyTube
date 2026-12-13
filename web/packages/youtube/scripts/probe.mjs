@@ -1,0 +1,17 @@
+// Prints which youtubei.js node types the main pages return, to keep the mappers honest.
+import { Innertube } from 'youtubei.js'
+const yt = await Innertube.create({ lang: 'en', location: 'VN', retrieve_player: false })
+const types = (list) => Object.entries(list.reduce((m, n) => ((m[n.type] = (m[n.type] ?? 0) + 1), m), {})).map(([k, v]) => `${k}×${v}`).join(' ')
+const home = await yt.getHomeFeed().catch((e) => ({ error: e.message }))
+console.log('home:', home.error ?? types(home.contents?.contents ?? []), '| videos', home.videos?.length)
+const search = await yt.search('lofi music')
+console.log('search:', types(search.results ?? []), '| has more', search.has_continuation)
+const first = search.results.find((n) => n.type === 'Video')
+console.log('Video keys:', Object.keys(first ?? {}).join(','))
+const info = await yt.getInfo('dQw4w9WgXcQ')
+console.log('watch next:', types(info.watch_next_feed ?? []))
+console.log('primary:', info.primary_info?.type, 'secondary:', info.secondary_info?.type, 'chapters?', Boolean(info.player_overlays?.decorated_player_bar))
+const lockup = (info.watch_next_feed ?? []).find((n) => n.type === 'LockupView')
+if (lockup) console.log('LockupView keys:', Object.keys(lockup).join(','), '| content_type', lockup.content_type)
+const comments = await yt.getComments('dQw4w9WgXcQ').catch((e) => ({ error: e.message }))
+console.log('comments:', comments.error ?? `${comments.contents?.length} threads, first type ${comments.contents?.[0]?.comment?.type}`)

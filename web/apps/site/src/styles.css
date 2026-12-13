@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* Dark mode follows data-theme on <html>, set from the viewer's choice (see app/Theme.tsx). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* The Capy palette, the same as the Android app's (common/.../ui/Theme.kt). */
+:root {
+  --bg: #faf7f4;
+  --fg: #1f1c1a;
+  --muted: #6c655f;
+  --card: rgb(255 255 255 / 0.92);
+  --glass: rgb(255 255 255 / 0.58);
+  --glass-strong: rgb(255 255 255 / 0.78);
+  --line: rgb(74 58 44 / 0.1);
+  --fill: rgb(128 106 88 / 0.08);
+  --accent: #bf7135;
+  --accent-soft: #f5e1cf;
+  --on-accent-soft: #6b3a12;
+  --tangerine: #f2b27a;
+  --shadow: 0 10px 30px rgb(74 52 30 / 0.1), 0 1px 2px rgb(74 52 30 / 0.08);
+  color-scheme: light;
+}
+
+[data-theme=dark] {
+  --bg: #121110;
+  --fg: #f3f0ed;
+  --muted: #a39a93;
+  --card: rgb(33 31 29 / 0.85);
+  --glass: rgb(33 31 29 / 0.55);
+  --glass-strong: rgb(40 37 34 / 0.8);
+  --line: rgb(156 142 130 / 0.16);
+  --fill: rgb(156 142 130 / 0.14);
+  --accent: #e3a876;
+  --accent-soft: #43321f;
+  --on-accent-soft: #f4d5b8;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-glass: var(--glass);
+  --color-line: var(--line);
+  --color-fill: var(--fill);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent-soft: var(--on-accent-soft);
+  --color-tangerine: var(--tangerine);
+  --shadow-soft: var(--shadow);
+  --font-sans: "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  --font-display: "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+html, body, #root { min-height: 100%; }
+
+/* Made for computers only: the site needs the bridge extension, which phones cannot run. */
+html { min-width: 1080px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+/* One still, faint warm light at the top; the page itself stays plain. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 420px;
+  z-index: -1;
+  background: radial-gradient(60% 100% at 20% 0%, rgb(242 178 122 / 0.16), transparent 70%);
+  pointer-events: none;
+}
+[data-theme=dark] body::before { opacity: 0.5; }
+
+/* Pure black (CapyTube settings): for OLED screens, dark theme only. */
+[data-theme=dark][data-black] {
+  --bg: #000;
+  --card: rgb(20 19 18 / 0.9);
+  --glass: rgb(16 15 14 / 0.55);
+  --glass-strong: rgb(22 21 20 / 0.78);
+}
+[data-theme=dark][data-black] body::before { opacity: 0; }
+
+
+@layer components {
+  /* Liquid glass: blurred, slightly bright, a hairline edge and a soft shadow. */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .glass-strong {
+    background: var(--glass-strong);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  /* Behind the open search: the page blurred and dimmed, with a faint warm light, like the app. */
+  .search-veil {
+    background:
+      radial-gradient(70% 55% at 50% 0%, rgb(242 178 122 / 0.14), transparent 70%),
+      color-mix(in srgb, var(--bg) 52%, transparent);
+    backdrop-filter: blur(30px) saturate(170%);
+    -webkit-backdrop-filter: blur(30px) saturate(170%);
+  }
+  /* A column that scrolls on its own, its bar only showing while the pointer is over it. */
+  .quiet-scroll { overscroll-behavior: contain; scrollbar-gutter: stable; }
+  .quiet-scroll::-webkit-scrollbar-thumb { background-color: transparent; }
+  .quiet-scroll:hover::-webkit-scrollbar-thumb { background-color: var(--line); }
+  /* The top bar: the page shows through it faintly, with a hairline under it. */
+  .bar {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--line);
+  }
+  /* A video, channel or playlist: no box around it; it gives a little when pressed. */
+  .card { transition: transform 160ms cubic-bezier(.2,.8,.2,1); outline-offset: 4px; }
+  .card:active { transform: scale(0.985); }
+  .card h3 { transition: color 150ms; }
+  .card:hover h3 { color: var(--accent); }
+  .thumb img { transition: transform 450ms cubic-bezier(.2,.8,.2,1); }
+  .card:hover .thumb img { transform: scale(1.035); }
+  .press { transition: transform 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms; }
+  .press:active { transform: scale(0.97); }
+  .skeleton { background: var(--fill); animation: breathe 1.1s ease-in-out infinite alternate; }
+}
+
+/* Thin scroll bars that keep out of the way, as on a Mac. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); border: 3px solid transparent; border-radius: 99px; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.rise { animation: rise 460ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 30ms); }
+
+/* Sound only: a record that turns while it plays, and a ring of sound that moves with it. */
+.vinyl {
+  background:
+    radial-gradient(circle, transparent 0 19.5%, #0c0c0c 19.5% 21%, transparent 21%),
+    repeating-radial-gradient(circle, #121212 0 1.5px, #1d1d1d 1.5px 3px);
+}
+.vinyl-sheen {
+  background: conic-gradient(from 30deg, transparent 0 8%, rgb(255 255 255 / 0.13) 13%, transparent 20% 50%, rgb(255 255 255 / 0.1) 56%, transparent 63%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.spin { animation: spin 7s linear infinite; animation-play-state: paused; }
+.eq-on .spin { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.wave {
+  background: linear-gradient(to top, var(--tangerine), rgb(255 230 205 / 0.9));
+  transform-origin: bottom;
+  transform: scaleY(0.12);
+  opacity: 0.55;
+  transition: transform 400ms, opacity 400ms;
+}
+.eq-on .wave { animation: wave ease-in-out infinite alternate; opacity: 0.95; }
+@keyframes wave { from { transform: scaleY(0.12); } to { transform: scaleY(1); } }
+
+/* Full screen in and out: the picture grows from where it was, or settles back into its place. */
+.fs-in { animation: fs-in 380ms cubic-bezier(.2,.9,.25,1) both; }
+.fs-out { animation: fs-out 420ms cubic-bezier(.2,.9,.25,1) both; }
+@keyframes fs-in { from { transform: scale(0.9); border-radius: 18px; opacity: 0.6; } }
+@keyframes fs-out { from { transform: scale(1.08); opacity: 0.7; } }
+:fullscreen::backdrop { background: #000; }
+
+/* A panel opening: CSS, so it runs even while the window is in the background. */
+.pop-in { animation: pop-in 180ms cubic-bezier(.2,.9,.25,1) both; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+
+/* The player draws subtitles itself (Player.tsx Captions); the browser's own stay invisible. */
+.capy-video::cue { color: transparent; background: transparent; text-shadow: none; }
+
+@keyframes breathe { from { opacity: 1; } to { opacity: 0.45; } }
+
+/* In the base layer, so a utility such as focus-visible:outline-none can still turn it off. */
+@layer base {
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes nod { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
