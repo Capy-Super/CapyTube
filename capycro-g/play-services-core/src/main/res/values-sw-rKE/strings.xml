@@ -4,15 +4,15 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="gms_settings_name">Mipangilio ya MicroG</string>
-    <string name="gms_settings_summary">Sanidi huduma za MicroG.</string>
+    <string name="gms_settings_name">Mipangilio ya Capycro-G</string>
+    <string name="gms_settings_summary">Sanidi huduma za Capycro-G.</string>
     <string name="just_a_sec">Subiri kidogo…</string>
     <string name="ask_permission_tos">Kwa kuendelea, unaruhusu programu hii na Google kutumia taarifa zako kwa mujibu wa masharti yao ya huduma na sera za faragha.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> angependa:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> angependa kutumia:</string>
     <string name="account_manager_title">Meneja wa Akaunti ya Google</string>
     <string name="sorry">Samahani…</string>
-    <string name="auth_before_connect">Unganisha akaunti ya Google na microG.\n\nHebu tuunganishe na akaunti ya Google, tumia kitufe cha <b>Ingia</b> au tumia kitufe cha <b>Huawei</b> ikiwa una kifaa cha mtengenezaji huyu. Kwa kubonyeza kimoja ya vitufe utapelekwa kwenye ukurasa wa kuingia kwenye akaunti yako.</string>
+    <string name="auth_before_connect">Unganisha akaunti ya Google na Capycro-G.\n\nHebu tuunganishe na akaunti ya Google, tumia kitufe cha <b>Ingia</b> au tumia kitufe cha <b>Huawei</b> ikiwa una kifaa cha mtengenezaji huyu. Kwa kubonyeza kimoja ya vitufe utapelekwa kwenye ukurasa wa kuingia kwenye akaunti yako.</string>
     <string name="auth_connecting">"Kifaa chako kinaanzisha muunganisho na seva za Google ili kukuingiza.
 
 Hii inaweza kuchukua sekunde chache."</string>
@@ -29,7 +29,7 @@ Hii inaweza kuchukua dakika chache."</string>
     <string name="auth_package_override_request_title">Ruhusu <b><xliff:g example="F-Droid">%1$s</xliff:g></b> upate ufikiaji wa kivyema wa <xliff:g example="account@example.com">%2$s</xliff:g>?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> inataka kufikia akaunti yako kama kama ingekuwa <b><xliff:g example="F-Droid">%2$s</xliff:g> ya <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. Hii inaweza kuipatia ufikiaji wa kivyema wa akaunti yako.</string>
     <string name="auth_action_notification_channel_name">Tahadhari za akaunti ya Google</string>
-    <string name="auth_action_notification_channel_description">Inajulisha wakati moja ya akaunti zako za Google inahitaji usanidi wa ziada kabla ya kutumika au wakati akaunti isipoendana na microG.</string>
+    <string name="auth_action_notification_channel_description">Inajulisha wakati moja ya akaunti zako za Google inahitaji usanidi wa ziada kabla ya kutumika au wakati akaunti isipoendana na Capycro-G.</string>
     <string name="auth_action_notification_title">Hatua ya akaunti inahitajika</string>
     <string name="auth_action_notification_content">Akaunti yako ya Google inahitaji usanidi wa ziada.</string>
     <string name="auth_action_reauth_notification_title">Hatua ya akaunti inahitajika</string>
@@ -41,8 +41,8 @@ Hii inaweza kuchukua dakika chache."</string>
 Unaweza kuzima usajili wa kifaa cha Google baada ya usanidi wa akaunti kukamilika."</string>
     <string name="auth_action_step_enable_gcm">Washa Cloud Messaging</string>
     <string name="auth_action_step_enable_gcm_description">Unaweza kuzima Cloud Messaging baada ya usanidi wa akaunti kukamilika.</string>
-    <string name="auth_action_step_allow_microg_gcm">Ruhusu Cloud Messaging kwa microG</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Kulingana na mapendeleo yako, microG inahitaji ruhusa kutoka kwako kabla ya kuweza kujisajili kwa Cloud Messaging.</string>
+    <string name="auth_action_step_allow_microg_gcm">Ruhusu Cloud Messaging kwa Capycro-G</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Kulingana na mapendeleo yako, Capycro-G inahitaji ruhusa kutoka kwako kabla ya kuweza kujisajili kwa Cloud Messaging.</string>
     <string name="auth_action_step_enable_lockscreen">Sanidi kufunga skrini kwa usalama</string>
     <string name="auth_action_step_enable_lockscreen_description">"Akaunti yako ya Google inadhibitiwa na sehemu yako ya kazi au taasisi ya elimu. Administrator wako ameamua kuwa vifaa vinahitaji kufunga skrini kwa usalama kabla ya kuweza kupata data ya akaunti.
 
@@ -52,9 +52,9 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="auth_action_activity_finish">Maliza</string>
     <string name="signin_picker_subtitle">ili kuendelea kwenda <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_title">Ruhusu kukuingiza kwenye <xliff:g example="F-Droid">%1$s</xliff:g></string>
-    <string name="signin_subtext_sharing">Ili kuendelea, microG itashiriki jina, anwani ya barua pepe na picha ya wasifu ya Akaunti yako ya Google na <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
-    <string name="perm_provision_label">andaa huduma za microG</string>
-    <string name="perm_provision_description">Inaruhusu programu kusanidi huduma za microG bila mwingiliano wa mtumiaji</string>
+    <string name="signin_subtext_sharing">Ili kuendelea, Capycro-G itashiriki jina, anwani ya barua pepe na picha ya wasifu ya Akaunti yako ya Google na <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="perm_provision_label">andaa huduma za Capycro-G</string>
+    <string name="perm_provision_description">Inaruhusu programu kusanidi huduma za Capycro-G bila mwingiliano wa mtumiaji</string>
     <string name="perm_car_speed_label">Kasi ya gari</string>
     <string name="perm_car_speed_description">"Fikia kasi ya gari lako"</string>
     <string name="perm_car_info_label">Taarifa za gari</string>
@@ -79,9 +79,9 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <!-- Self check -->
     <string name="self_check_name_system_spoofs">System spoofs signature: </string>
     <string name="self_check_resolution_system_spoofs">Tafadhali angalia nyaraka kuhusu hatua zinazoweza kuhitajika.</string>
-    <string name="self_check_pkg_gms">Huduma za microG</string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
-    <string name="self_check_pkg_gsf">Mfumo wa Huduma wa microG</string>
+    <string name="self_check_pkg_gms">Huduma za Capycro-G</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
+    <string name="self_check_pkg_gsf">Mfumo wa Huduma wa Capycro-G</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> imesakinishwa: </string>
     <string name="self_check_resolution_app_installed">Sakinisha programu ya <xliff:g example="F-Droid">%1$s</xliff:g> au inayooana. Tafadhali angalia nyaraka ili kujua programu zipi zinaooana.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> ina saini sahihi: </string>
@@ -89,7 +89,7 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="self_check_name_battery_optimizations">Uboreshaji wa betri umeupuuzwa:</string>
     <string name="self_check_resolution_battery_optimizations">Gusa hapa ili kuzima uboreshaji wa betri. Kutofanya hivyo kunaweza kusababisha programu kufanya kazi isivyo kawaida.</string>
     <!-- Settings strings -->
-    <string name="cond_gcm_bat_summary">Uliwezesha Cloud Messaging lakini una maboresho ya betri ambayo yanatumika kwa Huduma za microG. Ili arifa za push zifike, unapaswa kupuuza maboresho ya betri.</string>
+    <string name="cond_gcm_bat_summary">Uliwezesha Cloud Messaging lakini una maboresho ya betri ambayo yanatumika kwa Huduma za Capycro-G. Ili arifa za push zifike, unapaswa kupuuza maboresho ya betri.</string>
     <string name="prefs_account">Mapendeleo ya akaunti</string>
     <string name="prefs_account_privacy">Taarifa binafsi &amp; faragha</string>
     <string name="prefs_account_security">Kuingia &amp; usalama</string>
@@ -102,8 +102,8 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="pref_auth_allow_find_devices_title">Ruhusu kujibu Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Inapowezeshwa, kifaa kinaweza kujibu arifa za Find My Device kutoka Google (Cloud Messaging inahitajika).</string>
     <string name="pref_auth_trust_package_override_request_title">Ruhusu maombi ya idhini kutoka programu zote kiotomatiki</string>
-    <string name="pref_auth_trust_package_override_request_summary">Inapowezeshwa, inakubali kiotomatiki sanduku la mazungumzo linaloomba tokeni za ufikiaji wa akaunti ya Google kutoka programu ambazo hazijasajiliwa na MicroG-RE.</string>
-    <string name="pref_checkin_enable_summary">Inasajili kifaa chako kwenye huduma za Google na kutengeneza kitambulisho cha kipekee cha kifaa. microG huondoa sehemu za utambulisho isipokuwa jina la akaunti yako ya Google kutoka kwenye data ya usajili.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Inapowezeshwa, inakubali kiotomatiki sanduku la mazungumzo linaloomba tokeni za ufikiaji wa akaunti ya Google kutoka programu ambazo hazijasajiliwa na Capycro-G.</string>
+    <string name="pref_checkin_enable_summary">Inasajili kifaa chako kwenye huduma za Google na kutengeneza kitambulisho cha kipekee cha kifaa. Capycro-G huondoa sehemu za utambulisho isipokuwa jina la akaunti yako ya Google kutoka kwenye data ya usajili.</string>
     <string name="checkin_last_registration">Usajili wa mwisho: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Akaunti</string>
     <string name="pref_game_accounts_title">Akaunti za Michezo za Google</string>
@@ -124,16 +124,14 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="pref_add_account_summary">Ongeza akaunti ya Google</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ni mtoa huduma wa arifa za push anayetumiwa na programu nyingi za upande wa tatu. Ili kuitumia lazima uwezeshe usajili wa kifaa.</string>
     <string name="pref_hide_launcher_icon">Ficha aikoni kwenye kidownloza</string>
-    <string name="hide_launcher_icon_dialog_message">Ikiwashwa, MicroG itafichwa kwenye kianzisha programu chako. MicroG inaweza kufunguliwa kutoka kwenye habari za programu zinazopatikana kwenye orodha ya programu za mfumo wa kifaa chako.</string>
+    <string name="hide_launcher_icon_dialog_message">Ikiwashwa, Capycro-G itafichwa kwenye kianzisha programu chako. Capycro-G inaweza kufunguliwa kutoka kwenye habari za programu zinazopatikana kwenye orodha ya programu za mfumo wa kifaa chako.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Hamia kwenye toleo lisilo na aikoni?</string>
-    <string name="hide_launcher_icon_switch_message">Toleo hili haliwezi kuficha aikoni yake. Ili kuificha, MicroG RE itapakua toleo lisilo na aikoni kutoka GitHub na kulisakinishela juu ya hili. Akaunti na mipangilio yako itabaki.\n\nBaadaye, fungua MicroG RE kutoka kwenye ukurasa wake wa Taarifa za Programu katika mipangilio ya kifaa chako.</string>
+    <string name="hide_launcher_icon_switch_message">Toleo hili haliwezi kuficha aikoni yake. Ili kuificha, Capycro-G itapakua toleo lisilo na aikoni kutoka GitHub na kulisakinishela juu ya hili. Akaunti na mipangilio yako itabaki.\n\nBaadaye, fungua Capycro-G kutoka kwenye ukurasa wake wa Taarifa za Programu katika mipangilio ya kifaa chako.</string>
     <string name="hide_launcher_icon_switch_action">Pakua na sakinishela</string>
     <string name="hide_launcher_icon_updating_title">Tafadhali subiri wakati programu inasasishwa</string>
     <string name="pref_language_title">Lugha</string>
     <string name="pref_language_system_default">Chaguo-msingi la mfumo</string>
-    <string name="pref_update_title">Angalia sasisho</string>
-    <string name="pref_update_summary">Angalia GitHub kwa toleo jipya zaidi.</string>
     <string name="pref_app_settings_title">Mipangilio ya programu</string>
     <string name="pref_app_settings_summary">Lugha, mwonekano, aikoni ya kizindua na masasisho</string>
     <string name="prefcat_app_settings_general">Jumla</string>
@@ -171,16 +169,16 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="update_signature_mismatch">Programu haiwezi kusasishwa, saini ni tofauti.</string>
     <string name="update_failed_title">Sasisho limefeli</string>
     <string name="update_permission_required_title">Ruhusa inahitajika</string>
-    <string name="update_permission_required_message">Ili kusakinisha sasisho, tafadhali ruhusu MicroG kusakinisha programu zisizojulikana katika mipangilio ya mfumo.</string>
+    <string name="update_permission_required_message">Ili kusakinisha sasisho, tafadhali ruhusu Capycro-G kusakinisha programu zisizojulikana katika mipangilio ya mfumo.</string>
     <string name="update_open_settings">Mipangilio</string>
     <string name="update_check_failed">Hakuweza kuangalia sasisho. Angalia muunganisho wako na ujaribu tena.</string>
     <string name="update_up_to_date_title">Umesasisha</string>
-    <string name="update_up_to_date_message">MicroG RE v%s ndiyo toleo la hivi karibuni.</string>
+    <string name="update_up_to_date_message">Capycro-G v%s ndiyo toleo la hivi karibuni.</string>
     <string name="about_update_available">Sasisho linapatikana: %s</string>
     <string name="update_notification_title">Sasisho linapatikana</string>
     <string name="update_notification_text">Toleo jipya la v%s linapatikana, gusa ili sasisha</string>
     <string name="update_notification_channel">Sasisho</string>
-    <string name="update_notification_permission_message">Ili kukujulisha wakati sasisho jipya linapopatikana, MicroG RE inahitaji ruhusa ya kutuma arifa. Tafadhali ruhusu arifa ili taarifa za sasisho ziweze kukufikia.</string>
+    <string name="update_notification_permission_message">Ili kukujulisha wakati sasisho jipya linapopatikana, Capycro-G inahitaji ruhusa ya kutuma arifa. Tafadhali ruhusu arifa ili taarifa za sasisho ziweze kukufikia.</string>
     <string name="gcm_last_message_at">Ujumbe wa mwisho: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Imesajiliwa tangu: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Ondolea usajili <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
@@ -192,7 +190,7 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="gcm_allow_app_popup">Ruhusu <xliff:g example="F-Droid">%1$s</xliff:g> kusajili arifa za push?</string>
     <string name="pref_push_app_allow_register_summary">Ruhusu programu kujisajili kwa arifa za push.</string>
     <string name="pref_push_app_wake_for_delivery_summary">Washa programu ikiwa iko nyuma ili kupokea ujumbe wa push unaoingia.</string>
-    <string name="safetynet_intro">Google SafetyNet ni mfumo wa uthibitishaji wa kifaa, unaohakikisha kuwa kifaa kimeimarishwa vyema na kinapatana na Android CTS. Baadhi ya programu hutumia SafetyNet kwa sababu za kiusalama au kama sharti la ulinzi dhidi ya uingiliaji.\n\nmicroG GmsCore ina utekelezaji wa bure wa SafetyNet, lakini seva rasmi inahitaji maombi ya SafetyNet yasainiwe kwa kutumia mfumo wa proprietary wa DroidGuard.</string>
+    <string name="safetynet_intro">Google SafetyNet ni mfumo wa uthibitishaji wa kifaa, unaohakikisha kuwa kifaa kimeimarishwa vyema na kinapatana na Android CTS. Baadhi ya programu hutumia SafetyNet kwa sababu za kiusalama au kama sharti la ulinzi dhidi ya uingiliaji.\n\nCapycro-G ina utekelezaji wa bure wa SafetyNet, lakini seva rasmi inahitaji maombi ya SafetyNet yasainiwe kwa kutumia mfumo wa proprietary wa DroidGuard.</string>
     <string name="safetynet_enable_switch">Ruhusu uthibitishaji wa kifaa</string>
     <string name="pref_safetynet_test_title">Jaribu uthibitishaji wa SafetyNet</string>
     <string name="pref_recaptcha_test_title">Jaribu ReCAPTCHA</string>
@@ -232,7 +230,7 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="pref_safetynet_test_invalid_json">JSON isiyo sahihi</string>
     <string name="pref_vending_licensing_category">Leseni ya Google Play</string>
     <string name="pref_vending_licensing_enable_switch">Jibu maombi ya uhakiki wa leseni</string>
-    <string name="pref_vending_license_enable_summary">Baadhi ya programu zinahitaji uthibitisho kwamba ulinunua programu hizo kwenye Google Play. Inapohitajika na programu, microG inaweza kupakua uthibitisho wa ununuzi kutoka Google. Ikiwa imezimwa, au ikiwa hakuna akaunti ya Google iliyoongezwa, maombi ya uthibitisho wa leseni yanapuuzwa.</string>
+    <string name="pref_vending_license_enable_summary">Baadhi ya programu zinahitaji uthibitisho kwamba ulinunua programu hizo kwenye Google Play. Inapohitajika na programu, Capycro-G inaweza kupakua uthibitisho wa ununuzi kutoka Google. Ikiwa imezimwa, au ikiwa hakuna akaunti ya Google iliyoongezwa, maombi ya uthibitisho wa leseni yanapuuzwa.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Ongeza programu za bure kwenye maktaba kiotomatiki</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Programu za bure zinaweza kuangalia ikiwa zilipakuliwa kutoka Google Play. Ongeza programu za bure kwenye maktaba ya akaunti yako kiotomatiki ili kila wakati upite ukaguzi kwa programu zote za bure zinazopatikana kwako hivi sasa.</string>
     <string name="pref_vending_feature_delivery">Uwasilishaji wa Vipengele vya Google Play</string>
@@ -253,8 +251,8 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="pref_workprofile_create_account">Ruhusu usanidi wa akaunti ya kazi</string>
     <string name="pref_workprofile_intro">Unaposanidi wasifu wa kazi kwa ajili ya mahali pako pa kazi au taasisi ya elimu,
 sanidi mayajaribu kuunganishwa na Google ili kuwezesha kupakua programu kwenye wasifu huo.</string>
-    <string name="pref_workprofile_disclaimer">Ni jukumu lako kuhakikisha kwamba matumizi yako ya microG yanaendana na sera za kampuni.
-        microG hutolewa kwa juhudi bora na haiwezi kuhakikisha kuwa itafanya kazi kama inavyotarajiwa.</string>
+    <string name="pref_workprofile_disclaimer">Ni jukumu lako kuhakikisha kwamba matumizi yako ya Capycro-G yanaendana na sera za kampuni.
+        Capycro-G hutolewa kwa juhudi bora na haiwezi kuhakikisha kuwa itafanya kazi kama inavyotarajiwa.</string>
     <string name="pref_auto_create_player">Ruhusu usajili wa akaunti ya Play Games</string>
     <string name="pref_auto_create_player_intro">Unapocheza michezo, unahitaji kutumia akaunti ya Play Games ili kuingia na kurekodi kazi zinazohusiana na michezo, kama vile mafanikio, mbao za uongozi, faili za hifadhi, n.k. Baada ya kuzima, akaunti za Google ambazo hazijaunganishwa na akaunti ya Play Games hazitasajiliwa kiotomatiki, na mchezo hautoweza kuingia na kuchezwa.</string>
     <string name="pref_allow_upload_game_played">Ruhusu kupakia mchezo uliochezwa</string>
@@ -278,7 +276,7 @@ sanidi mayajaribu kuunganishwa na Google ili kuwezesha kupakua programu kwenye w
     <string name="credentials_assisted_signin_add_account">Ongeza Akaunti</string>
     <string name="credentials_service_sign_in_with_google_label">Ingia kwa Google</string>
     <string name="credentials_service_remote_custom_subtitle">Ufunguo wa usalama, simu janja au tableti</string>
-    <string name="limited_services_dialog_information">Unatumia Huduma za Kikomo za microG. Tofauti na Huduma za kawaida za microG, toleo hili hufanya kazi tu na programu zinazotumia maktaba za microG, si zile za Google Play. Hii inamaanisha kuwa programu nyingi zitapuuza huduma hizi.</string>
+    <string name="limited_services_dialog_information">Unatumia Huduma za Kikomo za Capycro-G. Tofauti na Huduma za kawaida za Capycro-G, toleo hili hufanya kazi tu na programu zinazotumia maktaba za Capycro-G, si zile za Google Play. Hii inamaanisha kuwa programu nyingi zitapuuza huduma hizi.</string>
     <string name="limited_services_dialog_information_ack">Naelewa</string>
     <string name="games_achievement_list_title">Mafanikio</string>
     <string name="games_achievements_empty_text">Hakuna mafanikio kwa mchezo huu</string>
@@ -363,14 +361,14 @@ sanidi mayajaribu kuunganishwa na Google ili kuwezesha kupakua programu kwenye w
     <string name="family_management_invite_sent_date_format">Mwaliko ulitumwa mnamo %s</string>
     <string name="family_management_invite_send">Mwaliko umetumwa</string>
     <string name="family_management_pwd_error">Nenosiri si sahihi, tafadhali weka tena</string>
-    <string name="barcode_scanner_brand">Imeskaniwa na microG kwa niaba ya %1$s</string>
+    <string name="barcode_scanner_brand">Imeskaniwa na Capycro-G kwa niaba ya %1$s</string>
     <string name="camera_permission_dialog_button">Sawa</string>
-    <string name="camera_permission_dialog_message">huduma za microG zinahitaji kufikia kamera ya kifaa chako ili kuscan msimbo kwa ajili ya %1$s.\n\nIli kuwezesha, tafadhali toa ruhusa ya kamera kwa huduma za microG katika Mipangilio.</string>
+    <string name="camera_permission_dialog_message">huduma za Capycro-G zinahitaji kufikia kamera ya kifaa chako ili kuscan msimbo kwa ajili ya %1$s.\n\nIli kuwezesha, tafadhali toa ruhusa ya kamera kwa huduma za Capycro-G katika Mipangilio.</string>
     <string name="camera_permission_dialog_title">Ruhusa ya kamera inahitajika</string>
     <string name="pref_app_install_settings_title">Mipangilio ya Kisakinishi cha Programu</string>
     <string name="pref_app_install_switch_title">Ruhusu Usakinishaji wa Programu</string>
     <string name="pref_app_install_other_apps_note">Idhini inaruhusu usakinishaji wa programu zinazotolewa kutoka vyanzo vingine.</string>
-    <string name="pref_app_install_permission_instruction">Ili kuhakikisha kuwa programu zako zilizosakinishwa zinafanya kazi ipasavyo, tafadhali idhinisha microG Companion kusakinisha programu zilizopakuliwa kutoka vyanzo vingine.</string>
+    <string name="pref_app_install_permission_instruction">Ili kuhakikisha kuwa programu zako zilizosakinishwa zinafanya kazi ipasavyo, tafadhali idhinisha Capycro-G Companion kusakinisha programu zilizopakuliwa kutoka vyanzo vingine.</string>
     <string name="prefcat_app_install_list_title">Programu zinazotumia Kisakinishi cha Programu</string>
     <string name="service_name_google_location_sharing">Ushiriki wa Mahali wa Google</string>
     <string name="location_sharing_description">Dhibiti ushiriki wa Mahali wa wakati halisi kupitia programu na huduma za Google kutoka kwenye kifaa hiki</string>
@@ -389,7 +387,7 @@ sanidi mayajaribu kuunganishwa na Google ili kuwezesha kupakua programu kwenye w
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Dhibiti passkey</string>
     <string name="pref_passkey_manager_empty_title">Hakuna passkey zilizohifadhiwa</string>
-    <string name="pref_passkey_manager_description">Programu za upande wa tatu zinaposajili passkey, microG huweka rekodi ya ndani. Ikiwa programu itafuta passkey bila kutoa taarifa kwa microG, rekodi inaweza kubaki. Unaweza kuondoa maingizo mabaki kama haya hapa.</string>
+    <string name="pref_passkey_manager_description">Programu za upande wa tatu zinaposajili passkey, Capycro-G huweka rekodi ya ndani. Ikiwa programu itafuta passkey bila kutoa taarifa kwa Capycro-G, rekodi inaweza kubaki. Unaweza kuondoa maingizo mabaki kama haya hapa.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Futa passkey</string>
     <string name="pref_passkey_manager_delete_dialog_message">Futa passkey ya \"%2$s\" kwenye \"%1$s\". Hii haiwezi kurudishwa; utahitaji kusajili passkey mpya ili kuingia tena.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Futa</string>
@@ -402,12 +400,12 @@ sanidi mayajaribu kuunganishwa na Google ili kuwezesha kupakua programu kwenye w
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Mfumo wako unaweza kuzuia michakato ya nyuma. Gusa hapa ili kufungua tovuti ya Don\'t Kill My App! na ujifunze jinsi ya kuzima vizuizi hivi</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
-    <string name="abi_mismatch_message">"Huu ujenzi wa MicroG RE una maktaba za 64-bit (arm64) pekee, lakini kifaa hiki kinatumia userspace ya 32-bit.
+    <string name="abi_mismatch_message">"Huu ujenzi wa Capycro-G una maktaba za 64-bit (arm64) pekee, lakini kifaa hiki kinatumia userspace ya 32-bit.
 
 Sifa zinazohitaji Conscrypt (kuingia kwenye akaunti, streaming, BotGuard, spoof video streams, SponsorBlock, Return YouTube Dislike, n.k.) hazitafanya kazi ipasavyo na zinaweza kusababisha matatizo ya uchezaji au \"Unable to find a default SSL provider\".
 
 Sakinisha APK ya ARMv7 au Universal badala yake."</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">Logi ya kuanguka kwa MicroG imehifadhiwa katika nyaraka za mtumiaji: %s</string>
-    <string name="crash_log_saved">Logi ya kuanguka kwa MicroG imehifadhiwa: %s</string>
+    <string name="crash_log_saved_documents">Logi ya kuanguka kwa Capycro-G imehifadhiwa katika nyaraka za mtumiaji: %s</string>
+    <string name="crash_log_saved">Logi ya kuanguka kwa Capycro-G imehifadhiwa: %s</string>
 </resources>

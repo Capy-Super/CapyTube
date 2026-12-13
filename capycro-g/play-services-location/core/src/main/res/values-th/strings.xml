@@ -12,7 +12,7 @@
     <string name="pref_location_app_force_coarse_title">ตำแหน่งคร่าวๆ</string>
     <string name="pref_location_app_force_coarse_summary">ส่งตำแหน่งคร่าวๆ ให้กับแอปนี้เสมอ โดยไม่สนใจระดับของการอนุญาต</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">ใช้ GPS, Wi-Fi, เครือข่ายมือถือ และเซ็นเซอร์</string>
-    <string name="location_settings_dialog_message_grant_permissions">ให้สิทธิ์เข้าถึงตำแหน่งแก่บริการ microG</string>
+    <string name="location_settings_dialog_message_grant_permissions">ให้สิทธิ์เข้าถึงตำแหน่งแก่บริการ Capycro-G</string>
     <string name="location_settings_dialog_message_details_end_paragraph">สำหรับรายละเอียด ให้ไปที่การตั้งค่าตำแหน่ง</string>
     <string name="location_settings_dialog_btn_cancel">ไม่ล่ะ ขอบคุณ</string>
     <string name="location_settings_dialog_btn_sure">ตกลง</string>
@@ -23,13 +23,13 @@
     <string name="pref_location_wifi_online_enabled_summary">ดึงข้อมูลตำแหน่งที่ใช้ Wi-Fi จากบริการระบุตำแหน่งออนไลน์</string>
     <string name="pref_location_wifi_moving_enabled_summary">ดึงข้อมูลตำแหน่ง Wi-Fi โดยตรงจาก Hotspot ที่รองรับเมื่อเชื่อมต่อ</string>
     <string name="pref_location_cell_online_enabled_title">คำขอจากบริการออนไลน์</string>
-    <string name="location_settings_dialog_message_title_to_continue">หากต้องการดำเนินการต่อ ให้เปิดตำแหน่งอุปกรณ์ซึ่งใช้บริการตำแหน่งของ microG</string>
+    <string name="location_settings_dialog_message_title_to_continue">หากต้องการดำเนินการต่อ ให้เปิดตำแหน่งอุปกรณ์ซึ่งใช้บริการตำแหน่งของ Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">อุปกรณ์ของคุณจะต้อง:</string>
     <string name="pref_location_cell_learning_enabled_summary">จัดเก็บตำแหน่งเครือข่ายมือถือในเครื่องเมื่อใช้ GPS</string>
     <string name="pref_location_cell_learning_enabled_title">จดจำจาก GPS</string>
     <string name="fragment_location_apps_title">แอพที่เข้าถึงตำแหน่งได้</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">เพื่อประสบการณ์ที่ดีขึ้น ให้เปิดตำแหน่งอุปกรณ์ซึ่งใช้บริการตำแหน่งของ microG</string>
-    <string name="location_settings_dialog_message_gls_consent">ใช้บริการระบุตำแหน่ง microG ในฐานะส่วนหนึ่งของบริการนี้ microG อาจรวบรวมข้อมูลตำแหน่งเป็นระยะ ๆ และใช้ข้อมูลนี้ในลักษณะที่ไม่ระบุชื่อเพื่อปรับปรุงความแม่นยำของตำแหน่งและบริการตามตำแหน่ง</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">เพื่อประสบการณ์ที่ดีขึ้น ให้เปิดตำแหน่งอุปกรณ์ซึ่งใช้บริการตำแหน่งของ Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">ใช้บริการระบุตำแหน่ง Capycro-G ในฐานะส่วนหนึ่งของบริการนี้ Capycro-G อาจรวบรวมข้อมูลตำแหน่งเป็นระยะ ๆ และใช้ข้อมูลนี้ในลักษณะที่ไม่ระบุชื่อเพื่อปรับปรุงความแม่นยำของตำแหน่งและบริการตามตำแหน่ง</string>
     <string name="pref_location_custom_url_summary">ช่วยให้สามารถตั้งค่า URL ที่กำหนดเองได้ URL ค่าที่ไม่ถูกต้องอาจส่งผลให้บริการระบุตำแหน่งไม่ตอบสนองหรือไม่พร้อมใช้งาน</string>
     <string name="pref_location_custom_url_details">เส้นทาง /v1/geolocate จะถูกผนวกโดยอัตโนมัติ หากผู้ให้บริการตำแหน่งต้องการคีย์ ก็สามารถผนวกเป็นพารามิเตอร์การค้นหาในจุดแรกสุดของ URL ได้</string>
     <string name="pref_location_custom_url_input_hint">URL บริการที่กำหนดเอง</string>

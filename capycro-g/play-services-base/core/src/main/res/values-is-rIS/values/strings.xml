@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Virkar í bakgrunni</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> er að keyra í bakgrunni.</string>
-    <string name="foreground_service_notification_big_text">Undanskildu <xliff:g example="microG Services">%1$s</xliff:g> frá rafhlöðubestun eða breyttu tilkynningastillingum til að fela þessa tilkynningu.</string>
+    <string name="foreground_service_notification_big_text">Undanskildu <xliff:g example="Capycro-G">%1$s</xliff:g> frá rafhlöðubestun eða breyttu tilkynningastillingum til að fela þessa tilkynningu.</string>
     <string name="foreground_action_battery_optimization">Rafmagnsnýtni</string>
     <string name="foreground_action_notification_settings">Stillingar</string>
     <string name="menu_advanced">Ítarlegt</string>

@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">მიახვიტვას დააფიქსირება</string>
     <string name="pref_location_app_force_coarse_summary">ყოველთვის მიაწოდეთ მიახლოებითი მდებარეობა ამ აპლიკაციას, მისი ნებართვის დონის მიუხედავად.</string>
     <string name="prefcat_app_last_location">ბოლოს მოხსენებული მდებარეობა</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">უკეთესი გამოცდილებისთვის ჩართეთ მოწყობილობის მდებარეობა, რომელიც იყენებს microG-ის მდებარეობის სერვისს</string>
-    <string name="location_settings_dialog_message_title_to_continue">გასაგრძელებლად ჩართეთ მოწყობილობის მდებარეობა, რომელიც იყენებს microG-ის მდებარეობის სერვისს</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">უკეთესი გამოცდილებისთვის ჩართეთ მოწყობილობის მდებარეობა, რომელიც იყენებს Capycro-G-ის მდებარეობის სერვისს</string>
+    <string name="location_settings_dialog_message_title_to_continue">გასაგრძელებლად ჩართეთ მოწყობილობის მდებარეობა, რომელიც იყენებს Capycro-G-ის მდებარეობის სერვისს</string>
     <string name="location_settings_dialog_message_details_start_paragraph">თქვენს მოწყობილობას დასჭირდება:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS-ის, Wi‑Fi-ის, მობილური ქსელებისა და სენსორების გამოყენება</string>
-    <string name="location_settings_dialog_message_grant_permissions">მიანიჭეთ მდებარეობის ნებართვები microG Service-ს</string>
-    <string name="location_settings_dialog_message_gls_consent">გამოიყენეთ microG-ის მდებარეობის სერვისი; ამ სერვისის ფარგლებში, microG-მა შესაძლოა პერიოდულად შეაგროვოს მდებარეობის მონაცემები და გამოიყენოს ეს მონაცემები ანონიმურად, რათა გააუმჯობესოს მდებარეობის სიზუსტე და მდებარეობაზე დაფუძნებული სერვისები.</string>
+    <string name="location_settings_dialog_message_grant_permissions">მიანიჭეთ მდებარეობის ნებართვები Capycro-G-ს</string>
+    <string name="location_settings_dialog_message_gls_consent">გამოიყენეთ Capycro-G-ის მდებარეობის სერვისი; ამ სერვისის ფარგლებში, Capycro-G-მა შესაძლოა პერიოდულად შეაგროვოს მდებარეობის მონაცემები და გამოიყენოს ეს მონაცემები ანონიმურად, რათა გააუმჯობესოს მდებარეობის სიზუსტე და მდებარეობაზე დაფუძნებული სერვისები.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">დეტალებისთვის გადადით მდებარეობის პარამეტრებში.</string>
     <string name="location_settings_dialog_btn_cancel">არა, გმადლობთ</string>
     <string name="location_settings_dialog_btn_sure">გასაგებია</string>

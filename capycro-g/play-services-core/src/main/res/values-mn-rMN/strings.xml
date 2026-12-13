@@ -4,15 +4,15 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="gms_settings_name">MicroG тохиргоо</string>
-    <string name="gms_settings_summary">MicroG үйлчилгээнүүдийг тохируулах.</string>
+    <string name="gms_settings_name">Capycro-G тохиргоо</string>
+    <string name="gms_settings_summary">Capycro-G үйлчилгээнүүдийг тохируулах.</string>
     <string name="just_a_sec">Түр хүлээнэ үү…</string>
     <string name="ask_permission_tos">Үргэлжлүүлснээр та энэ аппликейшн болон Google-д таны мэдээллийг тэдгээрийн үйлчилгээний нөхцөл болон нууцлалын бодлогын дагуу ашиглахыг зөвшөөрч байна.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> дараах үйлдлийг хийхийг хүсэж байна:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> дараахыг ашиглахыг хүсэж байна:</string>
     <string name="account_manager_title">Google-ийн бүртгэлийн менежер</string>
     <string name="sorry">Уучлаарай…</string>
-    <string name="auth_before_connect">Google бүртгэлийг microG-тэй холбох.\n\nGoogle бүртгэлтэй холбохын тулд <b style="font-weight: bold;">Нэвтрэх</b> товчийг, эсвэл та Huawei үйлдвэрлэлийн төхөөрөмжтэй бол <b style="font-weight: bold;">Huawei</b> товчийг ашиглана уу. Товчнуудын аль нэгийг дарснаар та бүртгэлд нэвтрэх хуудас руу шилжнэ.</string>
+    <string name="auth_before_connect">Google бүртгэлийг Capycro-G-тэй холбох.\n\nGoogle бүртгэлтэй холбохын тулд <b style="font-weight: bold;">Нэвтрэх</b> товчийг, эсвэл та Huawei үйлдвэрлэлийн төхөөрөмжтэй бол <b style="font-weight: bold;">Huawei</b> товчийг ашиглана уу. Товчнуудын аль нэгийг дарснаар та бүртгэлд нэвтрэх хуудас руу шилжнэ.</string>
     <string name="auth_connecting">"Таныг нэвтрүүлэхийн тулд төхөөрөмж Google-ийн серверүүдтэй холболт тогтоож байна.
 
 Үүнд хэдэн секунд зарцуулагдаж болно."</string>
@@ -29,7 +29,7 @@
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b>-д <xliff:g example="account@example.com">%2$s</xliff:g> хаяг руу онцгой эрхээр хандахыг зөвшөөрөх үү?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> нь <xliff:g example="F-Droid Inc.">%3$s</xliff:g> компанийн <b><xliff:g example="F-Droid">%2$s</xliff:g></b> мэтээр таны бүртгэлд хандахыг хүсэж байна. Энэ нь таны бүртгэлд онцгой эрхээр хандах боломжийг олгож магадгүй юм.</string>
     <string name="auth_action_notification_channel_name">Google бүртгэлийн сэрэмжлүүлэг</string>
-    <string name="auth_action_notification_channel_description">Таны Google бүртгэлүүдийн аль нэг нь ашиглахын өмнө нэмэлт тохиргоо шаардлагатай болсон эсвэл бүртгэл microG-тэй нийцэхгүй байгаа тохиолдолд мэдэгдэнэ.</string>
+    <string name="auth_action_notification_channel_description">Таны Google бүртгэлүүдийн аль нэг нь ашиглахын өмнө нэмэлт тохиргоо шаардлагатай болсон эсвэл бүртгэл Capycro-G-тэй нийцэхгүй байгаа тохиолдолд мэдэгдэнэ.</string>
     <string name="auth_action_notification_title">Бүртгэлийн үйлдэл шаардлагатай</string>
     <string name="auth_action_notification_content">Таны Google бүртгэлд нэмэлт тохиргоо шаардлагатай байна.</string>
     <string name="auth_action_reauth_notification_title">Бүртгэлийн үйлдэл шаардлагатай</string>
@@ -41,8 +41,8 @@
 Бүртгэлийн тохиргоо дууссаны дараа Google төхөөрөмжийн бүртгэлийг идэвхгүй болгох боломжтой."</string>
     <string name="auth_action_step_enable_gcm">Cloud Messaging-ийг идэвхжүүлэх</string>
     <string name="auth_action_step_enable_gcm_description">Та бүртгэлийн тохиргоог дуусгасны дараа Cloud Messaging-ийг идэвхгүй болгох боломжтой.</string>
-    <string name="auth_action_step_allow_microg_gcm">microG-д Cloud Messaging-ийг зөвшөөрөх</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Таны тохиргооны дагуу microG нь Cloud Messaging-д бүртгүүлэхийн önдө танаас зөвшөөрөл авах шаардлагатай.</string>
+    <string name="auth_action_step_allow_microg_gcm">Capycro-G-д Cloud Messaging-ийг зөвшөөрөх</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Таны тохиргооны дагуу Capycro-G нь Cloud Messaging-д бүртгүүлэхийн önдө танаас зөвшөөрөл авах шаардлагатай.</string>
     <string name="auth_action_step_enable_lockscreen">Дэлгэцийн найдвартай түгжээг тохируулах</string>
     <string name="auth_action_step_enable_lockscreen_description">"Таны Google бүртгэлийг ажлын байр эсвэл боловсролын байгууллага удирддаг. Таны администратор бүртгэлийн мэдээлэлд хандахын önд төхөөрөмжүүдэд дэлгэцийн найдвартай түгжээ шаардлагатай гэж шийдсэн байна.
 
@@ -52,9 +52,9 @@
     <string name="auth_action_activity_finish">Дуусгах</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g> рүү үргэлжлүүлэх</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> дээр нэвтрэх зөвшөөрөл</string>
-    <string name="signin_subtext_sharing">Үргэлжлүүлэхийн тулд microG таны Google хаягийн нэр, имэйл хаяг болон профайл зургийг <xliff:g example="F-Droid">%1$s</xliff:g>-тэй хуваалцах болно.</string>
-    <string name="perm_provision_label">microG үйлчилгээг бэлдэх</string>
-    <string name="perm_provision_description">Хэрэглэгчийн оролцоогүйгээр аппликейшнд microG үйлчилгээг тохируулахыг зөвшөөрнө</string>
+    <string name="signin_subtext_sharing">Үргэлжлүүлэхийн тулд Capycro-G таны Google хаягийн нэр, имэйл хаяг болон профайл зургийг <xliff:g example="F-Droid">%1$s</xliff:g>-тэй хуваалцах болно.</string>
+    <string name="perm_provision_label">Capycro-G үйлчилгээг бэлдэх</string>
+    <string name="perm_provision_description">Хэрэглэгчийн оролцоогүйгээр аппликейшнд Capycro-G үйлчилгээг тохируулахыг зөвшөөрнө</string>
     <string name="perm_car_speed_label">Машины хурд</string>
     <string name="perm_car_speed_description">"Автомашины хурдыг харах"</string>
     <string name="perm_car_info_label">Автомашины мэдээлэл</string>
@@ -79,9 +79,9 @@
     <!-- Self check -->
     <string name="self_check_name_system_spoofs">Системийн гарын үсгийн хуурамчлал: </string>
     <string name="self_check_resolution_system_spoofs">Ямар алхмууд шаардлагатай байж болох талаарх баримт бичгийг шалгана уу.</string>
-    <string name="self_check_pkg_gms">microG-ийн үйлчилгээ</string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
-    <string name="self_check_pkg_gsf">microG Services Framework</string>
+    <string name="self_check_pkg_gms">Capycro-G-ийн үйлчилгээ</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
+    <string name="self_check_pkg_gsf">Capycro-G Services Framework</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> суурилуулсан: </string>
     <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> эсвэл үそれに тохирох аппликейшн суурилуулна уу. Аль аппликейшнүүд тохиромжтойг баримт бичгээс шалгана уу.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> зөв гарын үсэгтэй: </string>
@@ -89,7 +89,7 @@
     <string name="self_check_name_battery_optimizations">Батерейны оновчлолыг үл тоомсорлосон:</string>
     <string name="self_check_resolution_battery_optimizations">Батерейны оновчлолыг идэвхгүй болгохын тулд энд дарна уу. Үүнийг хийхгүй бол аппликейшнүүд буруу ажиллах可能性があります.</string>
     <!-- Settings strings -->
-    <string name="cond_gcm_bat_summary">Та Cloud Messaging-ийг идэвхжүүлсэн боловч microG Services-ийн зай батлуурлах оновчлол идэвхтэй байна. Push мэдэгдлүүд хүрдэг байхын тулд зай батлуурлах оновчлолыг алгасах ёстой.</string>
+    <string name="cond_gcm_bat_summary">Та Cloud Messaging-ийг идэвхжүүлсэн боловч Capycro-G-ийн зай батлуурлах оновчлол идэвхтэй байна. Push мэдэгдлүүд хүрдэг байхын тулд зай батлуурлах оновчлолыг алгасах ёстой.</string>
     <string name="prefs_account">Бүртгэлийн тохиргоо</string>
     <string name="prefs_account_privacy">Хувийн мэдээлэл &amp; нууцлал</string>
     <string name="prefs_account_security">Нэвтрэх &amp; аюулгүй байдал</string>
@@ -102,8 +102,8 @@
     <string name="pref_auth_allow_find_devices_title">Google-ийн Төхөөрөмж хайгчид хариу өгөх зөвшөөрөл</string>
     <string name="pref_auth_allow_find_devices_summary">Идэвхжүүлсэн тохиолдолд төхөөрөмж нь Google-ийн \"Төхөөрөмжөө ол\" мэдэгдэлд хариу өгөх боломжтой (Cloud Messaging шаардлагатай).</string>
     <string name="pref_auth_trust_package_override_request_title">Бүх аппликейшнээс ирэх эрх求める хүсэлтүүдийг автоматаар зөвшөөрөх</string>
-    <string name="pref_auth_trust_package_override_request_summary">Идэвхжүүлсэн тохиолдолд MicroG-RE-д бүртгэлгүй аппликейшнээс Google-ийн бүртгэлийн хандалтын токен хүсэж буй цонхыг автоматаар зөвшөөрнө.</string>
-    <string name="pref_checkin_enable_summary">Таны төхөөрөмжийг Google-ийн үйлчилгээнүүдэд бүртгэж, төхөөрөмжийн дахин давтагдашгүй танилах дугаарыг үүсгэнэ. microG нь бүртгэлийн өгөгдлөөс Google хаягийн нэрээс бусад таних мэдээллүүдийг устгадаг.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Идэвхжүүлсэн тохиолдолд Capycro-G-д бүртгэлгүй аппликейшнээс Google-ийн бүртгэлийн хандалтын токен хүсэж буй цонхыг автоматаар зөвшөөрнө.</string>
+    <string name="pref_checkin_enable_summary">Таны төхөөрөмжийг Google-ийн үйлчилгээнүүдэд бүртгэж, төхөөрөмжийн дахин давтагдашгүй танилах дугаарыг үүсгэнэ. Capycro-G нь бүртгэлийн өгөгдлөөс Google хаягийн нэрээс бусад таних мэдээллүүдийг устгадаг.</string>
     <string name="checkin_last_registration">Сүүлийн бүртгэл: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Бүртгэлүүд</string>
     <string name="pref_game_accounts_title">Google тоглоомын бүртгэлүүд</string>
@@ -123,16 +123,14 @@
     <string name="pref_add_account_summary">Google бүртгэл нэмэх</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging нь олон гуравдагч талын программуудад ашиглагддаг push мэдэгдлийн үйлчилгээ юм. Үүнийг ашиглахын тулд төхөөрөмжийн бүртгэлийг идэвхжүүлэх ёстой.</string>
     <string name="pref_hide_launcher_icon">Launcher-т дүрсээ нуух</string>
-    <string name="hide_launcher_icon_dialog_message">Идэвхжүүлсэн тохиолдолд MicroG нь апп-ын цэснээс нуугдах болно. MicroG-г төхөөрөмжийн системийн апп-ын жагсаалт дахь апп-ын мэдээллээс нээх боломжтой.</string>
+    <string name="hide_launcher_icon_dialog_message">Идэвхжүүлсэн тохиолдолд Capycro-G нь апп-ын цэснээс нуугдах болно. Capycro-G-г төхөөрөмжийн системийн апп-ын жагсаалт дахь апп-ын мэдээллээс нээх боломжтой.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Дүрстэй бус хувилбарыг сонгох уу?</string>
-    <string name="hide_launcher_icon_switch_message">Энэхүү хувилбар нь дүрсээ нуух боломжгүй. Нуухын тулд MicroG RE нь GitHub-аас дүрсгүй хувилбарыг татаж аваад энэ дээр суурилуулна. Таны хаяг болон тохиргоонууд хадгалагдах болно.\n\nҮүний дараа төхөөрөмжийнхээ тохиргоо хэсгээс App info хуудсыг ашиглан MicroG RE-г нээнэ үү.</string>
+    <string name="hide_launcher_icon_switch_message">Энэхүү хувилбар нь дүрсээ нуух боломжгүй. Нуухын тулд Capycro-G нь GitHub-аас дүрсгүй хувилбарыг татаж аваад энэ дээр суурилуулна. Таны хаяг болон тохиргоонууд хадгалагдах болно.\n\nҮүний дараа төхөөрөмжийнхээ тохиргоо хэсгээс App info хуудсыг ашиглан Capycro-G-г нээнэ үү.</string>
     <string name="hide_launcher_icon_switch_action">Татаж аваад суурилуулах</string>
     <string name="hide_launcher_icon_updating_title">Апп шинэчлэгдэж байгаа тул түр хүлээнэ үү</string>
     <string name="pref_language_title">Хэл</string>
     <string name="pref_language_system_default">Системийн анхны тохиргоо</string>
-    <string name="pref_update_title">Шинэчлэлт шалгах</string>
-    <string name="pref_update_summary">GitHub-ээс илүү шинэ хувилбарыг шалгана уу.</string>
     <string name="pref_app_settings_title">Аппликейшны тохиргоо</string>
     <string name="pref_app_settings_summary">Хэл, харагдац, лаунчерын дүрс болон шинэчлэлт</string>
     <string name="prefcat_app_settings_general">Ерөнхий</string>
@@ -172,17 +170,17 @@
     <string name="update_signature_mismatch">Аппликейшныг шинэчилж чадсангүй, гарын үсэг зөрүүтэй байна.</string>
     <string name="update_failed_title">Шинэчлэл амжилтгүй боллоо</string>
     <string name="update_permission_required_title">Зөвшөөрөл шаардлагатай</string>
-    <string name="update_permission_required_message">Шинэчлэлтүүдийг суулгалахын тулд систем тохиргооноос MicroG-д үл мэдэгдэх апп суулгах зөвшөөрлийг олгоно уу.</string>
+    <string name="update_permission_required_message">Шинэчлэлтүүдийг суулгалахын тулд систем тохиргооноос Capycro-G-д үл мэдэгдэх апп суулгах зөвшөөрлийг олгоно уу.</string>
     <string name="update_open_settings">Тохиргоо</string>
     <string name="update_check_failed">Шинэчлэл шалгаж чадсангүй. Интернетийн холболтоо шалгаад дахин оролдоно уу.</string>
     <string name="update_up_to_date_title">Та хамгийн сүүлийн хувилбарыг ашиглаж байна</string>
-    <string name="update_up_to_date_message">MicroG RE v%s нь хамгийн сүүлийн хувилбар юм.</string>
+    <string name="update_up_to_date_message">Capycro-G v%s нь хамгийн сүүлийн хувилбар юм.</string>
     <string name="about_update_available">Шинэчлэл бэлэн: %s</string>
     <string name="update_notification_title">Шинэчлэл бэлэн боллоо</string>
     <string name="update_notification_text">Шинэ v%s хувилбар гарлаа, шинэчлэхийн тулд товшино уу</string>
     <string name="update_notification_channel">Шинэчлэлүүд</string>
     <string name="update_notification_permission_title">Мэдэгдэл</string>
-    <string name="update_notification_permission_message">Шинэ шинэчлэл гарсан талаар мэдэгдэхэд MicroG-д мэдэгдэл илгээх зөвшөөрөл шаардлагатай. Шинэчлэлийн мэдэгдлүүд хүрэхэд мэдэгдлийг зөвшөөрнө үү.</string>
+    <string name="update_notification_permission_message">Шинэ шинэчлэл гарсан талаар мэдэгдэхэд Capycro-G-д мэдэгдэл илгээх зөвшөөрөл шаардлагатай. Шинэчлэлийн мэдэгдлүүд хүрэхэд мэдэгдлийг зөвшөөрнө үү.</string>
     <string name="update_notification_permission_allow">Зөвшөөрөх</string>
     <string name="update_notification_permission_not_now">Одоогоор үгүй</string>
     <string name="update_notification_permission_open_settings">Тохиргоог нээх</string>
@@ -197,7 +195,7 @@
     <string name="gcm_allow_app_popup"><xliff:g example="F-Droid">%1$s</xliff:g> аппликейшнд push мэдэгдэлд бүртгүүлэх зөвшөөрөл өгөх үү?</string>
     <string name="pref_push_app_allow_register_summary">Аппликейшнийг түлхэц мэдэгдэлд бүртгүүлэхийг зөвшөөрөх.</string>
     <string name="pref_push_app_wake_for_delivery_summary">Ирэх push мэдэгдлүүдийг хүлээн авахын тулд аппликейшнийг арын горимд ажиллуулна уу.</string>
-    <string name="safetynet_intro">Google SafetyNet нь төхөөрөмжийг зөв хамгаалагдсан, Android CTS-тэй нийцтэй эсэхийг баталгаажуулдаг гэрчилгээний систем юм. Зарим аппликейшнүүд нь аюулгүй байдлын үүднээс эсвэл засварлалтаас хамгаалах урьдчилсан нөхцөл болгон SafetyNet-ийг ашигладаг.\n\nmicroG GmsCore нь SafetyNet-ийн үнэгүй хэрэгжүүлэлтийг агуулдаг боловч албан ёсны сервер нь SafetyNet-ийн хүсэлтүүдийг DroidGuard proprietary системээр гарын үсэг зурсан байхыг шаарддаг.</string>
+    <string name="safetynet_intro">Google SafetyNet нь төхөөрөмжийг зөв хамгаалагдсан, Android CTS-тэй нийцтэй эсэхийг баталгаажуулдаг гэрчилгээний систем юм. Зарим аппликейшнүүд нь аюулгүй байдлын үүднээс эсвэл засварлалтаас хамгаалах урьдчилсан нөхцөл болгон SafetyNet-ийг ашигладаг.\n\nCapycro-G нь SafetyNet-ийн үнэгүй хэрэгжүүлэлтийг агуулдаг боловч албан ёсны сервер нь SafetyNet-ийн хүсэлтүүдийг DroidGuard proprietary системээр гарын үсэг зурсан байхыг шаарддаг.</string>
     <string name="safetynet_enable_switch">Төхөөрөмжийн баталгаажуулалтыг зөвшөөрөх</string>
     <string name="pref_safetynet_test_title">SafetyNet баталгаажуулалтыг шалгах</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHA-г шалгах</string>
@@ -237,7 +235,7 @@
     <string name="pref_safetynet_test_invalid_json">Буруу JSON</string>
     <string name="pref_vending_licensing_category">Google Play Лиценз</string>
     <string name="pref_vending_licensing_enable_switch">Лицензийн баталгаажуулалтын хүсэлтэд хариулах</string>
-    <string name="pref_vending_license_enable_summary">Зарим аппликейшнүүд нь Google Play-ээс худалдан авсан эсэхийг баталгаажуулах шаардлагатай байдаг. Аппликейшнээс хүсэлт ирүүлсэн тохиолдолд microG нь Google-ээс худалдан авалтын нотолгоог татаж авч болно. Хэрэв идэвхгүй болгосон эсвэл Google бүртгэл нэмээгүй бол лицензийн баталгаажуулалтын хүсэлтийг үл тоомсорлоно.</string>
+    <string name="pref_vending_license_enable_summary">Зарим аппликейшнүүд нь Google Play-ээс худалдан авсан эсэхийг баталгаажуулах шаардлагатай байдаг. Аппликейшнээс хүсэлт ирүүлсэн тохиолдолд Capycro-G нь Google-ээс худалдан авалтын нотолгоог татаж авч болно. Хэрэв идэвхгүй болгосон эсвэл Google бүртгэл нэмээгүй бол лицензийн баталгаажуулалтын хүсэлтийг үл тоомсорлоно.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Үнэгүй аппликейшнүүдийг сан руу автоматаар нэмэх</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Үнэгүй аппликейшнүүд нь Google Play-ээс татаж авсан эсэхийг шалгаж болно. Танд одоо боломжтой бүх үнэгүй аппликейшнүүдийн шалгалтыг үргэлж давpassing-аар байхын тулд тэдгээрийг бүртгэлийн сандаа автоматаар нэмээрэй.</string>
     <string name="pref_vending_feature_delivery">Google Play Feature Delivery</string>
@@ -258,8 +256,8 @@
     <string name="pref_workprofile_create_account">Ажлын бүртгэлийг тохируулахыг зөвшөөрөх</string>
     <string name="pref_workprofile_intro">Ажлын байр эсвэл боловсролын байгууллагынхаа ажлын профайл тохируулах үед
         тухайн профайл дээр аппликейшн татаж авахад Google-тэй холбогдох оролдлого хийж болзошгүй.</string>
-    <string name="pref_workprofile_disclaimer">microG-ийг ашиглах нь компанийн бодлоготой нийцтэй эсэхийг баталгаажуулах нь таны хариуцлага юм.
-        microG нь боломжит хамгийн сайн түвшинд提供されており, яг хүлээгдэж буй байдлаар ажиллана гэсэн баталгаа өгөхгүй.</string>
+    <string name="pref_workprofile_disclaimer">Capycro-G-ийг ашиглах нь компанийн бодлоготой нийцтэй эсэхийг баталгаажуулах нь таны хариуцлага юм.
+        Capycro-G нь боломжит хамгийн сайн түвшинд提供されており, яг хүлээгдэж буй байдлаар ажиллана гэсэн баталгаа өгөхгүй.</string>
     <string name="pref_auto_create_player">Play Games-ийн бүртгэлийг зөвшөөрөх</string>
     <string name="pref_auto_create_player_intro">Тоглоом тоглох үед та амжилт, тэргүүлэх жагсаалт, архив гэх мэт тоглоомтой холбоотой функцуудыг бүртгэж, нэвтрэхийн тулд Play Games-ийн бүртгэлийг ашиглах шаардлагатай. Идэвхгүй болгосны дараа Play Games-ийн бүртгэлтэй холбогдоогүй Google бүртгэлүүдийг автоматаар бүртгэхгүй бөгөөд тоглоомд нэвтэрч тоглох боломжгүй болно.</string>
     <string name="pref_allow_upload_game_played">Тоглосон тоглоомын мэдээллийг илгээхийг зөвшөөрөх</string>
@@ -283,7 +281,7 @@
     <string name="credentials_assisted_signin_add_account">Данс нэмэх</string>
     <string name="credentials_service_sign_in_with_google_label">Google-ээр нэвтрэх</string>
     <string name="credentials_service_remote_custom_subtitle">Аюулгүй байдлын түлхүүр, ухаалаг утас эсвэл таблет</string>
-    <string name="limited_services_dialog_information">Та microG Limited Services-ийг ашиглаж байна. Ердийн microG Services-ээс ялгаатай нь энэ хувилбар нь зөвхөн microG сангуудыг ашигладаг аппликейшнүүд дээр ажиллах бөгөөд Google Play-ийн апп-ууд дээр ажиллахгүй. Энэ нь ихэнх аппликейшнүүд эдгээр үйлчилгээг үл тоомсорлохыг хэлнэ.</string>
+    <string name="limited_services_dialog_information">Та Capycro-G Limited Services-ийг ашиглаж байна. Ердийн Capycro-G-ээс ялгаатай нь энэ хувилбар нь зөвхөн Capycro-G сангуудыг ашигладаг аппликейшнүүд дээр ажиллах бөгөөд Google Play-ийн апп-ууд дээр ажиллахгүй. Энэ нь ихэнх аппликейшнүүд эдгээр үйлчилгээг үл тоомсорлохыг хэлнэ.</string>
     <string name="limited_services_dialog_information_ack">Ойлголоо</string>
     <string name="games_achievement_list_title">Ололт амжилтууд</string>
     <string name="games_achievements_empty_text">Энэ тоглоомын ололт амжилт байхгүй байна</string>
@@ -367,14 +365,14 @@
     <string name="family_management_invite_sent_date_format">Урилгыг %s-нд илгээсэн</string>
     <string name="family_management_invite_send">Урилгыг илгээлээ</string>
     <string name="family_management_pwd_error">Нууц үг буруу байна, дахин оруулна уу</string>
-    <string name="barcode_scanner_brand">%1$s-ын нэрийн өмнөөс microG-ээр сканнердсэн</string>
+    <string name="barcode_scanner_brand">%1$s-ын нэрийн өмнөөс Capycro-G-ээр сканнердсэн</string>
     <string name="camera_permission_dialog_button">ОК</string>
-    <string name="camera_permission_dialog_message">microG үйлчилгээ нь %1$s-ийн кодыг уншихад таны төхөөрөмжийн камерт хандах шаардлагатай.\n\nИдэвхжүүлэхийн тулд Тохиргоо хэсгээс microG үйлчилгээнд камерын зөвшөөрлийг олгоно уу.</string>
+    <string name="camera_permission_dialog_message">Capycro-G үйлчилгээ нь %1$s-ийн кодыг уншихад таны төхөөрөмжийн камерт хандах шаардлагатай.\n\nИдэвхжүүлэхийн тулд Тохиргоо хэсгээс Capycro-G үйлчилгээнд камерын зөвшөөрлийг олгоно уу.</string>
     <string name="camera_permission_dialog_title">Камерын зөвшөөрөл шаардлагатай</string>
     <string name="pref_app_install_settings_title">Апп суулгагчийн тохиргоо</string>
     <string name="pref_app_install_switch_title">Апп суулгахыг зөвшөөрөх</string>
     <string name="pref_app_install_other_apps_note">Зөвшөөрөл нь бусад эх сурвалжаас ирсэн аппликейшн суулгах боломжийг олгоно.</string>
-    <string name="pref_app_install_permission_instruction">Суулгасан апп-ууд тань зөв ажиллахын тулд microG Companion-д бусад эх сурвалжаас татаж авсан апп-уудыг суулгах зөвшөөрлийг олгоно уу.</string>
+    <string name="pref_app_install_permission_instruction">Суулгасан апп-ууд тань зөв ажиллахын тулд Capycro-G Companion-д бусад эх сурвалжаас татаж авсан апп-уудыг суулгах зөвшөөрлийг олгоно уу.</string>
     <string name="prefcat_app_install_list_title">App Installer ашиглаж буй аппликейшнүүд</string>
     <string name="service_name_google_location_sharing">Google Байршлын хуваалцах</string>
     <string name="location_sharing_description">Энэ төхөөрөмжөөс Google апп болон үйлчилгээнүүдээр дамжуулан байршлаа бодит хугацаанд хуваалцах тохиргоогоо удирдах</string>
@@ -393,7 +391,7 @@
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Passkey-г удирдах</string>
     <string name="pref_passkey_manager_empty_title">Хадгалагдсан passkey байхгүй</string>
-    <string name="pref_passkey_manager_description">Гуравдагч талын аппликейшнууд passkey бүртгэх үед microG дотоод бүртгэл хөтөлдөг. Хэрэв аппликейшн microG-д мэдэгдэлгүйгээр passkey-г устгавал тухайн бүртгэл үлдэж болно. Та ийм үлдэгдэл бүртгэлүүдийг эндээс устгах боломжтой.</string>
+    <string name="pref_passkey_manager_description">Гуравдагч талын аппликейшнууд passkey бүртгэх үед Capycro-G дотоод бүртгэл хөтөлдөг. Хэрэв аппликейшн Capycro-G-д мэдэгдэлгүйгээр passkey-г устгавал тухайн бүртгэл үлдэж болно. Та ийм үлдэгдэл бүртгэлүүдийг эндээс устгах боломжтой.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Нэвтрэх түлхүүрийг устгах</string>
     <string name="pref_passkey_manager_delete_dialog_message">\"%1$s\" дээрх \"%2$s\"-ийн нэвтрэх түлхүүрийг устгах. Үүнийг буцаах боломжгүй; дахин нэвтрэхийн тулд шинээр нэвтрэх түлхүүр бүртгэх шаардлагатай болно.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Устгах</string>
@@ -405,10 +403,10 @@
     <string name="pref_passkey_manager_transport_hybrid">Холимог</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Таны систем арын процессыг хязгаарлаж болзошгүй. Эдгээр хязгаарлалтыг хэрхэн идэвхгүй болгох талаар мэдэхийн тулд энд дарж \"Don\'t Kill My App!\" сайтыг нээнэ үү</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG RE-ээр дамжуулан Google-ээр нэвтрэх</string>
+    <string name="morphe_sign_in_with_google_microg_label">Capycro-G-ээр дамжуулан Google-ээр нэвтрэх</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Буруу архитектурын хувилбар суулгасан байна</string>
-    <string name="abi_mismatch_message">"Энэхүү MicroG RE хувилбарт зөвхөн 64-bit (arm64) сангууд багтсан боловч энэхүү төхөөрөмж нь 32-bit хэрэглэгчийн орчинд ажиллаж байна.
+    <string name="abi_mismatch_message">"Энэхүү Capycro-G хувилбарт зөвхөн 64-bit (arm64) сангууд багтсан боловч энэхүү төхөөрөмж нь 32-bit хэрэглэгчийн орчинд ажиллаж байна.
 
 Conscrypt шаардлагатай функцүүд (бүртгэлээр нэвтрэх, стриминг, BotGuard, видео стрим spoof хийх, SponsorBlock, Return YouTube Dislike гэх мэт) зөв ажиллахгүй бөгөөд тоглуулалтын алдаа эсвэл \"Unable to find a default SSL provider\" гэсэн алдааг үүсгэж болзошгүй.
 
@@ -416,6 +414,6 @@ Conscrypt шаардлагатай функцүүд (бүртгэлээр нэв
     <string name="abi_mismatch_download_armv7">ARMv7 APK татах</string>
     <string name="abi_mismatch_downloading_title">Зөв хувилбарыг татаж байна…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">MicroG-ийн алдааны тэмдэглэлийг хэрэглэгчийн баримт бичигт хадгаллаа: %s</string>
-    <string name="crash_log_saved">MicroG-ийн алдааны тэмдэглэлийг хадгаллаа: %s</string>
+    <string name="crash_log_saved_documents">Capycro-G-ийн алдааны тэмдэглэлийг хэрэглэгчийн баримт бичигт хадгаллаа: %s</string>
+    <string name="crash_log_saved">Capycro-G-ийн алдааны тэмдэглэлийг хадгаллаа: %s</string>
 </resources>

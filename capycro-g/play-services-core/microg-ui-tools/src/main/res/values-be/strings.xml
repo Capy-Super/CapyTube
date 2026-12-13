@@ -16,8 +16,8 @@
   -->
 
 <resources>
-    <string name="lib_name">microG UI Tools</string>
-    <string name="lib_license">Apache License 2.0, microG Team</string>
+    <string name="lib_name">Capycro-G UI Tools</string>
+    <string name="lib_license">Apache License 2.0, Capycro-G Team</string>
 
     <string name="about_version_str">Версія %1$s</string>
     <string name="about_name_version_str">%1$s %2$s</string>
@@ -26,13 +26,13 @@
     <string name="prefcat_setup">Ўсталяваць</string>
 
     <string name="self_check_title">Працаздольнасць</string>
-    <string name="self_check_desc">Праверце, ці правільна настроена сістэма для выкарыстання microG.</string>
+    <string name="self_check_desc">Праверце, ці правільна настроена сістэма для выкарыстання Capycro-G.</string>
 
     <string name="self_check_cat_permissions">Правы доступу прадастаўленыя</string>
     <string name="self_check_name_permission">%1$s:</string>
     <string name="self_check_resolution_permission">Краніце, каб даць дазвол. Адсутны дазвол можа прывесці да некарэктнай працы прыкладання.</string>
 
-    <string name="about_root_title">microG UI Demo</string>
+    <string name="about_root_title">Capycro-G UI Demo</string>
     <string name="about_root_summary">Падрабязнасці</string>
     <string name="about_root_version">Версія v0.1.0</string>
     <string name="about_root_libraries">Выкарыстоўваемыя бібліятэкі</string>

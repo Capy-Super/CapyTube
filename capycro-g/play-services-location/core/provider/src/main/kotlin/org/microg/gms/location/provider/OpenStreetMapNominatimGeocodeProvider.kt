@@ -36,7 +36,7 @@ class OpenStreetMapNominatimGeocodeProvider(private val context: Context) : Geoc
     override fun onGetFromLocation(latitude: Double, longitude: Double, maxResults: Int, params: GeocoderParams, addresses: MutableList<Address>): String? {
         val clientIdentity = params.clientIdentity ?: return "null client package"
         val locale = params.locale ?: return "null locale"
-        if (!settings.geocoderNominatim) return "address resolver is disabled in microG settings"
+        if (!settings.geocoderNominatim) return "address resolver is disabled in Capycro-G settings"
         val cacheKey = CacheKey(clientIdentity, locale, latitude, longitude)
         addressCache[cacheKey]?.let {address ->
             addresses.add(address)
@@ -60,7 +60,7 @@ class OpenStreetMapNominatimGeocodeProvider(private val context: Context) : Geoc
             result.set(it.message)
             latch.countDown()
         }) {
-            override fun getHeaders(): Map<String, String> = mapOf("User-Agent" to "microG/${context.versionName}")
+            override fun getHeaders(): Map<String, String> = mapOf("User-Agent" to "Capycro-G/${context.versionName}")
         })
         latch.await(5, TimeUnit.SECONDS)
         val address = returnedAddress.get()
@@ -84,7 +84,7 @@ class OpenStreetMapNominatimGeocodeProvider(private val context: Context) : Geoc
     ): String? {
         val clientIdentity = params.clientIdentity ?: return "null client package"
         val locale = params.locale ?: return "null locale"
-        if (!settings.geocoderNominatim) return "address resolver is disabled in microG settings"
+        if (!settings.geocoderNominatim) return "address resolver is disabled in Capycro-G settings"
         val uri = Uri.Builder()
             .scheme("https").authority(NOMINATIM_SERVER).path("/search")
             .appendQueryParameter("format", "json")
@@ -108,7 +108,7 @@ class OpenStreetMapNominatimGeocodeProvider(private val context: Context) : Geoc
             result.set(it.message)
             latch.countDown()
         }) {
-            override fun getHeaders(): Map<String, String> = mapOf("User-Agent" to "microG/${context.versionName}")
+            override fun getHeaders(): Map<String, String> = mapOf("User-Agent" to "Capycro-G/${context.versionName}")
         })
         latch.await(5, TimeUnit.SECONDS)
         return result.get()

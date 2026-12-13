@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Aktivno u pozadini</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> radi u pozadini.</string>
-    <string name="foreground_service_notification_big_text">Isključite <xliff:g example="microG Services">%1$s</xliff:g> iz optimizacije baterije ili promijenite postavke obavještenja kako biste sakrili ovo obavještenje.</string>
+    <string name="foreground_service_notification_big_text">Isključite <xliff:g example="Capycro-G">%1$s</xliff:g> iz optimizacije baterije ili promijenite postavke obavještenja kako biste sakrili ovo obavještenje.</string>
     <string name="foreground_action_battery_optimization">Optimizacija baterije</string>
     <string name="foreground_action_notification_settings">Postavke</string>
     <string name="menu_advanced">Napredno</string>

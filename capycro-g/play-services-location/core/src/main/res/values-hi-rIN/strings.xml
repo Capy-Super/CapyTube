@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">सिर्फ़ अनुमानित लोकेशन दें</string>
     <string name="pref_location_app_force_coarse_summary">परमिशन लेवल को नज़रअंदाज़ करते हुए इस ऐप को हमेशा सिर्फ़ अनुमानित लोकेशन ही दें।</string>
     <string name="prefcat_app_last_location">आखिरी बार रिपोर्ट की गई लोकेशन</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">बेहतर अनुभव के लिए डिवाइस लोकेशन चालू करें, जो microG की लोकेशन सर्विस इस्तेमाल करती है।</string>
-    <string name="location_settings_dialog_message_title_to_continue">जारी रखने के लिए, डिवाइस लोकेशन चालू करें, जो microG की लोकेशन सर्विस इस्तेमाल करती है।</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">बेहतर अनुभव के लिए डिवाइस लोकेशन चालू करें, जो Capycro-G की लोकेशन सर्विस इस्तेमाल करती है।</string>
+    <string name="location_settings_dialog_message_title_to_continue">जारी रखने के लिए, डिवाइस लोकेशन चालू करें, जो Capycro-G की लोकेशन सर्विस इस्तेमाल करती है।</string>
     <string name="location_settings_dialog_message_details_start_paragraph">आपके डिवाइस को यह करना होगा:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, वाई-फाई, मोबाइल नेटवर्क और सेंसर का इस्तेमाल करें</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG सेवा को लोकेशन अनुमतियाँ दें</string>
-    <string name="location_settings_dialog_message_gls_consent">microG लोकेशन सर्विस का इस्तेमाल करें; इस सर्विस के तहत, microG समय-समय पर लोकेशन डेटा इकट्ठा कर सकता है और लोकेशन सटीक बनाने व लोकेशन-आधारित सेवाओं को बेहतर करने के लिए इस डेटा का अज्ञात रूप से इस्तेमाल कर सकता है।</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G सेवा को लोकेशन अनुमतियाँ दें</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G लोकेशन सर्विस का इस्तेमाल करें; इस सर्विस के तहत, Capycro-G समय-समय पर लोकेशन डेटा इकट्ठा कर सकता है और लोकेशन सटीक बनाने व लोकेशन-आधारित सेवाओं को बेहतर करने के लिए इस डेटा का अज्ञात रूप से इस्तेमाल कर सकता है।</string>
     <string name="location_settings_dialog_message_details_end_paragraph">ज़्यादा जानकारी के लिए लोकेशन सेटिंग्स में जाएँ।</string>
     <string name="location_settings_dialog_btn_cancel">रहने दें</string>
     <string name="location_settings_dialog_btn_sure">ठीक है</string>

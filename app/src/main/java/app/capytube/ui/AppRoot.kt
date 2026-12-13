@@ -103,7 +103,7 @@ fun AppRoot(state: AppState, full: Boolean, pip: Boolean, onFullscreen: (Boolean
 
     val seen by state.seen.collectAsStateWithLifecycle()
     // Settings and signing in are visits, not places to move on from: only a playing video stays below.
-    val tabless = state.stack.last().run { this is Screen.Settings || this is Screen.Blocked || this is Screen.WebSignIn }
+    val tabless = state.stack.last().run { this is Screen.Settings || this is Screen.CapySettings || this is Screen.Blocked || this is Screen.WebSignIn }
     val tabs by animateDpAsState(if (tabless) 0.dp else TabsHeight, spring(0.9f, 420f), label = "tabs")
     CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground, LocalSeen provides seen) {
         Box(Modifier.fillMaxSize().background(window)) {
@@ -175,7 +175,7 @@ fun AppRoot(state: AppState, full: Boolean, pip: Boolean, onFullscreen: (Boolean
 }
 
 private fun Screen.isInner() = when (this) {
-    is Screen.Channel, is Screen.Playlist, is Screen.Mine, is Screen.Settings, is Screen.Blocked, is Screen.WebSignIn -> true
+    is Screen.Channel, is Screen.Playlist, is Screen.Mine, is Screen.Settings, is Screen.CapySettings, is Screen.Blocked, is Screen.WebSignIn -> true
     is Screen.Home, is Screen.Shorts, is Screen.Following, is Screen.Search, is Screen.Library -> false
 }
 
@@ -190,6 +190,7 @@ private fun ScreenContent(screen: Screen, state: AppState, padding: PaddingValue
     is Screen.Mine -> MineScreen(screen, state, padding)
     is Screen.Library -> LibraryScreen(state, padding)
     is Screen.Settings -> SettingsScreen(state, padding)
+    is Screen.CapySettings -> CapySettingsScreen(state, padding)
     is Screen.Blocked -> BlockedScreen(state, padding)
     is Screen.WebSignIn -> Unit // see AppRoot
 }

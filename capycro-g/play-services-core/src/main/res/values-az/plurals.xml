@@ -9,8 +9,8 @@
         <item quantity="other"><xliff:g example="3">%1$d</xliff:g> arxa uc konfiqurasiya edilmişdir</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">MicroG Xidmətlərinin düzgün işləməsi üçün tələb olunan icazə verilmir.</item>
-        <item quantity="other">MicroG Xidmətlərinin düzgün işləməsi üçün tələb olunan icazələr verilmir.</item>
+        <item quantity="one">Capycro-G Xidmətlərinin düzgün işləməsi üçün tələb olunan icazə verilmir.</item>
+        <item quantity="other">Capycro-G Xidmətlərinin düzgün işləməsi üçün tələb olunan icazələr verilmir.</item>
     </plurals>
     <plurals name="gcm_registered_apps_counter">
         <item quantity="one"><xliff:g example="1">%1$d</xliff:g> qeydiyyatdan keçmiş tətbiq</item>

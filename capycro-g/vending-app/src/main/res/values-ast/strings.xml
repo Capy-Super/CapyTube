@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">microG Companion</string>
-    <string name="toast_installed">microG Companion nun se pue usar de mou independiente. Abrióse la configuración de microG.</string>
-    <string name="toast_not_installed">microG Companion nun se pue usar de mou independiente. Instala los servicios de microG pa poder usar microG.</string>
+    <string name="app_name">Capycro-G Companion</string>
+    <string name="toast_installed">Capycro-G Companion nun se pue usar de mou independiente. Abrióse la configuración de Capycro-G.</string>
+    <string name="toast_not_installed">Capycro-G Companion nun se pue usar de mou independiente. Instala los servicios de Capycro-G pa poder usar Capycro-G.</string>
     <string name="error_passwd">La contraseña qu\'introduxesti ye incorreuta.</string>
     <string name="error_unknown">Error desconocíu. Cola y volvi tentalo.</string>
     <string name="tips_forget_passwd">¿Escaeciesti la contraseña?</string>

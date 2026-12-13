@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> бүртгэлтэй апп</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">microG үйлчилгээг зөв ажиллуулахад шаардлагатай зөвшөөрлийг олгоогүй байна.</item>
-        <item quantity="other">microG үйлчилгээг зөв ажиллуулахад шаардлагатай зөвшөөрлүүдийг олгоогүй байна.</item>
+        <item quantity="one">Capycro-G үйлчилгээг зөв ажиллуулахад шаардлагатай зөвшөөрлийг олгоогүй байна.</item>
+        <item quantity="other">Capycro-G үйлчилгээг зөв ажиллуулахад шаардлагатай зөвшөөрлүүдийг олгоогүй байна.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Дутуу зөвшөөрлийг хүсэх</item>

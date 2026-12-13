@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Εξαναγκασμός αδρού εντοπισμού</string>
     <string name="pref_location_app_force_coarse_summary">Πάντα να επιστρέφονται αδρές τοποθεσίες σε αυτήν την εφαρμογή, αγνοώντας το επίπεδο άδειας της.</string>
     <string name="prefcat_app_last_location">Τελευταία αναφερθείσα τοποθεσία</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Για καλύτερη εμπειρία, ενεργοποιήστε τον εντοπισμό τοποθεσίας της συσκευής, ο οποίος χρησιμοποιεί την υπηρεσία τοποθεσίας του microG.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Για να συνεχίσετε, ενεργοποιήστε τον εντοπισμό τοποθεσίας της συσκευής, ο οποίος χρησιμοποιεί την υπηρεσία τοποθεσίας του microG.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Για καλύτερη εμπειρία, ενεργοποιήστε τον εντοπισμό τοποθεσίας της συσκευής, ο οποίος χρησιμοποιεί την υπηρεσία τοποθεσίας του Capycro-G.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Για να συνεχίσετε, ενεργοποιήστε τον εντοπισμό τοποθεσίας της συσκευής, ο οποίος χρησιμοποιεί την υπηρεσία τοποθεσίας του Capycro-G.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Η συσκευή σας θα χρειαστεί να:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Χρήση GPS, Wi‑Fi, δικτύων κινητής τηλεφωνίας και αισθητήρων</string>
-    <string name="location_settings_dialog_message_grant_permissions">Παροχή αδειών τοποθεσίας στην υπηρεσία microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Χρησιμοποιήστε την υπηρεσία τοποθεσίας του microG· ως μέρος αυτής της υπηρεσίας, το microG ενδέχεται να συλλέγει δεδομένα τοποθεσίας περιοδικά και να τα χρησιμοποιεί ανώνυμα για να βελτιώσει την ακρίβεια τοποθεσίας και τις υπηρεσίες που βασίζονται στην τοποθεσία.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Παροχή αδειών τοποθεσίας στην υπηρεσία Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Χρησιμοποιήστε την υπηρεσία τοποθεσίας του Capycro-G· ως μέρος αυτής της υπηρεσίας, το Capycro-G ενδέχεται να συλλέγει δεδομένα τοποθεσίας περιοδικά και να τα χρησιμοποιεί ανώνυμα για να βελτιώσει την ακρίβεια τοποθεσίας και τις υπηρεσίες που βασίζονται στην τοποθεσία.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Για λεπτομέρειες, μεταβείτε στις ρυθμίσεις τοποθεσίας.</string>
     <string name="location_settings_dialog_btn_cancel">Όχι, ευχαριστώ</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

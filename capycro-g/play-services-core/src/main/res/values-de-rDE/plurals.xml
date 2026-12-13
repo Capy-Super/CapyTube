@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> registrierte Apps</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Eine für die ordnungsgemäße Funktionalität der microG-Dienste erforderliche Berechtigung wurde nicht gewährt.</item>
-        <item quantity="other">Die für die ordnungsgemäße Funktionalität der microG-Dienste erforderlichen Berechtigungen wurden nicht gewährt.</item>
+        <item quantity="one">Eine für die ordnungsgemäße Funktionalität der Capycro-G-Dienste erforderliche Berechtigung wurde nicht gewährt.</item>
+        <item quantity="other">Die für die ordnungsgemäße Funktionalität der Capycro-G-Dienste erforderlichen Berechtigungen wurden nicht gewährt.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Fehlende Berechtigung anfordern</item>

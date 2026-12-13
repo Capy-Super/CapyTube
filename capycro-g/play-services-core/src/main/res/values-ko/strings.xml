@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="limited_services_app_name">microG 제한 서비스</string>
-    <string name="gms_settings_name">microG 설정</string>
-    <string name="gms_settings_summary">microG 서비스를 설정합니다.</string>
+    <string name="limited_services_app_name">Capycro-G 제한 서비스</string>
+    <string name="gms_settings_name">Capycro-G 설정</string>
+    <string name="gms_settings_summary">Capycro-G 서비스를 설정합니다.</string>
     <string name="just_a_sec">잠시만 기다려주세요…</string>
     <string name="google_account_label">Google</string>
     <string name="ask_permission_tos">계속함으로써, 이 앱과 Google은 각각의 서비스 약관 및 개인정보 보호 정책에 따라 귀하의 정보를 사용할 수 있도록 허용합니다.</string>
@@ -23,7 +23,7 @@
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b>이 <xliff:g example="account@example.com">%2$s</xliff:g>에 대한 고급 권한을 가지도록 허용할까요?</string>
     <string name="auth_package_override_request_message">&lt;b&gt;&lt;xliff:g example=\"F-Droid\"&gt;%1$s&lt;/xliff:g&gt;&lt;/b&gt;이/가 &lt;xliff:g example=\"F-Droid Inc.\"&gt;%3$s&lt;/xliff:g&gt;&lt;/b&gt;의 &lt;b&gt;&lt;xliff:g example=\"F-Droid\"&gt;%2$s&lt;/xliff:g&gt;처럼 귀하의 계정에 접근하려고 합니다. 이는 귀하의 계정에 대한 고급 권한을 부여할 수 있습니다.</string>
     <string name="auth_action_notification_channel_name">Google 계정 알림</string>
-    <string name="auth_action_notification_channel_description">Google 계정 중 하나가 사용 전에 추가적인 설정이 필요하거나 계정이 microG와 호환되지 않는 경우 알립니다.</string>
+    <string name="auth_action_notification_channel_description">Google 계정 중 하나가 사용 전에 추가적인 설정이 필요하거나 계정이 Capycro-G와 호환되지 않는 경우 알립니다.</string>
     <string name="auth_action_notification_title">계정 조치 필요</string>
     <string name="auth_action_notification_content">귀하의 Google 계정이 추가적인 설정이 필요합니다.</string>
     <string name="auth_action_reauth_notification_title">계정 조치 필요</string>
@@ -33,8 +33,8 @@
     <string name="auth_action_step_enable_checkin_description">기기를 Google에 한 번 이상 등록해야 합니다.\n\n계정 설정이 완료된 후 Google 기기 등록을 비활성화할 수 있습니다.</string>
     <string name="auth_action_step_enable_gcm">클라우드 메시징 활성화</string>
     <string name="auth_action_step_enable_gcm_description">계정 설정이 완료된 후 클라우드 메시징을 비활성화할 수 있습니다.</string>
-    <string name="auth_action_step_allow_microg_gcm">microG 클라우드 메시징 허용</string>
-    <string name="auth_action_step_allow_microg_gcm_description">귀하의 설정에 따라, microG는 클라우드 메시징에 등록하기 전에 귀하의 허가가 필요합니다.</string>
+    <string name="auth_action_step_allow_microg_gcm">Capycro-G 클라우드 메시징 허용</string>
+    <string name="auth_action_step_allow_microg_gcm_description">귀하의 설정에 따라, Capycro-G는 클라우드 메시징에 등록하기 전에 귀하의 허가가 필요합니다.</string>
     <string name="auth_action_step_enable_lockscreen">보안 화면 잠금 설정</string>
     <string name="auth_action_step_enable_lockscreen_description">귀하의 Google 계정은 직장 또는 교육 기관에서 관리합니다. 귀하의 관리자는 기기가 계정 데이터에 접근하기 전에 안전한 화면 잠금이 필요하다고 결정했습니다.\n\n비밀번호, PIN, 또는 패턴 잠금 화면을 설정해 주세요.</string>
     <string name="auth_action_step_perform_content_description">단계를 수행하려면 클릭하세요</string>
@@ -45,7 +45,7 @@
     <string name="signin_picker_add_account_label">다른 계정 추가</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g>에 로그인하도록 허용</string>
     <string name="signin_confirm_button_text">허용 및 공유</string>
-    <string name="signin_subtext_sharing">계속하기 위해, microG는 귀하의 Google 계정의 이름, 이메일 주소, 프로필 사진을 <xliff:g example="F-Droid">%1$s</xliff:g>에게 제공합니다.</string>
+    <string name="signin_subtext_sharing">계속하기 위해, Capycro-G는 귀하의 Google 계정의 이름, 이메일 주소, 프로필 사진을 <xliff:g example="F-Droid">%1$s</xliff:g>에게 제공합니다.</string>
     <string name="signin_subtext_policy">이 앱을 사용하기 전에, %1$s과 %2$s를 확인하세요.</string>
     <string name="signin_subtext_policy_privacy">개인정보 정책</string>
     <string name="signin_subtext_policy_terms">서비스 약관</string>
@@ -55,8 +55,8 @@
     <string name="perm_c2dm_send_label">다른 앱에게 C2DM 메시지 보내기</string>
     <string name="perm_gtalk_svc_label">Google 서버와 메시지를 교환하고 동기화 알림 받기</string>
     <string name="perm_extended_access_label">Google 서비스에 대한 확장된 접근</string>
-    <string name="perm_provision_label">microG 서비스 제공</string>
-    <string name="perm_provision_description">사용자의 조작 없이 앱이 microG 서비스를 설정하도록 허용</string>
+    <string name="perm_provision_label">Capycro-G 서비스 제공</string>
+    <string name="perm_provision_description">사용자의 조작 없이 앱이 Capycro-G 서비스를 설정하도록 허용</string>
     <string name="perm_car_speed_label">차량 속도</string>
     <string name="perm_car_speed_description">차량의 속도 읽기</string>
     <string name="perm_car_info_label">차량 정보</string>
@@ -80,7 +80,7 @@
     <string name="place_picker_select_title">이 장소 선택</string>
     <string name="place_picker_nearby_places">주변 장소</string>
     <string name="place_picker_location_lat_lng">(%1$.7f, %2$.7f)</string>
-    <string name="lacking_permission_toast">MicroG RE: <xliff:g example="have full network acccess">%1$s</xliff:g> 권한 없음</string>
+    <string name="lacking_permission_toast">Capycro-G: <xliff:g example="have full network acccess">%1$s</xliff:g> 권한 없음</string>
     <string name="network_type_mobile">모바일 네트워크</string>
     <string name="network_type_wifi">Wi-Fi</string>
     <string name="network_type_roaming">로밍</string>
@@ -89,7 +89,7 @@
     <string name="self_check_cat_gms_packages">설치된 패키지</string>
     <string name="self_check_cat_system">시스템</string>
     <string name="self_check_name_fake_sig_perm">시스템의 서명 눈속임 지원 여부:</string>
-    <string name="self_check_resolution_fake_sig_perm">사용 중인 ROM에 서명 눈속임 지원이 내장되어 있지 않습니다. Xposed 또는 기타 시스템으로 서명 눈속임을 할 수 있습니다. 어떤 ROM에서 서명 눈속임을 지원하고, 지원하지 않는 ROM에서 microG를 사용하는 방법은 문서를 참고해주세요.</string>
+    <string name="self_check_resolution_fake_sig_perm">사용 중인 ROM에 서명 눈속임 지원이 내장되어 있지 않습니다. Xposed 또는 기타 시스템으로 서명 눈속임을 할 수 있습니다. 어떤 ROM에서 서명 눈속임을 지원하고, 지원하지 않는 ROM에서 Capycro-G를 사용하는 방법은 문서를 참고해주세요.</string>
     <string name="prefcat_about">정보</string>
     <string name="prefcat_components">구성요소</string>
     <string name="prefcat_configuration">설정</string>
@@ -117,7 +117,7 @@
     <string name="games_delete_snapshot_dialog_cancel">취소</string>
     <string name="games_state_description_delete">삭제</string>
     <string name="games_change_button_text">변경</string>
-    <string name="self_check_pkg_gms">microG 서비스</string>
+    <string name="self_check_pkg_gms">Capycro-G 서비스</string>
     <string name="prefcat_google_services">Google 서비스</string>
     <string name="prefcat_location_service">위치 서비스</string>
     <string name="cond_gcm_bat_action">최적화 무시</string>
@@ -154,9 +154,9 @@
     <string name="games_change_per_game_dialog_option_use_player">%1$s 사용</string>
     <string name="games_change_per_game_dialog_option_sign_out">로그아웃</string>
     <string name="games_delete_profile_button">영구적으로 삭제</string>
-    <string name="self_check_pkg_gsf">microG 서비스 프레임워크</string>
+    <string name="self_check_pkg_gsf">Capycro-G 서비스 프레임워크</string>
     <string name="pref_add_account_summary">Google 계정 추가</string>
-    <string name="pref_about_title">microG 서비스 정보</string>
+    <string name="pref_about_title">Capycro-G 서비스 정보</string>
     <string name="gcm_enable_switch">푸시 알림 받기</string>
     <string name="pref_recaptcha_enterprise_test_title">ReCAPTCHA Enterprise 테스트</string>
     <string name="pref_safetynet_recent_recaptcha_enterprise_summary">ReCaptcha Enterprise: %s</string>
@@ -179,7 +179,7 @@
     <string name="pref_gcm_apps_title">Cloud Messaging을 사용하는 앱</string>
     <string name="gcm_app_not_installed_anymore">앱이 설치되지 않음</string>
     <string name="gcm_allow_app_popup"><xliff:g example="F-Droid">%1$s</xliff:g>에서 알림을 표시하도록 허용하시겠습니까?</string>
-    <string name="safetynet_intro">Google SafetyNet은 기기 인증 시스템으로, 기기가 Android CTS와 호환되고 보안이 제대로 되어 있는지 확인합니다. 일부 애플리케이션은 보안상의 이유 또는 변조 방지를 위한 필수 조건으로 SafetyNet을 사용합니다.\n\nmicroG GmsCore에는 SafetyNet의 무료 구현이 포함되어 있지만, 공식 서버는 SafetyNet 요청에 자체 개발한 DroidGuard 시스템을 사용하여 서명해야 합니다.</string>
+    <string name="safetynet_intro">Google SafetyNet은 기기 인증 시스템으로, 기기가 Android CTS와 호환되고 보안이 제대로 되어 있는지 확인합니다. 일부 애플리케이션은 보안상의 이유 또는 변조 방지를 위한 필수 조건으로 SafetyNet을 사용합니다.\n\nCapycro-G에는 SafetyNet의 무료 구현이 포함되어 있지만, 공식 서버는 SafetyNet 요청에 자체 개발한 DroidGuard 시스템을 사용하여 서명해야 합니다.</string>
     <string name="safetynet_enable_switch">기기 인증 허용</string>
     <string name="pref_safetynet_test_title">SafetyNet 인증 테스트</string>
     <string name="prefcat_safetynet_apps_title">SafetyNet을 사용하는 앱</string>
@@ -215,7 +215,7 @@
     <string name="pref_delete_game_account_data_summary">Play 게임 계정과 모든 데이터, 개인 게임 데이터를 삭제합니다.</string>
     <string name="credentials_assisted_choose_account_error_tips">계정에 이상있음</string>
     <string name="credentials_assisted_signin_button_text_long">Google 로그인</string>
-    <string name="limited_services_dialog_information">현재 microG 제한 서비스(microG Limited Services)를 사용하고 계십니다. 일반 microG 서비스와 달리, 이 서비스는 Google Play 스토어에 있는 앱이 아닌 microG 라이브러리를 사용하는 앱에서만 작동합니다. 따라서 대부분의 앱은 이 서비스를 무시하게 됩니다.</string>
+    <string name="limited_services_dialog_information">현재 Capycro-G 제한 서비스(Capycro-G Limited Services)를 사용하고 계십니다. 일반 Capycro-G 서비스와 달리, 이 서비스는 Google Play 스토어에 있는 앱이 아닌 Capycro-G 라이브러리를 사용하는 앱에서만 작동합니다. 따라서 대부분의 앱은 이 서비스를 무시하게 됩니다.</string>
     <string name="games_achievement_locked_content_description">잠김</string>
     <string name="games_achievement_unlocked_content_description">열림</string>
     <string name="games_leaderboard_score_empty_text">굉장하네요! 이 게임에는 공개된 최고 없수가 없네요.</string>
@@ -260,7 +260,7 @@
     <string name="family_management_invite_send">초대 보냄</string>
     <string name="family_management_pwd_error">잘못된 비밀번호입니다, 다시 입력하세요</string>
     <string name="camera_permission_dialog_button">확인</string>
-    <string name="camera_permission_dialog_message">microG 서비스는 %1$s 코드를 스캔하기 위해 기기의 카메라에 접근해야 합니다.\n\n이 기능을 사용하려면 설정에서 microG 서비스에 카메라 권한을 허용해 주세요.</string>
+    <string name="camera_permission_dialog_message">Capycro-G 서비스는 %1$s 코드를 스캔하기 위해 기기의 카메라에 접근해야 합니다.\n\n이 기능을 사용하려면 설정에서 Capycro-G 서비스에 카메라 권한을 허용해 주세요.</string>
     <string name="camera_permission_dialog_title">카메라 권한 필요</string>
     <string name="pref_app_install_settings_title">앱 설치 설정</string>
     <string name="pref_app_install_switch_title">앱 설치 허용</string>
@@ -278,12 +278,12 @@
     <string name="location_sharing_turn_off_hint">같은 Google 계정에 로그인한 다른 기기나 Google 앱이 아닌 다른 앱에서 위치 정보를 공유하고 있을 수 있습니다. 위치 공유 설정이 적용되는 모든 곳에서 설정을 확인하세요.\n\n위치 정보를 공유하는 사람들은 마지막으로 공유한 위치를 계속 볼 수 있습니다.</string>
     <string name="self_check_resolution_perm_granted">이는 해당 ROM이 서명 스푸핑을 지원하지만 활성화하려면 추가 조치가 필요하다는 강력한 증거입니다. 필요한 단계는 설명서를 참조하세요.</string>
     <string name="self_check_resolution_system_spoofs">필요한 절차에 대한 자세한 내용은 문서를 참조하세요</string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> 설치됨:</string>
     <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> 또는 호환되는 애플리케이션을 설치하세요. 호환되는 애플리케이션에 대한 자세한 내용은 설명서를 참조하세요.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g>는 올바른 서명을 가지고 있습니다.</string>
     <string name="self_check_resolution_correct_sig">설치된 <xliff:g example="F-Droid">%1$s</xliff:g>가 호환되지 않거나 서명 스푸핑이 활성화되어 있지 않습니다. 호환되는 애플리케이션 및 ROM에 대한 자세한 내용은 설명서를 참조하세요.</string>
-    <string name="cond_gcm_bat_summary">클라우드 메시징을 사용 설정했지만 microG 서비스에 배터리 최적화 기능이 활성화되어 있습니다. 푸시 알림을 받으려면 배터리 최적화 기능을 비활성화해야 합니다.</string>
+    <string name="cond_gcm_bat_summary">클라우드 메시징을 사용 설정했지만 Capycro-G 서비스에 배터리 최적화 기능이 활성화되어 있습니다. 푸시 알림을 받으려면 배터리 최적화 기능을 비활성화해야 합니다.</string>
     <string name="pref_auth_trust_google_title">앱 권한에 대해 Google을 신뢰하기</string>
     <string name="pref_auth_trust_google_summary">이 기능을 비활성화하면 앱이 Google에 권한 요청을 보내기 전에 사용자에게 확인 메시지가 표시됩니다. 일부 앱은 이 기능이 비활성화된 경우 Google 계정을 사용하지 못할 수 있습니다.</string>
     <string name="pref_auth_visible_summary">이 기능을 활성화하면 이 기기의 모든 애플리케이션이 사전 승인 없이 Google 계정의 이메일 주소를 볼 수 있게 됩니다.</string>
@@ -293,7 +293,7 @@
     <string name="pref_auth_strip_device_name_summary">이 기능을 활성화하면 인증 요청에 장치 이름이 포함되지 않으므로 권한이 없는 장치가 로그인할 수 있지만 예상치 못한 결과가 발생할 수 있습니다.</string>
     <string name="pref_auth_two_step_verification_title">2단계 인증 메시지 수신</string>
     <string name="pref_auth_two_step_verification_summary">활성화하면 기기는 Google로부터 2단계 인증 메시지를 수신할 수 있습니다(클라우드 메시징 필요).</string>
-    <string name="pref_checkin_enable_summary">microG는 기기를 Google 서비스에 등록하고 고유한 기기 식별자를 생성합니다. microG는 등록 데이터에서 Google 계정 이름을 제외한 식별 정보를 제거합니다.</string>
+    <string name="pref_checkin_enable_summary">Capycro-G는 기기를 Google 서비스에 등록하고 고유한 기기 식별자를 생성합니다. Capycro-G는 등록 데이터에서 Google 계정 이름을 제외한 식별 정보를 제거합니다.</string>
     <string name="checkin_last_registration">마지막 접속 시간: <xliff:g example="어제 오후 2시 20분">%1$s</xliff:g></string>
     <string name="pref_gcm_enable_mcs_summary">클라우드 메시징은 여러 타사 애플리케이션에서 사용하는 푸시 알림 제공업체입니다. 이를 사용하려면 기기 등록을 활성화해야 합니다.</string>
     <string name="pref_gcm_heartbeat_title">클라우드 메시징 하트비트 간격</string>
@@ -332,7 +332,7 @@
     <string name="pref_vending_summary_licensing_on">라이선스 켜기</string>
     <string name="pref_vending_licensing_category">Google Play 라이선스</string>
     <string name="pref_vending_licensing_enable_switch">라이선스 확인 요청에 응답</string>
-    <string name="pref_vending_license_enable_summary">일부 앱은 Google Play에서 구매했는지 확인하는 인증 절차를 요구합니다. 앱에서 요청하는 경우 microG는 Google에서 구매 증명을 다운로드할 수 있습니다. 라이선스 인증 기능이 비활성화되어 있거나 Google 계정이 추가되지 않은 경우, 라이선스 인증 요청은 무시됩니다.</string>
+    <string name="pref_vending_license_enable_summary">일부 앱은 Google Play에서 구매했는지 확인하는 인증 절차를 요구합니다. 앱에서 요청하는 경우 Capycro-G는 Google에서 구매 증명을 다운로드할 수 있습니다. 라이선스 인증 기능이 비활성화되어 있거나 Google 계정이 추가되지 않은 경우, 라이선스 인증 요청은 무시됩니다.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">라이브러리에 무료 앱 자동 추가</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">무료 앱은 Google Play에서 다운로드되었는지 여부를 확인할 수 있습니다. 계정 라이브러리에 무료 앱을 자동으로 추가하여 현재 이용 가능한 모든 무료 앱에 대해 이 검사를 항상 통과하도록 하세요.</string>
     <string name="pref_vending_feature_delivery">Google Play 기능 제공</string>
@@ -345,7 +345,7 @@
     <string name="pref_vending_asset_delivery_summary">Play Asset Delivery를 사용하는 앱에서 요청할 경우 추가 에셋을 다운로드하세요</string>
     <string name="pref_vending_asset_device_sync_summary">Play Asset Delivery를 사용하는 애플리케이션은 현재 사용 중인 기기의 정보를 기반으로 추가 애셋을 다운로드합니다.</string>
     <string name="pref_workprofile_intro">직장이나 교육기관의 업무 프로필을 설정할 때, 해당 프로필에 앱을 다운로드할 수 있도록 Google에 연결을 시도할 수 있습니다.</string>
-    <string name="pref_workprofile_disclaimer">microG 사용은 회사 정책을 준수해야 할 책임이 있습니다. microG는 최선을 다해 제공되지만 예상대로 작동할 것이라고 보장할 수는 없습니다.</string>
+    <string name="pref_workprofile_disclaimer">Capycro-G 사용은 회사 정책을 준수해야 할 책임이 있습니다. Capycro-G는 최선을 다해 제공되지만 예상대로 작동할 것이라고 보장할 수는 없습니다.</string>
     <string name="pref_auto_create_player_intro">게임을 플레이하려면 Play Games 계정으로 로그인하여 업적, 순위표, 기록 보관소 등 게임 관련 기능을 이용해야 합니다. 이 기능을 비활성화하면 Play Games 계정에 연결되지 않은 Google 계정은 자동으로 등록되지 않아 게임에 로그인하여 플레이할 수 없습니다.</string>
     <string name="credentials_assisted_sign_back_title">Google 계정으로 %1$s에 다시 로그인하세요</string>
     <string name="credentials_assisted_signin_consent">계속 진행하시면 Google은 귀하의 이름, 이메일 주소 및 프로필 사진을 %1$s와 공유합니다. %1$s의 개인정보처리방침 및 서비스 약관을 참조하세요.</string>
@@ -379,9 +379,9 @@
     <string name="family_management_invite_slots_left">남은 초대 수:%1$d</string>
     <string name="family_management_delete_group_failure">홈 그룹 삭제에 실패했습니다</string>
     <string name="family_management_invite_sent_date_format">초대장은 %s에 발송되었습니다</string>
-    <string name="barcode_scanner_brand">%1$s를 대신하여 microG에서 스캔했습니다</string>
+    <string name="barcode_scanner_brand">%1$s를 대신하여 Capycro-G에서 스캔했습니다</string>
     <string name="pref_app_install_other_apps_note">권한을 부여하면 다른 출처에서 제공하는 앱을 설치할 수 있습니다.</string>
-    <string name="pref_app_install_permission_instruction">설치된 앱이 제대로 작동하도록 하려면 microG Companion이 다른 소스에서 다운로드한 앱을 설치할 수 있도록 승인해 주세요.</string>
+    <string name="pref_app_install_permission_instruction">설치된 앱이 제대로 작동하도록 하려면 Capycro-G Companion이 다른 소스에서 다운로드한 앱을 설치할 수 있도록 승인해 주세요.</string>
     <string name="prefcat_app_install_list_title">앱 설치 프로그램을 사용하는 앱</string>
     <string name="location_sharing_description">이 기기에서 Google 앱 및 서비스 전반에 걸쳐 실시간 위치 공유를 관리하세요</string>
     <string name="location_sharing_learn_more">위치 공유에 대해 자세히 알아보세요</string>

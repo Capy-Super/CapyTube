@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">บังคับตำแหน่งแบบหยาบ</string>
     <string name="pref_location_app_force_coarse_summary">ส่งคืนตำแหน่งแบบหยาบเสมอให้แอปนี้ โดยไม่สนใจระดับสิทธิ์ของแอป</string>
     <string name="prefcat_app_last_location">ตำแหน่งที่รายงานล่าสุด</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">เพื่อประสบการณ์ที่ดีขึ้น เปิดตำแหน่งของอุปกรณ์ ซึ่งใช้บริการตำแหน่งของ microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">เพื่อดำเนินการต่อ เปิดตำแหน่งของอุปกรณ์ ซึ่งใช้บริการตำแหน่งของ microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">เพื่อประสบการณ์ที่ดีขึ้น เปิดตำแหน่งของอุปกรณ์ ซึ่งใช้บริการตำแหน่งของ Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">เพื่อดำเนินการต่อ เปิดตำแหน่งของอุปกรณ์ ซึ่งใช้บริการตำแหน่งของ Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">อุปกรณ์ของคุณจะต้อง:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">ใช้ GPS, Wi‑Fi, เครือข่ายเซลลูลาร์ และเซ็นเซอร์</string>
-    <string name="location_settings_dialog_message_grant_permissions">อนุญาตสิทธิ์ตำแหน่งให้กับ microG Service</string>
-    <string name="location_settings_dialog_message_gls_consent">ใช้บริการตำแหน่งของ microG; โดยเป็นส่วนหนึ่งของบริการนี้ microG อาจเก็บข้อมูลตำแหน่งเป็นระยะและใช้ข้อมูลนี้โดยไม่ระบุตัวตนเพื่อปรับปรุงความแม่นยำของตำแหน่งและบริการที่อิงกับตำแหน่ง</string>
+    <string name="location_settings_dialog_message_grant_permissions">อนุญาตสิทธิ์ตำแหน่งให้กับ Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">ใช้บริการตำแหน่งของ Capycro-G; โดยเป็นส่วนหนึ่งของบริการนี้ Capycro-G อาจเก็บข้อมูลตำแหน่งเป็นระยะและใช้ข้อมูลนี้โดยไม่ระบุตัวตนเพื่อปรับปรุงความแม่นยำของตำแหน่งและบริการที่อิงกับตำแหน่ง</string>
     <string name="location_settings_dialog_message_details_end_paragraph">สำหรับรายละเอียด ไปที่การตั้งค่าตำแหน่ง</string>
     <string name="location_settings_dialog_btn_cancel">ไม่เป็นไร</string>
     <string name="location_settings_dialog_btn_sure">ตกลง</string>

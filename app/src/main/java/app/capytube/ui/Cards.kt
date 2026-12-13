@@ -150,6 +150,74 @@ private fun MediaRow(picture: String?, title: String, meta: String, onHold: (() 
     }
 }
 
+/**
+ * Who is signed in: the account's picture, name and handle on a warm glass card, and how the
+ * account is connected.
+ */
+@Composable
+fun ProfileCard(state: AppState, modifier: Modifier = Modifier) {
+    val account = state.app.account
+    val who = account.state
+    if (who == app.capytube.data.auth.Account.State.SignedOut) return
+    val profile = state.profile
+    val colors = MaterialTheme.colorScheme
+    val name = profile?.name ?: (who as? app.capytube.data.auth.Account.State.MicroG)?.name ?: (who as? app.capytube.data.auth.Account.State.Web)?.name?.ifEmpty { null }
+        ?: stringResource(R.string.signed_in_web)
+    val email = (who as? app.capytube.data.auth.Account.State.MicroG)?.name?.takeIf { it != name }
+    Row(
+        modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(GroupShape)
+            .background(Brush.linearGradient(listOf(Tangerine.copy(alpha = .42f), colors.primaryContainer.copy(alpha = .55f))))
+            .hairline(GroupShape).padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(64.dp).clip(Pill).background(colors.surfaceVariant), Alignment.Center) {
+            if (profile?.photo != null) Avatar(profile.photo, 64.dp)
+            else Text(name.take(1).uppercase(), style = MaterialTheme.typography.headlineSmall, color = colors.primary)
+        }
+        Column(Modifier.padding(start = 14.dp).weight(1f)) {
+            OneLine(name, style = MaterialTheme.typography.titleLarge)
+            listOfNotNull(profile?.handle, email).forEach { OneLine(it, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant) }
+            Text(
+                stringResource(
+                    when {
+                        account.problem != null -> R.string.signed_in_broken
+                        who is app.capytube.data.auth.Account.State.MicroG -> R.string.profile_via_capycro
+                        else -> R.string.profile_via_web
+                    },
+                ),
+                Modifier.padding(top = 4.dp), if (account.problem != null) colors.error else colors.primary, style = MaterialTheme.typography.labelMedium,
+            )
+        }
+    }
+}
+
+/** A playlist side by side with others, its size on the picture. */
+@Composable
+fun PlaylistCard(playlist: PlaylistItem, onClick: () -> Unit) {
+    Column(Modifier.width(188.dp).pressable(onClick = onClick)) {
+        Picture(playlist.thumbnail, CardShape, Modifier.fillMaxWidth()) {
+            if (playlist.count >= 0) Badge(stringResource(R.string.videos_count, compact(playlist.count)))
+        }
+        Text(playlist.title, Modifier.padding(top = 9.dp), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        playlist.channel?.takeIf { it.isNotEmpty() }?.let { Meta(it, lines = 1) }
+    }
+}
+
+/** Grey cards where playlists will be. */
+@Composable
+fun CardsSkeleton() {
+    val alpha by rememberInfiniteTransition(label = "cards").animateFloat(1f, 0.45f, infiniteRepeatable(tween(850), RepeatMode.Reverse), label = "alpha")
+    val fill = MaterialTheme.colorScheme.surfaceContainerHighest
+    Row(Modifier.padding(horizontal = 16.dp).graphicsLayer { this.alpha = alpha }, Arrangement.spacedBy(14.dp)) {
+        repeat(3) {
+            Column(Modifier.width(188.dp), Arrangement.spacedBy(9.dp)) {
+                Box(Modifier.fillMaxWidth().aspectRatio(16 / 9f).background(fill, CardShape))
+                Box(Modifier.fillMaxWidth(.8f).height(14.dp).background(fill, Pill))
+            }
+        }
+    }
+}
+
 /** A video that was left halfway, with a line that shows how far. */
 @Composable
 fun ResumeCard(video: VideoItem, progress: Float, onHold: () -> Unit, onClick: () -> Unit) {

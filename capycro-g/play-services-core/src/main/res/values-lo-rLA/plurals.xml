@@ -19,7 +19,7 @@
         <item quantity="other">ແອັບທີ່ລົງທະບຽນແລ້ວ <xliff:g example="123">%1$d</xliff:g> ແອັບ</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="other">ສິດການນຳໃຊ້ທີ່ຈຳເປັນສຳລັບການເຮັດວຽກທີ່ຖືກຕ້ອງຂອງ microG Services ບໍ່ໄດ້ຮັບການອະນຸຍາດ.</item>
+        <item quantity="other">ສິດການນຳໃຊ້ທີ່ຈຳເປັນສຳລັບການເຮັດວຽກທີ່ຖືກຕ້ອງຂອງ Capycro-G ບໍ່ໄດ້ຮັບການອະນຸຍາດ.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="other">ຮ້ອງຂໍສິດການນຳໃຊ້ທີ່ຂາດຫາຍ</item>

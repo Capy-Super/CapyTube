@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Арткы жакта иштеп жатат</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> арткы жакта иштеп жатат.</string>
-    <string name="foreground_service_notification_big_text">Бул билдирүүнү жашыруу үчүн <xliff:g example="microG Services">%1$s</xliff:g> тиркемесин батареяны колдонуу чектөсүнөн чыгарыңыз же билдирүү жөндөөлөрүн өзгөртүңүз.</string>
+    <string name="foreground_service_notification_big_text">Бул билдирүүнү жашыруу үчүн <xliff:g example="Capycro-G">%1$s</xliff:g> тиркемесин батареяны колдонуу чектөсүнөн чыгарыңыз же билдирүү жөндөөлөрүн өзгөртүңүз.</string>
     <string name="foreground_action_battery_optimization">Батареяны колдонуу чектөөлөрү</string>
     <string name="foreground_action_notification_settings">Оңдоолор </string>
     <string name="menu_advanced">Кеңейтилген</string>

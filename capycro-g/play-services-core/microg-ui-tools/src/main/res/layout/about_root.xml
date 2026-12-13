@@ -67,7 +67,7 @@
                         android:id="@+id/app_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/about_morphe"
+                        android:text="@string/about_capy_title"
                         android:textAppearance="?attr/textAppearanceHeadlineSmall"
                         android:textColor="?attr/colorOnSurface"
                         android:textStyle="bold" />
@@ -75,7 +75,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/about_microg_re"
+                        android:text="@string/about_capy_subtitle"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
@@ -223,8 +223,8 @@
                 android:id="@+id/morphe_donate"
                 style="@style/Widget.MicroG.MorpheLink"
                 android:layout_width="match_parent"
-                android:text="@string/about_morphe_donate"
-                app:icon="@drawable/ic_donate" />
+                android:text="@string/about_capy_manager"
+                app:icon="@drawable/ic_about_update" />
 
             <LinearLayout
                 android:id="@+id/about_links_row_1"
@@ -239,7 +239,7 @@
                     android:layout_width="0dp"
                     android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    android:text="@string/about_morphe_website"
+                    android:text="@string/about_capy_tube"
                     app:icon="@drawable/ic_website" />
 
                 <com.google.android.material.button.MaterialButton
@@ -265,7 +265,7 @@
                     android:layout_width="0dp"
                     android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    android:text="@string/about_morphe_reddit"
+                    android:text="@string/about_capy_issue"
                     app:icon="@drawable/ic_forum" />
 
                 <com.google.android.material.button.MaterialButton
@@ -274,12 +274,13 @@
                     android:layout_width="0dp"
                     android:layout_marginStart="4dp"
                     android:layout_weight="1"
-                    android:text="@string/about_morphe_translations"
-                    app:icon="@drawable/ic_translate" />
+                    android:text="@string/about_capy_releases"
+                    app:icon="@drawable/ic_code" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/about_links_row_3"
+                android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"

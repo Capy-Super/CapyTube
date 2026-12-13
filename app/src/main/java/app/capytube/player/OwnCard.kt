@@ -31,6 +31,8 @@ import kotlin.math.sin
 class OwnCard(private val context: Context, private val standard: DefaultMediaNotificationProvider, private val wanted: () -> Boolean) : MediaNotification.Provider {
     private var pictureOf: String? = null
     private var picture: Bitmap? = null
+    private var glass: Bitmap? = null
+    private var tint = 0xFF2A221B.toInt()
 
     override fun createNotification(
         session: MediaSession, buttons: ImmutableList<CommandButton>, actions: MediaNotification.ActionFactory, changed: MediaNotification.Provider.Callback,
@@ -42,6 +44,7 @@ class OwnCard(private val context: Context, private val standard: DefaultMediaNo
         fun views(layout: Int) = RemoteViews(context.packageName, layout).apply {
             setTextViewText(R.id.title, player.mediaMetadata.title)
             picture?.let { setImageViewBitmap(R.id.cover, it) }
+            glass?.let { setImageViewBitmap(R.id.backdrop, it) }
             val playing = player.playWhenReady && player.playbackState != Player.STATE_ENDED
             setImageViewResource(R.id.play, if (playing) R.drawable.ic_pause else R.drawable.ic_play)
             setContentDescription(R.id.play, context.getString(if (playing) R.string.pause else R.string.play))
@@ -61,7 +64,7 @@ class OwnCard(private val context: Context, private val standard: DefaultMediaNo
             .setDeleteIntent(actions.createNotificationDismissalIntent(session))
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
             .setCustomContentView(views(R.layout.card_small)).setCustomBigContentView(views(R.layout.card_large))
-            .setColor(0xFF2A221B.toInt()).setColorized(true)
+            .setColor(tint).setColorized(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC).setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .setOnlyAlertOnce(true).setShowWhen(false).setOngoing(player.isPlaying)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
@@ -79,8 +82,44 @@ class OwnCard(private val context: Context, private val standard: DefaultMediaNo
         picture = null
         val found = session.bitmapLoader.loadBitmapFromMetadata(session.player.mediaMetadata) ?: return
         found.addListener({
-            attempt { found.get() }.onSuccess { if (pictureOf == address) { picture = square(it); done() } }
+            attempt { found.get() }.onSuccess {
+                if (pictureOf == address) {
+                    picture = square(it)
+                    glass = glass(it)
+                    tint = shade(it)
+                    done()
+                }
+            }
         }, context.mainExecutor)
+    }
+
+    /**
+     * The video's picture as frosted glass: shrunk until only its colours are left and spread out
+     * again, darkened so white text stays readable, with a tangerine glow and a light top edge.
+     */
+    private fun glass(whole: Bitmap): Bitmap {
+        val w = 720
+        val h = 300
+        val frost = Bitmap.createScaledBitmap(Bitmap.createScaledBitmap(whole, 18, 10, true), w, h, true)
+        return createBitmap(w, h).also { out ->
+            Canvas(out).run {
+                drawBitmap(frost, 0f, 0f, Paint(Paint.FILTER_BITMAP_FLAG))
+                val fill = Paint(Paint.ANTI_ALIAS_FLAG)
+                fill.shader = android.graphics.LinearGradient(0f, 0f, 0f, h.toFloat(), 0x66000000, 0xB3000000.toInt(), android.graphics.Shader.TileMode.CLAMP)
+                drawRect(0f, 0f, w.toFloat(), h.toFloat(), fill)
+                fill.shader = android.graphics.RadialGradient(w * 0.12f, h * 0.2f, w * 0.55f, 0x55F2B27A, 0x00F2B27A, android.graphics.Shader.TileMode.CLAMP)
+                drawRect(0f, 0f, w.toFloat(), h.toFloat(), fill)
+                fill.shader = android.graphics.LinearGradient(0f, 0f, 0f, h * 0.45f, 0x2EFFFFFF, 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP)
+                drawRect(0f, 0f, w.toFloat(), h * 0.45f, fill)
+            }
+        }
+    }
+
+    /** The picture's own colour, dark enough to carry white text, for the frame around the card. */
+    private fun shade(whole: Bitmap): Int {
+        val c = Bitmap.createScaledBitmap(whole, 1, 1, true).getPixel(0, 0)
+        fun dark(v: Int) = (v * 0.45f).toInt()
+        return android.graphics.Color.rgb(dark(android.graphics.Color.red(c)), dark(android.graphics.Color.green(c)), dark(android.graphics.Color.blue(c)))
     }
 
     private fun square(whole: Bitmap): Bitmap {
@@ -89,7 +128,7 @@ class OwnCard(private val context: Context, private val standard: DefaultMediaNo
         return Bitmap.createScaledBitmap(cut, 200, 200, true)
     }
 
-    /** The part already played ripples. The ripple moves along with the time, one step for each update. */
+    /** The part already played ripples, in waves fixed along the line. */
     private fun wave(part: Float, playing: Boolean, position: Long): Bitmap {
         val w = 900
         val h = 48
@@ -112,10 +151,10 @@ class OwnCard(private val context: Context, private val standard: DefaultMediaNo
         }
     }
 
-    private fun ripple(x: Float, end: Float, playing: Boolean, position: Long): Float {
-        if (!playing) return 0f
-        return (sin((x / 72f - position / 1600.0) * 2 * PI) * 11 * ((end - x) / 60f).coerceIn(0f, 1f)).toFloat()
-    }
+    /** The crests stand still along the line: the wave only grows as the time reaches further. */
+    @Suppress("UNUSED_PARAMETER")
+    private fun ripple(x: Float, end: Float, playing: Boolean, position: Long): Float =
+        (sin(x / 72f * 2 * PI) * 11 * ((end - x) / 60f).coerceIn(0f, 1f)).toFloat()
 
     private fun clock(ms: Long): String {
         val s = ms / 1000

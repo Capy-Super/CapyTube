@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> rekisteröityä sovellusta</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">MicroG-palvelun toiminnalle tarvittava lupa ei ole myönnetty.</item>
-        <item quantity="other">MicroG-palvelun toiminnalle tarvittavat luvat eivät ole myönnetty.</item>
+        <item quantity="one">Capycro-G-palvelun toiminnalle tarvittava lupa ei ole myönnetty.</item>
+        <item quantity="other">Capycro-G-palvelun toiminnalle tarvittavat luvat eivät ole myönnetty.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Pyydä puuttuva lupa</item>

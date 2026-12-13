@@ -49,7 +49,7 @@
     <string name="exposure_confirm_stop_summary">پس از غیرفعال کردن آگاه‌سازهای نزدیکی، دیگر وقتی با فردی که تشخیص مثبت گزارش کرده مواجه شده‌اید، آگاه نخواهید شد.</string>
     <string name="exposure_confirm_stop_button">خاموش کردن</string>
     <string name="exposure_confirm_keys_title">شناسه‌های شما با <xliff:g example="Corona-Warn">%1$s</xliff:g> هم‌رسانی شوند؟</string>
-    <string name="exposure_confirm_permission_description"><xliff:g example="microG Services">%1$s</xliff:g> به دسترسی‌های افزوده نیاز دارد.</string>
+    <string name="exposure_confirm_permission_description"><xliff:g example="Capycro-G">%1$s</xliff:g> به دسترسی‌های افزوده نیاز دارد.</string>
     <string name="exposure_confirm_bluetooth_description">بلوتوث باید فعال باشد.</string>
     <string name="pref_exposure_error_nearby_not_granted_title">نیاز به دسترسی‌های جدید</string>
     <string name="exposure_grant_background_location_description">تقریباً آماده است! باید دسترسی به مکان در پس‌زمینه را با انتخاب گزینه «همیشه اجازه بده» در صفحه بعدی فعال کنید. سپس بازگشت کنید.</string>

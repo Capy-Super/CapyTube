@@ -106,7 +106,16 @@ class YouTubeRepository(private val tube: InnerTube) {
 
         val gate = Semaphore(6)
         fun <T> source(load: suspend () -> T) = async { gate.withPermit { withTimeoutOrNull(6_000) { attempt { load() }.getOrNull() } } }
-        val recommended = source { tube.feed(InnerTube.HOME) }
+        // The main feed gets more time than the rest, and a second try: on a slow line the first
+        // answer can take longer than the others, and an empty page is how YouTube says "busy".
+        val recommended = async {
+            gate.withPermit {
+                repeat(2) {
+                    withTimeoutOrNull(15_000) { attempt { tube.feed(InnerTube.HOME) }.getOrNull() }?.takeIf { it.items.isNotEmpty() }?.let { return@withPermit it }
+                }
+                null
+            }
+        }
         val channels = if (signedIn) emptyList() else followed.take(12).map { source { uploads(it).take(4) } }
         val related = if (signedIn) emptyList() else recent.take(3).map { source { streamInfo(it).relatedItems.toFeed().filterIsInstance<VideoItem>().take(10) } }
 

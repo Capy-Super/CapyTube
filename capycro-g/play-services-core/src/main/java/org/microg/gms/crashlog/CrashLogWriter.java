@@ -58,7 +58,7 @@ public final class CrashLogWriter {
 
     private static final String TAG = "GmsCrashLog";
 
-    private static final String CRASH_LOG_SUB_FOLDER = "MicroG";
+    private static final String CRASH_LOG_SUB_FOLDER = "Capycro-G";
 
     private static final String MANAGER_PACKAGE_NAME = "app.morphe.manager";
 
@@ -174,7 +174,7 @@ public final class CrashLogWriter {
             } catch (Exception ex) {
                 Log.e(TAG, "showToastAndWait failure", ex);
             }
-        }, "MicroG crash log toast");
+        }, "Capycro-G crash log toast");
         toastThread.setDaemon(true);
         toastThread.start();
 
@@ -252,7 +252,7 @@ public final class CrashLogWriter {
         StringWriter stackTrace = new StringWriter();
         throwable.printStackTrace(new PrintWriter(stackTrace));
 
-        return "MicroG crash log\n\n"
+        return "Capycro-G crash log\n\n"
                 + "Time: " + formatUtc("yyyy-MM-dd HH:mm:ss.SSS", time) + " UTC\n"
                 + "App: " + context.getPackageName() + " " + getInstalledVersion(context, context.getPackageName()) + "\n"
                 + "Manager: " + getInstalledVersion(context, MANAGER_PACKAGE_NAME) + "\n"

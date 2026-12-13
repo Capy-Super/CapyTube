@@ -35,7 +35,7 @@ import com.google.android.gms.R
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import org.microg.gms.ui.updater.AppUpdater
+import org.microg.gms.ui.updater.CapyApps
 import org.microg.tools.ui.ResourceSettingsFragment
 import java.util.Locale
 
@@ -51,6 +51,11 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         // Switch state is controlled exclusively by the launcher alias enabled state. A value
         // saved by older versions is dropped by SettingsProvider, as only the main process may
         // write the default preferences file.
+        // Only a build made to hide its icon can do it; the normal build shows no switch.
+        if (!resources.getBoolean(R.bool.hide_launcher_icon_available)) {
+            findPreference<SwitchPreferenceCompat>(PREF_HIDE_LAUNCHER_ICON)?.isVisible = false
+            findPreference<SwitchPreferenceCompat>(PureBlack.PREF_KEY)?.layoutResource = R.layout.preference_material_bottom
+        }
         findPreference<SwitchPreferenceCompat>(PREF_HIDE_LAUNCHER_ICON)?.apply {
             isPersistent = false
             isChecked = isLauncherIconHidden()
@@ -79,7 +84,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
             }
         }
         findPreference<Preference>(PREF_UPDATE)?.setOnPreferenceClickListener {
-            AppUpdater.checkManually(requireActivity())
+            CapyApps.open(requireContext(), CapyApps.MANAGER)
             true
         }
         setupLanguagePreference()
@@ -116,7 +121,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
             .setTitle(R.string.hide_launcher_icon_switch_title)
             .setMessage(R.string.hide_launcher_icon_switch_message)
             .setPositiveButton(R.string.hide_launcher_icon_switch_action) { _, _ ->
-                AppUpdater.downloadAndInstallNoIconVariant(requireActivity())
+                CapyApps.open(requireContext(), CapyApps.MANAGER)
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()

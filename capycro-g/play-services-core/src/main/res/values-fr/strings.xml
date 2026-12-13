@@ -14,7 +14,7 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="gms_settings_name">Paramètres de microG</string>
+    <string name="gms_settings_name">Paramètres de Capycro-G</string>
     <string name="just_a_sec">Juste une seconde…</string>
     <string name="google_account_label">Google</string>
     <string name="ask_permission_tos">En poursuivant, vous autorisez cette application et Google à utiliser vos informations en accord avec leurs termes de service et politiques de vie privée respectifs.</string>
@@ -49,7 +49,7 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="place_picker_select_title">Sélectionner cette position</string>
     <string name="place_picker_nearby_places">Lieux environnants</string>
     <string name="place_picker_location_lat_lng">(%1$.7f, %2$.7f)</string>
-    <string name="lacking_permission_toast">Services microG : L\'autorisation <xliff:g example="have full network acccess">%1$s</xliff:g> est manquante</string>
+    <string name="lacking_permission_toast">Services Capycro-G : L\'autorisation <xliff:g example="have full network acccess">%1$s</xliff:g> est manquante</string>
     <string name="network_type_mobile">Réseau mobile</string>
     <string name="network_type_wifi">Wi-Fi</string>
     <string name="network_type_roaming">Itinérance</string>
@@ -60,14 +60,14 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="self_check_cat_gms_packages">Paquets installés</string>
     <string name="self_check_cat_system">Système</string>
     <string name="self_check_name_fake_sig_perm">Le système supporte l’usurpation de signature : </string>
-    <string name="self_check_resolution_fake_sig_perm">Votre ROM ne supporte pas nativement l’usurpation de signature. Vous pouvez néanmoins utiliser Xposed ou d’autres mécanismes pour usurper les signatures. Merci de consulter la documentation sur les ROMs supportant l’usurpation de signature et comment utiliser microG sur les autres.</string>
+    <string name="self_check_resolution_fake_sig_perm">Votre ROM ne supporte pas nativement l’usurpation de signature. Vous pouvez néanmoins utiliser Xposed ou d’autres mécanismes pour usurper les signatures. Merci de consulter la documentation sur les ROMs supportant l’usurpation de signature et comment utiliser Capycro-G sur les autres.</string>
     <string name="self_check_name_perm_granted">Le système autorise l’usurpation de signature : </string>
     <string name="self_check_resolution_perm_granted">C’est une indication forte que la ROM supporte l’usurpation de signature mais que celle-ci requiert une action supplémentaire pour être activée. Merci de consulter la documentation sur les éventuelles étapes nécessaires.</string>
     <string name="self_check_name_system_spoofs">Le système usurpe la signature : </string>
     <string name="self_check_resolution_system_spoofs">Merci de consulter la documentation sur les éventuelles étapes nécessaires.</string>
-    <string name="self_check_pkg_gms">Services microG</string>
-    <string name="self_check_pkg_vending">Compagnon microG / Play Store</string>
-    <string name="self_check_pkg_gsf">Framework MicroG RE</string>
+    <string name="self_check_pkg_gms">Services Capycro-G</string>
+    <string name="self_check_pkg_vending">Compagnon Capycro-G / Play Store</string>
+    <string name="self_check_pkg_gsf">Framework Capycro-G</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> installé : </string>
     <string name="self_check_resolution_app_installed">Installez l’application <xliff:g example="F-Droid">%1$s</xliff:g> ou tout autre compatible. Merci de consulter la documentation pour obtenir la liste des applications compatibles.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> dispose de la bonne signature : </string>
@@ -84,7 +84,7 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="prefcat_services">Services</string>
     <string name="prefcat_test">Test</string>
     <string name="cond_gcm_bat_title">Optimisations de la batterie activées</string>
-    <string name="cond_gcm_bat_summary">Vous avez activé Cloud Messaging mais l’optimisation de la batterie est activée pour les services microG. Afin de recevoir les notifications poussées vous devriez désactiver les optimisations de la batterie.</string>
+    <string name="cond_gcm_bat_summary">Vous avez activé Cloud Messaging mais l’optimisation de la batterie est activée pour les services Capycro-G. Afin de recevoir les notifications poussées vous devriez désactiver les optimisations de la batterie.</string>
     <string name="cond_gcm_bat_action">Désactiver les optimisations de la batterie</string>
     <string name="cond_perm_title">Autorisations manquantes</string>
     <string name="prefs_account">Préférences du compte</string>
@@ -92,7 +92,7 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="prefs_account_security">Connexion &amp; sécurité</string>
     <string name="pref_auth_trust_google_title">Faire confiance à Google pour les autorisations des applications</string>
     <string name="pref_auth_trust_google_summary">Si désactivé, l’utilisateur est interrogé avant que la demande d’autorisation d’une application soit envoyée à Google. Certaines applications échoueront à utiliser le compte Google si ceci est désactivé.</string>
-    <string name="pref_checkin_enable_summary">Enregistre votre terminal auprès des services Google et crée un identifiant unique. microG retire les identifiants autres que le nom de votre compte Google des informations d’enregistrement.</string>
+    <string name="pref_checkin_enable_summary">Enregistre votre terminal auprès des services Google et crée un identifiant unique. Capycro-G retire les identifiants autres que le nom de votre compte Google des informations d’enregistrement.</string>
     <string name="pref_more_settings">Plus</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging est un fournisseur de notifications poussées utilisé par beaucoup d’applications tierces. Pour l’utiliser vous devez activer l’enregistrement du terminal.</string>
     <string name="pref_gcm_heartbeat_title">Intervalle des signaux de présence Cloud Messaging</string>
@@ -103,7 +103,7 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="pref_gcm_confirm_new_apps_title">Confirmation pour les nouvelles applications</string>
     <string name="pref_gcm_confirm_new_apps_summary">Demander avant d’enregistrer une nouvelle application auprès de Cloud Messaging</string>
     <string name="pref_gcm_ping_interval">Intervalle de ping : <xliff:g example="10 minutes">%1$s</xliff:g></string>
-    <string name="pref_about_title">À propos des services microG</string>
+    <string name="pref_about_title">À propos des services Capycro-G</string>
     <string name="pref_about_summary">Informations de version et librairies utilisées</string>
     <string name="gcm_app_error_unregistering">Erreur lors du désenregistrement</string>
     <string name="gcm_app_not_installed_anymore">Cette application n’est plus installée</string>
@@ -122,10 +122,10 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="gcm_network_state_connected">Connecté depuis <xliff:g example="2 hours ago">%1$s</xliff:g></string>
     <string name="safetynet_intro">Google SafetyNet est un système de certification du terminal, assurant que celui-ci est correctement sécurisé et compatible avec Android CTS. Certaines applications utilisent SafetyNet pour des raisons de sécurité ou comme prérequis anti-altérations.
 \n
-\nLes services microG contiennent une implantation libre de SafetyNet, mais les serveurs officiels requièrent que les requêtes SafetyNet soient signées par le système propriétaire DroidGuard.</string>
+\nLes services Capycro-G contiennent une implantation libre de SafetyNet, mais les serveurs officiels requièrent que les requêtes SafetyNet soient signées par le système propriétaire DroidGuard.</string>
     <string name="pref_safetynet_test_title">Tester la certification SafetyNet</string>
     <string name="pref_droidguard_operation_mode">Mode d’opération</string>
-    <string name="gms_settings_summary">Paramétrer les services microG.</string>
+    <string name="gms_settings_summary">Paramétrer les services Capycro-G.</string>
     <string name="auth_sign_in">Se connecter</string>
     <string name="perm_car_speed_label">Vitesse du véhicule</string>
     <string name="perm_car_speed_description">accéder à la vitesse de votre véhicule</string>
@@ -165,17 +165,17 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="pref_safetynet_recent_cat_response">Données de la réponse</string>
     <string name="pref_safetynet_recent_cat_request">Donnés de la requête</string>
     <string name="gcm_enable_switch">Recevoir des notifications poussées</string>
-    <string name="limited_services_app_name">Services limités microG</string>
+    <string name="limited_services_app_name">Services limités Capycro-G</string>
     <string name="auth_package_override_request_title">Autoriser l\'accès privilégié à &lt;xliff:g example=\"F-Droid\"&gt;%1$s&lt;/xliff:g&gt;&lt;/b&gt; à &lt;xliff:g example=\"account@example.com\"&gt;%2$s&lt;/xliff:g&gt; ?</string>
     <string name="signin_picker_subtitle">pour continuer vers <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_title">Autoriser à vous connecter vers <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Autoriser et partager</string>
     <string name="signin_subtext_policy_terms">conditions générales</string>
-    <string name="signin_subtext_sharing">Pour continuer, microG va fournir à <xliff:g example="F-Droid">%1$s</xliff:g> les éléments suivants de votre compte Google : nom, adresse mail et image de profil.</string>
+    <string name="signin_subtext_sharing">Pour continuer, Capycro-G va fournir à <xliff:g example="F-Droid">%1$s</xliff:g> les éléments suivants de votre compte Google : nom, adresse mail et image de profil.</string>
     <string name="signin_subtext_policy_privacy">politique de confidentialité</string>
     <string name="perm_gsf_read_gservices_label">lire la configuration des services Google</string>
-    <string name="perm_provision_label">provision des services microG</string>
-    <string name="perm_provision_description">Autorise l\'appli à configurer les services microG sans interaction de l’utilisateur</string>
+    <string name="perm_provision_label">provision des services Capycro-G</string>
+    <string name="perm_provision_description">Autorise l\'appli à configurer les services Capycro-G sans interaction de l’utilisateur</string>
     <string name="perm_car_info_label">Informations du véhicule</string>
     <string name="perm_car_fuel_label">Niveau de carburant du véhicule</string>
     <string name="perm_car_mileage_description">accéder au informations relatives au kilométrage de votre véhicule</string>
@@ -251,8 +251,8 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="pref_vending_billing_enable_switch">Gérer les requêtes de facturation</string>
     <string name="pref_vending_billing_enable_summary">Si activé, certaines applis pourront effectuer des achats ou initier des abonnements via le service de facturation Google Play.</string>
     <string name="pref_vending_billing_note_licensing">Certaines applis peuvent aussi nécessiter d\'activer la récupération de licences pour vérifier vos achats.</string>
-    <string name="pref_vending_license_enable_summary">Certaines applis exigent de vérifier que vous les avez achetées sur Google Play. Quand exigé par une appli, microG peut télécharger une preuve d\'achat en provenance de Google. Si désactivé ou si aucun compte Google sur l\'appareil, ces requêtes de vérification de licence seront ignorées.</string>
-    <string name="limited_services_dialog_information">Vous utilisez les services limités microG. Contrairement aux services microG standard, cette version fonctionne uniquement avec les librairies microG, et non celles de Google Play. Cela signifie que la plupart des applications ignoreront ces services.</string>
+    <string name="pref_vending_license_enable_summary">Certaines applis exigent de vérifier que vous les avez achetées sur Google Play. Quand exigé par une appli, Capycro-G peut télécharger une preuve d\'achat en provenance de Google. Si désactivé ou si aucun compte Google sur l\'appareil, ces requêtes de vérification de licence seront ignorées.</string>
+    <string name="limited_services_dialog_information">Vous utilisez les services limités Capycro-G. Contrairement aux services Capycro-G standard, cette version fonctionne uniquement avec les librairies Capycro-G, et non celles de Google Play. Cela signifie que la plupart des applications ignoreront ces services.</string>
     <string name="feedback_disabled">Feedback actuellement impossible</string>
     <string name="pref_vending_summary_licensing_off">Récupération de licences désactivée</string>
     <string name="credentials_assisted_signin_consent_header">En cours de connexion en tant que %1$s</string>
@@ -267,11 +267,11 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="auth_action_step_enable_checkin">Activer l\'enregistrement du terminal</string>
     <string name="auth_action_step_enable_gcm">Activer Cloud Messaging</string>
     <string name="auth_action_step_enable_gcm_description">Vous pouvez désactiver Cloud Messaging une fois la configuration du compte terminée.</string>
-    <string name="auth_action_step_allow_microg_gcm">Autoriser Cloud Messaging pour microG</string>
-    <string name="auth_action_step_allow_microg_gcm_description">En accord avec votre choix, microG nécessite votre permission avant de pouvoir s\'enregistrer pour Cloud Messaging.</string>
+    <string name="auth_action_step_allow_microg_gcm">Autoriser Cloud Messaging pour Capycro-G</string>
+    <string name="auth_action_step_allow_microg_gcm_description">En accord avec votre choix, Capycro-G nécessite votre permission avant de pouvoir s\'enregistrer pour Cloud Messaging.</string>
     <string name="auth_action_step_enable_lockscreen">Configurer le verrouillage de sécurité de l\'écran</string>
     <string name="auth_action_step_perform_content_description">Appuyez pour effectuer l\'action</string>
-    <string name="auth_action_notification_channel_description">Indique lorsqu\'un de vos comptes Google requiert un paramètrage additionnel avant utilisation ou quand un compte est incompatible avec microG.</string>
+    <string name="auth_action_notification_channel_description">Indique lorsqu\'un de vos comptes Google requiert un paramètrage additionnel avant utilisation ou quand un compte est incompatible avec Capycro-G.</string>
     <string name="auth_action_step_enable_checkin_description">Votre appareil nécessite de s\'enregistrer à Google au moins une fois.\n\nVous pouvez désactiver l\'enregistrement de l\'appareil à Google une fois la configuration du compte terminée.</string>
     <string name="auth_action_step_enable_lockscreen_description">Votre compte Google est géré par votre entreprise ou votre établissement. Votre administrateur a établi que cet appareil nécessite un verrouillage d\'écran sécurisé avant de pouvoir accéder aux données du compte.\n\nVeuillez configurer un mot de passe, un code PIN ou un modèle de verrouillage écran.</string>
     <string name="auth_action_step_completed_content_description">Étape complétée</string>
@@ -306,10 +306,10 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="service_name_work_profile">Profil professionnel</string>
     <string name="pref_workprofile_intro">La création d\'un profil professionnel pour votre entreprise ou établissement peut nécessiter de se connecter à Google pour activer le téléchargement d\'applis pour ce profil.</string>
     <string name="pref_workprofile_create_account">Autoriser la configuration d\'un profil professionnel</string>
-    <string name="pref_workprofile_disclaimer">Il est de votre responsabilité d\'assurer que votre utilisation de microG est conforme aux politiques d\'entreprise. Les fonctionnalités de microG sont fournies du mieux possible sans pouvoir garantir le résultat attendu.</string>
-    <string name="barcode_scanner_brand">Scanné par microG pour %1$s</string>
+    <string name="pref_workprofile_disclaimer">Il est de votre responsabilité d\'assurer que votre utilisation de Capycro-G est conforme aux politiques d\'entreprise. Les fonctionnalités de Capycro-G sont fournies du mieux possible sans pouvoir garantir le résultat attendu.</string>
+    <string name="barcode_scanner_brand">Scanné par Capycro-G pour %1$s</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">Les services microG ont besoin d\'accéder à votre caméra pour scanner un code pour %1$s.\n\nPour cela, accordez aux services microG la permission d\'accéder à votre caméra dans Paramètres.</string>
+    <string name="camera_permission_dialog_message">Les services Capycro-G ont besoin d\'accéder à votre caméra pour scanner un code pour %1$s.\n\nPour cela, accordez aux services Capycro-G la permission d\'accéder à votre caméra dans Paramètres.</string>
     <string name="credentials_assisted_signin_add_account">Ajouter compte</string>
     <string name="credentials_assisted_choose_account_error_tips">Anomalie dans le compte</string>
     <string name="auth_action_reauth_notification_title">Action requise sur le compte</string>
@@ -407,7 +407,7 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="pref_app_install_settings_title">Paramètres du programme d\'installation de l\'application</string>
     <string name="pref_app_install_switch_title">Autoriser l\'installation de l\'application</string>
     <string name="pref_app_install_other_apps_note">L\'autorisation permet l\'installation d\'applications fournies à partir d\'autres sources.</string>
-    <string name="pref_app_install_permission_instruction">Pour garantir que vos applis installées fonctionnent correctement, veuillez autoriser Compagnon microG à installer des applications provenant d\'autres sources.</string>
+    <string name="pref_app_install_permission_instruction">Pour garantir que vos applis installées fonctionnent correctement, veuillez autoriser Compagnon Capycro-G à installer des applications provenant d\'autres sources.</string>
     <string name="prefcat_app_install_list_title">Applications utilisant App Installer</string>
     <string name="service_name_device_attestation">Certification de l\'appareil</string>
     <string name="prefcat_device_attestation_apps_title">Applis utilisant la certification de l\'appareil</string>
@@ -423,7 +423,7 @@ Ceci peut prendre plusieurs minutes."</string>
     <string name="pref_passkey_manager_transport_bluetooth">Bluetooth</string>
     <string name="pref_passkey_manager_title">Gérer clés de passe</string>
     <string name="pref_passkey_manager_empty_title">Aucune clé de passe sauvegardée</string>
-    <string name="pref_passkey_manager_description">microG garde un enregistrement local des clés de passe générées par des applis tierces. Si une appli supprime une clé sans notifier microG, son enregistrement peut perdurer. Vous pouvez supprimer ces clés résiduelles ici.</string>
+    <string name="pref_passkey_manager_description">Capycro-G garde un enregistrement local des clés de passe générées par des applis tierces. Si une appli supprime une clé sans notifier Capycro-G, son enregistrement peut perdurer. Vous pouvez supprimer ces clés résiduelles ici.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Supprimer clé de passe</string>
     <string name="pref_passkey_manager_delete_dialog_message">Supprimer clé de passe \"%2$s\" sur \"%1$s\" ? C’est irréversible : vous devrez enregistrer une nouvelle clé de passe pour vous connecter à nouveau.</string>
     <string name="pref_passkey_manager_unknown_user">Utilisateur inconnu</string>

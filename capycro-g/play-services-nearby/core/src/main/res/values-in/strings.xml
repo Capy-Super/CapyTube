@@ -50,7 +50,7 @@
     <string name="exposure_confirm_keys_title">Bagikan ID Anda dengan <xliff:g example="Corona-Warn">%1$s</xliff:g>\?</string>
     <string name="exposure_confirm_keys_summary">ID Anda dari 14 hari terakhir akan digunakan untuk membantu memberitahu orang lain bahwa Anda pernah berada di dekat mereka terkait potensi paparan.\n\nIdentitas atau hasil tes Anda tidak akan dibagikan kepada orang lain.</string>
     <string name="exposure_confirm_keys_button">Bagikan</string>
-    <string name="exposure_confirm_permission_description"><xliff:g example="microG Services">%1$s</xliff:g> memerlukan izin tambahan.</string>
+    <string name="exposure_confirm_permission_description"><xliff:g example="Capycro-G">%1$s</xliff:g> memerlukan izin tambahan.</string>
     <string name="exposure_confirm_permission_button">Berikan</string>
     <string name="exposure_confirm_bluetooth_description">Bluetooth harus diaktifkan.</string>
     <string name="exposure_confirm_location_description">Akses lokasi diperlukan.</string>

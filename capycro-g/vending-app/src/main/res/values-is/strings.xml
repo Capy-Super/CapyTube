@@ -7,13 +7,13 @@
     <string name="text_verify_button">Sannreyna</string>
     <string name="license_notification_sign_in">Skrá inn</string>
     <string name="license_notification_ignore">Hunsa</string>
-    <string name="app_name">microG Companion fylgiforrit</string>
+    <string name="app_name">Capycro-G Companion fylgiforrit</string>
     <string name="license_notification_channel_name">Tilkynningar vegna notkunarleyfa</string>
     <string name="pay_disabled">Greiðsla ekki möguleg í augnablikinu</string>
     <string name="confirm_purchase">Staðfesta kaup</string>
     <string name="error_passwd">Lykilorðið sem þú settir inn er rangt.</string>
-    <string name="toast_installed">microG Companion fylgiforritið er ekki hægt að nota sjálfstætt. Opnaði í staðinn stillingar fyrir microG-þjónustur.</string>
-    <string name="toast_not_installed">microG Companion fylgiforritið er ekki hægt að nota sjálfstætt. Settu upp microG-þjónustur til að nota microG.</string>
+    <string name="toast_installed">Capycro-G Companion fylgiforritið er ekki hægt að nota sjálfstætt. Opnaði í staðinn stillingar fyrir Capycro-G-þjónustur.</string>
+    <string name="toast_not_installed">Capycro-G Companion fylgiforritið er ekki hægt að nota sjálfstætt. Settu upp Capycro-G-þjónustur til að nota Capycro-G.</string>
     <string name="license_notification_channel_description">Lætur vita þegar forrit reynir að sannvotta notkunarleyfi þess, en þú sért ekki með virka innskráningu á neinn Google-reikning.</string>
     <string name="license_notification_title">%1$s tókst ekki að sannreyna notkunarleyfi</string>
     <string name="error_network">Engin tenging við internetið. Gakktu úr skugga um að kveikt sé á þráðlausu neti eða farsímagögnum og reyndu síðan aftur.</string>

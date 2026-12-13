@@ -14,15 +14,15 @@
     <string name="dialog_cancel_button">বাতিল কৰক</string>
     <string name="snackbar_remove_account">একাউণ্ট %s আঁতৰাই দিয়া হৈছে</string>
     <string name="snackbar_undo_button">Undo কৰক</string>
-    <string name="gms_settings_name">MicroG ছেটিংছ</string>
-    <string name="gms_settings_summary">MicroG সেৱাসমূহ ছেটআপ কৰক।</string>
+    <string name="gms_settings_name">Capycro-G ছেটিংছ</string>
+    <string name="gms_settings_summary">Capycro-G সেৱাসমূহ ছেটআপ কৰক।</string>
     <string name="just_a_sec">এক ছেকেণ্ড ৰৈ থাকক…</string>
     <string name="ask_permission_tos">আগবাঢ়ি গৈ, আপুনি এই এপ আৰু গুগলক তেওঁলোকৰ নিজ নিজ সেৱাৰ শর্তাবলী আৰু গোপনীয়তা নীতি অনুসৰি আপোনাৰ তথ্য ব্যৱহাৰ কৰিবলৈ অনুমতি দিছে।</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> এ তলত দিয়াটো কৰিব বিচাৰে:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> এ তলত দিয়াটো ব্যৱহাৰ কৰিব বিচাৰে:</string>
     <string name="account_manager_title">গুগল একাউণ্ট মেনেজাৰ</string>
     <string name="sorry">দুঃখিত…</string>
-    <string name="auth_before_connect">microG ৰ সৈতে Google একাউণ্ট সংযোগ কৰক।
+    <string name="auth_before_connect">Capycro-G ৰ সৈতে Google একাউণ্ট সংযোগ কৰক।
 
 আহক এটা Google একাউণ্টৰ সৈতে সংযোগ কৰোঁ, <b>Sign in</b> বুটামটো ব্যৱহাৰ কৰক অথবা যদি আপোনাৰ হাতত এই প্রস্তুতকাৰকৰ ডিভাইচ আছে তেন্তে <b>Huawei</b> বুটামটো ব্যৱহাৰ কৰক। বুটামবোৰৰ যিকোনো এটাত প্ৰেছ কৰিলে আপোনাক আপোনাৰ একাউণ্টত লগ-ইন কৰিবলৈ পেজটোত নিয়া হ\'ব।</string>
     <string name="auth_sign_in">চাইন ইন কৰক</string>
@@ -45,7 +45,7 @@
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b>-ক <xliff:g example="account@example.com">%2$s</xliff:g>-ৰ প্ৰিভিলেজড এক্সেছ অনুমতি দিবনে?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b>-এ আপোনাৰ একাউণ্টটো <b><xliff:g example="F-Droid">%2$s</xliff:g> by <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b> হিচাপে এক্সেছ কৰিব বিচাৰিছে। ইয়াৰ ফলত ই আপোনাৰ একাউণ্টৰ প্ৰিভিলেজড এক্সেছ লাভ কৰিব পাৰে।</string>
     <string name="auth_action_notification_channel_name">Google একাউণ্টৰ সতৰ্কবাণী</string>
-    <string name="auth_action_notification_channel_description">আপোনাৰ Google একাউণ্টবোৰৰ কোনো এটা ব্যৱহাৰ কৰাৰ আগতে অধিক ছেটআপৰ প্ৰয়োজন হ\'লে বা কোনো এটা একাউণ্ট microG-ৰ সৈতে সংগতিহীন হ\'লে জানিবলৈ দিয়া হয়।</string>
+    <string name="auth_action_notification_channel_description">আপোনাৰ Google একাউণ্টবোৰৰ কোনো এটা ব্যৱহাৰ কৰাৰ আগতে অধিক ছেটআপৰ প্ৰয়োজন হ\'লে বা কোনো এটা একাউণ্ট Capycro-G-ৰ সৈতে সংগতিহীন হ\'লে জানিবলৈ দিয়া হয়।</string>
     <string name="auth_action_notification_title">একাউণ্টৰ কাৰ্যৰ প্ৰয়োজন</string>
     <string name="auth_action_notification_content">আপোনাৰ Google একাউণ্টটোৰ অধিক ছেটআপৰ প্ৰয়োজন।</string>
     <string name="auth_action_reauth_notification_title">একাউণ্টৰ কাৰ্যৰ প্ৰয়োজন</string>
@@ -57,8 +57,8 @@
 একাউণ্ট ছেটআপ সম্পূৰ্ণ হোৱাৰ পিছত আপুনি গুগল ডিভাইচ পঞ্জীয়নটো নিষ্ক্ৰিয় কৰিব পাৰিব।"</string>
     <string name="auth_action_step_enable_gcm">Cloud Messaging সক্ৰিয় কৰক</string>
     <string name="auth_action_step_enable_gcm_description">একাউণ্ট ছেটআপ সম্পূৰ্ণ হোৱাৰ পিছত আপুনি Cloud Messaging নিষ্ক্ৰিয় কৰিব পাৰিব।</string>
-    <string name="auth_action_step_allow_microg_gcm">microG ৰ বাবে Cloud Messaging অনুমতি দিয়ক</string>
-    <string name="auth_action_step_allow_microg_gcm_description">আপোনাৰ পছন্দ অনুসৰি, microG-এ Cloud Messaging ৰ বাবে নিজকে ৰেজিষ্টৰ কৰাৰ আগতে আপোনাৰ পৰা অনুমতিৰ প্ৰয়োজন।</string>
+    <string name="auth_action_step_allow_microg_gcm">Capycro-G ৰ বাবে Cloud Messaging অনুমতি দিয়ক</string>
+    <string name="auth_action_step_allow_microg_gcm_description">আপোনাৰ পছন্দ অনুসৰি, Capycro-G-এ Cloud Messaging ৰ বাবে নিজকে ৰেজিষ্টৰ কৰাৰ আগতে আপোনাৰ পৰা অনুমতিৰ প্ৰয়োজন।</string>
     <string name="auth_action_step_enable_lockscreen">সুৰক্ষিত স্ক্ৰিন লক কনফিগাৰ কৰক</string>
     <string name="auth_action_step_enable_lockscreen_description">"আপোনাৰ Google একাউণ্টটো আপোনাৰ কৰ্মস্থান বা শিক্ষানুষ্ঠানৰ দ্বাৰা পৰিচালিত হয়। আপোনাৰ প্ৰশাসকজনে সিদ্ধান্ত লৈছে যে একাউণ্টৰ ডাটা লাভ কৰাৰ আগতে ডিভাইচবোৰৰ বাবে এটা সুৰক্ষিত স্ক্ৰিন লকৰ প্ৰয়োজন।
 
@@ -71,15 +71,15 @@
     <string name="signin_picker_add_account_label">আন এটা একাউণ্ট যোগ কৰক</string>
     <string name="signin_confirm_title">আপোনাক <xliff:g example="F-Droid">%1$s</xliff:g>-ত চাইন-ইন কৰিবলৈ অনুমতি দিয়ক</string>
     <string name="signin_confirm_button_text">অনুমতি দিয়ক আৰু শ্বেয়াৰ কৰক</string>
-    <string name="signin_subtext_sharing">আগবাঢ়িবলৈ, microG-এ আপোনাৰ Google একাউণ্টৰ নাম, ইমেইল ঠিকনা আৰু প্ৰফাইল ফটো <xliff:g example="F-Droid">%1$s</xliff:g>-ৰ সৈতে শ্বেয়াৰ কৰিব।</string>
+    <string name="signin_subtext_sharing">আগবাঢ়িবলৈ, Capycro-G-এ আপোনাৰ Google একাউণ্টৰ নাম, ইমেইল ঠিকনা আৰু প্ৰফাইল ফটো <xliff:g example="F-Droid">%1$s</xliff:g>-ৰ সৈতে শ্বেয়াৰ কৰিব।</string>
     <string name="perm_status_broadcast_label">আভ্যন্তৰীণ স্থিতি ব্ৰডকাষ্টসমূহ শুনক</string>
     <string name="perm_gsf_read_gservices_label">Google চাৰ্ভিচ কনফিগাৰেশ্যন পঢ়ক</string>
     <string name="perm_c2dm_receive_label">C2DM বাৰ্তাসমূহ শুনক</string>
     <string name="perm_c2dm_send_label">অন্য এপলৈ C2DM বাৰ্তা পঠিয়াওক</string>
     <string name="perm_gtalk_svc_label">Google চাৰ্ভাৰৰ পৰা বাৰ্তা আদান-প্ৰদান কৰক আৰু চিঙ্ক নোটিফিকেচন লাভ কৰক</string>
     <string name="perm_extended_access_label">Google সেৱাসমূহৰ বাবে বিস্তৃত প্ৰৱেশ</string>
-    <string name="perm_provision_label">microG সেৱাসমূহ প্ৰদান কৰক</string>
-    <string name="perm_provision_description">ব্যৱহাৰকাৰীৰ হস্তক্ষেপ অবিহনে microG সেৱাসমূহ কনফিগাৰ কৰিবলৈ অ্যাপটোক অনুমতি দিয়ে</string>
+    <string name="perm_provision_label">Capycro-G সেৱাসমূহ প্ৰদান কৰক</string>
+    <string name="perm_provision_description">ব্যৱহাৰকাৰীৰ হস্তক্ষেপ অবিহনে Capycro-G সেৱাসমূহ কনফিগাৰ কৰিবলৈ অ্যাপটোক অনুমতি দিয়ে</string>
     <string name="perm_car_speed_label">কাৰৰ গতি</string>
     <string name="perm_car_speed_description">"আপোনাৰ কাৰৰ গতিৰ তথ্য লাভ কৰক"</string>
     <string name="perm_car_info_label">কাৰৰ তথ্য</string>
@@ -111,9 +111,9 @@
     <string name="self_check_cat_system">চিষ্টেম</string>
     <string name="self_check_name_system_spoofs">চিষ্টেম স্পুফ ছিগনেচাৰ: </string>
     <string name="self_check_resolution_system_spoofs">কোন পদক্ষেপসমূহৰ প্ৰয়োজন হ\'ব পাৰে তাৰ বাবে অনুগ্ৰহ কৰি ডকুমেন্টেশ্যন পৰীক্ষা কৰক।</string>
-    <string name="self_check_pkg_gms">microG সেৱাসমূহ</string>
-    <string name="self_check_pkg_vending">microG কম্পেনিয়ন / প্লে ষ্টোৰ</string>
-    <string name="self_check_pkg_gsf">microG সেৱা ফ্ৰেমৱৰ্ক</string>
+    <string name="self_check_pkg_gms">Capycro-G সেৱাসমূহ</string>
+    <string name="self_check_pkg_vending">Capycro-G কম্পেনিয়ন / প্লে ষ্টোৰ</string>
+    <string name="self_check_pkg_gsf">Capycro-G সেৱা ফ্ৰেমৱৰ্ক</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> সংস্থাপন কৰা হৈছে: </string>
     <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> বা ইয়াৰ সৈতে সংগত অন্য কোনো এপ্লিকেচন সংস্থাপন কৰক। কোনবোৰ এপ্লিকেচন সংগত সেয়া জানিবলৈ অনুগ্ৰহ কৰি ডকুমেন্টেশ্বন পৰীক্ষা কৰক।</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> ৰ সঠিক ছিগনেচাৰ আছে: </string>
@@ -124,7 +124,7 @@
     <string name="prefcat_about">সম্পৰ্কে</string>
     <string name="prefcat_details">বিৱৰণ</string>
     <string name="cond_gcm_bat_title">বেটাৰী অপ্টিমাইজেশ্বন সক্ৰিয় কৰা হৈছে</string>
-    <string name="cond_gcm_bat_summary">আপুনি ক্লাউড মেছেজিং সক্ৰিয় কৰিছে কিন্তু microG সেৱাসমূহৰ বাবে বেটাৰী অপ্টিমাইজেশ্যন সক্ৰিয় হৈ আছে। পুছ নোটিফিকেচনসমূহ লাভ কৰিবলৈ আপুনি বেটাৰী অপ্টিমাইজেশ্যন অৱহেলিত কৰিব লাগে।</string>
+    <string name="cond_gcm_bat_summary">আপুনি ক্লাউড মেছেজিং সক্ৰিয় কৰিছে কিন্তু Capycro-G সেৱাসমূহৰ বাবে বেটাৰী অপ্টিমাইজেশ্যন সক্ৰিয় হৈ আছে। পুছ নোটিফিকেচনসমূহ লাভ কৰিবলৈ আপুনি বেটাৰী অপ্টিমাইজেশ্যন অৱহেলিত কৰিব লাগে।</string>
     <string name="cond_gcm_bat_action">অপ্টিমাইজেশ্বন অৱহেলা কৰক</string>
     <string name="cond_perm_title">অনুমতিৰ অভাৱ</string>
     <string name="prefs_account">পেৰ্ছনাল একাউণ্টৰ পছন্দসমূহ</string>
@@ -143,8 +143,8 @@
     <string name="pref_auth_allow_find_devices_title">Google Device Finder-ৰ প্ৰতিক্ৰিয়া জনাবলৈ অনুমতি দিয়ক</string>
     <string name="pref_auth_allow_find_devices_summary">সক্ৰিয় কৰিলে, ডিভাইচটোৱে গুগলৰ পৰা Find My Device জাননীসমূহৰ প্ৰতিক্ৰিয়া জনাব পাৰিব (Cloud Messaging প্ৰয়োজনীয়)।</string>
     <string name="pref_auth_trust_package_override_request_title">সকলো এপৰ পৰা অনুমতিৰ অনুৰোধসমূহ স্বয়ংক্ৰিয়ভাৱে মঞ্জুৰ কৰক</string>
-    <string name="pref_auth_trust_package_override_request_summary">সক্ৰিয় কৰিলে, ই MicroG-RE-ত পঞ্জীয়ন নকৰা এপৰ পৰা Google একাউণ্ট এক্সেছ টোকেনৰ অনুৰোধ কৰা ডায়ালগসমূহ স্বয়ংক্ৰিয়ভাৱে গ্ৰহণ কৰিব।</string>
-    <string name="pref_checkin_enable_summary">আপোনাৰ ডিভাইচটো গুগল সেৱাসমূহত পঞ্জীয়ন কৰে আৰু এটা অনন্য ডিভাইচ চিনাক্তকৰ্তা সৃষ্টি কৰে। microG-এ পঞ্জীয়নৰ ডাটাৰ পৰা আপোনাৰ গুগল একাউণ্টৰ নামৰ বাহিৰে অন্যান্য চিনাক্তকৰ্তা বিটসমূহ আঁতৰ কৰি দিয়ে।</string>
+    <string name="pref_auth_trust_package_override_request_summary">সক্ৰিয় কৰিলে, ই Capycro-G-ত পঞ্জীয়ন নকৰা এপৰ পৰা Google একাউণ্ট এক্সেছ টোকেনৰ অনুৰোধ কৰা ডায়ালগসমূহ স্বয়ংক্ৰিয়ভাৱে গ্ৰহণ কৰিব।</string>
+    <string name="pref_checkin_enable_summary">আপোনাৰ ডিভাইচটো গুগল সেৱাসমূহত পঞ্জীয়ন কৰে আৰু এটা অনন্য ডিভাইচ চিনাক্তকৰ্তা সৃষ্টি কৰে। Capycro-G-এ পঞ্জীয়নৰ ডাটাৰ পৰা আপোনাৰ গুগল একাউণ্টৰ নামৰ বাহিৰে অন্যান্য চিনাক্তকৰ্তা বিটসমূহ আঁতৰ কৰি দিয়ে।</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">পঞ্জীয়ন কৰা হোৱা নাই</string>
     <string name="checkin_last_registration">শেষ পঞ্জীয়ন: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -183,19 +183,17 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging হৈছে এটা পুছ নোটিফিকেচন প্ৰদানকাৰী যিটো বহুতো তৃতীয় পক্ষৰ এপ্লিকেচনৰ দ্বাৰা ব্যৱহাৰ কৰা হয়। ইয়াক ব্যৱহাৰ কৰিবলৈ আপুনি ডিভাইচ ৰেজিষ্ট্ৰেচন সক্ৰিয় কৰিব লাগিব।</string>
     <string name="pref_gcm_confirm_new_apps_title">নতুন এপসমূহ নিশ্চিত কৰক</string>
     <string name="pref_gcm_confirm_new_apps_summary">পুছ নোটিফিকেচন লাভ কৰিবলৈ নতুন এপ ৰিজীষ্ট্ৰ কৰাৰ আগতে সুধক</string>
-    <string name="pref_about_title">MicroG RE ৰ বিষয়ে</string>
+    <string name="pref_about_title">Capycro-G ৰ বিষয়ে</string>
     <string name="pref_hide_launcher_icon">লনচৰত আইকনটো লুকুৱাই ৰাখক</string>
-    <string name="hide_launcher_icon_dialog_message">সক্ৰিয় কৰিলে, আপোনাৰ এপ লঞ্চাৰত MicroG লুকাই থাকিব। আপোনাৰ ডিভাইচৰ চিষ্টেম এপ তালিকাৰ এপ ইনফোৰ পৰা MicroG খোলাৰ পৰিবৰ্তে।</string>
+    <string name="hide_launcher_icon_dialog_message">সক্ৰিয় কৰিলে, আপোনাৰ এপ লঞ্চাৰত Capycro-G লুকাই থাকিব। আপোনাৰ ডিভাইচৰ চিষ্টেম এপ তালিকাৰ এপ ইনফোৰ পৰা Capycro-G খোলাৰ পৰিবৰ্তে।</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">নন-আইকন বিল্ডলৈ পৰিৱৰ্তন কৰিবনে?</string>
-    <string name="hide_launcher_icon_switch_message">এই বিল্ডটোৱে ইয়াৰ আইকনটো লুকুৱাব নোৱাৰে। ইয়াক লুকুৱাবলৈ, MicroG RE-য়ে GitHub পৰা নন-আইকন বিল্ডটো ডাউনলোড কৰি ইয়াক অট্টিল ইনষ্টল কৰিব। আপোনাৰ একাউণ্ট আৰু ছেটিংছসমূহ অক্ষুণ্ণ থাকিব।\n\nতাৰ পিছত, আপোনাৰ ডিভাইচ ছেটিংছৰ এপ ইনফো পেজৰ পৰা MicroG RE খোলক।</string>
+    <string name="hide_launcher_icon_switch_message">এই বিল্ডটোৱে ইয়াৰ আইকনটো লুকুৱাব নোৱাৰে। ইয়াক লুকুৱাবলৈ, Capycro-G-য়ে GitHub পৰা নন-আইকন বিল্ডটো ডাউনলোড কৰি ইয়াক অট্টিল ইনষ্টল কৰিব। আপোনাৰ একাউণ্ট আৰু ছেটিংছসমূহ অক্ষুণ্ণ থাকিব।\n\nতাৰ পিছত, আপোনাৰ ডিভাইচ ছেটিংছৰ এপ ইনফো পেজৰ পৰা Capycro-G খোলক।</string>
     <string name="hide_launcher_icon_switch_action">ডাউনলোড আৰু ইনষ্টল কৰক</string>
     <string name="hide_launcher_icon_updating_title">এপটো আপডেট হোৱালৈ অনুগ্ৰহ কৰি অপেক্ষা কৰক</string>
     <string name="pref_language_title">ভাষা</string>
     <string name="pref_language_system_default">চিষ্টেমৰ ডিফল্ট</string>
     <string name="pref_github_summary">ছৰ্ছ কোড ৰিপোজিটোৰী</string>
-    <string name="pref_update_title">আপডেটৰ বাবে পৰীক্ষা কৰক</string>
-    <string name="pref_update_summary">নতুন সংস্কৰণৰ বাবে GitHub পৰীক্ষা কৰক।</string>
     <string name="pref_app_settings_title">এপ ছেটিংছ</string>
     <string name="pref_app_settings_summary">ভাষা, ৰূপ, লাঞ্চাৰ আইকন আৰু আপডেটসমূহ</string>
     <string name="prefcat_app_settings_general">সাধাৰণ</string>
@@ -235,17 +233,17 @@
     <string name="update_signature_mismatch">এপটো আপডেট কৰিব নোৱাৰি, চহীসমূহ বেলেগ।</string>
     <string name="update_failed_title">আপডেট বিফল হৈছে</string>
     <string name="update_permission_required_title">অনুমতি প্ৰয়োজনীয়</string>
-    <string name="update_permission_required_message">আপডেটসমূহ সংস্থাপন কৰিবলৈ, অনুগ্ৰহ কৰি চিষ্টেম ছেটিংছত MicroG-ক অজ্ঞাত এপ সংস্থাপন কৰিবলৈ অনুমতি দিয়ক।</string>
+    <string name="update_permission_required_message">আপডেটসমূহ সংস্থাপন কৰিবলৈ, অনুগ্ৰহ কৰি চিষ্টেম ছেটিংছত Capycro-G-ক অজ্ঞাত এপ সংস্থাপন কৰিবলৈ অনুমতি দিয়ক।</string>
     <string name="update_open_settings">ছেটিঙচ</string>
     <string name="update_check_failed">আপডেটৰ বাবে পৰীক্ষা কৰিব পৰা নগ\'ল। আপোনাৰ সংযোগটো পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
     <string name="update_up_to_date_title">আপুনি আপ-টু-ডেট হৈ আছে</string>
-    <string name="update_up_to_date_message">MicroG RE v%s হৈছে শেৰᑕ সংস্কৰণ।</string>
+    <string name="update_up_to_date_message">Capycro-G v%s হৈছে শেৰᑕ সংস্কৰণ।</string>
     <string name="about_update_available">আপডেট উপলব্ধ: %s</string>
     <string name="update_notification_title">আপডেট উপলব্ধ</string>
     <string name="update_notification_text">নতুন v%s উপলব্ধ, আপডেট কৰিবলৈ টেপ কৰক</string>
     <string name="update_notification_channel">আপডেটসমূহ</string>
     <string name="update_notification_permission_title">নটিফিকেচন</string>
-    <string name="update_notification_permission_message">নতুন আপডেট উপলব্ধ হোৱাৰ কথা আপোনাক জনাবলৈ, MicroG RE-ৰ নোটিফিকেচন পঠিয়াবলৈ অনুমতিৰ প্ৰয়োজন। অনুগ্ৰহ কৰি নোটিফিকেচন অনুমতি দিয়ক যাতে আপডেটৰ সতৰ্কবাৰ্তাসমূহ আপোনাৰ ওচৰলৈ পাব পাৰে।</string>
+    <string name="update_notification_permission_message">নতুন আপডেট উপলব্ধ হোৱাৰ কথা আপোনাক জনাবলৈ, Capycro-G-ৰ নোটিফিকেচন পঠিয়াবলৈ অনুমতিৰ প্ৰয়োজন। অনুগ্ৰহ কৰি নোটিফিকেচন অনুমতি দিয়ক যাতে আপডেটৰ সতৰ্কবাৰ্তাসমূহ আপোনাৰ ওচৰলৈ পাব পাৰে।</string>
     <string name="update_notification_permission_allow">অনুমতি দিয়ক</string>
     <string name="update_notification_permission_not_now">এতিয়া নহয়</string>
     <string name="update_notification_permission_open_settings">ছেটিঙ পঠীয়ক</string>
@@ -281,7 +279,7 @@
 এই কাৰ্যৰ পিছত কিছুমান এপ পুনৰ পঞ্জীয়ন কৰিব নোৱাৰিবও পাৰে। সেইবোৰ এপৰ দ্বাৰা পুনৰ পঞ্জীয়নৰ অনুৰোধ কৰাৰ আগতে আপুনি সেইবোৰ এপৰ ডাটা মুছ কৰিব লাগিব পাৰে"</string>
     <string name="gcm_remove_registers_toast_message">পুছ নোটিফিকেচনৰ পৰা সকলো এপ আঁতৰ কৰা হ\'ল</string>
     <string name="prefcat_push_networks_title">পুশ জাননীৰ বাবে ব্যৱহাৰ কৰিবলগীয়া নেটৱৰ্কসমূহ</string>
-    <string name="safetynet_intro">Google SafetyNet হৈছে এটা ডিভাইচ চাৰ্টিফিকেচন চিষ্টেম, যিয়ে ডিভাইচটো সঠিকভাৱে সুৰক্ষিত আৰু Android CTS ৰ সৈতে সংগতিপূৰ্ণ হোৱাটো নিশ্চিত কৰে। কিছুমান এপ্লিকেচনে সুৰক্ষাৰ কাৰণত বা টেম্পাৰ-প্ৰটেকচনৰ প্ৰাক-চৰ্ত হিচাপে SafetyNet ব্যৱহাৰ কৰে।\n\nmicroG GmsCore-ত SafetyNet ৰ এটা বিনামূলীয়া ইমপ্লিমেনটেচন আছে, কিন্তু অফিচিয়েল চাৰ্ভাৰত SafetyNet অনুৰোধসমূহ প্ৰোপ্রাইটেৰী DroidGuard চিষ্টেম ব্যৱহাৰ কৰি চাইন কৰাটো প্ৰয়োজনীয়।</string>
+    <string name="safetynet_intro">Google SafetyNet হৈছে এটা ডিভাইচ চাৰ্টিফিকেচন চিষ্টেম, যিয়ে ডিভাইচটো সঠিকভাৱে সুৰক্ষিত আৰু Android CTS ৰ সৈতে সংগতিপূৰ্ণ হোৱাটো নিশ্চিত কৰে। কিছুমান এপ্লিকেচনে সুৰক্ষাৰ কাৰণত বা টেম্পাৰ-প্ৰটেকচনৰ প্ৰাক-চৰ্ত হিচাপে SafetyNet ব্যৱহাৰ কৰে।\n\nCapycro-G-ত SafetyNet ৰ এটা বিনামূলীয়া ইমপ্লিমেনটেচন আছে, কিন্তু অফিচিয়েল চাৰ্ভাৰত SafetyNet অনুৰোধসমূহ প্ৰোপ্রাইটেৰী DroidGuard চিষ্টেম ব্যৱহাৰ কৰি চাইন কৰাটো প্ৰয়োজনীয়।</string>
     <string name="safetynet_enable_switch">ডিভাইচ এসেটেষ্টেশ্যন অনুমতি দিয়ক</string>
     <string name="pref_safetynet_test_title">SafetyNet এসেটেষ্টেশ্যন পৰীক্ষা কৰক</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHA পৰীক্ষা কৰক</string>
@@ -336,7 +334,7 @@
     <string name="push_notifications_summary_values_minutes">%s মিনিট</string>
     <string name="pref_vending_licensing_category">Google Play Licensing</string>
     <string name="pref_vending_licensing_enable_switch">লাইচেন্স ভেরিফিকেচন অনুৰোধৰ উত্তৰ দিয়ক</string>
-    <string name="pref_vending_license_enable_summary">কিছু এপ্লিকেচনৰ বাবে আপুনি সেইবোৰ Google Play-ত ক্ৰয় কৰিছে নে নাই তাৰ সত্যাপনৰ প্ৰয়োজন হয়। যেতিয়া কোনো এপ্লিকেচনে অনুৰোধ কৰে, microG-য়ে Google-ৰ পৰা ক্ৰয়ৰ প্ৰমাণ ডাউনলোড কৰিব পাৰে। যদি ই নিষ্ক্ৰীয় হৈ থাকে, অথবা কোনো Google একাউণ্ট যোগ কৰা নাহয়, তেন্তে লাইচেন্স সত্যাপনৰ অনুৰোধবোৰক আওকাণ কৰা হয়।</string>
+    <string name="pref_vending_license_enable_summary">কিছু এপ্লিকেচনৰ বাবে আপুনি সেইবোৰ Google Play-ত ক্ৰয় কৰিছে নে নাই তাৰ সত্যাপনৰ প্ৰয়োজন হয়। যেতিয়া কোনো এপ্লিকেচনে অনুৰোধ কৰে, Capycro-G-য়ে Google-ৰ পৰা ক্ৰয়ৰ প্ৰমাণ ডাউনলোড কৰিব পাৰে। যদি ই নিষ্ক্ৰীয় হৈ থাকে, অথবা কোনো Google একাউণ্ট যোগ কৰা নাহয়, তেন্তে লাইচেন্স সত্যাপনৰ অনুৰোধবোৰক আওকাণ কৰা হয়।</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">বিনামূলীয়া এপ্লিকেচনবোৰ স্বয়ংক্ৰিয়ভাৱে লাইব্ৰেৰীত যোগ কৰক</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">বিনামূলীয়া এপ্লিকেচনবোৰে সেইবোৰ Google Play-ৰ পৰা ডাউনলোড কৰা হৈছে নে নাই পৰীক্ষা কৰিব পাৰে। আপোনাৰ বাবে বৰ্তমান উপলব্ধ সকলো বিনামূলীয়া এপ্লিকেচনৰ বাবে সদায় এই পৰীক্ষাত উত্তীৰ্ণ হবলৈ বিনামূলীয়া এপ্লিকেচনবোৰ আপোনাৰ একাউণ্ট লাইব্ৰেৰীত স্বয়ংক্ৰিয়ভাৱে যোগ কৰক।</string>
     <string name="pref_vending_feature_delivery">Google Play Feature Delivery</string>
@@ -357,8 +355,8 @@
     <string name="pref_workprofile_create_account">কামৰ একাউণ্ট ছেটআপ কৰিবলৈ অনুমতি দিয়ক</string>
     <string name="pref_workprofile_intro">আপোনাৰ কৰ্মস্থল বা শিক্ষানুষ্ঠানৰ বাবে এটা কাৰ্য প্ৰফাইল ছেটআপ কৰোঁতে,
         সেই প্ৰফাইললৈ এপসমূহ ডাউনলোড কৰিবলৈ ছেটআপটোৱে গুগলৰ সৈতে সংযোগ স্থাপন কৰিবলৈ চেষ্টা কৰিব পাৰে।</string>
-    <string name="pref_workprofile_disclaimer">microG ৰ ব্যৱহাৰ কৰ্পোৰেট নীতিৰ সৈতে সংগত হোৱাটো নিশ্চিত কৰা আপোনাৰ দায়িত্ব।
-        microG এক সৰ্বোত্তম প্ৰচেষ্টাৰ ভিত্তিত প্ৰদান কৰা হৈছে আৰু ই ঠিক বিচৰা ধৰণে কাম কৰিব বুলি নিশ্চিত কৰিব নোৱাৰে।</string>
+    <string name="pref_workprofile_disclaimer">Capycro-G ৰ ব্যৱহাৰ কৰ্পোৰেট নীতিৰ সৈতে সংগত হোৱাটো নিশ্চিত কৰা আপোনাৰ দায়িত্ব।
+        Capycro-G এক সৰ্বোত্তম প্ৰচেষ্টাৰ ভিত্তিত প্ৰদান কৰা হৈছে আৰু ই ঠিক বিচৰা ধৰণে কাম কৰিব বুলি নিশ্চিত কৰিব নোৱাৰে।</string>
     <string name="pref_auto_create_player">Play Games একাউণ্ট পঞ্জীয়নৰ অনুমতি দিয়ক</string>
     <string name="pref_auto_create_player_intro">গেম খেলোতে, লগ-ইন কৰিবলৈ আৰু গেমৰ সৈতে সম্পৰ্কিত কাৰ্যসমূহ, যেনে achievements, leaderboards, archives আদি ৰেকৰ্ড কৰিবলৈ আপোনাক এটা Play Games একাউণ্ট ব্যৱহাৰ কৰিব লাগিব। নিষ্ক্ৰীয় কৰাৰ পিছত, Play Games একাউণ্টৰ সৈতে সংলগ্ন নোহোৱা গুগল একাউণ্টসমূহ স্বয়ংক্ৰিয়ভাৱে পঞ্জীয়ন নহ’ব আৰু গেমটোত লগ-ইন কৰি খেলিব নোৱাৰিব।</string>
     <string name="pref_allow_upload_game_played">খেলা গেমৰ আপলোডৰ অনুমতি দিয়ক</string>
@@ -382,7 +380,7 @@
     <string name="credentials_assisted_signin_add_account">অকাউণ্ট যোগ কৰক</string>
     <string name="credentials_service_sign_in_with_google_label">Google ৰ সৈতে ছাইন ইন কৰক</string>
     <string name="credentials_service_remote_custom_subtitle">চিকিউৰিটি কি, স্মাৰ্টফোন বা টেবলেট</string>
-    <string name="limited_services_dialog_information">আপুনি microG Limited Services ব্যৱহাৰ কৰিছে। স্বাভাৱিক microG Services ৰ বিপৰীতে, এই সংস্কৰণটো কেৱল microG লাইব্ৰেৰী ব্যৱহাৰ কৰা এপৰ সৈতে কাম কৰে, Google Play ৰ এপৰ সৈতে নহয়। ইয়াৰ অৰ্থ হ\'ল যে বেছিভাগ এপ্লিকেচনে এই সেৱাসমূহক আওকাণ কৰিব।</string>
+    <string name="limited_services_dialog_information">আপুনি Capycro-G Limited Services ব্যৱহাৰ কৰিছে। স্বাভাৱিক Capycro-G ৰ বিপৰীতে, এই সংস্কৰণটো কেৱল Capycro-G লাইব্ৰেৰী ব্যৱহাৰ কৰা এপৰ সৈতে কাম কৰে, Google Play ৰ এপৰ সৈতে নহয়। ইয়াৰ অৰ্থ হ\'ল যে বেছিভাগ এপ্লিকেচনে এই সেৱাসমূহক আওকাণ কৰিব।</string>
     <string name="limited_services_dialog_information_ack">মই বুজি পাইছোঁ</string>
     <string name="games_achievement_list_title">সাফল্যসমূহ</string>
     <string name="games_achievements_empty_text">এই গেমটোৰ বাবে কোনো সাফল্য নাই</string>
@@ -467,14 +465,14 @@
     <string name="family_management_invite_sent_date_format">নিমন্ত্ৰণ পত্ৰখন %s তাৰিখত পঠোৱা হৈছে</string>
     <string name="family_management_invite_send">নিমন্ত্ৰণ পত্ৰ পঠোৱা হৈছে</string>
     <string name="family_management_pwd_error">ভুল পাছৱৰ্ড, অনুগ্ৰহ কৰি পুনৰ লিখক</string>
-    <string name="barcode_scanner_brand">%1$s ৰ হৈ microG দ্বাৰা স্কেন কৰা হৈছে</string>
+    <string name="barcode_scanner_brand">%1$s ৰ হৈ Capycro-G দ্বাৰা স্কেন কৰা হৈছে</string>
     <string name="camera_permission_dialog_button">ঠিক আছে</string>
-    <string name="camera_permission_dialog_message">%1$s ৰ বাবে এটা কোড স্কেন কৰিবলৈ microG সেৱাসমূহৰ আপোনাৰ ডিভাইচৰ কেমেৰা ব্যৱহাৰ কৰাৰ প্ৰয়োজন।\n\nসক্ৰিয় কৰিবলৈ, অনুগ্ৰহ কৰি ছেটিংছত microG সেৱাসমূহক কেমেৰা অনুমতি প্ৰদান কৰক।</string>
+    <string name="camera_permission_dialog_message">%1$s ৰ বাবে এটা কোড স্কেন কৰিবলৈ Capycro-G সেৱাসমূহৰ আপোনাৰ ডিভাইচৰ কেমেৰা ব্যৱহাৰ কৰাৰ প্ৰয়োজন।\n\nসক্ৰিয় কৰিবলৈ, অনুগ্ৰহ কৰি ছেটিংছত Capycro-G সেৱাসমূহক কেমেৰা অনুমতি প্ৰদান কৰক।</string>
     <string name="camera_permission_dialog_title">কেমেৰা অনুমতিৰ প্ৰয়োজন</string>
     <string name="pref_app_install_settings_title">এপ ইনষ্টলাৰ ছেটিংছ</string>
     <string name="pref_app_install_switch_title">এপ ইনষ্টলেচন অনুমতি দিয়ক</string>
     <string name="pref_app_install_other_apps_note">অনুমতিকৰণে অন্যান্য উৎসৰ পৰা প্ৰদান কৰা এপসমূহ ইনষ্টলেচন কৰিবলৈ অনুমতি দিয়ে।</string>
-    <string name="pref_app_install_permission_instruction">আপোনাৰ ইনষ্টল কৰা এপসমূহ সঠিকভাৱে কাম কৰাটো নিশ্চিত কৰিবলৈ, অনুগ্ৰহ কৰি অন্যান্য উৎসৰ পৰা ডাউনলোড কৰা এপসমূহ ইনষ্টল কৰিবলৈ microG Companion-ক অনুমতি দিয়ক।</string>
+    <string name="pref_app_install_permission_instruction">আপোনাৰ ইনষ্টল কৰা এপসমূহ সঠিকভাৱে কাম কৰাটো নিশ্চিত কৰিবলৈ, অনুগ্ৰহ কৰি অন্যান্য উৎসৰ পৰা ডাউনলোড কৰা এপসমূহ ইনষ্টল কৰিবলৈ Capycro-G Companion-ক অনুমতি দিয়ক।</string>
     <string name="prefcat_app_install_list_title">App Installer ব্যৱহাৰ কৰা এপসমূহ</string>
     <string name="service_name_google_location_sharing">Google লোকেচন চেৰিং</string>
     <string name="location_sharing_description">এই ডিভাইচৰ পৰা Google এপ আৰু সেৱাসমূহৰ মাজত আপোনাৰ ৰিয়েল-টাইম লোকেচন শ্বেৰিং পৰিচালনা কৰক</string>
@@ -493,7 +491,7 @@
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">পাসকি সমূহ মেনেজ কৰক</string>
     <string name="pref_passkey_manager_empty_title">কোনো সেভ কৰা পাসকি নাই</string>
-    <string name="pref_passkey_manager_description">তৃতীয় পক্ষৰ এপসমূহে যেতিয়া পাসকি ৰেজিষ্টাৰ কৰে, microG-এ এটা স্থানীয় ৰেকৰ্ড ৰাখে। যদি কোনো এপৰে microG-ক অৱগত নকৰাকৈ এটা পাসকি ডিলিট কৰে, তেন্তে ৰেকৰ্ডটো থাকি যাব পাৰে। আপুনি তেনে অৱশিষ্ট এণ্ট্ৰি এই ঠাইত আঁতৰাব পাৰে।</string>
+    <string name="pref_passkey_manager_description">তৃতীয় পক্ষৰ এপসমূহে যেতিয়া পাসকি ৰেজিষ্টাৰ কৰে, Capycro-G-এ এটা স্থানীয় ৰেকৰ্ড ৰাখে। যদি কোনো এপৰে Capycro-G-ক অৱগত নকৰাকৈ এটা পাসকি ডিলিট কৰে, তেন্তে ৰেকৰ্ডটো থাকি যাব পাৰে। আপুনি তেনে অৱশিষ্ট এণ্ট্ৰি এই ঠাইত আঁতৰাব পাৰে।</string>
     <string name="pref_passkey_manager_delete_dialog_title">পাসকি মচি পেলাওক</string>
     <string name="pref_passkey_manager_delete_dialog_message">\"%1$s\"-ত \"%2$s\"-ৰ বাবে পাসকিটো মচি পেলাওক। এইটো পুনৰ ঘূৰাই নিয়া সম্ভৱ নহয়; আপুনি পুনৰ চাইন ইন কৰিবলৈ এটা নতুন পাসকি পঞ্জীয়ন কৰিব লাগিব।</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">মচি পেলাওক</string>
@@ -505,19 +503,19 @@
     <string name="pref_passkey_manager_transport_hybrid">হাইব্ৰিড</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_cat_patched_apps">পেচড এপ্স</string>
-    <string name="self_check_source_morphe">Morphe পেচ</string>
+    <string name="self_check_source_morphe">Capy পেচ</string>
     <string name="self_check_source_alternative">বিকল্প পেচসমূহ</string>
     <string name="self_check_resolution_patched_app_installed">%1$s ব্যৱহাৰ কৰা এপবোৰ বিচাৰি পোৱা নগ\'ল। অনুগ্ৰহ কৰি সৰোজিত এপটো পেচ কৰক আৰু ইন্সটল কৰক</string>
     <string name="self_check_name_notifications">নটিফিকেচনৰ অনুমতি দিয়া হৈছে</string>
     <string name="self_check_resolution_notifications">নটিফিকেচন ছেটিংছ খুলিবলৈ ইয়াত টেপ কৰক। যেতিয়া বেটাৰী অপ্টিমাইজেশ্যন সক্ৰিয় থাকে বা অন্যান্য পৰিস্থিতিত GcmService ব্যাকগ্ৰাউণ্ডত চলি থাকিবলৈ নটিফিকেচন ব্যৱহাৰ কৰা হয়</string>
     <string name="self_check_name_oem_restriction">ব্যাকগ্ৰাউণ্ড প্ৰক্ৰিয়াৰ সীমাবদ্ধতা</string>
     <string name="self_check_resolution_oem_restriction">আপোনাৰ চিষ্টেমে বেকগ্ৰাউণ্ড প্ৰক্ৰিয়াসমূহ সীমিত কৰিব পাৰে। Don\'t Kill My App! চাইটটো খুলিবলৈ আৰু এই সীমাবদ্ধতাসমূহ কেনেকৈ বন্ধ কৰিব লাগে জানিবলৈ ইয়াত টেপ কৰক</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG RE-ৰ জৰিয়তে Google-ৰ সৈতে ছাইন ইন কৰক</string>
+    <string name="morphe_sign_in_with_google_microg_label">Capycro-G-ৰ জৰিয়তে Google-ৰ সৈতে ছাইন ইন কৰক</string>
     <string name="self_check_patched_app_installed">%1$s ৰ সৈতে চলি আছে</string>
-    <string name="self_check_action_download_morphe">Morphe ডাউনলোড কৰক</string>
+    <string name="self_check_action_download_morphe">Capy ডাউনলোড কৰক</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">ভুল আৰ্কিটেকচাৰ ভ্যারিয়াণ্ট সংস্থাপন কৰা হৈছে</string>
-    <string name="abi_mismatch_message">"এই MicroG RE বিল্ডটোত কেৱল 64-বিট (arm64) লাইব্ৰেৰী আছে, কিন্তু এই ডিভাইচটোত 32-বিট ইউজাৰস্পেচ চলি আছে।
+    <string name="abi_mismatch_message">"এই Capycro-G বিল্ডটোত কেৱল 64-বিট (arm64) লাইব্ৰেৰী আছে, কিন্তু এই ডিভাইচটোত 32-বিট ইউজাৰস্পেচ চলি আছে।
 
 যিবোৰ ফিচাৰৰ বাবে Conscrypt প্ৰয়োজন (একাউণ্ট লগ-ইন, ষ্ট্ৰীমিং, BotGuard, Spoof ভিডিঅ' ষ্ট্ৰীম, SponsorBlock, Return YouTube Dislike, আদি), সেইবোৰ সঠিকভাৱে কাম নকৰিব আৰু ইয়াৰ ফলত প্লেবেকে সমস্যা হ'ব পাৰে বা \"Unable to find a default SSL provider\" দেখুৱাব পাৰে।
 
@@ -525,6 +523,6 @@
     <string name="abi_mismatch_download_armv7">ARMv7 APK ডাউনলোড কৰক</string>
     <string name="abi_mismatch_downloading_title">সঠিক ভেৰিয়াণ্ট ডাউনলোড কৰা হৈছে…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">MicroG ক্ৰাশ লগ ব্যৱহাৰকাৰীৰ নথিপত্ৰত সংৰক্ষণ কৰা হৈছে: %s</string>
-    <string name="crash_log_saved">MicroG ক্ৰাশ লগ সংৰক্ষণ কৰা হৈছে: %s</string>
+    <string name="crash_log_saved_documents">Capycro-G ক্ৰাশ লগ ব্যৱহাৰকাৰীৰ নথিপত্ৰত সংৰক্ষণ কৰা হৈছে: %s</string>
+    <string name="crash_log_saved">Capycro-G ক্ৰাশ লগ সংৰক্ষণ কৰা হৈছে: %s</string>
 </resources>

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -37,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
@@ -58,6 +60,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.capytube.Notice
 import app.capytube.R
+import app.capytube.data.FeedItem
+import app.capytube.data.PlaylistItem
 import app.capytube.data.VideoItem
 import app.capytube.data.attempt
 import app.capytube.data.extractor.best
@@ -75,7 +79,7 @@ fun HomeScreen(screen: Screen.Home, state: AppState, padding: PaddingValues) {
     val context = LocalContext.current
     Refreshable(screen.feed, padding) {
         FeedList(screen.feed, state, padding, hero = true) {
-            item(key = "title") { Brand() }
+            item(key = "title") { Brand(screen.feed.loading, screen::reload) }
             item(key = "hints") {
                 Column {
                     AccountProblem(state)
@@ -84,16 +88,36 @@ fun HomeScreen(screen: Screen.Home, state: AppState, padding: PaddingValues) {
                     }
                 }
             }
+            item(key = "playlists") { AccountPlaylists(screen.playlists, state) }
         }
     }
 }
 
-/** The app's own mark and name, where other pages have their title. */
+/** The account's playlists in a row, there without searching for them. Nothing when signed out. */
 @Composable
-private fun Brand() {
-    Row(Modifier.padding(18.dp, 12.dp, 20.dp, 12.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically) {
+fun AccountPlaylists(playlists: Paged<FeedItem>, state: AppState) {
+    if (state.app.account.state == app.capytube.data.auth.Account.State.SignedOut) return
+    val lists = playlists.items.filterIsInstance<PlaylistItem>()
+    if (lists.isEmpty() && !playlists.loading) return
+    Column(Modifier.padding(bottom = 18.dp)) {
+        Text(stringResource(R.string.my_playlists), Modifier.padding(20.dp, 4.dp, 20.dp, 10.dp), style = MaterialTheme.typography.titleLarge)
+        if (lists.isEmpty()) CardsSkeleton()
+        else androidx.compose.foundation.lazy.LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            items(lists, key = { it.key }) { list -> PlaylistCard(list) { state.open(list) } }
+        }
+    }
+}
+
+/** The app's own mark and name, where other pages have their title. Tapping it loads Home anew. */
+@Composable
+private fun Brand(loading: Boolean, reload: () -> Unit) {
+    // The head nods while Home is loading.
+    val turn = androidx.compose.animation.core.rememberInfiniteTransition(label = "brand")
+        .animateFloat(-8f, 8f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(420), androidx.compose.animation.core.RepeatMode.Reverse), label = "nod")
+    val tilt by animateFloatAsState(if (loading) turn.value else 0f, label = "tilt")
+    Row(Modifier.padding(18.dp, 12.dp, 20.dp, 12.dp).height(44.dp).pressable(onClick = reload), verticalAlignment = Alignment.CenterVertically) {
         // The drawing has wide margins because launchers cut it to shape; here only the head counts.
-        Image(painterResource(R.drawable.ic_capy), null, Modifier.size(40.dp).scale(1.95f))
+        Image(painterResource(R.drawable.ic_capy), stringResource(R.string.home), Modifier.size(40.dp).scale(1.95f).rotate(tilt))
         Text(stringResource(R.string.app_name), Modifier.padding(start = 12.dp), style = MaterialTheme.typography.headlineLarge.copy(fontSize = 28.sp))
     }
 }

@@ -15,12 +15,12 @@
     <string name="fragment_location_apps_title">ئورۇن ئۇچۇرىنى زىيارەت قىلىش ئىجازىتى بار ئەپ</string>
     <string name="pref_location_app_force_coarse_title">مەجبۇرىي تەخمىنىي ئورنى</string>
     <string name="pref_location_app_force_coarse_summary">ئەپنىڭ ئورۇن ئىجازەت دەرىجىسىگە پەرۋا قىلمايدۇ، ھەمىشە تەخمىنىي ئورۇن ئۇچۇرىنى تەمىنلەيدۇ.</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">تېخىمۇ ياخشى ئىشلىتىش تەسىراتىغا ئېرىشىش ئۈچۈن، ئۈسكۈنىنىڭ ئورۇن ئۇچۇرىنى ئېچىپ، microG نىڭ ئورۇن ئۇچۇرى مۇلازىمىتىنى ئىشلىتىدۇ</string>
-    <string name="location_settings_dialog_message_title_to_continue">داۋاملاشتۇرۇش ئۈچۈن، ئۈسكۈنىنىڭ ئورۇن ئۇچۇرىنى ئېچىپ، microG نىڭ ئورۇن ئۇچۇرى مۇلازىمىتىنى ئىشلىتىدۇ</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">تېخىمۇ ياخشى ئىشلىتىش تەسىراتىغا ئېرىشىش ئۈچۈن، ئۈسكۈنىنىڭ ئورۇن ئۇچۇرىنى ئېچىپ، Capycro-G نىڭ ئورۇن ئۇچۇرى مۇلازىمىتىنى ئىشلىتىدۇ</string>
+    <string name="location_settings_dialog_message_title_to_continue">داۋاملاشتۇرۇش ئۈچۈن، ئۈسكۈنىنىڭ ئورۇن ئۇچۇرىنى ئېچىپ، Capycro-G نىڭ ئورۇن ئۇچۇرى مۇلازىمىتىنى ئىشلىتىدۇ</string>
     <string name="location_settings_dialog_message_details_start_paragraph">ئۈسكۈنىڭىزنى ئېھتىياجى:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS، Wi‑Fi، كۆچمە تور ۋە سەزگۈچ</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG مۇلازىمىتىگە ئورۇن ئۇچۇرى ئىجازىتىنى بېرىدۇ</string>
-    <string name="location_settings_dialog_message_gls_consent">microG ئورۇن ئۇچۇرى مۇلازىمىتىنى ئىشلىتىش: مۇلازىمەتنىڭ بىر قىسمى بولۇش سۈپىتى بىلەن، microG قەرەللىك ھالدا ئورۇن ئۇچۇرى سانلىق مەلۇماتىنى توپلىشى مۇمكىن، نامسىز ئۇسۇلدا ئىشلىتىپ، ئورۇن ئۇچۇرىدىكى دەللىكنى ئاشۇرىدۇ ھەمدە جۇغراپىيەلىك ئورۇن ئۇچۇرى مۇلازىمىتىنى ياخشىلايدۇ.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G مۇلازىمىتىگە ئورۇن ئۇچۇرى ئىجازىتىنى بېرىدۇ</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G ئورۇن ئۇچۇرى مۇلازىمىتىنى ئىشلىتىش: مۇلازىمەتنىڭ بىر قىسمى بولۇش سۈپىتى بىلەن، Capycro-G قەرەللىك ھالدا ئورۇن ئۇچۇرى سانلىق مەلۇماتىنى توپلىشى مۇمكىن، نامسىز ئۇسۇلدا ئىشلىتىپ، ئورۇن ئۇچۇرىدىكى دەللىكنى ئاشۇرىدۇ ھەمدە جۇغراپىيەلىك ئورۇن ئۇچۇرى مۇلازىمىتىنى ياخشىلايدۇ.</string>
     <string name="pref_location_source_terms">شەرت / شەخسىيەت</string>
     <string name="pref_location_source_suggested">تەۋسىيە قىلىنغان</string>
     <string name="pref_location_import_export_title">ئورۇن سانلىق مەلۇماتىنى ئەكىر ياكى چىقار</string>

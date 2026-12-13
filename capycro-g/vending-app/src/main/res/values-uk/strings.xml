@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="toast_installed">microG Companion не можна використовувати окремо. Натомість відкрито налаштування служб microG.</string>
-    <string name="toast_not_installed">microG Companion не можна використовувати окремо. Будь ласка, встановіть microG служби, щоб використовувати microG.</string>
-    <string name="app_name">microG Companion</string>
+    <string name="toast_installed">Capycro-G Companion не можна використовувати окремо. Натомість відкрито налаштування служб Capycro-G.</string>
+    <string name="toast_not_installed">Capycro-G Companion не можна використовувати окремо. Будь ласка, встановіть Capycro-G служби, щоб використовувати Capycro-G.</string>
+    <string name="app_name">Capycro-G Companion</string>
     <string name="pay_disabled">Оплатити наразі неможливо</string>
     <string name="error_passwd">Введено неправильний пароль.</string>
     <string name="tips_input_passwd">Введіть пароль</string>
@@ -49,8 +49,8 @@
     <string name="installer_notification_progress_splitinstall_click_install">Натисніть, щоби встановити компоненти, необхідні для %s</string>
     <string name="app_install_permission_allowed">Дозволити</string>
     <string name="app_install_needs_permissions_title">Встановлювач застосунків</string>
-    <string name="app_install_allow_to_install_third_app">Дозволити «microG Companion» установлювати застосунки, завантажені з «%1$s»</string>
+    <string name="app_install_allow_to_install_third_app">Дозволити «Capycro-G Companion» установлювати застосунки, завантажені з «%1$s»</string>
     <string name="app_install_refuse_permission_remind">Якщо ви відхилите, встановлення заcтосунку не вдасться.</string>
-    <string name="app_install_refuse_permission_remind_sub">Ви можете змінити дозволи статусу авторизації в будь-який час у налаштуваннях сервісів microG.</string>
+    <string name="app_install_refuse_permission_remind_sub">Ви можете змінити дозволи статусу авторизації в будь-який час у налаштуваннях сервісів Capycro-G.</string>
     <string name="app_install_not_remind_again">Запам’ятати вибір і більше не запитувати</string>
 </resources>

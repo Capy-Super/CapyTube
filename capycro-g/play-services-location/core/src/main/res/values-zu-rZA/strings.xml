@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Phusha indawo engentoqile</string>
     <string name="pref_location_app_force_coarse_summary">Bhuyisela izindawo engentoqile kule nhlelo ngaso sonke isikhathi, ukze ukufinyela kwayo.</string>
     <string name="prefcat_app_last_location">Indawo ebikokugcina yabiwa</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Ukuze uthole uxhumano olungcono, vula indawo yomshini, esebenzisa isevisi yendawo ka-microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Ukuze uqhubeke, vula indawo yomshini, esebenzisa isevisi yendawo ka-microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Ukuze uthole uxhumano olungcono, vula indawo yomshini, esebenzisa isevisi yendawo ka-Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Ukuze uqhubeke, vula indawo yomshini, esebenzisa isevisi yendawo ka-Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Umshini wakho uzodinga ukuba:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Usebenzise i-GPS, i-Wi‑Fi, izinkundla zocingo, kanye nezensor</string>
-    <string name="location_settings_dialog_message_grant_permissions">Nikeza imvume yendawo ku-microG Service</string>
-    <string name="location_settings_dialog_message_gls_consent">Sebenzisa isevisi yendawo ka-microG; njengengxenye yale sevisi, i-microG ingase iqoqe idatha yendawo ngezikhathi ezithile futhi isebenzise le datha ngendlela engabonakali ukuze kuthuthukiswe ukuqina kwendawo kanye nezisevisi ezisekelwe endaweni.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Nikeza imvume yendawo ku-Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Sebenzisa isevisi yendawo ka-Capycro-G; njengengxenye yale sevisi, i-Capycro-G ingase iqoqe idatha yendawo ngezikhathi ezithile futhi isebenzise le datha ngendlela engabonakali ukuze kuthuthukiswe ukuqina kwendawo kanye nezisevisi ezisekelwe endaweni.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Ukuze uthole imininingwane, ya ezingenweni zezindawo.</string>
     <string name="location_settings_dialog_btn_cancel">Cha ngiyabonga</string>
     <string name="location_settings_dialog_btn_sure">Kulungile</string>

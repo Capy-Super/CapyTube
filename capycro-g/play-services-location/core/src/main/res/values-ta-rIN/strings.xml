@@ -25,12 +25,12 @@
     <string name="pref_location_app_force_coarse_title">தோராயமான இருப்பிடத்தை வலுக்கப்படுத்து</string>
     <string name="pref_location_app_force_coarse_summary">இந்த செயலியின் அனுமதி அளவை புறக்கணித்து, எப்போதும் தோராயமான இருப்பிடங்களை வழங்கவும்.</string>
     <string name="prefcat_app_last_location">கடைசியாக அறிவிக்கப்பட்ட இருப்பிடம்</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">சிறந்த அனுபவத்திற்கு, microG-ன் இருப்பிட சேவையைப் பயன்படுத்தும் சாதன இருப்பிடத்தை ஆன் செய்யவும்</string>
-    <string name="location_settings_dialog_message_title_to_continue">தொடர, microG-ன் இருப்பிட சேவையைப் பயன்படுத்தும் சாதன இருப்பிடத்தை ஆன் செய்யவும்</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">சிறந்த அனுபவத்திற்கு, Capycro-G-ன் இருப்பிட சேவையைப் பயன்படுத்தும் சாதன இருப்பிடத்தை ஆன் செய்யவும்</string>
+    <string name="location_settings_dialog_message_title_to_continue">தொடர, Capycro-G-ன் இருப்பிட சேவையைப் பயன்படுத்தும் சாதன இருப்பிடத்தை ஆன் செய்யவும்</string>
     <string name="location_settings_dialog_message_details_start_paragraph">உங்கள் சாதனத்திற்கு இவை தேவைப்படும்:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, செல் நெட்வொர்க்குகள் மற்றும் சென்சார்களைப் பயன்படுத்துதல்</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG சேவைக்கு இருப்பிட அனுமதிகளை வழங்கவும்</string>
-    <string name="location_settings_dialog_message_gls_consent">microG இருப்பிட சேவையைப் பயன்படுத்தவும்; இந்தச் சேவையின் ஒரு பகுதியாக, microG அவ்வப்போது இருப்பிடத் தரவைச் சேகரிக்கலாம் மற்றும் இருப்பிடத் துல்லியம் மற்றும் இருப்பிட அடிப்படையிலான சேவைகளை மேம்படுத்த இந்தத் தரவை அநாமதேய முறையில் பயன்படுத்தலாம்.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G சேவைக்கு இருப்பிட அனுமதிகளை வழங்கவும்</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G இருப்பிட சேவையைப் பயன்படுத்தவும்; இந்தச் சேவையின் ஒரு பகுதியாக, Capycro-G அவ்வப்போது இருப்பிடத் தரவைச் சேகரிக்கலாம் மற்றும் இருப்பிடத் துல்லியம் மற்றும் இருப்பிட அடிப்படையிலான சேவைகளை மேம்படுத்த இந்தத் தரவை அநாமதேய முறையில் பயன்படுத்தலாம்.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">விவரங்களுக்கு, இருப்பிட அமைப்புகளுக்குச் செல்லவும்.</string>
     <string name="location_settings_dialog_btn_cancel">தேவையில்லை</string>
     <string name="location_settings_dialog_btn_sure">சரி</string>

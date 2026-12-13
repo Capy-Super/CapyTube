@@ -94,8 +94,9 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
     if (locked) return LockedScreen { locked = false; visible = true }
     val frames = remember(watching.info) { watching.info?.previewFrames?.maxByOrNull { it.frameWidth } }
 
+    val step = state.app.settings.value(app.capytube.data.local.Choice.SeekStep)
     fun skip(forward: Boolean) {
-        player.controller?.run { if (forward) seekForward() else seekBack() }
+        player.controller?.run { seekTo((currentPosition + if (forward) step * 1000L else -step * 1000L).coerceAtLeast(0)) }
         haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
         touched++
     }
@@ -110,7 +111,7 @@ fun PlayerControls(watching: Watching, state: AppState, full: Boolean, onOptions
                         val forward = at.x >= size.width / 2
                         if (!player.isLive) {
                             skip(forward)
-                            gestures.skip(if (forward) 10 else -10)
+                            gestures.skip(if (forward) step else -step)
                         }
                     },
                     onLongPress = {

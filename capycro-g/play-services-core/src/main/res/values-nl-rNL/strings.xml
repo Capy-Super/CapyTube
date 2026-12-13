@@ -10,15 +10,15 @@
     <string name="dialog_cancel_button">Annuleren</string>
     <string name="snackbar_remove_account">U bent niet geregistreerd %s</string>
     <string name="snackbar_undo_button">Ongedaan maken</string>
-    <string name="gms_settings_name">MicroG Instellingen</string>
-    <string name="gms_settings_summary">Stel MicroG-services in.</string>
+    <string name="gms_settings_name">Capycro-G Instellingen</string>
+    <string name="gms_settings_summary">Stel Capycro-G-services in.</string>
     <string name="just_a_sec">Een ogenblik geduld…</string>
     <string name="ask_permission_tos">Door verder te gaan, staat u deze app en Google toe om uw informatie te gebruiken in overeenstemming met hun respectieve servicevoorwaarden en privacybeleid.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> zou graag het volgende willen:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> zou graag:</string>
     <string name="account_manager_title">Google Account Manager</string>
     <string name="sorry">Sorry…</string>
-    <string name="auth_before_connect">Maak verbinding met een Google-account via microG.\n\nOm verbinding te maken met een Google-account, gebruikt u de knop <b>Inloggen</b> of de knop <b>Huawei</b> als u een apparaat van deze fabrikant hebt. Door op een van de knoppen te drukken, wordt u doorgestuurd naar de pagina om in te loggen op uw account.</string>
+    <string name="auth_before_connect">Maak verbinding met een Google-account via Capycro-G.\n\nOm verbinding te maken met een Google-account, gebruikt u de knop <b>Inloggen</b> of de knop <b>Huawei</b> als u een apparaat van deze fabrikant hebt. Door op een van de knoppen te drukken, wordt u doorgestuurd naar de pagina om in te loggen op uw account.</string>
     <string name="auth_sign_in">Aanmelden</string>
     <string name="auth_connecting">"Uw apparaat maakt verbinding met de servers van Google om u aan te melden.
 
@@ -37,7 +37,7 @@ Probeer het later opnieuw."</string>
     <string name="auth_package_override_request_title">Mag <b><xliff:g example="F-Droid">%1$s</xliff:g></b> bevoorrechte toegang krijgen tot <xliff:g example="account@example.com">%2$s</xliff:g>?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> wil toegang tot uw account alsof het <b><xliff:g example="F-Droid">%2$s</xliff:g> door <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b> was. Dit kan het bevoorrechte toegang tot uw account verlenen.</string>
     <string name="auth_action_notification_channel_name">Google account meldingen</string>
-    <string name="auth_action_notification_channel_description">Waarschuwt wanneer een van uw Google-accounts extra installatie vereist voordat het kan worden gebruikt of wanneer een account niet compatibel is met microG.</string>
+    <string name="auth_action_notification_channel_description">Waarschuwt wanneer een van uw Google-accounts extra installatie vereist voordat het kan worden gebruikt of wanneer een account niet compatibel is met Capycro-G.</string>
     <string name="auth_action_notification_title">Accountactie vereist</string>
     <string name="auth_action_notification_content">Uw Google-account heeft extra installatie nodig.</string>
     <string name="auth_action_reauth_notification_title">Accountactie vereist</string>
@@ -49,8 +49,8 @@ Probeer het later opnieuw."</string>
 Je kunt Google-apparaatregistratie uitschakelen nadat het instellen van het account is voltooid."</string>
     <string name="auth_action_step_enable_gcm">Cloud Messaging inschakelen</string>
     <string name="auth_action_step_enable_gcm_description">U kunt Cloud Messaging uitschakelen nadat de accountinstallatie voltooid is.</string>
-    <string name="auth_action_step_allow_microg_gcm">Cloud Messaging voor microG toestaan</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Volgens uw voorkeuren heeft microG toestemming nodig van u voordat het zich kan registreren voor Cloud Messaging.</string>
+    <string name="auth_action_step_allow_microg_gcm">Cloud Messaging voor Capycro-G toestaan</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Volgens uw voorkeuren heeft Capycro-G toestemming nodig van u voordat het zich kan registreren voor Cloud Messaging.</string>
     <string name="auth_action_step_enable_lockscreen">Veilig scherm vergrendelen configureren</string>
     <string name="auth_action_step_enable_lockscreen_description">"Uw Google-account wordt beheerd door uw werkplek of onderwijsinstelling. Uw beheerder heeft besloten dat apparaten een veilige schermvergrendeling nodig hebben voordat ze toegang hebben tot accountgegevens.
 
@@ -63,15 +63,15 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="signin_picker_add_account_label">Een ander account toevoegen</string>
     <string name="signin_confirm_title">Toestaan om u aan te melden bij <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Toestaan en delen</string>
-    <string name="signin_subtext_sharing">Om verder te gaan, deelt microG naam, e-mailadres en profielfoto van uw Google-account met <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="signin_subtext_sharing">Om verder te gaan, deelt Capycro-G naam, e-mailadres en profielfoto van uw Google-account met <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
     <string name="perm_status_broadcast_label">Lees Google-serviceconfiguratie</string>
     <string name="perm_gsf_read_gservices_label">Google-serviceconfiguratie lezen</string>
     <string name="perm_c2dm_receive_label">Uitbreiding van toegang tot Google-services</string>
     <string name="perm_c2dm_send_label">C2DM-berichten verzenden naar andere apps</string>
     <string name="perm_gtalk_svc_label">Berichten uitwisselen en synchronisatiemeldingen ontvangen van Google-servers</string>
     <string name="perm_extended_access_label">Uitgebreidere toegang tot Google-services</string>
-    <string name="perm_provision_label">microG services leveren</string>
-    <string name="perm_provision_description">Maakt het de app mogelijk om microG-services te configureren zonder gebruikersinteractie</string>
+    <string name="perm_provision_label">Capycro-G leveren</string>
+    <string name="perm_provision_description">Maakt het de app mogelijk om Capycro-G-services te configureren zonder gebruikersinteractie</string>
     <string name="perm_car_speed_label">Auto snelheid</string>
     <string name="perm_car_speed_description">"Toegang tot de snelheid van uw auto"</string>
     <string name="perm_car_info_label">Auto informatie</string>
@@ -103,9 +103,9 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="self_check_cat_system">Systeem</string>
     <string name="self_check_name_system_spoofs">Systeem vervalst handtekening: </string>
     <string name="self_check_resolution_system_spoofs">Raadpleeg de documentatie over welke stappen mogelijk vereist zijn.</string>
-    <string name="self_check_pkg_gms">microG Services</string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
-    <string name="self_check_pkg_gsf">microG Services Framework</string>
+    <string name="self_check_pkg_gms">Capycro-G</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
+    <string name="self_check_pkg_gsf">Capycro-G Services Framework</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> geïnstalleerd: </string>
     <string name="self_check_resolution_app_installed">Installeer de applicatie <xliff:g example="F-Droid">%1$s</xliff:g> of een compatibele applicatie. Raadpleeg de documentatie voor een overzicht van compatibele applicaties.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> heeft de juiste signatuur: </string>
@@ -116,7 +116,7 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="prefcat_about">Over</string>
     <string name="prefcat_details">Details</string>
     <string name="cond_gcm_bat_title">Batterijoptimalisaties ingeschakeld</string>
-    <string name="cond_gcm_bat_summary">Je hebt cloudberichten ingeschakeld, maar je hebt batterijoptimalisaties voor microG-services geactiveerd. Om pushmeldingen te ontvangen, moet je de batterijoptimalisaties uitschakelen.</string>
+    <string name="cond_gcm_bat_summary">Je hebt cloudberichten ingeschakeld, maar je hebt batterijoptimalisaties voor Capycro-G-services geactiveerd. Om pushmeldingen te ontvangen, moet je de batterijoptimalisaties uitschakelen.</string>
     <string name="cond_gcm_bat_action">Negeer optimalisaties</string>
     <string name="cond_perm_title">Toestemming ontbreekt</string>
     <string name="prefs_account">Accountvoorkeuren</string>
@@ -135,8 +135,8 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="pref_auth_allow_find_devices_title">Reacties toestaan op Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Wanneer ingeschakeld, kan het apparaat reageren op Find My Device meldingen van Google (Cloud Messaging is vereist).</string>
     <string name="pref_auth_trust_package_override_request_title">Autorisatieverzoeken van alle apps automatisch toestaan</string>
-    <string name="pref_auth_trust_package_override_request_summary">Wanneer ingeschakeld, worden dialoogvensters waarin Google-accountacces-tokens worden aangevraagd door apps die niet zijn geregistreerd bij MicroG-RE, automatisch geaccepteerd.</string>
-    <string name="pref_checkin_enable_summary">Registreert uw apparaat bij Google-services en maakt een unieke apparaat-ID aan. microG verwijdert identificerende bits, anders dan uw Google-accountnaam, uit registratiegegevens.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Wanneer ingeschakeld, worden dialoogvensters waarin Google-accountacces-tokens worden aangevraagd door apps die niet zijn geregistreerd bij Capycro-G, automatisch geaccepteerd.</string>
+    <string name="pref_checkin_enable_summary">Registreert uw apparaat bij Google-services en maakt een unieke apparaat-ID aan. Capycro-G verwijdert identificerende bits, anders dan uw Google-accountnaam, uit registratiegegevens.</string>
     <string name="pref_device_registration_android_id">Android-ID</string>
     <string name="checkin_not_registered">Niet geregistreerd</string>
     <string name="checkin_last_registration">Laatste registratie: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -175,19 +175,17 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging is een push notificatie provider die door veel third-party applicaties wordt gebruikt. Om dit te gebruiken, moet u apparaatregistratie inschakelen.</string>
     <string name="pref_gcm_confirm_new_apps_title">Bevestig nieuwe apps</string>
     <string name="pref_gcm_confirm_new_apps_summary">Vraag vooraf of je pushmeldingen wilt ontvangen voordat je een nieuwe app registreert</string>
-    <string name="pref_about_title">Over MicroG RE</string>
+    <string name="pref_about_title">Over Capycro-G</string>
     <string name="pref_hide_launcher_icon">Verberg pictogram in launcher</string>
-    <string name="hide_launcher_icon_dialog_message">Als dit is ingeschakeld, wordt MicroG verborgen in je app-launcher. MicroG kan worden geopend via de app-info die je in de lijst met systeemapps van je apparaat vindt.</string>
+    <string name="hide_launcher_icon_dialog_message">Als dit is ingeschakeld, wordt Capycro-G verborgen in je app-launcher. Capycro-G kan worden geopend via de app-info die je in de lijst met systeemapps van je apparaat vindt.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Overschakelen naar de build zonder icoon?</string>
-    <string name="hide_launcher_icon_switch_message">Deze build kan het icoon niet verbergen. Om dit te doen, zal MicroG RE de build zonder icoon downloaden van GitHub en over deze installeren. Je accounts en instellingen blijven behouden.\n\nOpen daarna MicroG RE via de App-info pagina in de instellingen van je apparaat.</string>
+    <string name="hide_launcher_icon_switch_message">Deze build kan het icoon niet verbergen. Om dit te doen, zal Capycro-G de build zonder icoon downloaden van GitHub en over deze installeren. Je accounts en instellingen blijven behouden.\n\nOpen daarna Capycro-G via de App-info pagina in de instellingen van je apparaat.</string>
     <string name="hide_launcher_icon_switch_action">Downloaden en installeren</string>
     <string name="hide_launcher_icon_updating_title">Wacht even terwijl de app wordt bijgewerkt</string>
     <string name="pref_language_title">Taal</string>
     <string name="pref_language_system_default">Systeemstandaard</string>
     <string name="pref_github_summary">Broncode-opslagplaats</string>
-    <string name="pref_update_title">Controleer op updates</string>
-    <string name="pref_update_summary">Controleer GitHub op een nieuwere versie.</string>
     <string name="pref_app_settings_title">App-instellingen</string>
     <string name="pref_app_settings_summary">Taal, uiterlijk, launcher-icoon en updates</string>
     <string name="prefcat_app_settings_general">Algemeen</string>
@@ -227,17 +225,17 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="update_signature_mismatch">App kan niet worden bijgewerkt, handtekeningen zijn anders.</string>
     <string name="update_failed_title">Update mislukt</string>
     <string name="update_permission_required_title">Toestemming vereist</string>
-    <string name="update_permission_required_message">Om updates te installeren, sta MicroG toe om onbekende apps te installeren in de systeeminstellingen.</string>
+    <string name="update_permission_required_message">Om updates te installeren, sta Capycro-G toe om onbekende apps te installeren in de systeeminstellingen.</string>
     <string name="update_open_settings">Instellingen</string>
     <string name="update_check_failed">Kan niet controleren op updates. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="update_up_to_date_title">Je bent up-to-date</string>
-    <string name="update_up_to_date_message">MicroG RE v%s is de nieuwste versie.</string>
+    <string name="update_up_to_date_message">Capycro-G v%s is de nieuwste versie.</string>
     <string name="about_update_available">Update beschikbaar: %s</string>
     <string name="update_notification_title">Update beschikbaar</string>
     <string name="update_notification_text">Nieuwe v%s is beschikbaar, tik om te updaten</string>
     <string name="update_notification_channel">Updates</string>
     <string name="update_notification_permission_title">Meldingen</string>
-    <string name="update_notification_permission_message">Om je op de hoogte te stellen wanneer er een nieuwe update beschikbaar is, heeft MicroG RE toestemming nodig om meldingen te verzenden. Sta meldingen toe, zodat updatemeldingen je kunnen bereiken.</string>
+    <string name="update_notification_permission_message">Om je op de hoogte te stellen wanneer er een nieuwe update beschikbaar is, heeft Capycro-G toestemming nodig om meldingen te verzenden. Sta meldingen toe, zodat updatemeldingen je kunnen bereiken.</string>
     <string name="update_notification_permission_allow">Toestaan</string>
     <string name="update_notification_permission_not_now">Niet nu</string>
     <string name="update_notification_permission_open_settings">Instellingen openen</string>
@@ -255,7 +253,7 @@ Doorgaan?</string>
     <string name="gcm_network_state_connected">Verbonden sinds <xliff:g example="2 hours ago">%1$s</xliff:g></string>
     <string name="gcm_enable_switch">Apps die push notificaties gebruiken</string>
     <string name="gcm_allow_app_popup">Sta <xliff:g example="F-Droid">%1$s</xliff:g> toe zich te registreren voor push notificaties?</string>
-    <string name="pref_push_app_allow_register_title">Over MicroG</string>
+    <string name="pref_push_app_allow_register_title">Over Capycro-G</string>
     <string name="pref_push_app_allow_register_summary">Sta de app toe zich te registreren voor pushmeldingen.</string>
     <string name="pref_push_app_wake_for_delivery_title">Luister naar interne statusbroadcasts</string>
     <string name="pref_push_app_wake_for_delivery_summary">Start de app op de achtergrond om inkomende pushberichten te ontvangen.</string>
@@ -274,7 +272,7 @@ Je hebt een nieuw securityToken en AndroidID nodig om apps te registreren. Contr
 Sommige apps kunnen zich na deze actie mogelijk niet opnieuw registreren. Mogelijk moet je de gegevens van deze apps wissen voordat ze zich opnieuw kunnen registreren"</string>
     <string name="gcm_remove_registers_toast_message">Alle apps zijn verwijderd uit de pushmeldingen</string>
     <string name="prefcat_push_networks_title">Netwerken die gebruikt kunnen worden voor pushmeldingen</string>
-    <string name="safetynet_intro">Google SafetyNet is een apparaatcertificeringssysteem, dat ervoor zorgt dat het apparaat correct beveiligd is en compatibel is met Android CTS. Sommige applicaties gebruiken SafetyNet om veiligheidsredenen of als vereiste voor tamper-bescherming.\n\nmicroG GmsCore bevat een gratis implementatie van SafetyNet, maar de officiële server vereist SafetyNet verzoeken die zijn ondertekend met behulp van het propriëtaire DroidGuard systeem.</string>
+    <string name="safetynet_intro">Google SafetyNet is een apparaatcertificeringssysteem, dat ervoor zorgt dat het apparaat correct beveiligd is en compatibel is met Android CTS. Sommige applicaties gebruiken SafetyNet om veiligheidsredenen of als vereiste voor tamper-bescherming.\n\nCapycro-G bevat een gratis implementatie van SafetyNet, maar de officiële server vereist SafetyNet verzoeken die zijn ondertekend met behulp van het propriëtaire DroidGuard systeem.</string>
     <string name="safetynet_enable_switch">Apparaatattestatie toestaan</string>
     <string name="pref_safetynet_test_title">SafetyNet attestatie testen</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHA testen</string>
@@ -352,19 +350,19 @@ Sommige apps kunnen zich na deze actie mogelijk niet opnieuw registreren. Mogeli
     <string name="pref_workprofile_disclaimer">Schakel apparaatinformatie synchronisatie in</string>
     <string name="pref_auto_create_player">Account aanmaken</string>
     <string name="pref_auto_create_player_intro">Wanneer u een werkprofiel voor uw werkplek of onderwijsinstelling instelt,\n probeert de setup verbinding te maken met Google om apps naar dat profiel te kunnen downloaden.</string>
-    <string name="pref_allow_upload_game_played">Het is uw verantwoordelijkheid om ervoor te zorgen dat uw gebruik van microG in overeenstemming is met bedrijfsbeleid.\n microG wordt geleverd op best-effort basis en kan niet garanderen dat het zich precies gedraagt zoals verwacht.</string>
+    <string name="pref_allow_upload_game_played">Het is uw verantwoordelijkheid om ervoor te zorgen dat uw gebruik van Capycro-G in overeenstemming is met bedrijfsbeleid.\n Capycro-G wordt geleverd op best-effort basis en kan niet garanderen dat het zich precies gedraagt zoals verwacht.</string>
     <string name="pref_allow_upload_game_played_summary">Account voor games</string>
     <string name="pref_change_default_game_player">Wijzig het standaardaccount voor games &amp; Wijzig account per game.</string>
     <string name="pref_change_default_game_player_summary">Verwijder Play Games data</string>
     <string name="pref_delete_game_account_data">Verwijder Play Games-account &amp; alle data &amp; Verwijder individuele game data.</string>
-    <string name="pref_delete_game_account_data_summary">Aanmelden bij Google-account met microG.\n\nVerbind met een Google-account, gebruik de knop **Aanmelden** of gebruik de **Huawei**-knop als u een apparaat van deze fabrikant heeft. Door op een van de knoppen te drukken, wordt u naar de pagina geleid om zich aan te melden bij uw account.</string>
+    <string name="pref_delete_game_account_data_summary">Aanmelden bij Google-account met Capycro-G.\n\nVerbind met een Google-account, gebruik de knop **Aanmelden** of gebruik de **Huawei**-knop als u een apparaat van deze fabrikant heeft. Door op een van de knoppen te drukken, wordt u naar de pagina geleid om zich aan te melden bij uw account.</string>
     <string name="credentials_assisted_cancel">Annuleren</string>
     <string name="credentials_assisted_continue">Doorgaan</string>
     <string name="credentials_assisted_confirmation_header">Aan het aanmelden</string>
     <string name="credentials_assisted_continue_as_user_button_label">Vervolg als %1$s</string>
     <string name="credentials_assisted_sign_back_title">Meld u opnieuw aan bij %1$s met Google</string>
     <string name="credentials_assisted_signin_consent_header">Aanmelden als %1$s</string>
-    <string name="credentials_assisted_signin_consent">Door verder te gaan, deelt microG uw naam, e-mailadres en profielfoto met %1$s. Bekijk het privacybeleid en de servicevoorwaarden van %1$s.</string>
+    <string name="credentials_assisted_signin_consent">Door verder te gaan, deelt Capycro-G uw naam, e-mailadres en profielfoto met %1$s. Bekijk het privacybeleid en de servicevoorwaarden van %1$s.</string>
     <string name="credentials_assisted_signin_description">U kunt het aanmelden bij Google beheren in uw Google-accounts.</string>
     <string name="credentials_assisted_choose_account_label">Account kiezen</string>
     <string name="credentials_assisted_choose_account_subtitle">om door te gaan naar %1$s</string>
@@ -458,14 +456,14 @@ Sommige apps kunnen zich na deze actie mogelijk niet opnieuw registreren. Mogeli
     <string name="family_management_invite_sent_date_format">Uitnodiging verzonden op %s</string>
     <string name="family_management_invite_send">Uitnodiging verzonden</string>
     <string name="family_management_pwd_error">Onjuist wachtwoord, voer opnieuw in</string>
-    <string name="barcode_scanner_brand">Gescaand door microG namens %1$s</string>
+    <string name="barcode_scanner_brand">Gescaand door Capycro-G namens %1$s</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">microG-services hebben toegang nodig tot de camera van uw apparaat om een code te scannen voor %1$s.\n\nSchakel dit in door cameratoestemming te geven aan microG-services in Instellingen.</string>
+    <string name="camera_permission_dialog_message">Capycro-G-services hebben toegang nodig tot de camera van uw apparaat om een code te scannen voor %1$s.\n\nSchakel dit in door cameratoestemming te geven aan Capycro-G-services in Instellingen.</string>
     <string name="camera_permission_dialog_title">Cameratoestemming vereist</string>
     <string name="pref_app_install_settings_title">Instellingen voor app-installatie</string>
     <string name="pref_app_install_switch_title">App-installatie toestaan</string>
     <string name="pref_app_install_other_apps_note">Autorisatie maakt installatie van apps uit andere bronnen mogelijk.</string>
-    <string name="pref_app_install_permission_instruction">Om ervoor te zorgen dat uw geïnstalleerde apps correct werken, autoriseer microG Companion om apps te installeren die van andere bronnen zijn gedownload.</string>
+    <string name="pref_app_install_permission_instruction">Om ervoor te zorgen dat uw geïnstalleerde apps correct werken, autoriseer Capycro-G Companion om apps te installeren die van andere bronnen zijn gedownload.</string>
     <string name="prefcat_app_install_list_title">Apps die App Installer gebruiken</string>
     <string name="service_name_google_location_sharing">Google-locatiedeling</string>
     <string name="location_sharing_description">Beheer uw realtime locatiedeling via Google-apps en -services vanaf dit apparaat</string>
@@ -492,7 +490,7 @@ Mensen met wie u deelt, blijven uw laatste gedeelde locatie zien.</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Beheer passkeys</string>
     <string name="pref_passkey_manager_empty_title">Geen opgeslagen passkeys</string>
-    <string name="pref_passkey_manager_description">Wanneer apps van derden passkeys registreren, houdt microG een lokaal record bij. Als een app een passkey verwijdert zonder microG te informeren, kan het record blijven staan. U kunt dergelijke resterende items hier verwijderen.</string>
+    <string name="pref_passkey_manager_description">Wanneer apps van derden passkeys registreren, houdt Capycro-G een lokaal record bij. Als een app een passkey verwijdert zonder Capycro-G te informeren, kan het record blijven staan. U kunt dergelijke resterende items hier verwijderen.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Passkey verwijderen</string>
     <string name="pref_passkey_manager_delete_dialog_message">Passkey verwijderen voor \"%2$s\" op \"%1$s\". Dit kan niet ongedaan worden gemaakt; u moet een nieuwe passkey registreren om opnieuw aan te melden.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Verwijderen</string>
@@ -504,7 +502,7 @@ Mensen met wie u deelt, blijven uw laatste gedeelde locatie zien.</string>
     <string name="pref_passkey_manager_transport_hybrid">Hybride</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_cat_patched_apps">Gepatchte apps</string>
-    <string name="self_check_source_morphe">Morphe-patches</string>
+    <string name="self_check_source_morphe">Capy-patches</string>
     <string name="self_check_source_alternative">Meldingen toegestaan</string>
     <string name="self_check_resolution_patched_app_installed">Apps die %1$s gebruiken niet gevonden. Installeer de gewijzigde app</string>
     <string name="self_check_name_notifications">Meldingen toegestaan</string>
@@ -512,12 +510,12 @@ Mensen met wie u deelt, blijven uw laatste gedeelde locatie zien.</string>
 Meldingen worden gebruikt om GcmService op de achtergrond te laten draaien wanneer batterijoptimalisatie is ingeschakeld of onder andere omstandigheden</string>
     <string name="self_check_name_oem_restriction">Google Services</string>
     <string name="self_check_resolution_oem_restriction">Uw systeem kan achtergrondprocessen beperken. Tik hier om de site Don\'t Kill My App! te openen en te leren hoe u deze beperkingen kunt uitschakelen</string>
-    <string name="morphe_sign_in_with_google_microg_label">Inloggen met Google via MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Inloggen met Google via Capycro-G</string>
     <string name="self_check_patched_app_installed">Wordt uitgevoerd met %1$s</string>
     <string name="self_check_action_download_morphe">Tap hier om deze permissie toe te kennen. Deze permissie is vereist om pop-up waarschuwingen te tonen op bovenliggende apps</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Verkeerde architectuurvariant geïnstalleerd</string>
-    <string name="abi_mismatch_message">"Deze MicroG RE-build bevat alleen 64-bits (arm64) bibliotheken, maar dit apparaat gebruikt een 32-bits userspace.
+    <string name="abi_mismatch_message">"Deze Capycro-G-build bevat alleen 64-bits (arm64) bibliotheken, maar dit apparaat gebruikt een 32-bits userspace.
 
 Functies die Conscrypt nodig hebben (accountlogin, streaming, BotGuard, videostreams spoofen, SponsorBlock, Return YouTube Dislike, etc.) zullen niet correct werken en kunnen afspeelproblemen of \"Unable to find a default SSL provider\" veroorzaken.
 
@@ -525,6 +523,6 @@ Installeer in plaats daarvan de ARMv7 of Universal APK."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK downloaden</string>
     <string name="abi_mismatch_downloading_title">Bezig met downloaden van de juiste variant…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">MicroG-crashlog opgeslagen in gebruikersdocumenten: %s</string>
-    <string name="crash_log_saved">MicroG-crashlog opgeslagen: %s</string>
+    <string name="crash_log_saved_documents">Capycro-G-crashlog opgeslagen in gebruikersdocumenten: %s</string>
+    <string name="crash_log_saved">Capycro-G-crashlog opgeslagen: %s</string>
 </resources>

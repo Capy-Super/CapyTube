@@ -13,3 +13,11 @@ Changes made for Capycro-G:
   backup and credential resources renamed to the new package
 - .github: removed; Capycro-G is built by the CapyTube repository's workflow
 - README.md, NOTICE: new; the original README is README.upstream.md
+- all user-facing text in every language: the app calls itself Capycro-G; no other project is
+  named in the app (the source keeps its original copyright notices, as the licence requires)
+- sign-in screen and About page: Capycro-G mark; About links to the Capy apps and repository
+- in-app updater, update notifications and the contributors/supporters pages removed: Capy Manager
+  installs and updates Capycro-G; About and App settings send people to it
+- self-check: the patched-app checks replaced by a check that CapyTube is installed
+- start page: a Capycro-G home card (account, CapyTube status, open CapyTube, add account)
+- colours: a warm Capy palette in light and dark instead of the wallpaper's colours

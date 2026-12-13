@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Присили груба локација</string>
     <string name="pref_location_app_force_coarse_summary">Секогаш враќај груби локации до оваа апликација, игнорирајќи го нејзиното ниво на дозвола.</string>
     <string name="prefcat_app_last_location">Последно пријавено место</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">За подобро искуство, вклучете ја локацијата на уредот, која ја користи услугата за локација на microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">За да продолжите, вклучете ја локацијата на уредот, која ја користи услугата за локација на microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">За подобро искуство, вклучете ја локацијата на уредот, која ја користи услугата за локација на Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">За да продолжите, вклучете ја локацијата на уредот, која ја користи услугата за локација на Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Вашиот уред ќе треба:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Да користи GPS, Wi‑Fi, мобилни мрежи и сензори</string>
-    <string name="location_settings_dialog_message_grant_permissions">Да додели дозволи за локација на microG Service</string>
-    <string name="location_settings_dialog_message_gls_consent">Да ја користи услугата за локација на microG; како дел од оваа услуга, microG може периодично да собира податоци за локацијата и да ги користи овие податоци анонимно за да ја подобри точноста на локацијата и услугите базирани на локација.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Да додели дозволи за локација на Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Да ја користи услугата за локација на Capycro-G; како дел од оваа услуга, Capycro-G може периодично да собира податоци за локацијата и да ги користи овие податоци анонимно за да ја подобри точноста на локацијата и услугите базирани на локација.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">За детали, одете во поставките за локација.</string>
     <string name="location_settings_dialog_btn_cancel">Не, благодарам</string>
     <string name="location_settings_dialog_btn_sure">Во ред</string>

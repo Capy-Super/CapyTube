@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> registered Apps</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Hindi ibinibigay ang pahintulot na kinakailangan para sa wastong paggana ng microG Services.</item>
-        <item quantity="other">Hindi ibinibigay ang mga pahintulot na kinakailangan para sa wastong paggana ng microG Services.</item>
+        <item quantity="one">Hindi ibinibigay ang pahintulot na kinakailangan para sa wastong paggana ng Capycro-G.</item>
+        <item quantity="other">Hindi ibinibigay ang mga pahintulot na kinakailangan para sa wastong paggana ng Capycro-G.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Humiling ng nawawalang pahintulot</item>

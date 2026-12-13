@@ -90,8 +90,14 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         return found.values.toList()
     }
 
-    suspend fun accountName(): String? = call("account/account_menu", signedIn = true, required = true) {}
-        .findAll("activeAccountHeaderRenderer").firstOrNull()["accountName"].label
+    suspend fun accountName(): String? = profile()?.name
+
+    /** Who is signed in, as YouTube's account menu shows it: name, handle and picture. */
+    suspend fun profile(): Profile? {
+        val header = call("account/account_menu", signedIn = true, required = true) {}.findAll("activeAccountHeaderRenderer").firstOrNull() ?: return null
+        val photo = header["accountPhoto"]["thumbnails"].list.lastOrNull()["url"].text?.let { if (it.startsWith("//")) "https:$it" else it }
+        return Profile(header["accountName"].label, header["channelHandle"].label, photo)
+    }
 
     suspend fun shorts(continuation: String?): FeedPage = FeedParser.shorts(
         call("reel/reel_watch_sequence", Client.WEB) {
@@ -261,3 +267,6 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         }
     }
 }
+
+/** The signed-in account as YouTube shows it. Any part may be missing. */
+data class Profile(val name: String?, val handle: String?, val photo: String?)

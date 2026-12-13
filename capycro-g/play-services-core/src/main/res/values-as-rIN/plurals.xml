@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> টা পঞ্জীয়নভুক্ত Apps</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">microG Services ৰ সঠিক কাৰ্যক্ষমতাৰ বাবে প্ৰয়োজনীয় এটা অনুমতি প্ৰদান কৰা হোৱা নাই।</item>
-        <item quantity="other">microG Services ৰ সঠিক কাৰ্যক্ষমতাৰ বাবে প্ৰয়োজনীয় অনুমতিসমূহ প্ৰদান কৰা হোৱা নাই।</item>
+        <item quantity="one">Capycro-G ৰ সঠিক কাৰ্যক্ষমতাৰ বাবে প্ৰয়োজনীয় এটা অনুমতি প্ৰদান কৰা হোৱা নাই।</item>
+        <item quantity="other">Capycro-G ৰ সঠিক কাৰ্যক্ষমতাৰ বাবে প্ৰয়োজনীয় অনুমতিসমূহ প্ৰদান কৰা হোৱা নাই।</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">নাবাকি অনুমতিৰ বাবে অনুৰোধ কৰক</item>

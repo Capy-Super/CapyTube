@@ -16,8 +16,8 @@
   -->
 
 <resources>
-    <string name="lib_name">microG UI Tools</string>
-    <string name="lib_license">Apache License 2.0, microG Team</string>
+    <string name="lib_name">Capycro-G UI Tools</string>
+    <string name="lib_license">Apache License 2.0, Capycro-G Team</string>
 
     <string name="about_version_str">Version %1$s</string>
     <string name="about_name_version_str">%1$s %2$s</string>
@@ -26,14 +26,14 @@
     <string name="prefcat_setup">Setup</string>
 
     <string name="self_check_title">Self-Check</string>
-    <string name="self_check_desc">Check if the system is correctly set up to use microG.</string>
+    <string name="self_check_desc">Check if the system is correctly set up to use Capycro-G.</string>
 
     <string name="self_check_cat_permissions">Permissions granted</string>
     <string name="self_check_name_permission">Permission to %1$s:</string>
     <string name="self_check_name_permission_interact_across_profiles">Permission to interact with work profile:</string>
     <string name="self_check_resolution_permission">Touch here to grant permission. Not granting the permission can result in misbehaving applications.</string>
 
-    <string name="about_root_title">microG UI Demo</string>
+    <string name="about_root_title">Capycro-G UI Demo</string>
     <string name="about_root_summary">Summary</string>
     <string name="about_root_version">Version v0.1.0</string>
     <string name="about_root_libraries">Included libraries</string>
@@ -44,9 +44,15 @@
     <string name="about_android_support_license" translatable="false">Apache License 2.0, The Android Open Source Project</string>
     <!--Settings About-->
 
-    <string name="about_microg_re" translatable="false">MicroG RE</string>
-    <string name="about_morphe" translatable="false">Morphe</string>
-    <string name="about_morphe_description">Morphe is an open-source project designed to modify Android apps through patches</string>
+    <string name="about_microg_re" translatable="false">Capycro-G</string>
+    <string name="about_capy_title" translatable="false">Capycro-G</string>
+    <string name="about_capy_subtitle">Google sign-in for CapyTube</string>
+    <string name="about_capy_manager">Open Capy Manager</string>
+    <string name="about_capy_tube">Open CapyTube</string>
+    <string name="about_capy_issue">Report a problem</string>
+    <string name="about_capy_releases">Releases</string>
+    <string name="about_morphe" translatable="false">Capy</string>
+    <string name="about_morphe_description">Capy is an open-source project designed to modify Android apps through patches</string>
     <string name="about_morphe_links">Official links</string>
     <string name="about_morphe_donate">Donate</string>
     <string name="about_morphe_website">Website</string>

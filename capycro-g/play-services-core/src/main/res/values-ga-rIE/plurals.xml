@@ -23,11 +23,11 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> Aipeanna cláraithe</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Ní dheonaítear cead atá riachtanach le go bhfeidhmeoidh Seirbhísí microG i gceart.</item>
-        <item quantity="two">Ní dheonaítear na ceadanna atá riachtanach le go bhfeidhmeoidh Seirbhísí microG i gceart.</item>
-        <item quantity="few">Ní dheonaítear na ceadanna atá riachtanach le go bhfeidhmeoidh Seirbhísí microG i gceart.</item>
-        <item quantity="many">Ní dheonaítear na ceadanna atá riachtanach le go bhfeidhmeoidh Seirbhísí microG i gceart.</item>
-        <item quantity="other">Ní dheonaítear na ceadanna atá riachtanach le go bhfeidhmeoidh Seirbhísí microG i gceart.</item>
+        <item quantity="one">Ní dheonaítear cead atá riachtanach le go bhfeidhmeoidh Seirbhísí Capycro-G i gceart.</item>
+        <item quantity="two">Ní dheonaítear na ceadanna atá riachtanach le go bhfeidhmeoidh Seirbhísí Capycro-G i gceart.</item>
+        <item quantity="few">Ní dheonaítear na ceadanna atá riachtanach le go bhfeidhmeoidh Seirbhísí Capycro-G i gceart.</item>
+        <item quantity="many">Ní dheonaítear na ceadanna atá riachtanach le go bhfeidhmeoidh Seirbhísí Capycro-G i gceart.</item>
+        <item quantity="other">Ní dheonaítear na ceadanna atá riachtanach le go bhfeidhmeoidh Seirbhísí Capycro-G i gceart.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Iarr cead atá ar iarraidh</item>

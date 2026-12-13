@@ -4,7 +4,7 @@
     <string name="open_app">Åpne</string>
     <string name="foreground_service_notification_title">Aktiv i bakgrunnen</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> kjører i bakgrunnen.</string>
-    <string name="foreground_service_notification_big_text">Ekskluder <xliff:g example="microG Services">%1$s</xliff:g> fra batterioptimaliseringer eller endre varselinnstillinger for å gjemme dette varselet.</string>
+    <string name="foreground_service_notification_big_text">Ekskluder <xliff:g example="Capycro-G">%1$s</xliff:g> fra batterioptimaliseringer eller endre varselinnstillinger for å gjemme dette varselet.</string>
     <string name="menu_game_managed">Håndterte spillkontoer</string>
     <string name="list_no_item_none">Ingen</string>
     <string name="list_item_see_all">Se alle</string>

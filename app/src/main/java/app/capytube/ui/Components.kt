@@ -128,7 +128,7 @@ fun Refreshable(paged: Paged<*>, padding: PaddingValues, content: @Composable ()
     val pull = rememberPullToRefreshState()
     val refreshing = paged.loading && paged.items.isNotEmpty() && !paged.hasMore
     PullToRefreshBox(
-        refreshing, paged::refresh, Modifier.fillMaxSize(), pull,
+        refreshing, paged::reload, Modifier.fillMaxSize(), pull,
         indicator = {
             PullToRefreshDefaults.Indicator(
                 pull, refreshing, Modifier.align(Alignment.TopCenter).padding(top = padding.calculateTopPadding()),

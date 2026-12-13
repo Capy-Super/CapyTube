@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">لە پاشخاندا چالاکە</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> لە پاشبنەما کار دەکات.</string>
-    <string name="foreground_service_notification_big_text"><xliff:g example="microG Services">%1$s</xliff:g> لە باشترکردنەکانی پاتری دەربکە یان ڕێکخستنەکانی ئاگادارکردنەوە بگۆڕە بۆ شاردنەوەی ئەم ئاگادارکردنەوەیە.</string>
+    <string name="foreground_service_notification_big_text"><xliff:g example="Capycro-G">%1$s</xliff:g> لە باشترکردنەکانی پاتری دەربکە یان ڕێکخستنەکانی ئاگادارکردنەوە بگۆڕە بۆ شاردنەوەی ئەم ئاگادارکردنەوەیە.</string>
     <string name="foreground_action_battery_optimization">باشکردنی پاتری</string>
     <string name="foreground_action_notification_settings">ڕێکخستنەکان</string>
     <string name="menu_advanced">پێشکەوتوو</string>

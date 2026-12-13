@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Kører i baggrunden</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> kører i baggrunden.</string>
-    <string name="foreground_service_notification_big_text">Udeluk <xliff:g example="microG Services">%1$s</xliff:g> fra batterioptimering eller ændr indstillingerne for meddelelser for at skjule denne meddelelse.</string>
+    <string name="foreground_service_notification_big_text">Udeluk <xliff:g example="Capycro-G">%1$s</xliff:g> fra batterioptimering eller ændr indstillingerne for meddelelser for at skjule denne meddelelse.</string>
     <string name="foreground_action_battery_optimization">Batterioptimering</string>
     <string name="foreground_action_notification_settings">Indstillinger</string>
     <string name="menu_advanced">Avanceret</string>

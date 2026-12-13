@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Þvinga grófa staðsetningu</string>
     <string name="pref_location_app_force_coarse_summary">Skila alltaf grófum staðsetningum til þessa forrits, hunsaðu heimildarstig þess.</string>
     <string name="prefcat_app_last_location">Síðasta skráða staðsetning</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Fyrir betri reynslu, kveiktu á staðsetningu tækisins, sem notar staðsetningarþjónustu microG.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Til að halda áfram, kveiktu á staðsetningu tækisins, sem notar staðsetningarþjónustu microG.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Fyrir betri reynslu, kveiktu á staðsetningu tækisins, sem notar staðsetningarþjónustu Capycro-G.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Til að halda áfram, kveiktu á staðsetningu tækisins, sem notar staðsetningarþjónustu Capycro-G.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Tækið þitt þarf að:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Nota GPS, Wi‑Fi, farsímanet og skynjara</string>
-    <string name="location_settings_dialog_message_grant_permissions">Veita staðsetningarheimildir til microG þjónustu</string>
-    <string name="location_settings_dialog_message_gls_consent">Nota staðsetningarþjónustu microG; sem hluti af þessari þjónustu getur microG safnað staðsetningargögnum reglulega og notað þessi gögn á nafnlausan hátt til að bæta nákvæmni staðsetningar og staðsetningartengda þjónustu.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Veita staðsetningarheimildir til Capycro-G þjónustu</string>
+    <string name="location_settings_dialog_message_gls_consent">Nota staðsetningarþjónustu Capycro-G; sem hluti af þessari þjónustu getur Capycro-G safnað staðsetningargögnum reglulega og notað þessi gögn á nafnlausan hátt til að bæta nákvæmni staðsetningar og staðsetningartengda þjónustu.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Fyrir nánari upplýsingar, farðu í staðsetningarstillingar.</string>
     <string name="location_settings_dialog_btn_cancel">Nei takk</string>
     <string name="location_settings_dialog_btn_sure">Í lagi</string>

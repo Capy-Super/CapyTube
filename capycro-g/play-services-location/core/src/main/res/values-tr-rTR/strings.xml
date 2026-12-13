@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Yaklaşık konumu zorla</string>
     <string name="pref_location_app_force_coarse_summary">İzin düzeyini dikkate almadan, bu uygulamaya her zaman yaklaşık konumu ilet.</string>
     <string name="prefcat_app_last_location">Son bildirilen konum</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Daha iyi bir deneyim için, microG’nin konum hizmetini kullanan cihaz konumunu etkinleştirin</string>
-    <string name="location_settings_dialog_message_title_to_continue">Devam etmek için, microG’nin konum hizmetini kullanan cihaz konumunu etkinleştirin</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Daha iyi bir deneyim için, Capycro-G’nin konum hizmetini kullanan cihaz konumunu etkinleştirin</string>
+    <string name="location_settings_dialog_message_title_to_continue">Devam etmek için, Capycro-G’nin konum hizmetini kullanan cihaz konumunu etkinleştirin</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Cihazınızın şunları yapması gerekir:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi-Fi, mobil ağlar ve sensörleri kullanmak</string>
-    <string name="location_settings_dialog_message_grant_permissions">MicroG Hizmetleri\'ne konum izni verin</string>
-    <string name="location_settings_dialog_message_gls_consent">MicroG konum hizmetini kullanın; bu hizmetin bir parçası olarak, microG periyodik olarak konum verilerini toplayabilir ve konum doğruluğunu ve konum tabanlı hizmetleri iyileştirmek amacıyla bu verileri anonim olarak kullanabilir.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G Hizmetleri\'ne konum izni verin</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G konum hizmetini kullanın; bu hizmetin bir parçası olarak, Capycro-G periyodik olarak konum verilerini toplayabilir ve konum doğruluğunu ve konum tabanlı hizmetleri iyileştirmek amacıyla bu verileri anonim olarak kullanabilir.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Ayrıntılar için konum ayarlarına gidin.</string>
     <string name="location_settings_dialog_btn_cancel">Hayır teşekkürler</string>
     <string name="location_settings_dialog_btn_sure">TAMAM</string>

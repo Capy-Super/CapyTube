@@ -41,16 +41,6 @@ public class AboutFragment extends AbstractAboutFragment {
     }
 
     @Override
-    protected void openContributors() {
-        PeopleSheet.INSTANCE.show(requireActivity(), PeopleList.CONTRIBUTORS);
-    }
-
-    @Override
-    protected void openSupporters() {
-        PeopleSheet.INSTANCE.show(requireActivity(), PeopleList.SUPPORTERS);
-    }
-
-    @Override
     protected void collectLibraries(List<AbstractAboutFragment.Library> libraries) {
         // Both renderers ship in a single build and are selectable at runtime.
         libraries.add(new AbstractAboutFragment.Library("org.oscim.android", "V™", "GNU LGPLv3, Hannes Janetzek and devemux86"));

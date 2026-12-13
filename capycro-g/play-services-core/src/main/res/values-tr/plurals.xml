@@ -13,7 +13,7 @@
         <item quantity="other">Eksik izinleri iste</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">microG Servisleri\'nin düzgün çalışması için gereken bir izin sağlanmadı.</item>
-        <item quantity="other">microG Servisleri\'nin düzgün çalışması için gereken izinler sağlanmadı.</item>
+        <item quantity="one">Capycro-G Servisleri\'nin düzgün çalışması için gereken bir izin sağlanmadı.</item>
+        <item quantity="other">Capycro-G Servisleri\'nin düzgün çalışması için gereken izinler sağlanmadı.</item>
     </plurals>
 </resources>

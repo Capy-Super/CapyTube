@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Ενεργό στο παρασκήνιο</string>
     <string name="foreground_service_notification_text">Το <xliff:g example="Exposure Notification">%1$s</xliff:g> εκτελείται στο παρασκήνιο.</string>
-    <string name="foreground_service_notification_big_text">Εξαιρέστε το <xliff:g example="microG Services">%1$s</xliff:g> από τις βελτιστοποιήσεις μπαταρίας ή αλλάξτε τις ρυθμίσεις ειδοποιήσεων για να αποκρύψετε αυτήν την ειδοποίηση.</string>
+    <string name="foreground_service_notification_big_text">Εξαιρέστε το <xliff:g example="Capycro-G">%1$s</xliff:g> από τις βελτιστοποιήσεις μπαταρίας ή αλλάξτε τις ρυθμίσεις ειδοποιήσεων για να αποκρύψετε αυτήν την ειδοποίηση.</string>
     <string name="foreground_action_battery_optimization">Βελτιστοποίηση μπαταρίας</string>
     <string name="foreground_action_notification_settings">Ρυθμίσεις</string>
     <string name="menu_advanced">Για προχωρημένους</string>

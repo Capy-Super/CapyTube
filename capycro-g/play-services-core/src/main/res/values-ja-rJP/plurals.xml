@@ -19,7 +19,7 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> 個の登録済みアプリ</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="other">microG Services の正常な動作のために必要な権限が許可されていません。</item>
+        <item quantity="other">Capycro-G の正常な動作のために必要な権限が許可されていません。</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="other">不足している権限をリクエスト</item>

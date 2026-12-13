@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="toast_installed">microG Companion 単体では使用できません。 代わりに microG 設定を開きました。</string>
-    <string name="toast_not_installed">microG Companion は単体では使用できません。microG を利用するには microG Services をインストールしてください。</string>
-    <string name="app_name">microG Companion</string>
+    <string name="toast_installed">Capycro-G Companion 単体では使用できません。 代わりに Capycro-G 設定を開きました。</string>
+    <string name="toast_not_installed">Capycro-G Companion は単体では使用できません。Capycro-G を利用するには Capycro-G をインストールしてください。</string>
+    <string name="app_name">Capycro-G Companion</string>
     <string name="pay_disabled">お支払いは現在使用できません</string>
     <string name="confirm_purchase">購入を確認</string>
     <string name="error_network">インターネットに接続できません。Wi-Fi またはモバイルネットワークが有効なことを確認し、もう一度お試しください。</string>
@@ -33,9 +33,9 @@
     <string name="installer_notification_progress_splitinstall_click_install">%s に必要なコンポーネントをインストールするにはクリックしてください</string>
     <string name="billing_permission_desc">ユーザーは本アプリ内からGoogle Playを通じてアイテムを購入できます。</string>
     <string name="billing_permission_label">Google Play 課金サービス</string>
-    <string name="app_install_allow_to_install_third_app">\"microG Companion\" が \"%1$s\" からダウンロードしたアプリをインストールすることを許可します</string>
+    <string name="app_install_allow_to_install_third_app">\"Capycro-G Companion\" が \"%1$s\" からダウンロードしたアプリをインストールすることを許可します</string>
     <string name="app_install_refuse_permission_remind">拒否した場合、アプリケーションのインストールは失敗します。</string>
-    <string name="app_install_refuse_permission_remind_sub">microG サービス設定で、いつでも認証状態の権限を変更できます。</string>
+    <string name="app_install_refuse_permission_remind_sub">Capycro-G サービス設定で、いつでも認証状態の権限を変更できます。</string>
     <string name="app_install_not_remind_again">この選択を維持し、再度確認しない</string>
     <string name="vending_overview_enterprise_row_mandatory_hint">管理者は、これらのアプリを管理対象プロファイルにインストールすることを要求しています。</string>
     <string name="vending_overview_enterprise_row_mandatory_missing_hint">管理者が選択した必須アプリがデバイスにインストールされていません。</string>

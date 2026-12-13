@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">强制粗略位置</string>
     <string name="pref_location_app_force_coarse_summary">始终向此应用返回粗略位置，忽略其权限级别。</string>
     <string name="prefcat_app_last_location">最后报告的位置</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">为了获得更好的体验，请开启设备定位，该功能使用 microG 的位置服务</string>
-    <string name="location_settings_dialog_message_title_to_continue">要继续，请开启设备定位，该功能使用 microG 的位置服务</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">为了获得更好的体验，请开启设备定位，该功能使用 Capycro-G 的位置服务</string>
+    <string name="location_settings_dialog_message_title_to_continue">要继续，请开启设备定位，该功能使用 Capycro-G 的位置服务</string>
     <string name="location_settings_dialog_message_details_start_paragraph">您的设备需要：</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">使用 GPS、Wi-Fi、蜂窝网络和传感器</string>
-    <string name="location_settings_dialog_message_grant_permissions">授予 microG 服务位置权限</string>
-    <string name="location_settings_dialog_message_gls_consent">使用 microG 位置服务；作为该服务的一部分，microG 可能会定期收集位置数据，并以匿名方式使用这些数据来改进位置准确性和基于位置的服务。</string>
+    <string name="location_settings_dialog_message_grant_permissions">授予 Capycro-G 服务位置权限</string>
+    <string name="location_settings_dialog_message_gls_consent">使用 Capycro-G 位置服务；作为该服务的一部分，Capycro-G 可能会定期收集位置数据，并以匿名方式使用这些数据来改进位置准确性和基于位置的服务。</string>
     <string name="location_settings_dialog_message_details_end_paragraph">有关详细信息，请转到位置设置。</string>
     <string name="location_settings_dialog_btn_cancel">不用了，谢谢</string>
     <string name="location_settings_dialog_btn_sure">确定</string>

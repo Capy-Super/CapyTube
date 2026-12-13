@@ -50,14 +50,18 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <com.google.android.material.imageview.ShapeableImageView
+            <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/logo_view"
-                android:layout_width="100dp"
+                android:text="@string/gms_app_name"
+                android:drawableStart="@drawable/capy_badge"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:adjustViewBounds="true"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_microg_logotipo"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/illustration_view" />
 

@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Fórsaigh suíomh garbh</string>
     <string name="pref_location_app_force_coarse_summary">Tabhair suíomhanna garbha ar ais chuig an aip seo i gcónaí, ag déanamh neamhaird ar a leibhéal ceadanna.</string>
     <string name="prefcat_app_last_location">An suíomh deireanach a tuairiscíodh</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Chun eispéireas níos fearr a fháil, cuir suíomh gléis ar siúl, a úsáideann seirbhís suímh microG.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Chun leanúint ar aghaidh, cuir suíomh gléis ar siúl, a úsáideann seirbhís suímh microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Chun eispéireas níos fearr a fháil, cuir suíomh gléis ar siúl, a úsáideann seirbhís suímh Capycro-G.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Chun leanúint ar aghaidh, cuir suíomh gléis ar siúl, a úsáideann seirbhís suímh Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Beidh ar do ghléas:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Úsáid GPS, Wi-Fi, líonraí ceallacha agus braiteoirí</string>
-    <string name="location_settings_dialog_message_grant_permissions">Deonaigh ceadanna suímh do Sheirbhís microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Bain úsáid as seirbhís suímh microG; mar chuid den tseirbhís seo, féadfaidh microG sonraí suímh a bhailiú go tréimhsiúil agus na sonraí seo a úsáid ar bhealach gan ainm chun cruinneas suímh agus seirbhísí bunaithe ar shuíomh a fheabhsú.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Deonaigh ceadanna suímh do Sheirbhís Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Bain úsáid as seirbhís suímh Capycro-G; mar chuid den tseirbhís seo, féadfaidh Capycro-G sonraí suímh a bhailiú go tréimhsiúil agus na sonraí seo a úsáid ar bhealach gan ainm chun cruinneas suímh agus seirbhísí bunaithe ar shuíomh a fheabhsú.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Le haghaidh sonraí, téigh chuig na socruithe suímh.</string>
     <string name="location_settings_dialog_btn_cancel">Ní raibh maith agat</string>
     <string name="location_settings_dialog_btn_sure">Ceart go leor</string>

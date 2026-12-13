@@ -22,12 +22,12 @@
     <string name="pref_location_app_force_coarse_title">Tentukan lokasi kasar</string>
     <string name="pref_location_app_force_coarse_summary">Selalu kembalikan lokasi kasar ke aplikasi ini, mengabaikan tingkat izinnya.</string>
     <string name="prefcat_app_last_location">Lokasi terakhir yang dilaporkan</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Untuk pengalaman yang lebih baik, aktifkan lokasi perangkat, yang menggunakan layanan lokasi microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Untuk melanjutkan, aktifkan lokasi perangkat, yang menggunakan layanan lokasi microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Untuk pengalaman yang lebih baik, aktifkan lokasi perangkat, yang menggunakan layanan lokasi Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Untuk melanjutkan, aktifkan lokasi perangkat, yang menggunakan layanan lokasi Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Perangkat Anda perlu:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Gunakan GPS, Wi-Fi, jaringan seluler, dan sensor</string>
-    <string name="location_settings_dialog_message_grant_permissions">Berikan izin lokasi kepada layanan microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Gunakan layanan lokasi microG; sebagai bagian dari layanan ini, microG dapat mengumpulkan data lokasi secara berkala dan menggunakan data tersebut secara anonim untuk meningkatkan akurasi lokasi dan layanan berbasis lokasi.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Berikan izin lokasi kepada layanan Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Gunakan layanan lokasi Capycro-G; sebagai bagian dari layanan ini, Capycro-G dapat mengumpulkan data lokasi secara berkala dan menggunakan data tersebut secara anonim untuk meningkatkan akurasi lokasi dan layanan berbasis lokasi.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Untuk detailnya, buka pengaturan lokasi.</string>
     <string name="location_settings_dialog_btn_cancel">Tidak, terima kasih</string>
     <string name="location_settings_dialog_btn_sure">Oke</string>

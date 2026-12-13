@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Actiu en segon pla</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> s\'està executant en segon pla.</string>
-    <string name="foreground_service_notification_big_text">Exclou <xliff:g example="microG Services">%1$s</xliff:g> de les optimitzacions de bateria o canvia la configuració de notificació per a ocultar aquesta notificació.</string>
+    <string name="foreground_service_notification_big_text">Exclou <xliff:g example="Capycro-G">%1$s</xliff:g> de les optimitzacions de bateria o canvia la configuració de notificació per a ocultar aquesta notificació.</string>
     <string name="foreground_action_battery_optimization">Optimització de bateria</string>
     <string name="foreground_action_notification_settings">Configuració</string>
     <string name="menu_advanced">Avançats</string>

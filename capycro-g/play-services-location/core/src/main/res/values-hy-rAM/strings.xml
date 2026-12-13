@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Հարկադիր կիրառել մոտ approximate տեղադրությունը</string>
     <string name="pref_location_app_force_coarse_summary">Միշտ վերադարձնել մոտ approximate տեղադրություններ այս հավելվածին՝ անտեսելով դրա թույլտվության մակարդակը:</string>
     <string name="prefcat_app_last_location">Վերջին հաղորդված տեղադրությունը</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Ավելի լավ փորձառության համար միացրեք սարքի տեղադիրը, որն օգտագործում է microG-ի տեղորոշման ծառայությունը</string>
-    <string name="location_settings_dialog_message_title_to_continue">Շարունակելու համար միացրեք սարքի տեղադիրը, որն օգտագործում է microG-ի տեղորոշման ծառայությունը</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Ավելի լավ փորձառության համար միացրեք սարքի տեղադիրը, որն օգտագործում է Capycro-G-ի տեղորոշման ծառայությունը</string>
+    <string name="location_settings_dialog_message_title_to_continue">Շարունակելու համար միացրեք սարքի տեղադիրը, որն օգտագործում է Capycro-G-ի տեղորոշման ծառայությունը</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Ձեր սարքին անհրաժեշտ կլինի՝</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Օգտագործել GPS-ը, Wi‑Fi-ն, բջջային ցանցերը և տվիչները</string>
-    <string name="location_settings_dialog_message_grant_permissions">Տրամադրել տեղորոշման թույլտվություններ microG Service-ին</string>
-    <string name="location_settings_dialog_message_gls_consent">Օգտագործել microG-ի տեղորոշման ծառայությունը. որպես այս ծառայության մաս, microG-ը կարող է պարբերաբար հավաքագրել տեղորոշման տվյալներ և օգտագործել այդ տվյալները անանուն ձևով՝ տեղորոշման ճշգրտությունը և տեղորոշման վրա հիմնված ծառայությունները բարելավելու համար:</string>
+    <string name="location_settings_dialog_message_grant_permissions">Տրամադրել տեղորոշման թույլտվություններ Capycro-G-ին</string>
+    <string name="location_settings_dialog_message_gls_consent">Օգտագործել Capycro-G-ի տեղորոշման ծառայությունը. որպես այս ծառայության մաս, Capycro-G-ը կարող է պարբերաբար հավաքագրել տեղորոշման տվյալներ և օգտագործել այդ տվյալները անանուն ձևով՝ տեղորոշման ճշգրտությունը և տեղորոշման վրա հիմնված ծառայությունները բարելավելու համար:</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Մանրամասների համար անցեք տեղադրության կարգավորումներ:</string>
     <string name="location_settings_dialog_btn_cancel">Ոչ, շնորհակալություն</string>
     <string name="location_settings_dialog_btn_sure">Լավ</string>

@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> የተመዘገቡ መተግበሪያዎች</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">ለ microG አገልግሎቶች ትክክለኛ ተግባር የሚያስፈልገው ፈቃድ አልተሰጠም።</item>
-        <item quantity="other">ለ microG አገልግሎቶች ትክክለኛ ተግባር የሚያስፈልጉ ፈቃዶች አልተሰጡም።</item>
+        <item quantity="one">ለ Capycro-G አገልግሎቶች ትክክለኛ ተግባር የሚያስፈልገው ፈቃድ አልተሰጠም።</item>
+        <item quantity="other">ለ Capycro-G አገልግሎቶች ትክክለኛ ተግባር የሚያስፈልጉ ፈቃዶች አልተሰጡም።</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">የጎደለውን ፈቃድ ይጠይቁ</item>

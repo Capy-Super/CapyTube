@@ -10,9 +10,9 @@
     <string name="tips_forget_passwd">Dearmad pasfhocal?</string>
     <string name="tips_more_details">Foghlaim níos mó</string>
     <string name="license_notification_channel_name">Fógraí ceadúnais</string>
-    <string name="toast_not_installed">Ní féidir microG Companion a úsáid ina aonar. Suiteáil Seirbhísí MicroG chun microG a úsáid.</string>
-    <string name="app_name">microG Compánach</string>
-    <string name="toast_installed">Ní féidir microG Companion a úsáid ina aonar. Osclaíodh socruithe MicroG Services ina ionad sin.</string>
+    <string name="toast_not_installed">Ní féidir Capycro-G Companion a úsáid ina aonar. Suiteáil Seirbhísí Capycro-G chun Capycro-G a úsáid.</string>
+    <string name="app_name">Capycro-G Compánach</string>
+    <string name="toast_installed">Ní féidir Capycro-G Companion a úsáid ina aonar. Osclaíodh socruithe Capycro-G ina ionad sin.</string>
     <string name="license_notification_channel_description">Tugtar fógra nuair a dhéanann aip iarracht a ceadúnas a bhailíochtú, ach níl tú sínithe isteach ar aon chuntas Google.</string>
     <string name="license_notification_title">Níorbh fhéidir le %1$s ceadúnas a fhíorú</string>
     <string name="license_notification_ignore">Déan neamhaird de</string>
@@ -49,8 +49,8 @@
     <string name="installer_notification_progress_splitinstall_click_install">Cliceáil chun na comhpháirteanna atá riachtanach faoi %s a shuiteáil</string>
     <string name="app_install_permission_allowed">Ceadaigh</string>
     <string name="app_install_needs_permissions_title">Suiteálaí Aipeanna</string>
-    <string name="app_install_allow_to_install_third_app">Ceadaigh do \"microG Companion\" aipeanna a shuiteáil a íoslódáladh ó \"%1$s\"</string>
+    <string name="app_install_allow_to_install_third_app">Ceadaigh do \"Capycro-G Companion\" aipeanna a shuiteáil a íoslódáladh ó \"%1$s\"</string>
     <string name="app_install_refuse_permission_remind">Má dhiúltaíonn tú, teipfidh ar shuiteáil an fheidhmchláir.</string>
-    <string name="app_install_refuse_permission_remind_sub">Is féidir leat ceadanna stádais údaraithe a mhodhnú tráth ar bith i Socruithe Seirbhíse microG.</string>
+    <string name="app_install_refuse_permission_remind_sub">Is féidir leat ceadanna stádais údaraithe a mhodhnú tráth ar bith i Socruithe Seirbhíse Capycro-G.</string>
     <string name="app_install_not_remind_again">Coinnigh an rogha seo agus ná fiafraigh arís</string>
 </resources>

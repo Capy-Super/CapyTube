@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">microG Companion</string>
-    <string name="toast_installed">microG Companion kann nicht eigenständig verwendet werden. Öffne stattdessen die microG-Services-Einstellungen.</string>
-    <string name="toast_not_installed">microG Companion kann nicht eigenständig verwendet werden. Bitte installiere microG Services, um microG zu nutzen.</string>
+    <string name="app_name">Capycro-G Companion</string>
+    <string name="toast_installed">Capycro-G Companion kann nicht eigenständig verwendet werden. Öffne stattdessen die Capycro-G-Services-Einstellungen.</string>
+    <string name="toast_not_installed">Capycro-G Companion kann nicht eigenständig verwendet werden. Bitte installiere Capycro-G, um Capycro-G zu nutzen.</string>
     <string name="pay_disabled">Bezahlung derzeit nicht möglich</string>
     <string name="confirm_purchase">Kauf bestätigen</string>
     <string name="error_passwd">Das eingegebene Passwort ist falsch.</string>
@@ -49,8 +49,8 @@
     <string name="installer_notification_progress_splitinstall_click_install">Klicken, um die von %s benötigten Komponenten zu installieren</string>
     <string name="app_install_permission_allowed">Erlauben</string>
     <string name="app_install_needs_permissions_title">App-Installationsprogramm</string>
-    <string name="app_install_allow_to_install_third_app">„microG Companion“ darf Apps installieren, die von „%1$s“ heruntergeladen wurden</string>
+    <string name="app_install_allow_to_install_third_app">„Capycro-G Companion“ darf Apps installieren, die von „%1$s“ heruntergeladen wurden</string>
     <string name="app_install_refuse_permission_remind">Wenn du ablehnst, schlägt die Installation der Anwendung fehl.</string>
-    <string name="app_install_refuse_permission_remind_sub">Du kannst die Berechtigungen für den Autorisierungsstatus jederzeit in den microG-Diensteinstellungen ändern.</string>
+    <string name="app_install_refuse_permission_remind_sub">Du kannst die Berechtigungen für den Autorisierungsstatus jederzeit in den Capycro-G-Diensteinstellungen ändern.</string>
     <string name="app_install_not_remind_again">Diese Auswahl beibehalten und nicht erneut nachfragen</string>
 </resources>

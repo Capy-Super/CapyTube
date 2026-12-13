@@ -26,11 +26,11 @@
     <string name="pref_location_app_force_coarse_title">Fórsa suíomh garbh</string>
     <string name="location_app_last_access_at">An rochtain dheireanach: <xliff:g example="Inné, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_location_app_force_coarse_summary">Cuir láithreacha garbha ar ais chuig an aip seo i gcónaí, gan aird a thabhairt ar a leibhéal ceada.</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Chun taithí níos fearr a fháil, cuir suíomh an ghléis ar siúl, a úsáideann seirbhís suímh microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Chun leanúint ar aghaidh, cuir suíomh gléis ar siúl, a úsáideann seirbhís suíomhanna microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Chun taithí níos fearr a fháil, cuir suíomh an ghléis ar siúl, a úsáideann seirbhís suímh Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Chun leanúint ar aghaidh, cuir suíomh gléis ar siúl, a úsáideann seirbhís suíomhanna Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Beidh ar do ghléas:</string>
-    <string name="location_settings_dialog_message_grant_permissions">Ceadanna suímh a dheonú do Sheirbhís MicroG</string>
-    <string name="location_settings_dialog_message_gls_consent">Úsáid seirbhís suímh microG; mar chuid den tseirbhís seo, féadfaidh MicroG sonraí suímh a bhailiú go tréimhsiúil agus na sonraí seo a úsáid ar bhealach anaithnid chun cruinneas suímh agus seirbhísí bunaithe ar shuíomh a fheabhsú.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Ceadanna suímh a dheonú do Sheirbhís Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Úsáid seirbhís suímh Capycro-G; mar chuid den tseirbhís seo, féadfaidh Capycro-G sonraí suímh a bhailiú go tréimhsiúil agus na sonraí seo a úsáid ar bhealach anaithnid chun cruinneas suímh agus seirbhísí bunaithe ar shuíomh a fheabhsú.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Le haghaidh sonraí, téigh go dtí na socruithe suímh.</string>
     <string name="location_settings_dialog_btn_cancel">Níl go raibh maith agat</string>
     <string name="pref_location_custom_url_summary">Ligeann sé seo URL seirbhíse saincheaptha a shocrú. Is féidir le luachanna neamhbhailí a bheith mar thoradh ar sheirbhísí suímh a bheith neamhfhreagrach nó gan a bheith ar fáil go hiomlán.</string>

@@ -41,7 +41,7 @@
     <string name="pref_exposure_error_nearby_not_granted_title">Yeni izinler gerekiyor</string>
     <string name="pref_exposure_error_nearby_not_granted_description">Temas Bildirimleri\'ne gerekli izinleri vermek için dokunun</string>
     <string name="exposure_grant_background_location_button">Ayarları değiştir</string>
-    <string name="exposure_confirm_permission_description"><xliff:g example="microG Services">%1$s</xliff:g> ek izinlere ihtiyaç duyuyor.</string>
+    <string name="exposure_confirm_permission_description"><xliff:g example="Capycro-G">%1$s</xliff:g> ek izinlere ihtiyaç duyuyor.</string>
     <string name="pref_exposure_collected_rpis_summary">Son saat içinde <xliff:g example="63">%1$d</xliff:g> kimlik</string>
     <string name="pref_exposure_rpi_export_title">Dışa aktar</string>
     <string name="exposure_confirm_button">Etkinleştir</string>

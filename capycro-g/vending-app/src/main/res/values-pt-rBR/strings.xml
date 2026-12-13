@@ -6,9 +6,9 @@
     <string name="license_notification_body">Se um app não estiver funcionando direito, conecte-se à uma conta do Google em qual você comprou o app.</string>
     <string name="license_notification_sign_in">Conectar-se</string>
     <string name="license_notification_ignore">Ignorar</string>
-    <string name="app_name">Acompanhante do microG</string>
-    <string name="toast_installed">O acompanhante do microG não pode ser utilizado sozinho. Abrindo as configurações dos Serviços microG.</string>
-    <string name="toast_not_installed">O acompanhante do microG não pode ser utilizado sozinho. Instale os Serviços microG para utilizar o microG.</string>
+    <string name="app_name">Acompanhante do Capycro-G</string>
+    <string name="toast_installed">O acompanhante do Capycro-G não pode ser utilizado sozinho. Abrindo as configurações dos Serviços Capycro-G.</string>
+    <string name="toast_not_installed">O acompanhante do Capycro-G não pode ser utilizado sozinho. Instale os Serviços Capycro-G para utilizar o Capycro-G.</string>
     <string name="pay_disabled">Pagamentos não são possíveis no momento</string>
     <string name="error_passwd">A senha que você digitou está incorreta.</string>
     <string name="tips_input_passwd">Digite sua senha</string>
@@ -49,8 +49,8 @@
     <string name="installer_notification_progress_splitinstall_click_install">Click para instalar os componentes necessários para %s</string>
     <string name="app_install_permission_allowed">Permitir</string>
     <string name="app_install_needs_permissions_title">Instalador de apps</string>
-    <string name="app_install_allow_to_install_third_app">Permitir que o \"Acompanhante do microG\" instale apps baixados por \"%1$s\"</string>
+    <string name="app_install_allow_to_install_third_app">Permitir que o \"Acompanhante do Capycro-G\" instale apps baixados por \"%1$s\"</string>
     <string name="app_install_refuse_permission_remind">Se você negar, a instalação do aplicativo falhará.</string>
-    <string name="app_install_refuse_permission_remind_sub">Você pode modificar o estado de autorização a qualquer momento nas Configurações do microG.</string>
+    <string name="app_install_refuse_permission_remind_sub">Você pode modificar o estado de autorização a qualquer momento nas Configurações do Capycro-G.</string>
     <string name="app_install_not_remind_again">Manter esta seleção e não perguntar novamente</string>
 </resources>

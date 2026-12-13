@@ -21,12 +21,12 @@
     <string name="location_settings_dialog_btn_cancel">No, grazie</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Per ulteriori dettagli, vai alle impostazioni di geolocalizzazione.</string>
     <string name="pref_location_custom_url_details">Il percorso /v1/geolocate viene aggiunto automaticamente. Se il provider di posizione richiede una chiave, questa può essere aggiunta come parametro di query all\'URL radice.</string>
-    <string name="location_settings_dialog_message_grant_permissions">Consentire l\'accesso alla posizione al servizio di microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Utilizzando il servizio di geolocalizzazione di microG, quest\'ultimo potrebbe raccogliere periodicamente dati sulla posizione e utilizzare tali dati in modo anonimo per migliorare l\'accuratezza della posizione e i servizi basati sulla posizione.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Consentire l\'accesso alla posizione al servizio di Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Utilizzando il servizio di geolocalizzazione di Capycro-G, quest\'ultimo potrebbe raccogliere periodicamente dati sulla posizione e utilizzare tali dati in modo anonimo per migliorare l\'accuratezza della posizione e i servizi basati sulla posizione.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Il tuo dispositivo dovrà:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Utilizzare il GPS, le reti Wi-Fi, le reti cellulari e i sensori</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Per una migliore esperienza, attiva la posizione del dispositivo, che utilizza il servizio di geolocalizzazione di microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Per continuare, attiva la posizione del dispositivo, che utilizza il servizio di geolocalizzazione di microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Per una migliore esperienza, attiva la posizione del dispositivo, che utilizza il servizio di geolocalizzazione di Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Per continuare, attiva la posizione del dispositivo, che utilizza il servizio di geolocalizzazione di Capycro-G</string>
     <string name="pref_location_custom_url_summary">Qui è possibile impostare l\'URL di un servizio personalizzato. Valori non validi possono rendere i servizi di geolocalizzazione instabili o completamente non disponibili.</string>
     <string name="pref_location_custom_url_input_hint">URL del servizio personalizzato</string>
     <string name="pref_location_wifi_online_enabled_title">Richiedi al servizio online</string>

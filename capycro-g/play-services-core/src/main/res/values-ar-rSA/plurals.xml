@@ -24,12 +24,12 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> تطبيق مسجل</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="zero">لم يتم منح الإذن المطلوب للسماح بعمليّة عمل microG بشكل صحيح.</item>
-        <item quantity="one">لم يتم منح الإذن المطلوب للسماح بعمليّة عمل microG بشكل صحيح.</item>
-        <item quantity="two">لم يتم منح الإذن المطلوب للسماح لعمليّتَي microG بالعمل بشكل صحيح.</item>
-        <item quantity="few">لم يتم منح الإذن المطلوب للسماح بعمليّات عمل microG بشكل صحيح.</item>
-        <item quantity="many">لم يتم منح الإذن المطلوب للسماح بعمليّات عمل microG بشكل صحيح.</item>
-        <item quantity="other">لم يتم منح الإذن المطلوب للسماح بعمليّات عمل microG بشكل صحيح.</item>
+        <item quantity="zero">لم يتم منح الإذن المطلوب للسماح بعمليّة عمل Capycro-G بشكل صحيح.</item>
+        <item quantity="one">لم يتم منح الإذن المطلوب للسماح بعمليّة عمل Capycro-G بشكل صحيح.</item>
+        <item quantity="two">لم يتم منح الإذن المطلوب للسماح لعمليّتَي Capycro-G بالعمل بشكل صحيح.</item>
+        <item quantity="few">لم يتم منح الإذن المطلوب للسماح بعمليّات عمل Capycro-G بشكل صحيح.</item>
+        <item quantity="many">لم يتم منح الإذن المطلوب للسماح بعمليّات عمل Capycro-G بشكل صحيح.</item>
+        <item quantity="other">لم يتم منح الإذن المطلوب للسماح بعمليّات عمل Capycro-G بشكل صحيح.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="zero">مطلوب إذن مفقود</item>

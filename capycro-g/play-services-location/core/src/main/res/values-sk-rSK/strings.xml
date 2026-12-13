@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Vynútiť hrubú polohu</string>
     <string name="pref_location_app_force_coarse_summary">Vždy vrátiť hrubé polohy tejto aplikácii, ignorovať jej úroveň oprávnení.</string>
     <string name="prefcat_app_last_location">Posledná nahlásená poloha</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Pre lepší zážitok zapnite polohu zariadenia, ktorá využíva lokalizačnú službu microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Ak chcete pokračovať, zapnite polohu zariadenia, ktorá využíva lokalizačnú službu microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Pre lepší zážitok zapnite polohu zariadenia, ktorá využíva lokalizačnú službu Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Ak chcete pokračovať, zapnite polohu zariadenia, ktorá využíva lokalizačnú službu Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Vaše zariadenie bude potrebovať:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Používať GPS, Wi-Fi, mobilné siete a senzory</string>
-    <string name="location_settings_dialog_message_grant_permissions">Udeľte oprávnenia na polohu službe microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Používať lokalizačnú službu microG; v rámci tejto služby môže microG pravidelne zhromažďovať údaje o polohe a používať tieto údaje anonymne na zlepšenie presnosti polohy a služieb založených na polohe.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Udeľte oprávnenia na polohu službe Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Používať lokalizačnú službu Capycro-G; v rámci tejto služby môže Capycro-G pravidelne zhromažďovať údaje o polohe a používať tieto údaje anonymne na zlepšenie presnosti polohy a služieb založených na polohe.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Podrobnosti nájdete v nastaveniach polohy.</string>
     <string name="location_settings_dialog_btn_cancel">Nie, ďakujem</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

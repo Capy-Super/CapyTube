@@ -14,15 +14,15 @@
     <string name="dialog_cancel_button">ሰርዝ</string>
     <string name="snackbar_remove_account">መለያ %s ተሰርዟል</string>
     <string name="snackbar_undo_button">ተመላሽ አድርግ</string>
-    <string name="gms_settings_name">የMicroG ቅንብሮች</string>
-    <string name="gms_settings_summary">የMicroG አገልግሎቶችን ያዘጋጁ።</string>
+    <string name="gms_settings_name">የCapycro-G ቅንብሮች</string>
+    <string name="gms_settings_summary">የCapycro-G አገልግሎቶችን ያዘጋጁ።</string>
     <string name="just_a_sec">ለጥቂት ሰከንዶች ይጠብቁ…</string>
     <string name="ask_permission_tos">በመቀጠል፣ ይህ መተግበሪያ እና Google መረጃዎን ከየራሳቸው የአገልግሎት ውል እና የግላዊነት ፖሊሲዎች ጋር በሚስማማ መልኩ እንዲጠቀሙ ይፈቅዳሉ።</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> የሚከተለውን ማድረግ ይፈልጋል፦</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> የሚከተለውን መጠቀም ይፈልጋል፦</string>
     <string name="account_manager_title">የጉግል አካውንት ስራ አስኪያጅ</string>
     <string name="sorry">ይቅርታ…</string>
-    <string name="auth_before_connect">የGoogle አካውንትን ከmicroG ጋር ያገናኙ።\n\nወደ Google አካውንት እንገናኝ፣ <b>Sign in</b> የሚለውን ቁልፍ ይጠቀሙ ወይም የዚህ አምራች መሣሪያ ካለዎት <b>Huawei</b> የሚለውን ቁልፍ ይጠቀሙ። አንዱን ቁልፍ በመጫን ወደ አካውንትዎ መግቢያ ገጽ ይወስዱዎታል።</string>
+    <string name="auth_before_connect">የGoogle አካውንትን ከCapycro-G ጋር ያገናኙ።\n\nወደ Google አካውንት እንገናኝ፣ <b>Sign in</b> የሚለውን ቁልፍ ይጠቀሙ ወይም የዚህ አምራች መሣሪያ ካለዎት <b>Huawei</b> የሚለውን ቁልፍ ይጠቀሙ። አንዱን ቁልፍ በመጫን ወደ አካውንትዎ መግቢያ ገጽ ይወስዱዎታል።</string>
     <string name="auth_sign_in">ግባ በሉ</string>
     <string name="auth_connecting">"መሣሪያዎ እንዲያስገባዎት ከጉግል ሰርቨሮች ጋር ግንኙነት እየፈጠረ ነው።
 
@@ -43,7 +43,7 @@
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> ለ <xliff:g example="account@example.com">%2$s</xliff:g> የልዩ ተጠቃሚነት ፈቃድ እንዲያገኝ ይፈቀድ?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> በ <xliff:g example="F-Droid Inc.">%3$s</xliff:g> እንደ <b><xliff:g example="F-Droid">%2$s</xliff:g></b> ሆኖ ወደ አካውንትዎ ለመግባት ይፈልጋል። ይህም ለአካውንትዎ የልዩ ተጠቃሚነት ፈቃድ ሊሰጠው ይችላል።</string>
     <string name="auth_action_notification_channel_name">የGoogle አካውንት ማስጠንቀቂያዎች</string>
-    <string name="auth_action_notification_channel_description">ከአንዱ የGoogle አካውንቶችዎ ተጨማሪ ቅንጅት በሚያስፈልግበት ጊዜ ወይም አንድ አካውንት ከmicroG ጋር የማይዛመድ በሚሆንበት ጊዜ ያሳውቃል።</string>
+    <string name="auth_action_notification_channel_description">ከአንዱ የGoogle አካውንቶችዎ ተጨማሪ ቅንጅት በሚያስፈልግበት ጊዜ ወይም አንድ አካውንት ከCapycro-G ጋር የማይዛመድ በሚሆንበት ጊዜ ያሳውቃል።</string>
     <string name="auth_action_notification_title">የአካውንት እርምጃ ያስፈልጋል</string>
     <string name="auth_action_notification_content">የGoogle አካውንትዎ ተጨማሪ ቅንጅት ያስፈልገዋል።</string>
     <string name="auth_action_reauth_notification_title">የአካውንት እርምጃ ያስፈልጋል</string>
@@ -55,8 +55,8 @@
 የመለያ ዝግጅቱ ከተጠናቀቀ በኋላ የGoogle መሣሪያ ምዝገባን ማጥፋት ይችላሉ።"</string>
     <string name="auth_action_step_enable_gcm">Cloud Messagingን ያብሩ</string>
     <string name="auth_action_step_enable_gcm_description">የአካውንት አቀማመጥ ሲጠናቀቅ Cloud Messagingን ማጥፋት ይችላሉ።</string>
-    <string name="auth_action_step_allow_microg_gcm">ለmicroG Cloud Messagingን ይፍቀዱ</string>
-    <string name="auth_action_step_allow_microg_gcm_description">እንደ ምርጫዎ፣ microG ራሱን ለCloud Messaging ከመመዝገቡ በፊት ከእርስዎ ፈቃድ ያስፈልገዋል።</string>
+    <string name="auth_action_step_allow_microg_gcm">ለCapycro-G Cloud Messagingን ይፍቀዱ</string>
+    <string name="auth_action_step_allow_microg_gcm_description">እንደ ምርጫዎ፣ Capycro-G ራሱን ለCloud Messaging ከመመዝገቡ በፊት ከእርስዎ ፈቃድ ያስፈልገዋል።</string>
     <string name="auth_action_step_enable_lockscreen">ደህንነቱ የተጠበቀ የስክሪን ቁልፍ ያዋቅሩ</string>
     <string name="auth_action_step_enable_lockscreen_description">"የጎግል አካውንትዎ በስራ ቦታዎ ወይም በትምህርት ተቋምዎ ይተዳደራል። አስተዳዳሪዎ የሂሳብ መረጃዎችን ለማግኘት መሣሪያዎች አስተማማኝ የስክሪን khóa ያስፈልጋቸዋል ብለው ወስነዋል።
 
@@ -69,15 +69,15 @@
     <string name="signin_picker_add_account_label">ሌላ መለያ አክል</string>
     <string name="signin_confirm_title">ወደ <xliff:g example="F-Droid">%1$s</xliff:g> እንዲያስገቡዎት ይፍቀዱ</string>
     <string name="signin_confirm_button_text">ፍቀድ እና አጋራ</string>
-    <string name="signin_subtext_sharing">ለመቀጠል፣ microG የጎግል አካውንትዎን ስም፣ የኢሜል አድራሻ እና የፕሮፋይል ምስል ለ <xliff:g example="F-Droid">%1$s</xliff:g> ያጋራል።</string>
+    <string name="signin_subtext_sharing">ለመቀጠል፣ Capycro-G የጎግል አካውንትዎን ስም፣ የኢሜል አድራሻ እና የፕሮፋይል ምስል ለ <xliff:g example="F-Droid">%1$s</xliff:g> ያጋራል።</string>
     <string name="perm_status_broadcast_label">የውስጥ ሁኔታ ስርጭቶችን ያዳምጡ</string>
     <string name="perm_gsf_read_gservices_label">የGoogle አገልግሎት ውቅረትን ያንብቡ</string>
     <string name="perm_c2dm_receive_label">የC2DM መልዕክቶችን ያዳምጡ</string>
     <string name="perm_c2dm_send_label">የC2DM መልዕክቶችን ለሌሎች መተግበሪያዎች ይላኩ</string>
     <string name="perm_gtalk_svc_label">ከGoogle ሰርቨሮች መልዕክቶችን ይለዋወጡ እና የሰንክሮናይዜሽን ማሳወቂያዎችን ይቀበሉ</string>
     <string name="perm_extended_access_label">ለGoogle አገልግሎቶች የተራዘመ ተደራሽነት</string>
-    <string name="perm_provision_label">የ microG አገልግሎቶችን ያዘጋጁ</string>
-    <string name="perm_provision_description">መተግበሪያው ያለ ተጠቃሚ ጣልቃ ገብነት የ microG አገልግሎቶችን እንዲያዋቅር ይፈቅዳል</string>
+    <string name="perm_provision_label">የ Capycro-G አገልግሎቶችን ያዘጋጁ</string>
+    <string name="perm_provision_description">መተግበሪያው ያለ ተጠቃሚ ጣልቃ ገብነት የ Capycro-G አገልግሎቶችን እንዲያዋቅር ይፈቅዳል</string>
     <string name="perm_car_speed_label">የመኪና ፍጥነት</string>
     <string name="perm_car_speed_description">"የመኪናዎን ፍጥነት ያግኙ"</string>
     <string name="perm_car_info_label">የመኪና መረጃ</string>
@@ -109,9 +109,9 @@
     <string name="self_check_cat_system">ስርዓት</string>
     <string name="self_check_name_system_spoofs">የስርዓት የፊርማ አስመሰል: </string>
     <string name="self_check_resolution_system_spoofs">እባክዎ የትኞቹ እርምጃዎች ሊያስፈልጉ እንደሚችሉ በሰነዱ ላይ ያረጋግጡ።</string>
-    <string name="self_check_pkg_gms">የmicroG አገልግሎቶች</string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
-    <string name="self_check_pkg_gsf">የmicroG አገልግሎቶች ማዕቀፍ</string>
+    <string name="self_check_pkg_gms">የCapycro-G አገልግሎቶች</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
+    <string name="self_check_pkg_gsf">የCapycro-G አገልግሎቶች ማዕቀፍ</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> ተጭኗል: </string>
     <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> ወይም ተኳሃኝ የሆነ መተግበሪያን ይጫኑ። እባክዎ የትኞቹ መተግበሪያዎች ተኳሃኝ እንደሆኑ በሰነዱ ላይ ያረጋግጡ።</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> ትክክለኛ ፊርማ አለው: </string>
@@ -122,7 +122,7 @@
     <string name="prefcat_about">ስለ</string>
     <string name="prefcat_details">ዝርዝሮች</string>
     <string name="cond_gcm_bat_title">የባትሪ ማመቻቻዎች ንቁ ናቸው</string>
-    <string name="cond_gcm_bat_summary">የክላውድ መልዕክት ልውውጥን አነቃቅተዋል ነገር ግን ለ microG አገልግሎቶች የባትሪ ማመቻቻዎች ንቁ ናቸው። የፑሽ ማሳወቂያዎች እንዲደርሱዎት የባትሪ ማመቻቻዎችን ችላ ማለት አለብዎት።</string>
+    <string name="cond_gcm_bat_summary">የክላውድ መልዕክት ልውውጥን አነቃቅተዋል ነገር ግን ለ Capycro-G አገልግሎቶች የባትሪ ማመቻቻዎች ንቁ ናቸው። የፑሽ ማሳወቂያዎች እንዲደርሱዎት የባትሪ ማመቻቻዎችን ችላ ማለት አለብዎት።</string>
     <string name="cond_gcm_bat_action">ማመቻቻዎችን ችላ በሉ</string>
     <string name="cond_perm_title">ፈቃድ የለም</string>
     <string name="prefs_account">የአካውንት ምርጫዎች</string>
@@ -141,8 +141,8 @@
     <string name="pref_auth_allow_find_devices_title">ለጉግል መሳሪያ ማሚያ ምላሽ መስጠትን ይፍቀዱ</string>
     <string name="pref_auth_allow_find_devices_summary">ሲበራ፣ መሳሪያው ከጉግል Find My Device ማሳወቂያዎች ላይ ምላሽ መስጠት ይችላል (Cloud Messaging ያስፈልጋል)።</string>
     <string name="pref_auth_trust_package_override_request_title">ከሁሉም መተግበሪያዎች የሚመጡ የፈቃድ ጥያቄዎችን በራስ-ሰር ይፍቀዱ</string>
-    <string name="pref_auth_trust_package_override_request_summary">ሲበራ፣ በ MicroG-RE ያልተመዘገቡ መተግበሪያዎች የጉግል አካውንት የ erişት ቶከኖችን የሚጠይቁ የውይይት ሳጥኖችን በራስ-ሰር ይቀበላል።</string>
-    <string name="pref_checkin_enable_summary">መሳሪያዎን ለጉግል አገልግሎቶች ይመዘግባል እና ልዩ የመሳሪያ መለያ ይፈጥራል። microG ከጉግል አካውንት ስምዎ ውጭ ያሉ መለያ बिटዎችን ከምዝገባ መረጃው ውስጥ ያስወግዳል።</string>
+    <string name="pref_auth_trust_package_override_request_summary">ሲበራ፣ በ Capycro-G ያልተመዘገቡ መተግበሪያዎች የጉግል አካውንት የ erişት ቶከኖችን የሚጠይቁ የውይይት ሳጥኖችን በራስ-ሰር ይቀበላል።</string>
+    <string name="pref_checkin_enable_summary">መሳሪያዎን ለጉግል አገልግሎቶች ይመዘግባል እና ልዩ የመሳሪያ መለያ ይፈጥራል። Capycro-G ከጉግል አካውንት ስምዎ ውጭ ያሉ መለያ बिटዎችን ከምዝገባ መረጃው ውስጥ ያስወግዳል።</string>
     <string name="pref_device_registration_android_id">የአንድሮይድ መታወቂያ</string>
     <string name="checkin_not_registered">አልተመዘገበም</string>
     <string name="checkin_last_registration">የመጨረሻው ምዝገባ፡ <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -180,19 +180,17 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging በብዙ የሶስተኛ ወገን አፕሊኬሽኖች ጥቅም ላይ የሚውል የpush notification አቅራቢ ነው። እሱን ለመጠቀም የመሣሪያ ምዝገባን ማብራት አለብዎት።</string>
     <string name="pref_gcm_confirm_new_apps_title">አዳዲስ መተግበሪያዎችን ያረጋግጡ</string>
     <string name="pref_gcm_confirm_new_apps_summary">ፑሽ ማሳወቂያዎችን ለመቀበል አዲስ መተግበሪያ ከመመዝገቡ በፊት ይጠይቁ</string>
-    <string name="pref_about_title">ስለ MicroG RE</string>
+    <string name="pref_about_title">ስለ Capycro-G</string>
     <string name="pref_hide_launcher_icon">አዶውን በላውንቸር ውስጥ ደብቅ</string>
-    <string name="hide_launcher_icon_dialog_message">ካበሩት MicroG በመተግበሪያ ማስጀመሪያው ውስጥ አይታይም። MicroGን በየመሣሪያዎ ሲስተም መተግበሪያ ዝርዝር ውስጥ በሚገኘው የመተግበሪያ መረጃ ውስጥ መክፈት ይችላሉ።</string>
+    <string name="hide_launcher_icon_dialog_message">ካበሩት Capycro-G በመተግበሪያ ማስጀመሪያው ውስጥ አይታይም። Capycro-Gን በየመሣሪያዎ ሲስተም መተግበሪያ ዝርዝር ውስጥ በሚገኘው የመተግበሪያ መረጃ ውስጥ መክፈት ይችላሉ።</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">ወደ ምልክት-የሌለው ስሪት ይቀይሩ?</string>
-    <string name="hide_launcher_icon_switch_message">ይህ ስሪት ምልክቱን መደበቅ አይችልም። ለመደበቅ፣ MicroG RE ምልክት-የሌለውን ስሪት ከGitHub ያወርደውና በዚህኛው ላይ ይጭነዋል። አካውንቶችዎ እና ቅንብሮችዎ ተጠብቀው ይቆያሉ።\n\nከዚያ በኋላ፣ በስልኩ ቅንብሮች ውስጥ ካለው የአፕሊኬሽን መረጃ ገጽ MicroG RE-ን ይክፈቱ።</string>
+    <string name="hide_launcher_icon_switch_message">ይህ ስሪት ምልክቱን መደበቅ አይችልም። ለመደበቅ፣ Capycro-G ምልክት-የሌለውን ስሪት ከGitHub ያወርደውና በዚህኛው ላይ ይጭነዋል። አካውንቶችዎ እና ቅንብሮችዎ ተጠብቀው ይቆያሉ።\n\nከዚያ በኋላ፣ በስልኩ ቅንብሮች ውስጥ ካለው የአፕሊኬሽን መረጃ ገጽ Capycro-G-ን ይክፈቱ።</string>
     <string name="hide_launcher_icon_switch_action">አውርደው ይጫኑ</string>
     <string name="hide_launcher_icon_updating_title">መተግበሪያው እስኪሻሻል እባክዎ ይጠብቁ</string>
     <string name="pref_language_title">ቋንቋ</string>
     <string name="pref_language_system_default">የስርዓቱ ነባሪ</string>
     <string name="pref_github_summary">የምንጭ ኮድ ማከማቻ</string>
-    <string name="pref_update_title">ለአዳዲስ ማሻሻያዎች ይፈትሹ</string>
-    <string name="pref_update_summary">አዲስ ስሪት ለመፈለግ GitHubን ያረጋግጡ።</string>
     <string name="pref_app_settings_title">የአፕሊኬሽን ቅንብሮች</string>
     <string name="pref_app_settings_summary">ቋንቋ፣ ገጽታ፣ የላንቸር ምልክት እና ዝመናዎች</string>
     <string name="prefcat_app_settings_general">ጠቅላላ</string>
@@ -232,17 +230,17 @@
     <string name="update_signature_mismatch">የፊርማዎች ልዩነት ስላለ መተግበሪያውን ማሻሻል አይቻልም።</string>
     <string name="update_failed_title">ማሻሻል አልተሳካም</string>
     <string name="update_permission_required_title">ፈቃድ ያስፈልጋል</string>
-    <string name="update_permission_required_message">ማሻሻያዎችን ለመጫን፣ እባክዎ MicroG የማይታወቁ መተግበሪያዎችን እንዲጫን በሲስተም ቅንብሮች ውስጥ ይፍቀዱለት።</string>
+    <string name="update_permission_required_message">ማሻሻያዎችን ለመጫን፣ እባክዎ Capycro-G የማይታወቁ መተግበሪያዎችን እንዲጫን በሲስተም ቅንብሮች ውስጥ ይፍቀዱለት።</string>
     <string name="update_open_settings">ቅንብሮች</string>
     <string name="update_check_failed">ዝመናዎችን መፈለግ አልተቻለም። እባክዎ ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
     <string name="update_up_to_date_title">ስሪትዎ ወቅታዊ ነው</string>
-    <string name="update_up_to_date_message">MicroG RE v%s የቅርብ ጊዜው ስሪት ነው።</string>
+    <string name="update_up_to_date_message">Capycro-G v%s የቅርብ ጊዜው ስሪት ነው።</string>
     <string name="about_update_available">ማዘመኛ ይገኛል: %s</string>
     <string name="update_notification_title">የዝመና አማራጭ አለ</string>
     <string name="update_notification_text">አዲስ v%s tersedia ነው፤ ለማዘመን ይጫኑ</string>
     <string name="update_notification_channel">ማሻሻያዎች</string>
     <string name="update_notification_permission_title">ማሳወቂያዎች</string>
-    <string name="update_notification_permission_message">አዲስ ማዘመኛ ሲኖር እንዲያሳውቅዎት፣ MicroG RE ማሳወቂያዎችን ለመላክ ፈቃድ ያስፈልገዋል። የማዘመኛ ማስጠንቀቂያዎች እንዲደርሱዎት እባክዎ ማሳወቂያዎችን ይፍቀዱ።</string>
+    <string name="update_notification_permission_message">አዲስ ማዘመኛ ሲኖር እንዲያሳውቅዎት፣ Capycro-G ማሳወቂያዎችን ለመላክ ፈቃድ ያስፈልገዋል። የማዘመኛ ማስጠንቀቂያዎች እንዲደርሱዎት እባክዎ ማሳወቂያዎችን ይፍቀዱ።</string>
     <string name="update_notification_permission_allow">ፍቀድ</string>
     <string name="update_notification_permission_not_now">አሁን አይደለም</string>
     <string name="update_notification_permission_open_settings">ቅንብሮችን ክፈት</string>
@@ -279,7 +277,7 @@
 አንዳንድ መተግበሪያዎች ከዚህ እርምጃ በኋላ እንደገና መመዝገብ ላይችሉ ይችላሉ። እንደገና ምዝገባ ከመጠየቃቸው በፊት የእነዚህን መተግበሪያዎች ዳታ ማጽዳት ሊያስፈልግዎ ይችላል"</string>
     <string name="gcm_remove_registers_toast_message">ሁሉም መተግበሪያዎች ከፑሽ ማሳወቂያ ተሰርዘዋል</string>
     <string name="prefcat_push_networks_title">ለፑሽ ማሳወቂያዎች ጥቅም ላይ የሚውሉ አውታረ መረቦች</string>
-    <string name="safetynet_intro">Google SafetyNet መሣሪያን የማረጋገጫ ሥርዓት ሲሆን፣ መሣሪያው በአግባቡ የተጠበቀ እና ከAndroid CTS ጋር ተኳሃኝ መሆኑን ያረጋግጣል። አንዳንድ መተግበሪያዎች SafetyNetን ለደህንነት ምክንያቶች ወይም ለጠብታ-መከላከያ ቅድመ ሁኔታነት ይጠቀማሉ።\n\nmicroG GmsCore የSafetyNet ነፃ ትግበራን ይዟል፣ ነገር ግን ይፋዊው ሰርቨር የSafetyNet ጥያቄዎች በባለቤትነት በDroidGuard ሥርዓት እንዲፈርሙ ይጠይቃል።</string>
+    <string name="safetynet_intro">Google SafetyNet መሣሪያን የማረጋገጫ ሥርዓት ሲሆን፣ መሣሪያው በአግባቡ የተጠበቀ እና ከAndroid CTS ጋር ተኳሃኝ መሆኑን ያረጋግጣል። አንዳንድ መተግበሪያዎች SafetyNetን ለደህንነት ምክንያቶች ወይም ለጠብታ-መከላከያ ቅድመ ሁኔታነት ይጠቀማሉ።\n\nCapycro-G የSafetyNet ነፃ ትግበራን ይዟል፣ ነገር ግን ይፋዊው ሰርቨር የSafetyNet ጥያቄዎች በባለቤትነት በDroidGuard ሥርዓት እንዲፈርሙ ይጠይቃል።</string>
     <string name="safetynet_enable_switch">የመሣሪያ ምስክርነትን ይፍቀዱ</string>
     <string name="pref_safetynet_test_title">የSafetyNet ምስክርነትን ይሞክሩ</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHAን ይሞክሩ</string>
@@ -334,7 +332,7 @@
     <string name="push_notifications_summary_values_minutes">%s ደቂቃ</string>
     <string name="pref_vending_licensing_category">የGoogle Play ፈቃድ</string>
     <string name="pref_vending_licensing_enable_switch">የፈቃድ ማረጋገጫ ጥያቄዎችን መልስ</string>
-    <string name="pref_vending_license_enable_summary">አንዳንድ መተግበሪያዎች በ Google Play ላይ መግዛታችሁን ማረጋገጫ ይፈልጋሉ። አንድ መተግበሪያ ሲጠይቅ microG የሽPurchase ማረጋገጫ ከ Google ማውረድ ይችላል። ከተጠፋ ወይም ምንም የ Google አካውንት ካልተጨመረ፣ የላይሰንስ ማረጋገጫ ጥያቄዎች ችላ ይባላሉ።</string>
+    <string name="pref_vending_license_enable_summary">አንዳንድ መተግበሪያዎች በ Google Play ላይ መግዛታችሁን ማረጋገጫ ይፈልጋሉ። አንድ መተግበሪያ ሲጠይቅ Capycro-G የሽPurchase ማረጋገጫ ከ Google ማውረድ ይችላል። ከተጠፋ ወይም ምንም የ Google አካውንት ካልተጨመረ፣ የላይሰንስ ማረጋገጫ ጥያቄዎች ችላ ይባላሉ።</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">ነፃ መተግበሪያዎችን በራስ-ሰር ወደ ላይብረሪ አክል</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">ነፃ መተግበሪያዎች ከ Google Play ተጭነው እንደሆነ ሊያረጋግጡ ይችላሉ። አሁን ለርስዎ ለሚገኙ ነፃ መተግበሪያዎች ሁሉ ማረጋገጫውን ሁልጊዜ ለማለፍ ነፃ መተግበሪያዎችን በራስ-ሰር ወደ አካውንት ላይብረሪዎ ያክሉ።</string>
     <string name="pref_vending_feature_delivery">የ Google Play Feature Delivery</string>
@@ -355,8 +353,8 @@
     <string name="pref_workprofile_create_account">የሥራ አካውንት ቅንጅትን ይፍቀዱ</string>
     <string name="pref_workprofile_intro">ለሥራ ቦታዎ ወይም ለትምህርት ተቋምዎ የሥራ ፕሮፋይል በሚያዘጋጁበት ጊዜ፣
         ማዋቀሪያው በዚያ ፕሮፋይል ላይ መተግበሪያዎችን ማውረድን ለማስቻል ከGoogle ጋር ለመገናኘት ሊሞክር ይችላል።</string>
-    <string name="pref_workprofile_disclaimer">የmicroG አጠቃቀምዎ ከድርጅቱ ፖሊሲዎች ጋር የተጣጣመ መሆኑን ማረጋገጥ የእርስዎ ኃላፊነት ነው።
-        microG የቀረበው በተቻለ መጠን በሚሰጥ አገልግሎት ላይ የተመሰረተ ነው እና ልክ እንደሚጠበቀው እንደሚሠራ ዋስትና ሊሰጥ አይችልም።</string>
+    <string name="pref_workprofile_disclaimer">የCapycro-G አጠቃቀምዎ ከድርጅቱ ፖሊሲዎች ጋር የተጣጣመ መሆኑን ማረጋገጥ የእርስዎ ኃላፊነት ነው።
+        Capycro-G የቀረበው በተቻለ መጠን በሚሰጥ አገልግሎት ላይ የተመሰረተ ነው እና ልክ እንደሚጠበቀው እንደሚሠራ ዋስትና ሊሰጥ አይችልም።</string>
     <string name="pref_auto_create_player">የPlay Games አካውንት ምዝገባን ይፍቀዱ</string>
     <string name="pref_auto_create_player_intro">ጨዋታዎችን በሚጫወቱበት ጊዜ፣ ለመግባት እና ከጨዋታ ጋር የተያያዙ ተግባራትን ለምሳሌ ስኬቶችን፣ የመሪ ሰሌዳዎችን፣ አርካይቮችን ወዘተ ለመመዝገብ የPlay Games አካውንት መጠቀም ያስፈልግዎታል። ካላስነሳችሁት፣ ከPlay Games አካውንት ጋር ያልተያያዙ የGoogle አካውንቶች በራስ-ሰርจะไม่ ይመዘገባሉ፣ እና ጨዋታው መግባት እና መጫወት አይችልም።</string>
     <string name="pref_allow_upload_game_played">የተጫወቱትን ጨዋታ መጫንን ይፍቀዱ</string>
@@ -380,7 +378,7 @@
     <string name="credentials_assisted_signin_add_account">አካውንት ያክሉ</string>
     <string name="credentials_service_sign_in_with_google_label">በGoogle ይግቡ</string>
     <string name="credentials_service_remote_custom_subtitle">የደህንነት ቁልፍ፣ ስማርትፎን ወይም ታብሌት</string>
-    <string name="limited_services_dialog_information">የmicroG ውስን አገልግሎቶችን እየተጠቀሙ ነው። ከተለመዱት የmicroG አገልግሎቶች በተለየ፣ ይህ ስሪት የሚሰራው የmicroG ላይብረሪዎችን ከሚጠቀሙ መተግበሪያዎች ጋር ብቻ ነው እንጂ በGoogle Play ላይ ካሉ ጋር አይደለም። ይህ ማለት አብዛኛዎቹ መተግበሪያዎች እነዚህን አገልግሎቶች ችላ ይላሉ ማለት ነው።</string>
+    <string name="limited_services_dialog_information">የCapycro-G ውስን አገልግሎቶችን እየተጠቀሙ ነው። ከተለመዱት የCapycro-G አገልግሎቶች በተለየ፣ ይህ ስሪት የሚሰራው የCapycro-G ላይብረሪዎችን ከሚጠቀሙ መተግበሪያዎች ጋር ብቻ ነው እንጂ በGoogle Play ላይ ካሉ ጋር አይደለም። ይህ ማለት አብዛኛዎቹ መተግበሪያዎች እነዚህን አገልግሎቶች ችላ ይላሉ ማለት ነው።</string>
     <string name="limited_services_dialog_information_ack">ተረድቻለሁ</string>
     <string name="games_achievement_list_title">ስኬቶች</string>
     <string name="games_achievements_empty_text">ለዚህ ጨዋታ ምንም ዓይነት ስኬቶች የሉም</string>
@@ -464,14 +462,14 @@
     <string name="family_management_invite_sent_date_format">የግብዣ መልዕክት በ %s ተልኳል</string>
     <string name="family_management_invite_send">ግብዣ ተልኳል</string>
     <string name="family_management_pwd_error">የተሳሳተ የይለፍ ቃል ነው፣ እባክዎ እንደገና ያስገቡ</string>
-    <string name="barcode_scanner_brand">በ%1$s ስም በmicroG ስካን ተደርጓል</string>
+    <string name="barcode_scanner_brand">በ%1$s ስም በCapycro-G ስካን ተደርጓል</string>
     <string name="camera_permission_dialog_button">እሺ</string>
-    <string name="camera_permission_dialog_message">ለ%1$s ኮድን ስካን ለማድረግ የmicroG አገልግሎቶች የመሣሪያዎን ካሜራ ማግኘት አለባቸው።\n\nለማስቻል እባክዎን በቅንብሮች ውስጥ ለmicroG አገልግሎቶች የካሜራ ፈቃድ ይስጡ።</string>
+    <string name="camera_permission_dialog_message">ለ%1$s ኮድን ስካን ለማድረግ የCapycro-G አገልግሎቶች የመሣሪያዎን ካሜራ ማግኘት አለባቸው።\n\nለማስቻል እባክዎን በቅንብሮች ውስጥ ለCapycro-G አገልግሎቶች የካሜራ ፈቃድ ይስጡ።</string>
     <string name="camera_permission_dialog_title">የካሜራ ፈቃድ ያስፈልጋል</string>
     <string name="pref_app_install_settings_title">የመተግበሪያ መጫኛ ቅንብሮች</string>
     <string name="pref_app_install_switch_title">መተግበሪያዎችን መጫን ይፍቀዱ</string>
     <string name="pref_app_install_other_apps_note">ፈቃድ መስጠት ከሌሎች ምንጮች የሚመጡ መተግበሪያዎችን መጫን ያስችላል።</string>
-    <string name="pref_app_install_permission_instruction">የጫኑዋቸው መተግበሪያዎች በትክክል መስራታቸውን ለማረጋገጥ፣ እባክዎን microG Companion ከሌሎች ምንጮች የተጫኑ መተግበሪያዎችን እንዲጭን ይፍቀዱለት።</string>
+    <string name="pref_app_install_permission_instruction">የጫኑዋቸው መተግበሪያዎች በትክክል መስራታቸውን ለማረጋገጥ፣ እባክዎን Capycro-G Companion ከሌሎች ምንጮች የተጫኑ መተግበሪያዎችን እንዲጭን ይፍቀዱለት።</string>
     <string name="prefcat_app_install_list_title">የመተግበሪያ መጫኛን የሚጠቀሙ መተግበሪያዎች</string>
     <string name="service_name_google_location_sharing">የጉግል የቦታ பகிራ</string>
     <string name="location_sharing_description">ከዚህ መሳሪያ ላይ በጉግል መተግበሪያዎች እና አገልግሎቶች መካከል ያለውን የእውነተኛ ጊዜ የቦታ பகிራ ያስተዳድሩ</string>
@@ -490,7 +488,7 @@
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">ፓስኪዎችን አስተዳድር</string>
     <string name="pref_passkey_manager_empty_title">የተቀመጡ ፓስኪዎች የሉም</string>
-    <string name="pref_passkey_manager_description">የሶስተኛ ወገን አፖች ፓስኪዎችን ሲመዘግቡ microG የአካባቢ መዝገብ ይይዛል። አንድ አፕ microGን ሳያሳውቅ ፓስኪን ካጠፋው፣ መዝገቡ እንደቀረ ሊሆን ይችላል። እንዲህ ያሉ ትርፍ መዝገቦችን እዚህ ማስወገድ ይችላሉ።</string>
+    <string name="pref_passkey_manager_description">የሶስተኛ ወገን አፖች ፓስኪዎችን ሲመዘግቡ Capycro-G የአካባቢ መዝገብ ይይዛል። አንድ አፕ Capycro-Gን ሳያሳውቅ ፓስኪን ካጠፋው፣ መዝገቡ እንደቀረ ሊሆን ይችላል። እንዲህ ያሉ ትርፍ መዝገቦችን እዚህ ማስወገድ ይችላሉ።</string>
     <string name="pref_passkey_manager_delete_dialog_title">ፓስኪን ሰርዝ</string>
     <string name="pref_passkey_manager_delete_dialog_message">በ\"%1$s\" ላይ ያለውን የ\"%2$s\" ፓስኪ ይሰርዙ። ይህ ድርጊት ሊታረም አይችልም፤ እንደገና ለመግባት አዲስ ፓስኪ መመዝገብ ይኖርብዎታል።</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">ሰርዝ</string>
@@ -502,19 +500,19 @@
     <string name="pref_passkey_manager_transport_hybrid">ድብልቅ</string>
     <string name="pref_passkey_manager_credential_id_format_internal">መለያ: %1$s</string>
     <string name="self_check_cat_patched_apps">የተስተካከሉ አፕሊኬሽኖች</string>
-    <string name="self_check_source_morphe">የMorphe ጥገኛ ስርክሰቶች</string>
+    <string name="self_check_source_morphe">የCapy ጥገኛ ስርክሰቶች</string>
     <string name="self_check_source_alternative">አማራጭ ጥገኛ ስርክሰቶች</string>
     <string name="self_check_resolution_patched_app_installed">%1$s የሚጠቀሙ መተግበሪያዎች አልተገኙም። እባክዎን የተሻሻለውን መተግበሪያ ፓች አድርገው ይጫኑ</string>
     <string name="self_check_name_notifications">ማሳወቂያዎች ተፈቅደዋል</string>
     <string name="self_check_resolution_notifications">የማሳወቂያ ቅንብሮችን ለመክፈት እዚህ ይንኩ። የባትሪ ማመቻቻ በሚበራበት ጊዜ ወይም በሌሎች ሁኔታዎች GcmService በጀርባ እንዲሰራ ለማድረግ ማሳወቂያዎች ያገለግላሉ</string>
     <string name="self_check_name_oem_restriction">የጀርባ ሂደት ገደቦች</string>
     <string name="self_check_resolution_oem_restriction">የስርዓትዎ አቀማመጥ የጀርባ ሂደቶችን ሊገድብ ይችላል። እነዚህን ገደቦች እንዴት ማጥፋት እንደሚችሉ ለማወቅ Don\'t Kill My App! ሳይትን ለመክፈት እዚህ ይንኩ</string>
-    <string name="morphe_sign_in_with_google_microg_label">በ MicroG RE አማካኝነት በ Google ይግቡ</string>
+    <string name="morphe_sign_in_with_google_microg_label">በ Capycro-G አማካኝነት በ Google ይግቡ</string>
     <string name="self_check_patched_app_installed">በ%1$s እየሰራ ነው</string>
-    <string name="self_check_action_download_morphe">Morpheን ያውርዱ</string>
+    <string name="self_check_action_download_morphe">Capyን ያውርዱ</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">የተሳሳተ የአርክቴክቸር ዓይነት ተጭኗል</string>
-    <string name="abi_mismatch_message">"ይህ MicroG RE ግንባታ የ 64-ቢት (arm64) ቤተ-መጻሕፍትን ብቻ ነው የያዘው፣ ነገር ግን ይህ መሳሪያ 32-ቢት userspace ነው የሚጠቀመው።
+    <string name="abi_mismatch_message">"ይህ Capycro-G ግንባታ የ 64-ቢት (arm64) ቤተ-መጻሕፍትን ብቻ ነው የያዘው፣ ነገር ግን ይህ መሳሪያ 32-ቢት userspace ነው የሚጠቀመው።
 
 Conscrypt የሚያስፈልጋቸው ባህሪያት (የመለያ መግቢያ፣ ስትሪሚንግ፣ BotGuard፣ የቪዲዮ ስትሪሞችን spoof ማድረግ፣ SponsorBlock፣ Return YouTube Dislike፣ ወዘተ) በትክክል አይሰሩም እንዲሁም የplayback ችግሮችን ወይም \"Unable to find a default SSL provider\" የሚል ስህተትን ሊያስከትሉ ይችላሉ።
 
@@ -522,6 +520,6 @@ Conscrypt የሚያስፈልጋቸው ባህሪያት (የመለያ መግቢያ
     <string name="abi_mismatch_download_armv7">የARMv7 APK ያውርዱ</string>
     <string name="abi_mismatch_downloading_title">ትክክለኛው ዓይነት እየወረደ ነው…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">የMicroG ብልሽት መዝገብ በተጠቃሚ ሰነዶች ውስጥ ተቀምጧል፡ %s</string>
-    <string name="crash_log_saved">የMicroG ብልሽት መዝገብ ተቀምጧል፡ %s</string>
+    <string name="crash_log_saved_documents">የCapycro-G ብልሽት መዝገብ በተጠቃሚ ሰነዶች ውስጥ ተቀምጧል፡ %s</string>
+    <string name="crash_log_saved">የCapycro-G ብልሽት መዝገብ ተቀምጧል፡ %s</string>
 </resources>

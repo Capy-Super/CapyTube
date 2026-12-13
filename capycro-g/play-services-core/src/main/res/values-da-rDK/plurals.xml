@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> registrered App</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">En tilladelse, der er nødvendig for at få microG-tjenesterne til at fungere korrekt, er ikke givet.</item>
-        <item quantity="other">Tilladelser, der er nødvendige for at få microG-tjenesterne til at fungere korrekt, er ikke givet.</item>
+        <item quantity="one">En tilladelse, der er nødvendig for at få Capycro-G-tjenesterne til at fungere korrekt, er ikke givet.</item>
+        <item quantity="other">Tilladelser, der er nødvendige for at få Capycro-G-tjenesterne til at fungere korrekt, er ikke givet.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Anmod om manglende tilladelse</item>

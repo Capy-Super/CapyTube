@@ -24,6 +24,7 @@
         android:title="@string/cond_gcm_bat_action"
         app:iconSpaceReserved="false"
         app:isPreferenceVisible="false" />
+    <org.microg.gms.ui.CapyHomePreference android:key="pref_capy_home" />
     <PreferenceCategory
         android:key="prefcat_header"
         android:layout="@layout/preference_material_category_none" />

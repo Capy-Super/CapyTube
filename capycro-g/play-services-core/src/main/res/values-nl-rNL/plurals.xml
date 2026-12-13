@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> geregistreerde apps</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Een vereiste omstandigheid voor de correcte werking van microG Services is niet voldaan.</item>
-        <item quantity="other">De benodigde machtigingen voor een goede werking van de microG-services zijn niet verleend</item>
+        <item quantity="one">Een vereiste omstandigheid voor de correcte werking van Capycro-G is niet voldaan.</item>
+        <item quantity="other">De benodigde machtigingen voor een goede werking van de Capycro-G-services zijn niet verleend</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Mislende toestemming aanvragen</item>

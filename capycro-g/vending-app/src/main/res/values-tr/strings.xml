@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="toast_not_installed">microG Servisleri tek başına kullanılamaz. microG\'yi kullanmak için lütfen microG Servisleri\'ni yükleyin.</string>
+    <string name="toast_not_installed">Capycro-G Servisleri tek başına kullanılamaz. Capycro-G\'yi kullanmak için lütfen Capycro-G Servisleri\'ni yükleyin.</string>
     <string name="license_notification_title">%1$s lisansı doğrulanamadı</string>
     <string name="license_notification_body">Eğer uygulama hatalı davranıyorsa, uygulamayı satın aldığınız Google hesabınız ile giriş yapın.</string>
     <string name="license_notification_ignore">Yoksay</string>
@@ -14,11 +14,11 @@
     <string name="tips_more_details">Daha fazla bilgi</string>
     <string name="license_notification_channel_description">Bir uygulama lisansını doğrulamaya çalıştığında ancak siz herhangi bir Google hesabında oturum açmadığınızda bildirim gönderir.</string>
     <string name="license_notification_sign_in">Giriş yap</string>
-    <string name="toast_installed">microG Eşlikçisi tek başına kullanılamaz. Onun yerine microG Servisleri ayarları açılıyor.</string>
+    <string name="toast_installed">Capycro-G Eşlikçisi tek başına kullanılamaz. Onun yerine Capycro-G Servisleri ayarları açılıyor.</string>
     <string name="license_notification_channel_name">Lisans bildirimleri</string>
     <string name="error_passwd">Girdiğiniz şifre yanlış.</string>
     <string name="text_verify_button">Onayla</string>
-    <string name="app_name">microG Eşlikçisi</string>
+    <string name="app_name">Capycro-G Eşlikçisi</string>
     <string name="download_notification_attachment_file">%s için ek dosyalar</string>
     <string name="download_notification_tips">İndiriliyor</string>
     <string name="vending_overview_enterprise_row_mandatory">Kurulum gerekli</string>
@@ -49,8 +49,8 @@
     <string name="installer_notification_channel_description">Uygulama ve bileşen kurulumunun ilerlemesini, başarı ve hata mesajlarını gösterir.</string>
     <string name="app_install_permission_allowed">İzin ver</string>
     <string name="app_install_needs_permissions_title">Uygulama Kurucu</string>
-    <string name="app_install_allow_to_install_third_app">\"microG Eşlikçisi\" uygulamasının \"%1$s\" üzerinden indirilen uygulamaları kurmasına izin ver</string>
+    <string name="app_install_allow_to_install_third_app">\"Capycro-G Eşlikçisi\" uygulamasının \"%1$s\" üzerinden indirilen uygulamaları kurmasına izin ver</string>
     <string name="app_install_refuse_permission_remind">Reddederseniz, uygulama kurulumu başarısız olacaktır.</string>
-    <string name="app_install_refuse_permission_remind_sub">Yetki durumu izinlerini microG Hizmet Ayarlarında istediğiniz zaman değiştirebilirsiniz.</string>
+    <string name="app_install_refuse_permission_remind_sub">Yetki durumu izinlerini Capycro-G Hizmet Ayarlarında istediğiniz zaman değiştirebilirsiniz.</string>
     <string name="app_install_not_remind_again">Bu seçimi koru ve tekrar sorma</string>
 </resources>

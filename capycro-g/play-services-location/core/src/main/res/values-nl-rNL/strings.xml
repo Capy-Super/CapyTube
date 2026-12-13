@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Forceer grove locatie</string>
     <string name="pref_location_app_force_coarse_summary">Geef altijd grove locaties terug aan deze app, ongeacht het machtigingsniveau.</string>
     <string name="prefcat_app_last_location">Laatst gerapporteerde locatie</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Schakel voor een betere ervaring de apparaatlocatie in, die gebruikmaakt van microG\'s locatieservice.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Schakel om door te gaan de apparaatlocatie in, die gebruikmaakt van microG\'s locatieservice.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Schakel voor een betere ervaring de apparaatlocatie in, die gebruikmaakt van Capycro-G\'s locatieservice.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Schakel om door te gaan de apparaatlocatie in, die gebruikmaakt van Capycro-G\'s locatieservice.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Je apparaat moet:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Gebruik GPS, Wi‑Fi, mobiele netwerken en sensoren</string>
-    <string name="location_settings_dialog_message_grant_permissions">Verleen locatiemachtigingen aan microG Service</string>
-    <string name="location_settings_dialog_message_gls_consent">Gebruik microG-locatieservice; als onderdeel van deze service kan microG periodiek locatiegegevens verzamelen en deze gegevens anoniem gebruiken om de locatienauwkeurigheid en locatiegebaseerde services te verbeteren.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Verleen locatiemachtigingen aan Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Gebruik Capycro-G-locatieservice; als onderdeel van deze service kan Capycro-G periodiek locatiegegevens verzamelen en deze gegevens anoniem gebruiken om de locatienauwkeurigheid en locatiegebaseerde services te verbeteren.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Ga voor details naar de locatie-instellingen.</string>
     <string name="location_settings_dialog_btn_cancel">Nee, bedankt</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

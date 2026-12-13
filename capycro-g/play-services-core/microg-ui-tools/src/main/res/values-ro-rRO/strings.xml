@@ -15,23 +15,23 @@
   ~ limitations under the License.
   -->
 <resources>
-    <string name="lib_name">Instrumente UI microG</string>
-    <string name="lib_license">Licența Apache 2.0, Echipa microG</string>
+    <string name="lib_name">Instrumente UI Capycro-G</string>
+    <string name="lib_license">Licența Apache 2.0, Echipa Capycro-G</string>
     <string name="about_version_str">Versiune %1$s</string>
     <string name="about_default_license">Toate drepturile rezervate.</string>
     <string name="prefcat_setup">Configurare</string>
     <string name="self_check_title">Auto-Verificare</string>
-    <string name="self_check_desc">Verificați dacă sistemul este configurat corect pentru a utiliza microG.</string>
+    <string name="self_check_desc">Verificați dacă sistemul este configurat corect pentru a utiliza Capycro-G.</string>
     <string name="self_check_cat_permissions">Permisiuni acordate</string>
     <string name="self_check_name_permission">Permisiune pentru %1$s:</string>
     <string name="self_check_name_permission_interact_across_profiles">Permisiunea de a interacționa cu profilul de serviciu:</string>
     <string name="self_check_resolution_permission">Atinge aici pentru a acorda permisiunea. Neacordarea permisiunii poate duce la funcționarea necorespunzătoare a aplicațiilor.</string>
-    <string name="about_root_title">Demo UI microG</string>
+    <string name="about_root_title">Demo UI Capycro-G</string>
     <string name="about_root_summary">Rezumat</string>
     <string name="about_root_version">Versiune v0.1.0</string>
     <string name="about_root_libraries">Bibliotece incluse</string>
     <!--Settings About-->
-    <string name="about_morphe_description">Morphe este un proiect open-source conceput pentru a modifica aplicații Android prin intermediul unor pachete</string>
+    <string name="about_morphe_description">Capy este un proiect open-source conceput pentru a modifica aplicații Android prin intermediul unor pachete</string>
     <string name="about_morphe_links">Link-uri oficiale</string>
     <string name="about_morphe_donate">Donează</string>
     <string name="about_morphe_website">Site web</string>

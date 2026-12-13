@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Cihê bi qasî bi zorê</string>
     <string name="pref_location_app_force_coarse_summary">Tim cihên bi qasî vegerîne vê serîlêdanê, asta destûra wê paşguh bike.</string>
     <string name="prefcat_app_last_location">Cihê dawî rapor kirî</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Ji bo ezmûna çêtir, cihê cîhazê veke, ku karûbarê cihê microG bikar tîne.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Ji bo domandinê, cihê cîhazê veke, ku karûbarê cihê microG bikar tîne.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Ji bo ezmûna çêtir, cihê cîhazê veke, ku karûbarê cihê Capycro-G bikar tîne.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Ji bo domandinê, cihê cîhazê veke, ku karûbarê cihê Capycro-G bikar tîne.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Cîhaza te dê hewce bike ku:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, torên mobîl û senzorên bikar bîne.</string>
-    <string name="location_settings_dialog_message_grant_permissions">Destûrên cihê bidin Karûbarê microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Karûbarê cihê microG bikar bîne; wekî beşek ji vê karûbarê, microG dikare bi demê re daneyên cih berhev bike û van daneyan bi rengekî nenas bikar bîne da ku rastiya cih û karûbarên li ser cih çêtir bike.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Destûrên cihê bidin Karûbarê Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Karûbarê cihê Capycro-G bikar bîne; wekî beşek ji vê karûbarê, Capycro-G dikare bi demê re daneyên cih berhev bike û van daneyan bi rengekî nenas bikar bîne da ku rastiya cih û karûbarên li ser cih çêtir bike.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Ji bo hûrguliyan, biçe mîhengên cih.</string>
     <string name="location_settings_dialog_btn_cancel">Na spas</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

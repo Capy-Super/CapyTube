@@ -23,9 +23,9 @@
     <string name="self_check_name_perm_granted">سامانه دسترسی جعل امضا را اعطا می‌کند:</string>
     <string name="self_check_resolution_system_spoofs">لطفاً مستندات را بررسی کنید تا ببینید چه مراحلی ممکن است لازم باشد.</string>
     <string name="self_check_name_system_spoofs">سامانه امضا را جعل می‌کند:</string>
-    <string name="self_check_pkg_gms">خدمات پلی (microG)</string>
-    <string name="self_check_pkg_vending">فروشگاه پلی / پیوست (microG)</string>
-    <string name="self_check_pkg_gsf">چارچوب خدمات (microG)</string>
+    <string name="self_check_pkg_gms">خدمات پلی (Capycro-G)</string>
+    <string name="self_check_pkg_vending">فروشگاه پلی / پیوست (Capycro-G)</string>
+    <string name="self_check_pkg_gsf">چارچوب خدمات (Capycro-G)</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> نصب‌شده:</string>
     <string name="gcm_allow_app_popup">اجازه به <xliff:g example="F-Droid">%1$s</xliff:g> برای ثبت آگاه‌سازهای فشاری؟</string>
     <string name="pref_push_app_allow_register_title">اجازه ثبت</string>

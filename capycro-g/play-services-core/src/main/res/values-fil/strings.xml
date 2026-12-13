@@ -16,7 +16,7 @@
     <string name="signin_picker_subtitle">para tumuloy sa <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_title">Payagan na i-sign in ka sa <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Payagan at ibahagi</string>
-    <string name="signin_subtext_sharing">Para magpatuloy, ibabahagi ng microG ang iyong pangalan, email address, at larawan ng profile ng iyong Google Account sa <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="signin_subtext_sharing">Para magpatuloy, ibabahagi ng Capycro-G ang iyong pangalan, email address, at larawan ng profile ng iyong Google Account sa <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
     <string name="signin_subtext_policy">Bago gamitin ang app na ito, suriin ang %1$s at %2$s nito.</string>
     <string name="signin_subtext_policy_privacy">patakaran sa privacy</string>
     <string name="signin_subtext_policy_terms">mga tuntunin ng serbisyo</string>
@@ -24,8 +24,8 @@
     <string name="perm_c2dm_send_label">magpadala ng mga C2DM na mensahe sa ibang mga app</string>
     <string name="perm_gtalk_svc_label">ipagpalit ang mga mensahe at tumanggap ng mga sync notification galing sa mga server ng Google</string>
     <string name="perm_extended_access_label">Palawakin ang access sa mga serbisyo ng Google</string>
-    <string name="perm_provision_label">i-provision ang mga serbisyo ng microG</string>
-    <string name="perm_provision_description">Pinapayagan ng app na i-configure ang mga serbisyo ng microG ng walang user interaction</string>
+    <string name="perm_provision_label">i-provision ang mga serbisyo ng Capycro-G</string>
+    <string name="perm_provision_description">Pinapayagan ng app na i-configure ang mga serbisyo ng Capycro-G ng walang user interaction</string>
     <string name="perm_car_speed_label">Bilis ng kotse</string>
     <string name="perm_car_speed_description">I-access ang bilis ng iyong kotse</string>
     <string name="perm_car_info_label">Impormasyon ng kotse</string>
@@ -50,13 +50,13 @@
     <string name="self_check_cat_gms_packages">Mga naka-install na package</string>
     <string name="self_check_cat_system">Sistema</string>
     <string name="self_check_name_fake_sig_perm">Mayroong support ang sistema sa paggagaya ng signature:</string>
-    <string name="self_check_resolution_fake_sig_perm">Ang iyong ROM ay walang native na support sa paggagaya ng signature. Pwede mo pa rin gamitin ang Xposed o ibang mga sistema para gayahin ang signature. Mangyaring suriin ang dokumentasyon sa kung anong mga ROM ay sinusuportahan ang paggagaya ng signatjre at paano gamitin ang microG sa mga ROM na hindi sinusuportahan.</string>
+    <string name="self_check_resolution_fake_sig_perm">Ang iyong ROM ay walang native na support sa paggagaya ng signature. Pwede mo pa rin gamitin ang Xposed o ibang mga sistema para gayahin ang signature. Mangyaring suriin ang dokumentasyon sa kung anong mga ROM ay sinusuportahan ang paggagaya ng signatjre at paano gamitin ang Capycro-G sa mga ROM na hindi sinusuportahan.</string>
     <string name="self_check_name_perm_granted">Pinayagan ng sistema ang paggaya ng signature na pahintulot:</string>
     <string name="self_check_name_system_spoofs">Ginagaya ng sistema ang signature:</string>
     <string name="self_check_resolution_system_spoofs">Mangyaring suriin ang dokumentasyon kung anong mga step ang maaring kinakailangan.</string>
-    <string name="self_check_pkg_gms">Mga Serbisyo ng microG</string>
-    <string name="self_check_pkg_vending">Kasamahan ng microG / Play Store</string>
-    <string name="self_check_pkg_gsf">MicroG RE Framework (GSF)</string>
+    <string name="self_check_pkg_gms">Mga Serbisyo ng Capycro-G</string>
+    <string name="self_check_pkg_vending">Kasamahan ng Capycro-G / Play Store</string>
+    <string name="self_check_pkg_gsf">Capycro-G Framework (GSF)</string>
     <string name="self_check_name_app_installed">Naka-install ang <xliff:g example="F-Droid">%1$s</xliff:g>: </string>
     <string name="self_check_name_correct_sig">Tama ang signature ng <xliff:g example="F-Droid">%1$s</xliff:g>: </string>
     <string name="self_check_resolution_correct_sig">Ang naka-inatall na <xliff:g example="F-Droid">%1$s</xliff:g> ay alinman hindi compatible o hindi aktibo ang paggaya ng signature para dito. Mangyaring suriin ang dokumentasyon kung anong mga application at ROM ang compatible.</string>
@@ -67,7 +67,7 @@
     <string name="prefcat_services">Mga serbisyo</string>
     <string name="prefcat_test">Pagsubok</string>
     <string name="cond_gcm_bat_title">Naka-enable ang pag-optimize ng baterya</string>
-    <string name="cond_gcm_bat_summary">Na-enable mo ang Cloud na Pagmemensahe pero aktibo ang pag-optimize ng baterya para sa Mga Serbisyo ng microG. Para makatanggap ng mga notification kailangan mong hindi pansinin ang pag-optimize ng baterya.</string>
+    <string name="cond_gcm_bat_summary">Na-enable mo ang Cloud na Pagmemensahe pero aktibo ang pag-optimize ng baterya para sa Mga Serbisyo ng Capycro-G. Para makatanggap ng mga notification kailangan mong hindi pansinin ang pag-optimize ng baterya.</string>
     <string name="cond_gcm_bat_action">Huwag pansinin ang mga optimization</string>
     <string name="cond_perm_title">Nawawalang pahintulot</string>
     <string name="prefs_account">Mga kagustuhan ng account</string>
@@ -91,7 +91,7 @@
     <string name="pref_info_status">Status</string>
     <string name="pref_gcm_heartbeat_summary">Ang pagitan sa segundo para sa sistema para i-heartbeat ang mga Google server. Ang pagtaas ng numero na ito ay babawasan ang pagkonsumo ng baterya ngunit maaaring magdulot ng pagkaantala sa mga push message.
 \nHindi na ginagamit, papalitan sa hinaharap na release.</string>
-    <string name="pref_about_title">Tungkol sa Mga Serbisyo ng microG</string>
+    <string name="pref_about_title">Tungkol sa Mga Serbisyo ng Capycro-G</string>
     <string name="pref_about_summary">Impormasyon ng beryson at mga ginamit na library</string>
     <string name="gcm_app_error_unregistering">Error sa pag-unregister</string>
     <string name="gcm_app_not_installed_anymore">Hindi na naka-install</string>
@@ -161,7 +161,7 @@
     <string name="pref_vending_summary_licensing_on">Nakabukas ang paglilisensya</string>
     <string name="pref_vending_licensing_category">Paglilisensya ng Google Play</string>
     <string name="pref_vending_licensing_enable_switch">Sagutin ang mga hiling ng pagpapatunay ng lisensya</string>
-    <string name="pref_vending_license_enable_summary">Ang ibang mga app ay nangangailangan ng pagpapatunay na binili mo sila sa Google Play. Kapag hiniling ng app, da-download ang microG ng patunay ng pagbili galing sa Google. Kapag naka-disable, o walang nadagdag na Google account, ang mga hiling para sa pagpapatunay ng lisensya ay hindi papansinin.</string>
+    <string name="pref_vending_license_enable_summary">Ang ibang mga app ay nangangailangan ng pagpapatunay na binili mo sila sa Google Play. Kapag hiniling ng app, da-download ang Capycro-G ng patunay ng pagbili galing sa Google. Kapag naka-disable, o walang nadagdag na Google account, ang mga hiling para sa pagpapatunay ng lisensya ay hindi papansinin.</string>
     <string name="feedback_disabled">Kasalukuyang hindi pa posible ang pagpuna</string>
     <string name="backup_disabled">Kasalukuyang hindi pa posible ang pag-back up</string>
     <string name="pref_vending_billing_category">Billing ng Google Play</string>
@@ -169,8 +169,8 @@
     <string name="pref_vending_billing_enable_summary">Kapag na-enable, ang ibang app ay maaring magkumpleto ng mga pagbili o magsimula ng mga subscription sa pamamagitan ng serbisyo ng Play Billing ng Google.</string>
     <string name="pref_vending_billing_note_experimental">Pang-eksperimento ang feature na ito at maaring humatong sa pagkawalan ng pera. Ikaw ay binigyan ng babala.</string>
     <string name="pref_vending_billing_note_licensing">Ang ibang mga app ay maaring kailangananin na i-enable din ang pagpatunay ng lisenya para patunayin ang iyong mga pagbili.</string>
-    <string name="gms_settings_name">Mga Setting ng microG</string>
-    <string name="gms_settings_summary">I-set up ang mga serbisyo ng microG.</string>
+    <string name="gms_settings_name">Mga Setting ng Capycro-G</string>
+    <string name="gms_settings_summary">I-set up ang mga serbisyo ng Capycro-G.</string>
     <string name="just_a_sec">Sandali lang…</string>
     <string name="google_account_label">Google</string>
     <string name="ask_service_permission_title">Gusto gamitin ng <xliff:g example="F-Droid">%1$s</xliff:g> ang:</string>
@@ -185,7 +185,7 @@
     <string name="pick_place_desc">Hindi pa available ang pagpili ng lugar.</string>
     <string name="place_picker_location_lat_lng">(%1$.7f, %2$.7f)</string>
     <string name="perm_gsf_read_gservices_label">basahin ang configuration ng serbisyo ng Google</string>
-    <string name="lacking_permission_toast">Mga serbisyo ng microG: Kulang ng pahintulot na <xliff:g example="have full network acccess">%1$s</xliff:g></string>
+    <string name="lacking_permission_toast">Mga serbisyo ng Capycro-G: Kulang ng pahintulot na <xliff:g example="have full network acccess">%1$s</xliff:g></string>
     <string name="self_check_resolution_perm_granted">Ito ang pinakamalakas na indikasyon na ang ROM ay sumusuporta ng paggaya ng signature, pero nangangailangan ng higit pang aksyon para paganahin. Mangyaring suriin ang dokumentasyon kung anong mga step ang maaring kinakilangan.</string>
     <string name="self_check_resolution_app_installed">I-install ang application na <xliff:g example="F-Droid">%1$s</xliff:g> o isang compatible. Mangyaring suriin ang dokumentasyon kung anong mga application ang sinusuportahan.</string>
     <string name="self_check_name_battery_optimizations">Hindi pinapansin ang pag-optimize ng baterya:</string>
@@ -194,7 +194,7 @@
     <string name="pref_auth_include_android_id_summary">Kapag na-disable, hindi mali-link ang mga kahilingan sa pag-authenticate sa pagpaparehistro ng device, na maaaring magpapahintulot sa mga hindi awtorisadong device na mag-sign in, ngunit maaaring magkaroon ng mga hindi inaasahang kahihinatnan.</string>
     <string name="pref_auth_trust_google_title">Pagkatiwalaan ang Google para sa mga pahintulot ng app</string>
     <string name="pref_auth_trust_google_summary">Kapag naka-disable, ang user ay tinatanong bago ang awtorisasyon ng app na hiling ay ipapadala sa Google. Ang ibang mga application ay mabibigong gamitin ang Google account kapag naka-disable ito.</string>
-    <string name="pref_checkin_enable_summary">Nirerehistro ang iyong device sa mga serbisyo ng Google at gagawa ng kakaibang device identitfier. Tinatanggal ng microG ang mga nakakakilalang bahagi maliban sa pangalan ng iyong Google account at data ng pagrehistro.</string>
+    <string name="pref_checkin_enable_summary">Nirerehistro ang iyong device sa mga serbisyo ng Google at gagawa ng kakaibang device identitfier. Tinatanggal ng Capycro-G ang mga nakakakilalang bahagi maliban sa pangalan ng iyong Google account at data ng pagrehistro.</string>
     <string name="pref_add_account_summary">Magdagdag ng Google account</string>
     <string name="pref_more_settings">Higit pa</string>
     <string name="pref_gcm_heartbeat_title">Pagitan ng heartbeat ng Cloud na Pagmemensahe</string>
@@ -217,7 +217,7 @@
     <string name="prefcat_push_networks_title">Mga network na gagamitin para sa push notification</string>
     <string name="safetynet_intro">Ang Google SafetyNet ay isang sistema ng sertipikason ng device, na sinisigurado na ang device ay maayos na na-secure at compatible sa Android CTS. Ang ibang mga application ay gumagamit ng SafetyNet para sa mga kadahilanang pangseguridad o isang kinakailangan para sa tamper-protection.
 \n
-\nAng microG GmsCore ay naglalaman ng libreng implementasyon ng SafetyNet, pero ang opisyal na server ay nangangailangan na ang mga hiling ng SafetyNet ay naka-sign gamit ang proprietary na sistema ng DroidGuard.</string>
+\nAng Capycro-G ay naglalaman ng libreng implementasyon ng SafetyNet, pero ang opisyal na server ay nangangailangan na ang mga hiling ng SafetyNet ay naka-sign gamit ang proprietary na sistema ng DroidGuard.</string>
     <string name="perm_car_vendor_extension_label">Channel ng vendor ng kotse</string>
     <string name="perm_car_vendor_extension_description">I-access ang channel ng vendor ng iyong kotse para ipagpalit ang impormasyon sa kotse</string>
     <string name="credentials_assisted_continue">Magpatuloy</string>
@@ -235,14 +235,14 @@
     <string name="auth_package_override_request_message">Gustong i-access ng <b><xliff:g example="F-Droid">%1$s</xliff:g></b> ang iyong account na kung ito ay <b><xliff:g example="F-Droid">%2$s</xliff:g> ni/ng <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. Maaaring bigyan ito ng pribilehiyong pag-access sa iyong account.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Awtomatikong idagdag ang mga libreng app sa library</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Maaaring suriin ng mga libreng app kapag na-download sila sa Google Play. Awtomatikong dagdagan ang mga libreng app sa iyong account library para palaging mapasa ang pagsuri para sa lahat ng mga libreng app na available sa iyo.</string>
-    <string name="limited_services_app_name">Mga Limitadong Serbisyo ng microG</string>
+    <string name="limited_services_app_name">Mga Limitadong Serbisyo ng Capycro-G</string>
     <string name="auth_action_notification_title">Nangangailangan ng aksyon sa account</string>
     <string name="auth_action_notification_content">Nangangailangan ng iyong Google account ng karagdagang setup.</string>
     <string name="auth_action_step_enable_checkin">Buksan ang pagrehistro ng device</string>
     <string name="auth_action_step_enable_gcm">Buksan ang Cloud na Pagmemensahe</string>
     <string name="auth_action_step_enable_gcm_description">Maaari mong i-disable ang Cloud na Pagmemensahe pagkatapos ng pag-set up ng account.</string>
-    <string name="auth_action_step_allow_microg_gcm">Payagan ang Cloud na Pagmemensahe para sa microG</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Batay sa iyong mga kagustuhan, kinakailangan ng microG ang iyong pahintulot bago ito irehistro ang sarili para sa Cloud na Pagmemensahe.</string>
+    <string name="auth_action_step_allow_microg_gcm">Payagan ang Cloud na Pagmemensahe para sa Capycro-G</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Batay sa iyong mga kagustuhan, kinakailangan ng Capycro-G ang iyong pahintulot bago ito irehistro ang sarili para sa Cloud na Pagmemensahe.</string>
     <string name="auth_action_step_enable_lockscreen">Mag-configure ng secure na lock ng screen</string>
     <string name="auth_action_step_enable_lockscreen_description">Ang iyong Google account ay ipinamamahala ng iyong lugar ng trabaho o ang iyong institusyong pang-edukasyon. Nagpasya ang iyong tagapangasiwa na ang mga device ay kailangan ng secure na screen lock bago nila ma-access ang data ng account.\n\nPaki-set up ang password, PIN, o pattern na lock screen.</string>
     <string name="auth_action_step_perform_content_description">I-click para isagawa ang hakbang</string>
@@ -251,10 +251,10 @@
     <string name="limited_services_dialog_information_ack">Naiintindihan ko</string>
     <string name="auth_action_notification_channel_name">Mga alerto sa Google account</string>
     <string name="auth_action_activity_header">Tapusing i-set up ang iyong Google account</string>
-    <string name="auth_action_notification_channel_description">Inaabisuhan kapag ang isa sa iyong mga Google account ay nangangailangan ng karagdagang setup bago ito magamit o kapag ang account ay hindi compatible sa microG.</string>
+    <string name="auth_action_notification_channel_description">Inaabisuhan kapag ang isa sa iyong mga Google account ay nangangailangan ng karagdagang setup bago ito magamit o kapag ang account ay hindi compatible sa Capycro-G.</string>
     <string name="auth_action_activity_explanation">Kumpletuhin ang mga sumusunod na hakbang upang magamit ang Google account na %s sa device na ito.</string>
     <string name="auth_action_step_enable_checkin_description">Kailangang i-rehistro ang iyong device sa Google kahit isang beses.\n\nMaaari mong i-disable ang pagrehistro ng device sa Google pagkatapos ng pag-set up ng account.</string>
-    <string name="limited_services_dialog_information">Ginagamit mo ang Mga Limitadong Serbisyo ng microG. Hindi tulad ng nakasanayan na Mga Serbisyo ng microG, ang flavor na ito ay gumagana para sa mga app ba gumagamit ng mga library ng microG, hindi ang mula sa Google Play. Nangangahulugan nito na hindi papansinin ng mga karamihang application ang mga serbisyo na ito.</string>
+    <string name="limited_services_dialog_information">Ginagamit mo ang Mga Limitadong Serbisyo ng Capycro-G. Hindi tulad ng nakasanayan na Mga Serbisyo ng Capycro-G, ang flavor na ito ay gumagana para sa mga app ba gumagamit ng mga library ng Capycro-G, hindi ang mula sa Google Play. Nangangahulugan nito na hindi papansinin ng mga karamihang application ang mga serbisyo na ito.</string>
     <string name="pref_vending_asset_delivery_category">Asset Delivery ng Google Play</string>
     <string name="pref_vending_asset_delivery_summary">I-download ang mga karagdagang asset kapag hiniling ng mga app na gumagamit ng Play Asset Delivery</string>
     <string name="pref_vending_asset_delivery_switch">I-enable ang on-demand na pag-deliver ng asset</string>
@@ -283,11 +283,11 @@
     <string name="pref_vending_split_install_switch">On-demand na pag-install ng component</string>
     <string name="pref_vending_licensing_split_install_summary">Payagan ang mga app na mag-download at mag-install ng mga karagdagang component</string>
     <string name="pref_workprofile_create_account">Payagan ang pag-setup ng account sa trabaho</string>
-    <string name="barcode_scanner_brand">Na-scan ng microG sa ngalan ng %1$s</string>
+    <string name="barcode_scanner_brand">Na-scan ng Capycro-G sa ngalan ng %1$s</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">Kailangan i-access ng mga serbisyo ng microG ang camera ng iyong device para mag-scan ng code para sa %1$s.\n\nUpang paganahin, pakibigay ang pahintulot ng camera sa mga serbisyo ng microG sa Mga Setting.</string>
+    <string name="camera_permission_dialog_message">Kailangan i-access ng mga serbisyo ng Capycro-G ang camera ng iyong device para mag-scan ng code para sa %1$s.\n\nUpang paganahin, pakibigay ang pahintulot ng camera sa mga serbisyo ng Capycro-G sa Mga Setting.</string>
     <string name="camera_permission_dialog_title">Kinakailangan ang pahintulot ng Camera</string>
-    <string name="pref_workprofile_disclaimer">Responsibilidad mong tiyakin na ang iyong paggamit ng microG ay naaayon sa mga patakaran ng korporasyon. Ibinibigay ang microG sa batayan ng pinakamahusay na pagsisikap at hindi magagarantiya na kumilos nang eksakto tulad ng inaasahan.</string>
+    <string name="pref_workprofile_disclaimer">Responsibilidad mong tiyakin na ang iyong paggamit ng Capycro-G ay naaayon sa mga patakaran ng korporasyon. Ibinibigay ang Capycro-G sa batayan ng pinakamahusay na pagsisikap at hindi magagarantiya na kumilos nang eksakto tulad ng inaasahan.</string>
     <string name="pref_workprofile_intro">Kapag nagse-set up ng profile sa trabaho para sa iyong lugar ng pag-trabaho o institusyong pang-edukasyon, maaaring subukan ng setup na kumonekta sa Google para i-enable ang pag-download mga app sa profile na iyan.</string>
     <string name="credentials_assisted_choose_account_error_tips">Abnormalidad ng account</string>
     <string name="credentials_assisted_signin_add_account">Magdagdag ng Account</string>
@@ -372,7 +372,7 @@
     <string name="pref_app_install_settings_title">Mga Setting ng App Installer</string>
     <string name="pref_app_install_switch_title">Payagan ang Pag-install ng App</string>
     <string name="pref_app_install_other_apps_note">Pinapayagan ng awtorisasyon ang pag-install ng mga app na ibinigay mula sa iba pang mga pinagmulan.</string>
-    <string name="pref_app_install_permission_instruction">Para masigurado na gumagana nang mabuti ang iyong mga naka-install na app, mangyaring pahintulutan ang Kasamahan ng microG na mag-install ng mga app na na-download ng mga ibang pinagmulan.</string>
+    <string name="pref_app_install_permission_instruction">Para masigurado na gumagana nang mabuti ang iyong mga naka-install na app, mangyaring pahintulutan ang Kasamahan ng Capycro-G na mag-install ng mga app na na-download ng mga ibang pinagmulan.</string>
     <string name="prefcat_app_install_list_title">Mga app na gumagamit ng App Installer</string>
     <string name="service_name_google_location_sharing">Google Location Sharing</string>
     <string name="location_sharing_description">Ipamahala ang iyong real-time na pagbabahagi ng lokasyon sa mga Google app at serbisyo mula sa device na ito</string>

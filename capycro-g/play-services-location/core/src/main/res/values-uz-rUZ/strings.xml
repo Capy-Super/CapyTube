@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Taxminiy joylashuvni majburlash</string>
     <string name="pref_location_app_force_coarse_summary">Ilovaning ruxsat darajasini e\'tiborsiz qoldirgan holda, unga har doim taxminiy joylashuvlarni qaytarish.</string>
     <string name="prefcat_app_last_location">Oxirgi xabar qilingan joylashuv</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Yaxshiroq tajriba uchun qurilma joylashuvini yoqing, u microG joylashuv xizmatidan foydalanadi</string>
-    <string name="location_settings_dialog_message_title_to_continue">Davom etish uchun qurilma joylashuvini yoqing, u microG joylashuv xizmatidan foydalanadi</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Yaxshiroq tajriba uchun qurilma joylashuvini yoqing, u Capycro-G joylashuv xizmatidan foydalanadi</string>
+    <string name="location_settings_dialog_message_title_to_continue">Davom etish uchun qurilma joylashuvini yoqing, u Capycro-G joylashuv xizmatidan foydalanadi</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Qurilmangiz quyidagilarni bajarishi kerak:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, mobil tarmoqlar va sensorlardan foydalanish</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG xizmatiga joylashuv ruxsatlarini bering</string>
-    <string name="location_settings_dialog_message_gls_consent">microG joylashuv xizmatidan foydalaning; ushbu xizmatning bir qismi sifatida microG joylashuv aniqligini va joylashuvga asoslangan xizmatlarni yaxshilash uchun vaqti-vaqti bilan joylashuv ma\'lumotlarini yig\'ishi va ushbu ma\'lumotlardan anonim tarzda foydalanishi mumkin.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G xizmatiga joylashuv ruxsatlarini bering</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G joylashuv xizmatidan foydalaning; ushbu xizmatning bir qismi sifatida Capycro-G joylashuv aniqligini va joylashuvga asoslangan xizmatlarni yaxshilash uchun vaqti-vaqti bilan joylashuv ma\'lumotlarini yig\'ishi va ushbu ma\'lumotlardan anonim tarzda foydalanishi mumkin.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Batafsil ma\'lumot uchun joylashuv sozlamalariga o\'ting.</string>
     <string name="location_settings_dialog_btn_cancel">Rahmat, shart emas</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

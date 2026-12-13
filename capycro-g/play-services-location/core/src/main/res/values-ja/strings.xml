@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="location_settings_dialog_message_title_to_continue">続行するには、デバイスの位置情報をオンにしてください。これはmicroGの位置情報サービスを使用します</string>
-    <string name="location_settings_dialog_message_gls_consent">microG 位置情報サービスを利用します。このサービスの一環として、 microG は定期的に位置情報を収集し、位置情報の精度と位置情報サービスの改善のために、このデータを匿名化した形で利用する場合があります。</string>
+    <string name="location_settings_dialog_message_title_to_continue">続行するには、デバイスの位置情報をオンにしてください。これはCapycro-Gの位置情報サービスを使用します</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G 位置情報サービスを利用します。このサービスの一環として、 Capycro-G は定期的に位置情報を収集し、位置情報の精度と位置情報サービスの改善のために、このデータを匿名化した形で利用する場合があります。</string>
     <string name="location_settings_dialog_btn_cancel">結構です</string>
     <string name="location_settings_dialog_btn_sure">OK</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">より良い体験のため、デバイスの位置情報をオンにしてください。これは microG の位置情報サービスを利用します</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">より良い体験のため、デバイスの位置情報をオンにしてください。これは Capycro-G の位置情報サービスを利用します</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS、Wi-Fi、モバイルネットワーク、センサーを利用する</string>
     <string name="location_settings_dialog_message_details_end_paragraph">詳細については、位置情報設定をご覧ください。</string>
     <string name="service_name_location">ロケーション</string>
@@ -31,7 +31,7 @@
     <string name="pref_location_app_force_coarse_summary">常に大まかな位置情報をこのアプリに返すようにし、権限を無視する。</string>
     <string name="prefcat_app_last_location">最後に報告された位置</string>
     <string name="location_settings_dialog_message_details_start_paragraph">あなたのデバイスには以下が必要となります：</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG サービスに位置情報のアクセス許可を付与する</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G サービスに位置情報のアクセス許可を付与する</string>
     <string name="pref_location_custom_url_summary">これによりカスタムサービスURLを設定できます。無効な値を設定すると、位置情報サービスが応答しなくなるか、完全に利用できなくなる可能性があります。</string>
     <string name="pref_location_custom_url_details">/v1/geolocate パスは自動的に追加されます。位置情報プロバイダーがキーを必要とする場合、ルートURLにクエリパラメータとして追加できます。</string>
     <string name="pref_location_custom_url_input_hint">カスタムサービスURL</string>

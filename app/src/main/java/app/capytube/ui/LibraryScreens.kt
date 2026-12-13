@@ -52,6 +52,7 @@ fun LibraryScreen(state: AppState, padding: PaddingValues) {
                 IconAction(Icons.Settings, stringResource(R.string.settings), onClick = state::openSettings)
             }
         }
+        if (signedIn) item { ProfileCard(state, Modifier.padding(bottom = 14.dp)) }
         item {
             Group {
                 Entry(Icons.Clock, R.string.watch_later, later.size) { state.openMine(Saved.LATER, R.string.watch_later) }
@@ -79,6 +80,7 @@ fun LibraryScreen(state: AppState, padding: PaddingValues) {
                 }
             }
         }
+        if (signedIn) item { AccountPlaylists((state.stack.first() as Screen.Home).playlists, state) }
         if (mine.isNotEmpty()) {
             item { SectionTitle(stringResource(R.string.my_playlists)) }
             item {

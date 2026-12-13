@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> रजिस्टर्ड ऐप्स</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">microG Services को ठीक से काम करने के लिए आवश्यक अनुमति नहीं दी गई है।</item>
-        <item quantity="other">microG Services को ठीक से काम करने के लिए आवश्यक अनुमतियां नहीं दी गई हैं।</item>
+        <item quantity="one">Capycro-G को ठीक से काम करने के लिए आवश्यक अनुमति नहीं दी गई है।</item>
+        <item quantity="other">Capycro-G को ठीक से काम करने के लिए आवश्यक अनुमतियां नहीं दी गई हैं।</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">अनुमति की आवश्यकता है</item>

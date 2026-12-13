@@ -38,7 +38,7 @@
     <string name="exposure_confirm_stop_button">Vypnout</string>
     <string name="exposure_confirm_keys_title">Chcete sdílet vaše ID s aplikací <xliff:g example="eRouška">%1$s</xliff:g>\?</string>
     <string name="exposure_confirm_keys_button">Sdílet</string>
-    <string name="exposure_confirm_permission_description"><xliff:g example="Služby microG">%1$s</xliff:g> vyžadují dodatečná oprávnění.</string>
+    <string name="exposure_confirm_permission_description"><xliff:g example="Služby Capycro-G">%1$s</xliff:g> vyžadují dodatečná oprávnění.</string>
     <string name="exposure_confirm_permission_button">Udělit</string>
     <string name="exposure_confirm_bluetooth_description">Je třeba povolit Bluetooth.</string>
     <string name="exposure_confirm_location_description">Je vyžadován přístup k poloze.</string>

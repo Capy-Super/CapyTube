@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Kokapen zehatz gabea behartu</string>
     <string name="pref_location_app_force_coarse_summary">Itzuli beti kokapen zehatz gabeak aplikazio honi, haren baimen maila ignoratuz.</string>
     <string name="prefcat_app_last_location">Azken kokapen jakinarazitakoa</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Esperientzia hobetzeko, aktibatu gailuaren kokapena, microG-ren kokapen zerbitzua erabiltzen duena</string>
-    <string name="location_settings_dialog_message_title_to_continue">Jarraitzeko, aktibatu gailuaren kokapena, microG-ren kokapen zerbitzua erabiltzen duena</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Esperientzia hobetzeko, aktibatu gailuaren kokapena, Capycro-G-ren kokapen zerbitzua erabiltzen duena</string>
+    <string name="location_settings_dialog_message_title_to_continue">Jarraitzeko, aktibatu gailuaren kokapena, Capycro-G-ren kokapen zerbitzua erabiltzen duena</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Zure gailuak hondez egin beharko du:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, sare zelularetak eta sensorak erabili</string>
-    <string name="location_settings_dialog_message_grant_permissions">Kokapen baimenak eman microG Zerbitzuari</string>
-    <string name="location_settings_dialog_message_gls_consent">Erabili microG kokapen zerbitzua; zerbitzu honen parte gisa, microG-k kokapen datuak periodikoki bildu ditzake eta datu hauek modu anonimoan erabili ditzake kokapenaren zehaztasuna eta kokapenean oinarritutako zerbitzuak hobetzeko.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Kokapen baimenak eman Capycro-G Zerbitzuari</string>
+    <string name="location_settings_dialog_message_gls_consent">Erabili Capycro-G kokapen zerbitzua; zerbitzu honen parte gisa, Capycro-G-k kokapen datuak periodikoki bildu ditzake eta datu hauek modu anonimoan erabili ditzake kokapenaren zehaztasuna eta kokapenean oinarritutako zerbitzuak hobetzeko.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Xehetasunetarako, joan kokapen konfiguraziora.</string>
     <string name="location_settings_dialog_btn_cancel">Ez, eskerrik asko</string>
     <string name="location_settings_dialog_btn_sure">Ados</string>

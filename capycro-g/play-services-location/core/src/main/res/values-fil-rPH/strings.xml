@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Pilitin ang magaspang na lokasyon</string>
     <string name="pref_location_app_force_coarse_summary">Laging magbalik ng magaspang na lokasyon sa app na ito, hindi pinapansin ang antas ng pahintulot nito.</string>
     <string name="prefcat_app_last_location">Huling naiulat na lokasyon</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Para sa mas mahusay na karanasan, buksan ang lokasyon ng device, na gumagamit ng serbisyo ng lokasyon ng microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Upang magpatuloy, buksan ang lokasyon ng device, na gumagamit ng serbisyo ng lokasyon ng microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Para sa mas mahusay na karanasan, buksan ang lokasyon ng device, na gumagamit ng serbisyo ng lokasyon ng Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Upang magpatuloy, buksan ang lokasyon ng device, na gumagamit ng serbisyo ng lokasyon ng Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Ang iyong device ay kailangang:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Gamitin ang GPS, Wi-Fi, mga cell network, at mga sensor</string>
-    <string name="location_settings_dialog_message_grant_permissions">Ibigay ang mga pahintulot sa lokasyon sa microG Service</string>
-    <string name="location_settings_dialog_message_gls_consent">Gamitin ang serbisyo ng lokasyon ng microG; bilang bahagi ng serbisyong ito, maaaring mangolekta ang microG ng data ng lokasyon nang pana-panahon at gamitin ang data na ito sa isang hindi kilalang paraan upang mapabuti ang katumpakan ng lokasyon at mga serbisyong batay sa lokasyon.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Ibigay ang mga pahintulot sa lokasyon sa Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Gamitin ang serbisyo ng lokasyon ng Capycro-G; bilang bahagi ng serbisyong ito, maaaring mangolekta ang Capycro-G ng data ng lokasyon nang pana-panahon at gamitin ang data na ito sa isang hindi kilalang paraan upang mapabuti ang katumpakan ng lokasyon at mga serbisyong batay sa lokasyon.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Para sa mga detalye, pumunta sa mga setting ng lokasyon.</string>
     <string name="location_settings_dialog_btn_cancel">Hindi salamat</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

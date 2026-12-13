@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="lib_name">Công cụ giao diện microG</string>
-    <string name="lib_license">Giấy phép Apache 2.0, nhóm microG</string>
+    <string name="lib_name">Công cụ giao diện Capycro-G</string>
+    <string name="lib_license">Giấy phép Apache 2.0, nhóm Capycro-G</string>
 
     <string name="about_version_str">Phiên bản %1$s</string>
     <string name="about_name_version_str">%1$s %2$s</string>
@@ -10,14 +10,14 @@
     <string name="prefcat_setup">Thiết lập</string>
 
     <string name="self_check_title">Tự kiểm tra</string>
-    <string name="self_check_desc">Kiểm tra xem hệ thống của bạn đã sẵn sàng để dùng microG chưa.</string>
+    <string name="self_check_desc">Kiểm tra xem hệ thống của bạn đã sẵn sàng để dùng Capycro-G chưa.</string>
 
     <string name="self_check_cat_permissions">Cấp quyền</string>
     <string name="self_check_name_permission">Quyền %1$s:</string>
     <string name="self_check_name_permission_interact_across_profiles">Quyền tương tác với hồ sơ công việc:</string>
     <string name="self_check_resolution_permission">Chạm vào đây để cấp quyền. Nếu không, một số ứng dụng có thể chạy không ổn định.</string>
 
-    <string name="about_root_title">Demo giao diện microG</string>
+    <string name="about_root_title">Demo giao diện Capycro-G</string>
     <string name="about_root_summary">Giới thiệu</string>
     <string name="about_root_version">Phiên bản v0.1.0</string>
     <string name="about_root_libraries">Thư viện đi kèm</string>

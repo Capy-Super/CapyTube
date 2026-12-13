@@ -18,7 +18,7 @@
     <string name="pref_exposure_app_last_report_summary_diagnosis_keys">Traité <xliff:g example="121031">%1$d</xliff:g> clés de diagnostic.</string>
     <string name="pref_exposure_app_last_report_summary_encounters_prefix"><xliff:g example="3">%1$d</xliff:g> expositions à risque rapportées :</string>
     <string name="exposure_confirm_keys_title">Partager vos IDs avec <xliff:g example="Corona-Warn">%1$s</xliff:g> ?</string>
-    <string name="exposure_confirm_permission_description"><xliff:g example="microG Services">%1$s</xliff:g> nécessite des autorisations supplémentaires.</string>
+    <string name="exposure_confirm_permission_description"><xliff:g example="Capycro-G">%1$s</xliff:g> nécessite des autorisations supplémentaires.</string>
     <string name="pref_exposure_app_report_updated_title">Mis à jour : <xliff:g example="Aujourd'hui, 14:02">%1$s</xliff:g></string>
     <string name="pref_exposure_app_report_entry_combined"><xliff:g example="Il y a 12 minutes environ">%1$s</xliff:g>, <xliff:g example="exposition distante">%2$s</xliff:g></string>
     <string name="pref_exposure_rpis_histogram_legend_records"><xliff:g example="0 - 50">%1$s</xliff:g> IDs par heure</string>

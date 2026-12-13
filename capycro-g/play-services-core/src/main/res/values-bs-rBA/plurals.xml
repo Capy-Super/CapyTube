@@ -21,9 +21,9 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> registrovanih aplikacija</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Dozvola potrebna za pravilno funkcionisanje microG usluga nije dodijeljena.</item>
-        <item quantity="few">Dozvole potrebne za pravilno funkcionisanje microG usluga nisu dodijeljene.</item>
-        <item quantity="other">Dozvole potrebne za pravilno funkcionisanje microG usluga nisu dodijeljene.</item>
+        <item quantity="one">Dozvola potrebna za pravilno funkcionisanje Capycro-G usluga nije dodijeljena.</item>
+        <item quantity="few">Dozvole potrebne za pravilno funkcionisanje Capycro-G usluga nisu dodijeljene.</item>
+        <item quantity="other">Dozvole potrebne za pravilno funkcionisanje Capycro-G usluga nisu dodijeljene.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Zatraži nedostajuću dozvolu</item>

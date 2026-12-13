@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="toast_installed">L\'app microG Companion non può essere usata da sola. Sono state aperte le impostazioni di microG.</string>
-    <string name="toast_not_installed">L\'app microG Companion non può essere usata da sola. Installa l\'app microG Services per utilizzare microG.</string>
-    <string name="app_name">microG Companion</string>
+    <string name="toast_installed">L\'app Capycro-G Companion non può essere usata da sola. Sono state aperte le impostazioni di Capycro-G.</string>
+    <string name="toast_not_installed">L\'app Capycro-G Companion non può essere usata da sola. Installa l\'app Capycro-G per utilizzare Capycro-G.</string>
+    <string name="app_name">Capycro-G Companion</string>
     <string name="pay_disabled">Al momento non è possibile effettuare pagamenti</string>
     <string name="license_notification_channel_name">Notifiche di licenza</string>
     <string name="license_notification_channel_description">Avvisa quando un\'applicazione cerca di convalidare la propria licenza, ma non sei connesso a nessun account Google.</string>
@@ -49,8 +49,8 @@
     <string name="billing_permission_label">Servizio di fatturazione Google Play</string>
     <string name="app_install_permission_allowed">Consenti</string>
     <string name="app_install_needs_permissions_title">Installatore App</string>
-    <string name="app_install_allow_to_install_third_app">Consenti a “microG Companion” di installare le app scaricate da “%1$s”</string>
+    <string name="app_install_allow_to_install_third_app">Consenti a “Capycro-G Companion” di installare le app scaricate da “%1$s”</string>
     <string name="app_install_refuse_permission_remind">Se rifiuti, l’installazione dell’app fallirà.</string>
-    <string name="app_install_refuse_permission_remind_sub">Puoi modificare l’autorizzazione in qualsiasi momento nelle Impostazioni di microG.</string>
+    <string name="app_install_refuse_permission_remind_sub">Puoi modificare l’autorizzazione in qualsiasi momento nelle Impostazioni di Capycro-G.</string>
     <string name="app_install_not_remind_again">Mantieni la scelta e non chiedere più</string>
 </resources>

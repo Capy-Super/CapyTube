@@ -6,7 +6,7 @@ plugins {
 }
 
 // GitHub Actions passes the version of the tag and the signing key. A build at home has neither.
-val version = providers.environmentVariable("VERSION").orNull ?: "0.4.0"
+val version = providers.environmentVariable("VERSION").orNull ?: "0.5.0"
 val keystore = providers.environmentVariable("KEYSTORE_FILE").orNull
 
 android {

@@ -369,7 +369,7 @@
     <string name="pref_app_install_settings_title">ஆப் நிறுவி அமைப்புகள்</string>
     <string name="pref_app_install_switch_title">ஆப்ச் நிறுவலை அனுமதிக்கவும்</string>
     <string name="pref_app_install_other_apps_note">பிற ஆதாரங்களில் இருந்து வழங்கப்பட்ட பயன்பாடுகளை நிறுவ ஏற்பு அனுமதிக்கிறது.</string>
-    <string name="pref_app_install_permission_instruction">நீங்கள் நிறுவிய பயன்பாடுகள் சரியாகச் செயல்படுவதை உறுதிசெய்ய, பிற ஆதாரங்களில் இருந்து பதிவிறக்கம் செய்யப்பட்ட பயன்பாடுகளை நிறுவ microG Companionஐ அங்கீகரிக்கவும்.</string>
+    <string name="pref_app_install_permission_instruction">நீங்கள் நிறுவிய பயன்பாடுகள் சரியாகச் செயல்படுவதை உறுதிசெய்ய, பிற ஆதாரங்களில் இருந்து பதிவிறக்கம் செய்யப்பட்ட பயன்பாடுகளை நிறுவ Capycro-G Companionஐ அங்கீகரிக்கவும்.</string>
     <string name="prefcat_app_install_list_title">ஆப்ச் நிறுவியைப் பயன்படுத்தும் பயன்பாடுகள்</string>
     <string name="service_name_google_location_sharing">Google இருப்பிடப் பகிர்வு</string>
     <string name="location_sharing_description">இந்தச் சாதனத்திலிருந்து Google ஆப்ச் மற்றும் சேவைகள் முழுவதும் உங்கள் நிகழ்நேர இருப்பிடப் பகிர்வை நிர்வகிக்கவும்</string>

@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Lazimisha eneo lisilo sahihi</string>
     <string name="pref_location_app_force_coarse_summary">Kila mara rudisha maeneo yasiyo sahihi kwa programu hii, huku ukipuuza kiwango chake cha ruhusa.</string>
     <string name="prefcat_app_last_location">Eneo la mwisho lililoripotiwa</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Kwa uzoefu bora zaidi, washa eneo la kifaa, ambalo hutumia huduma ya eneo ya microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Ili kuendelea, washa eneo la kifaa, ambalo hutumia huduma ya eneo ya microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Kwa uzoefu bora zaidi, washa eneo la kifaa, ambalo hutumia huduma ya eneo ya Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Ili kuendelea, washa eneo la kifaa, ambalo hutumia huduma ya eneo ya Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Kifaa chako kitahitaji:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Tumia GPS, Wi‑Fi, mitandao ya simu, na vitambuzi</string>
-    <string name="location_settings_dialog_message_grant_permissions">Toa ruhusa za eneo kwa Huduma ya microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Tumia huduma ya eneo ya microG; kama sehemu ya huduma hii, microG inaweza kukusanya data ya eneo mara kwa mara na kutumia data hii kwa njia isiyojulikana ili kuboresha usahihi wa eneo na huduma zinazozingatia eneo.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Toa ruhusa za eneo kwa Huduma ya Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Tumia huduma ya eneo ya Capycro-G; kama sehemu ya huduma hii, Capycro-G inaweza kukusanya data ya eneo mara kwa mara na kutumia data hii kwa njia isiyojulikana ili kuboresha usahihi wa eneo na huduma zinazozingatia eneo.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Kwa maelezo zaidi, nenda kwenye mipangilio ya eneo.</string>
     <string name="location_settings_dialog_btn_cancel">Hapana, asante</string>
     <string name="location_settings_dialog_btn_sure">Sawa</string>

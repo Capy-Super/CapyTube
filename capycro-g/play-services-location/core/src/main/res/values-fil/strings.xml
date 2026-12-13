@@ -15,7 +15,7 @@
     <string name="pref_location_app_force_coarse_title">Pilitin ang magaspang na lokasyon</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Kakailanganin ng iyong device na:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Gumamit ng GPS, Wi‑Fi, mga cell network, at mga sensor</string>
-    <string name="location_settings_dialog_message_gls_consent">Gamitin ang serbisyo ng lokasyon ng microG; bilang bahagi ng serbisyong ito, maaring pana-panahong kolektahin ng microG ang data ng lokasyon at gamitin ang data na ito sa isang hindi kilalang paraan upang mapabuti ang katumpakan ng lokasyon at mga serbisyong nakabatay sa lokasyon.</string>
+    <string name="location_settings_dialog_message_gls_consent">Gamitin ang serbisyo ng lokasyon ng Capycro-G; bilang bahagi ng serbisyong ito, maaring pana-panahong kolektahin ng Capycro-G ang data ng lokasyon at gamitin ang data na ito sa isang hindi kilalang paraan upang mapabuti ang katumpakan ng lokasyon at mga serbisyong nakabatay sa lokasyon.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Para sa mga detalye, pumunta sa mga setting ng lokasyon.</string>
     <string name="location_settings_dialog_btn_cancel">Hindi, salamat</string>
     <string name="location_settings_dialog_btn_sure">OK</string>
@@ -23,12 +23,12 @@
     <string name="pref_location_wifi_learning_enabled_summary">Mag-imbak ng mga lokasyon ng Wi-Fi nang lokal kapag ginamit ang GPS.</string>
     <string name="pref_geocoder_nominatim_enabled_title">Gamitin ang Nominatim</string>
     <string name="pref_location_app_force_coarse_summary">Palaging ibalik ang mga magaspang na lokasyon sa app na ito, hindi pinapansin ang antas ng pahintulot nito.</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Para sa mas magandang karanasan, buksan ang lokasyon ng device, na gumagamit ng serbisyo ng lokasyon ng microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Para magpatuloy, buksan ang lokasyon ng device, na gumagamit ng serbisyo ng lokasyon ng microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Para sa mas magandang karanasan, buksan ang lokasyon ng device, na gumagamit ng serbisyo ng lokasyon ng Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Para magpatuloy, buksan ang lokasyon ng device, na gumagamit ng serbisyo ng lokasyon ng Capycro-G</string>
     <string name="pref_location_custom_url_summary">Nagbibigay-daan sa pagtakda ng custom na URL ng serbisyo. Ang mga hindi wastong value ay maaring magdulot na ang mga serbisyo ng lokasyon na hindi tumugon o hindi available.</string>
     <string name="pref_location_custom_url_details">Ang /v1/geolocate na path ay awtomatikong dinudugtungan. Kapag ang provider ng lokasyon ay nangangailangan ng key, maari itong dugtungan bilang query parameter sa root URL.</string>
     <string name="pref_location_custom_url_input_hint">Custom na URL ng serbisyo</string>
-    <string name="location_settings_dialog_message_grant_permissions">Ibigay ang mga pahintulot ng lokasyon sa Serbisyo ng microG</string>
+    <string name="location_settings_dialog_message_grant_permissions">Ibigay ang mga pahintulot ng lokasyon sa Serbisyo ng Capycro-G</string>
     <string name="pref_location_wifi_online_enabled_summary">Kunin ang naka-base sa Wi-Fi na lokasyon mula sa online na serbisyo ng lokasyon.</string>
     <string name="location_data_import_title">I-import ang data ng lokasyon mula sa file</string>
     <string name="pref_location_wifi_online_enabled_title">Ihiling mula sa online na serbisyo</string>

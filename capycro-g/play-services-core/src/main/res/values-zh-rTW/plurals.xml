@@ -19,7 +19,7 @@
         <item quantity="other">已註冊 <xliff:g example="123">%1$d</xliff:g> 個應用程式</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="other">未授予 microG 服務正常運作所需的權限。</item>
+        <item quantity="other">未授予 Capycro-G 服務正常運作所需的權限。</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="other">請求缺少的權限</item>

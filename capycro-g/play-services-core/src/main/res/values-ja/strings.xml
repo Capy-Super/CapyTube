@@ -14,8 +14,8 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="gms_settings_name">microG 設定</string>
-    <string name="gms_settings_summary">microG services をセットアップ。</string>
+    <string name="gms_settings_name">Capycro-G 設定</string>
+    <string name="gms_settings_summary">Capycro-G をセットアップ。</string>
     <string name="just_a_sec">しばらくお待ちください…</string>
     <string name="google_account_label">Google</string>
     <string name="ask_permission_tos">続行すると、このアプリと Google がそれぞれの利用規約とプライバシーポリシーに従ってあなたの情報を使用することを許可したことになります。</string>
@@ -54,7 +54,7 @@
     <string name="place_picker_select_title">この位置を選択</string>
     <string name="place_picker_nearby_places">近くの場所</string>
     <string name="place_picker_location_lat_lng">(%1$.7f, %2$.7f)</string>
-    <string name="lacking_permission_toast">MicroG RE: <xliff:g example="have full network acccess">%1$s</xliff:g>の許可がありません</string>
+    <string name="lacking_permission_toast">Capycro-G: <xliff:g example="have full network acccess">%1$s</xliff:g>の許可がありません</string>
     <string name="network_type_mobile">モバイルネットワーク</string>
     <string name="network_type_wifi">Wi-Fi</string>
     <string name="network_type_roaming">ローミング</string>
@@ -64,14 +64,14 @@
     <string name="self_check_cat_gms_packages">インストールされたパッケージ</string>
     <string name="self_check_cat_system">システム</string>
     <string name="self_check_name_fake_sig_perm">システムは署名スプーフィングに対応しています: </string>
-    <string name="self_check_resolution_fake_sig_perm">実行しているROMはネイティブの署名スプーフィングに対応していません。 あなたはXposedやその他のシステムを使用して、署名スプーフィングを使用することが出来ます。 どのROMが署名スプーフィングをサポートしているか、またサポートしていないROMでmicroGを使用する方法に関するドキュメントを確認してください。</string>
+    <string name="self_check_resolution_fake_sig_perm">実行しているROMはネイティブの署名スプーフィングに対応していません。 あなたはXposedやその他のシステムを使用して、署名スプーフィングを使用することが出来ます。 どのROMが署名スプーフィングをサポートしているか、またサポートしていないROMでCapycro-Gを使用する方法に関するドキュメントを確認してください。</string>
     <string name="self_check_name_perm_granted">システムは署名スプーフィング権限の許可しています: </string>
     <string name="self_check_resolution_perm_granted">これは、ROMが署名スプーフィングをサポートしていることを示す強力な指標ですが、有効化するには追加の操作が必要です。 必要になる可能性のある手順についてのドキュメントを確認してください。</string>
     <string name="self_check_name_system_spoofs">システムの署名スプーフィング: </string>
     <string name="self_check_resolution_system_spoofs">必要になる可能性のある手順についてのドキュメントを確認してください。</string>
-    <string name="self_check_pkg_gms">MicroG RE(GmsCore)</string>
-    <string name="self_check_pkg_vending">microG Companion(Phonesky)</string>
-    <string name="self_check_pkg_gsf">microG サービスフレームワーク(GSF)</string>
+    <string name="self_check_pkg_gms">Capycro-G(GmsCore)</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion(Phonesky)</string>
+    <string name="self_check_pkg_gsf">Capycro-G サービスフレームワーク(GSF)</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> がインストールされています。</string>
     <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g>、または互換性のあるものをインストールしてください。 互換性のあるアプリケーションについてのドキュメントを参照してください。</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> が持つ正しい署名: </string>
@@ -87,7 +87,7 @@
     <string name="prefcat_services">サービス</string>
     <string name="prefcat_test">テスト</string>
     <string name="cond_gcm_bat_title">バッテリーの最適化が有効です</string>
-    <string name="cond_gcm_bat_summary">Cloud Messagingが有効になっていますが、microG Serviceのバッテリーの最適化が有効に設定されています。 プッシュ通知が正しく動作するためには、バッテリーの最適化を無効にする必要があります。</string>
+    <string name="cond_gcm_bat_summary">Cloud Messagingが有効になっていますが、Capycro-G Serviceのバッテリーの最適化が有効に設定されています。 プッシュ通知が正しく動作するためには、バッテリーの最適化を無効にする必要があります。</string>
     <string name="cond_gcm_bat_action">最適化無効</string>
     <string name="cond_perm_title">権限がありません</string>
     <string name="prefs_account">アカウント設定</string>
@@ -95,7 +95,7 @@
     <string name="prefs_account_security">サインイン &amp; セキュリティ</string>
     <string name="pref_auth_trust_google_title">アプリの権限についてGoogleを信頼する</string>
     <string name="pref_auth_trust_google_summary">無効にすると、アプリの承認リクエストがGoogleに送信される前にユーザーに確認が求められます。 これが無効になっている場合、一部のアプリケーションはGoogleアカウントの使用に失敗します。</string>
-    <string name="pref_checkin_enable_summary">お使いの携帯電話をGoogleサービスに登録し、一意のデバイス識別コードを作成します。 microGは、識別コードに加えて、登録済みのGoogleアカウント名も使用します。</string>
+    <string name="pref_checkin_enable_summary">お使いの携帯電話をGoogleサービスに登録し、一意のデバイス識別コードを作成します。 Capycro-Gは、識別コードに加えて、登録済みのGoogleアカウント名も使用します。</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">未登録</string>
     <string name="checkin_last_registration">最終登録: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -110,7 +110,7 @@
     <string name="pref_gcm_confirm_new_apps_title">新しいアプリの確認</string>
     <string name="pref_gcm_confirm_new_apps_summary">プッシュ通知を受信する新しいアプリが登録される前に確認する</string>
     <string name="pref_gcm_ping_interval">Ping間隔: <xliff:g example="10 minutes">%1$s</xliff:g></string>
-    <string name="pref_about_title">MicroG REについて</string>
+    <string name="pref_about_title">Capycro-G REについて</string>
     <string name="pref_about_summary">バージョン情報と使用したライブラリ</string>
     <string name="gcm_app_error_unregistering">登録解除中にエラーが発生しました</string>
     <string name="gcm_app_not_installed_anymore">アプリが削除されています</string>
@@ -133,7 +133,7 @@
     <string name="prefcat_push_apps_registered_title">登録されたアプリ</string>
     <string name="prefcat_push_apps_unregistered_title">未登録のアプリ</string>
     <string name="prefcat_push_networks_title">プッシュ通知に使用するためのネットワーク</string>
-    <string name="safetynet_intro">Google SafetyNetはデバイス認証システムであり、デバイスが適切に保護され、Android CTSと互換性があることを保証します。 一部のアプリケーションは、セキュリティ上の理由または改ざん防止の前提条件としてSafetyNetを使用します。\n\nmicroG GmsCoreにはSafetyNetのオープンソースな実装が含まれていますが、公式サーバーでは、プロプライエタリなDroidGuardシステムを使用してSafetyNetリクエストに署名する必要があります。</string>
+    <string name="safetynet_intro">Google SafetyNetはデバイス認証システムであり、デバイスが適切に保護され、Android CTSと互換性があることを保証します。 一部のアプリケーションは、セキュリティ上の理由または改ざん防止の前提条件としてSafetyNetを使用します。\n\nCapycro-GにはSafetyNetのオープンソースな実装が含まれていますが、公式サーバーでは、プロプライエタリなDroidGuardシステムを使用してSafetyNetリクエストに署名する必要があります。</string>
     <string name="safetynet_enable_switch">デバイスの認証を許可</string>
     <string name="pref_safetynet_test_title">SafetyNet テストの実行</string>
     <string name="pref_droidguard_operation_mode">動作モード</string>
@@ -149,14 +149,14 @@
     <string name="pref_auth_include_android_id_title">デバイス登録による認証</string>
     <string name="signin_confirm_button_text">共有と許可</string>
     <string name="signin_subtext_policy">このアプリを使用する前に、%1$s と %2$s を確認してください。</string>
-    <string name="perm_provision_description">ユーザーが操作しなくても、アプリがmicroGサービスを設定できるようにします</string>
+    <string name="perm_provision_description">ユーザーが操作しなくても、アプリがCapycro-Gサービスを設定できるようにします</string>
     <string name="pref_auth_visible_summary">有効にすると、このデバイス上のすべてのアプリケーションは、事前の承認なしにGoogleアカウントのメールアドレスを見ることができます。</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> へのログインを許可</string>
-    <string name="signin_subtext_sharing">続行するために、microG はあなたの Google アカウントの名前、メールアドレス、プロフィール画像を <xliff:g example="F-Droid">%1$s</xliff:g> と共有します。</string>
+    <string name="signin_subtext_sharing">続行するために、Capycro-G はあなたの Google アカウントの名前、メールアドレス、プロフィール画像を <xliff:g example="F-Droid">%1$s</xliff:g> と共有します。</string>
     <string name="signin_subtext_policy_privacy">プライバシーポリシー</string>
     <string name="signin_subtext_policy_terms">利用規約</string>
     <string name="perm_gsf_read_gservices_label">Google サービスの設定を読み取る</string>
-    <string name="perm_provision_label">microG サービスの提供</string>
+    <string name="perm_provision_label">Capycro-G サービスの提供</string>
     <string name="perm_car_speed_label">自動車の速度</string>
     <string name="perm_car_speed_description">あなたの車の速度にアクセスします</string>
     <string name="perm_car_fuel_label">車の燃料レベル</string>
@@ -171,7 +171,7 @@
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> に <xliff:g example="account@example.com">%2$s</xliff:g> への特権アクセスを許可しますか?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> は <b><xliff:g example="F-Droid Inc.">%3$s</xliff:g> の <xliff:g example="F-Droid">%2$s</xliff:g></b> であるかのようにあなたのアカウントにアクセスしようとしています。 これにより、アカウントへの特権アクセスが付与される可能性があります。</string>
     <string name="auth_action_notification_channel_name">Google アカウントへの通知</string>
-    <string name="auth_action_notification_channel_description">Google アカウントのいずれかが使用前に追加設定が必要な場合、またはアカウントが microG と互換性がない場合に通知します。</string>
+    <string name="auth_action_notification_channel_description">Google アカウントのいずれかが使用前に追加設定が必要な場合、またはアカウントが Capycro-G と互換性がない場合に通知します。</string>
     <string name="auth_action_notification_title">アカウント操作が必要です</string>
     <string name="auth_action_notification_content">Google アカウントに追加の設定が必要です。</string>
     <string name="auth_action_reauth_notification_title">アカウント操作が必要です</string>
@@ -181,15 +181,15 @@
     <string name="auth_action_step_enable_checkin_description">デバイスを少なくとも1回は Google に登録する必要があります。\n\nアカウント設定が完了した後に、 Google デバイス登録を無効にできます。</string>
     <string name="auth_action_step_enable_gcm">Cloud Messaging を有効にする</string>
     <string name="auth_action_step_enable_gcm_description">アカウント設定が完了した後に、 Cloud Messaging を無効にできます。</string>
-    <string name="auth_action_step_allow_microg_gcm">microG の Cloud Messaging を許可する</string>
-    <string name="auth_action_step_allow_microg_gcm_description">設定によっては、microG が Cloud Messaging に登録する前に許可が必要になります。</string>
+    <string name="auth_action_step_allow_microg_gcm">Capycro-G の Cloud Messaging を許可する</string>
+    <string name="auth_action_step_allow_microg_gcm_description">設定によっては、Capycro-G が Cloud Messaging に登録する前に許可が必要になります。</string>
     <string name="auth_action_activity_finish">完了</string>
     <string name="auth_action_step_completed_content_description">ステップ完了</string>
     <string name="auth_action_step_perform_content_description">クリックして手順を実行</string>
     <string name="auth_action_step_enable_lockscreen">安全な画面ロックを設定する</string>
     <string name="auth_action_step_enable_lockscreen_description">Google アカウントは職場または教育機関に管理されています。管理者により、デバイスがアカウントデータにアクセスするには安全な画面ロックが必要とされています。\n\nパスワード、PIN、またはパターンロック画面を設定してください。</string>
     <string name="service_name_work_profile">仕事用プロファイル</string>
-    <string name="pref_vending_license_enable_summary">一部のアプリでは、 Google Play で購入したことを確認する必要があります。アプリから要求があった場合、 microG は Google から購入証明をダウンロードできます。無効化されている場合、または Google アカウントが追加されていない場合、ライセンス確認の要求は無視されます。</string>
+    <string name="pref_vending_license_enable_summary">一部のアプリでは、 Google Play で購入したことを確認する必要があります。アプリから要求があった場合、 Capycro-G は Google から購入証明をダウンロードできます。無効化されている場合、または Google アカウントが追加されていない場合、ライセンス確認の要求は無視されます。</string>
     <string name="pref_vending_licensing_enable_switch">ライセンス確認リクエストに応答する</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">無料アプリを自動的にライブラリに追加する</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">無料アプリは、 Google Play からダウンロードされたかどうかを確認する場合があります。現在利用可能なすべての無料アプリについて常にチェックを通過できるよう、無料アプリを自動的にアカウントライブラリに追加します。</string>
@@ -197,7 +197,7 @@
     <string name="pref_vending_licensing_split_install_summary">アプリが追加コンポーネントをダウンロードしてインストールすることを許可する</string>
     <string name="pref_workprofile_create_account">仕事用アカウントの設定を許可する</string>
     <string name="pref_workprofile_intro">職場や教育機関用の仕事用プロファイルを設定する際、設定が Google に接続を試み、そのプロファイルへのアプリダウンロードを有効化しようとする場合があります。</string>
-    <string name="pref_workprofile_disclaimer">microG の使用が企業ポリシーに沿っていることを確認するのは、あなたの責任です。 microG はベストエフォートベースで提供されており、期待どおりに動作することを保証できません。</string>
+    <string name="pref_workprofile_disclaimer">Capycro-G の使用が企業ポリシーに沿っていることを確認するのは、あなたの責任です。 Capycro-G はベストエフォートベースで提供されており、期待どおりに動作することを保証できません。</string>
     <string name="pref_auto_create_player">Play Games アカウントの登録を許可する</string>
     <string name="pref_auto_create_player_intro">ゲームをプレイする際には、Play Gamesアカウントを使用してログインし、実績、リーダーボード、アーカイブなどのゲーム関連機能を記録する必要があります。無効化後は、Play Gamesアカウントに紐付けられていないGoogleアカウントは自動登録されず、ゲームへのログインやプレイができなくなります。</string>
     <string name="pref_allow_upload_game_played">ゲームのプレイデータのアップロードを許可する</string>
@@ -259,7 +259,7 @@
     <string name="games_change_per_game_dialog_option_sign_out">サインアウト</string>
     <string name="games_change_per_game_dialog_option_sign_out_snackbar_success_message">このゲームからサインアウトされました</string>
     <string name="games_change_sign_out_of_all_games_snackbar_success_message">すべてのゲームからサインアウトされました</string>
-    <string name="limited_services_app_name">限定された MicroG RE</string>
+    <string name="limited_services_app_name">限定された Capycro-G</string>
     <string name="pref_auth_include_android_id_summary">無効にすると、認証要求はデバイス登録と関連付けられなくなり、これにより不正なデバイスがサインインできる可能性がありますが、予期せぬ結果を招く恐れがあります。</string>
     <string name="pref_auth_strip_device_name_title">認証用のストリップデバイス名</string>
     <string name="pref_auth_strip_device_name_summary">有効にすると、認証リクエストにデバイスの名前が含まれなくなります。これにより、許可されていないデバイスがサインインできる可能性がありますが、予期せぬ結果を招く恐れがあります。</string>
@@ -336,7 +336,7 @@
     <string name="pref_vending_asset_delivery_summary">Play アセット配信 を使用するアプリから要求があった場合に追加アセットをダウンロードする</string>
     <string name="pref_vending_asset_device_sync_summary">Play アセット配信 を使用するアプリケーションは、現在使用中のデバイスの情報に基づいて追加のアセットをダウンロードします。</string>
     <string name="pref_vending_asset_device_sync_switch">デバイス情報の同期を有効にする</string>
-    <string name="limited_services_dialog_information">限定された MicroG RE をご利用中です。通常の MicroG RE と異なり、このサービスは Google Play 上のアプリではなく、microG ライブラリを使用するアプリでのみ動作します。つまり、ほとんどのアプリケーションはこれらのサービスを無視します。</string>
+    <string name="limited_services_dialog_information">限定された Capycro-G をご利用中です。通常の Capycro-G と異なり、このサービスは Google Play 上のアプリではなく、Capycro-G ライブラリを使用するアプリでのみ動作します。つまり、ほとんどのアプリケーションはこれらのサービスを無視します。</string>
     <string name="games_api_access_denied">このデバイス上のいずれのアカウントも Games API にアクセスできません</string>
     <string name="games_change_default_account_for_all_games_snackbar_success_message">%1$s で全てのゲームにサインインされます</string>
     <string name="games_change_default_account_for_new_games_snackbar_success_message">%1$s で新しいゲームにサインインされます</string>
@@ -381,14 +381,14 @@
     <string name="family_management_invite_sent_date_format">%s に招待状を送信しました</string>
     <string name="family_management_invite_send">招待状を送信しました</string>
     <string name="family_management_pwd_error">パスワードが間違っています。もう一度入力してください</string>
-    <string name="barcode_scanner_brand">%1$s の代わりに microG によってスキャンされました</string>
+    <string name="barcode_scanner_brand">%1$s の代わりに Capycro-G によってスキャンされました</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">microG サービスは、%1$s のコードをスキャンするためにデバイスのカメラにアクセスする必要があります。\n\n有効にするには、設定で microG サービスにカメラの権限を許可してください。</string>
+    <string name="camera_permission_dialog_message">Capycro-G サービスは、%1$s のコードをスキャンするためにデバイスのカメラにアクセスする必要があります。\n\n有効にするには、設定で Capycro-G サービスにカメラの権限を許可してください。</string>
     <string name="camera_permission_dialog_title">カメラの許可が必要です</string>
     <string name="pref_app_install_settings_title">アプリインストーラー設定</string>
     <string name="pref_app_install_switch_title">アプリのインストールを許可する</string>
     <string name="pref_app_install_other_apps_note">認証により、他のソースから提供されるアプリのインストールが可能になります。</string>
-    <string name="pref_app_install_permission_instruction">インストールしたアプリが正常に動作するように、他のソースからダウンロードしたアプリのインストールを microG Companion に許可してください。</string>
+    <string name="pref_app_install_permission_instruction">インストールしたアプリが正常に動作するように、他のソースからダウンロードしたアプリのインストールを Capycro-G Companion に許可してください。</string>
     <string name="prefcat_app_install_list_title">アプリインストーラーを使用するアプリ</string>
     <string name="service_name_google_location_sharing">Google 位置情報の共有</string>
     <string name="location_sharing_description">このデバイスから Google アプリやサービス間でリアルタイムの位置情報を共有する管理</string>
@@ -415,7 +415,7 @@
     <string name="credentials_service_remote_custom_subtitle">セキュリティキー、スマートフォン、またはタブレット</string>
     <string name="pref_passkey_manager_title">パスキーを管理</string>
     <string name="pref_passkey_manager_empty_title">保存されたパスキーはありません</string>
-    <string name="pref_passkey_manager_description">サードパーティアプリがパスキーを登録すると、microGはローカルレコードを保持します。アプリがmicroGに通知せずにパスキーを削除すると、レコードはデバイスに残ったままになります。そのような残ったエントリーをここで削除できます。</string>
+    <string name="pref_passkey_manager_description">サードパーティアプリがパスキーを登録すると、Capycro-Gはローカルレコードを保持します。アプリがCapycro-Gに通知せずにパスキーを削除すると、レコードはデバイスに残ったままになります。そのような残ったエントリーをここで削除できます。</string>
     <string name="pref_passkey_manager_delete_dialog_title">パスキーを削除</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">削除する</string>
     <string name="pref_passkey_manager_unknown_user">不明なユーザー</string>

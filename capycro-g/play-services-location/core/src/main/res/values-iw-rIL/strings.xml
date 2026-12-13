@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">כפה מיקום גס</string>
     <string name="pref_location_app_force_coarse_summary">החזר תמיד מיקומים גסים לאפליקציה זו, תוך התעלמות מרמת ההרשאה שלה.</string>
     <string name="prefcat_app_last_location">המיקום האחרון שדווח</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">לחוויה טובה יותר, הפעל את מיקום המכשיר, המשתמש בשירות המיקום של microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">כדי להמשיך, הפעל את מיקום המכשיר, המשתמש בשירות המיקום של microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">לחוויה טובה יותר, הפעל את מיקום המכשיר, המשתמש בשירות המיקום של Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">כדי להמשיך, הפעל את מיקום המכשיר, המשתמש בשירות המיקום של Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">המכשיר שלך יצטרך:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">השתמש ב-GPS, Wi-Fi, רשתות סלולריות וחיישנים</string>
-    <string name="location_settings_dialog_message_grant_permissions">הענק הרשאות מיקום לשירות microG</string>
-    <string name="location_settings_dialog_message_gls_consent">השתמש בשירות המיקום של microG; כחלק משירות זה, microG עשוי לאסוף נתוני מיקום מעת לעת ולהשתמש בנתונים אלה בצורה אנונימית כדי לשפר את דיוק המיקום והשירותים המבוססים על מיקום.</string>
+    <string name="location_settings_dialog_message_grant_permissions">הענק הרשאות מיקום לשירות Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">השתמש בשירות המיקום של Capycro-G; כחלק משירות זה, Capycro-G עשוי לאסוף נתוני מיקום מעת לעת ולהשתמש בנתונים אלה בצורה אנונימית כדי לשפר את דיוק המיקום והשירותים המבוססים על מיקום.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">לפרטים, עבור להגדרות המיקום.</string>
     <string name="location_settings_dialog_btn_cancel">לא תודה</string>
     <string name="location_settings_dialog_btn_sure">אישור</string>

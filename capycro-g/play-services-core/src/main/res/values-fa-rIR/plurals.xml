@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> برنامهٔ ثبت‌شده</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">مجوز لازم برای عملکرد صحیح سرویس‌های microG داده نشده است.</item>
-        <item quantity="other">مجوز لازم برای عملکرد صحیح سرویس‌های microG داده نشده است.</item>
+        <item quantity="one">مجوز لازم برای عملکرد صحیح سرویس‌های Capycro-G داده نشده است.</item>
+        <item quantity="other">مجوز لازم برای عملکرد صحیح سرویس‌های Capycro-G داده نشده است.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">درخواست مجوزهای داده‌نشده</item>

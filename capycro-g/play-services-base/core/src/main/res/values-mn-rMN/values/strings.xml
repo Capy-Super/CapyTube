@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Ард талд ажиллаж байна</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> ард талд ажиллаж байна.</string>
-    <string name="foreground_service_notification_big_text">Энэ мэдэгдлийг нуухын тулд <xliff:g example="microG Services">%1$s</xliff:g>-ийг батерейны оновчлолоос хасах эсвэл мэдэгдлийн тохиргоог өөрчилнө үү.</string>
+    <string name="foreground_service_notification_big_text">Энэ мэдэгдлийг нуухын тулд <xliff:g example="Capycro-G">%1$s</xliff:g>-ийг батерейны оновчлолоос хасах эсвэл мэдэгдлийн тохиргоог өөрчилнө үү.</string>
     <string name="foreground_action_battery_optimization">Батерейг оновчлох</string>
     <string name="foreground_action_notification_settings">Тохиргоо</string>
     <string name="menu_advanced">Нэмэлт</string>

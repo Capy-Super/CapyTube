@@ -22,10 +22,10 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> зареєстрованого застосунку</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Дозвіл, необхідний для належного функціонування сервісів microG, не надається.</item>
-        <item quantity="few">Дозволи, необхідні для належного функціонування сервісів microG, не надаються.</item>
-        <item quantity="many">Дозволи, необхідні для належного функціонування сервісів microG, не надаються.</item>
-        <item quantity="other">Дозволи, необхідні для належного функціонування сервісів microG, не надаються.</item>
+        <item quantity="one">Дозвіл, необхідний для належного функціонування сервісів Capycro-G, не надається.</item>
+        <item quantity="few">Дозволи, необхідні для належного функціонування сервісів Capycro-G, не надаються.</item>
+        <item quantity="many">Дозволи, необхідні для належного функціонування сервісів Capycro-G, не надаються.</item>
+        <item quantity="other">Дозволи, необхідні для належного функціонування сервісів Capycro-G, не надаються.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Запит на відсутній дозвіл</item>

@@ -100,6 +100,7 @@ import app.capytube.data.auth.Account
 import app.capytube.data.extractor.best
 import app.capytube.data.extractor.toFeed
 import app.capytube.data.local.Saved
+import app.capytube.data.local.Switch
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
@@ -348,7 +349,7 @@ private fun MiniBar(watching: Watching, state: AppState) {
         Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
             OneLine(watching.title, style = MaterialTheme.typography.titleSmall)
             OneLine(watching.info?.uploaderName ?: watching.video.channel, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-            val wave = rememberRipple(state.player.isPlaying)
+            val wave = rememberRipple()
             Canvas(Modifier.padding(top = 1.dp, end = 8.dp).fillMaxWidth().height(9.dp)) {
                 val at = size.width * fraction.coerceIn(0f, 1f)
                 val thick = 3.dp.toPx()
@@ -365,7 +366,14 @@ private fun MiniBar(watching: Watching, state: AppState) {
 private fun Details(watching: Watching, state: AppState, onOptions: (Options) -> Unit) {
     val info = watching.info
     val list = rememberLazyListState()
-    var tab by rememberSaveable(watching.video.id) { mutableIntStateOf(0) }
+    // The tabs that are switched on, by what they hold: 0 related, 1 comments, 2 transcript.
+    val switches by state.app.settings.switches.collectAsStateWithLifecycle()
+    val kinds = listOfNotNull(
+        0.takeUnless { switches.getValue(Switch.HideRelated) }, 1.takeUnless { switches.getValue(Switch.HideComments) },
+        2.takeIf { watching.tracks.isNotEmpty() },
+    )
+    var picked by rememberSaveable(watching.video.id) { mutableIntStateOf(0) }
+    val tab = kinds.getOrNull(picked) ?: kinds.firstOrNull() ?: -1
     val related = remember(info) { info?.relatedItems?.toFeed().orEmpty().distinctBy { it.key } }
     val filter by state.filter.collectAsStateWithLifecycle()
     var find by rememberSaveable(watching.video.id) { mutableStateOf("") }
@@ -392,7 +400,8 @@ private fun Details(watching: Watching, state: AppState, onOptions: (Options) ->
         item(key = "actions") { Actions(watching, info, state, onOptions) }
         info.description?.takeIf { it.content().isNotBlank() }?.let { item(key = "description") { DescriptionCard(it, watching.video.id, state) } }
         item(key = "tabs") {
-            Segmented(listOfNotNull(stringResource(R.string.related), stringResource(R.string.comments), if (watching.tracks.isNotEmpty()) stringResource(R.string.transcript) else null), tab, { tab = it }, Modifier.padding(16.dp, 18.dp, 16.dp, 10.dp))
+            val names = kinds.map { stringResource(listOf(R.string.related, R.string.comments, R.string.transcript)[it]) }
+            if (names.size > 1) Segmented(names, kinds.indexOf(tab).coerceAtLeast(0), { picked = it }, Modifier.padding(16.dp, 18.dp, 16.dp, 10.dp))
         }
         when (tab) {
             0 -> feed(related.filter { filter.allows(it) }, state, compact = true)
@@ -401,7 +410,8 @@ private fun Details(watching: Watching, state: AppState, onOptions: (Options) ->
                 items(watching.comments.items, key = { it.commentId ?: it.hashCode() }, contentType = { "comment" }) { Comment(it, watching.video.id, state) }
                 footer(watching.comments)
             }
-            else -> transcript(watching, state, find) { find = it }
+            2 -> transcript(watching, state, find) { find = it }
+            else -> Unit
         }
     }
 }
@@ -463,6 +473,7 @@ private fun Actions(watching: Watching, info: StreamInfo, state: AppState, onOpt
         PillButton(if (info.likeCount >= 0) compact(info.likeCount) else stringResource(R.string.like), icon = if (liked) Icons.LikeSolid else Icons.Like) { rate(if (liked) null else true) }
         PillButton(watching.dislikes?.let(::compact) ?: stringResource(R.string.dislike), icon = if (disliked) Icons.DislikeSolid else Icons.Dislike) { rate(if (disliked) null else false) }
         PillButton(stringResource(R.string.share), icon = Icons.Share) { share(context, info.id) }
+        PillButton(stringResource(R.string.share_here), icon = Icons.Share) { share(context, info.id, state.player.controller?.currentPosition ?: 0) }
         PillButton(stringResource(if (later) R.string.saved else R.string.save), icon = if (later) Icons.Check else Icons.Clock) { state.saveForLater(video, !later) }
         when {
             state.player.isLive -> Unit

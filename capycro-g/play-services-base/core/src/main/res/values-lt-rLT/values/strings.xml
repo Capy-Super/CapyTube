@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Aktyvus fone</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> veikia fone.</string>
-    <string name="foreground_service_notification_big_text">Pašalinkite <xliff:g example="microG Services">%1$s</xliff:g> iš baterijos optimizavimo arba pakeiskite pranešimų nustatymus, kad paslėptumėte šį pranešimą.</string>
+    <string name="foreground_service_notification_big_text">Pašalinkite <xliff:g example="Capycro-G">%1$s</xliff:g> iš baterijos optimizavimo arba pakeiskite pranešimų nustatymus, kad paslėptumėte šį pranešimą.</string>
     <string name="foreground_action_battery_optimization">Akumuliatoriaus optimizavimas</string>
     <string name="foreground_action_notification_settings">Nustatymai</string>
     <string name="menu_advanced">Išplėstiniai</string>

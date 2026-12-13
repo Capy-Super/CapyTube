@@ -2,9 +2,9 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="location_sharing_turn_off_hint">Ettől függetlenül más bejelentkezett eszközéről továbbra is meg tud osztani helyzetet, legyen az Google vagy nem Google app. Minden eszközén ellenőrizze a helyzetmegosztás beállításokat.\n\nMásokkal való megosztás esetén továbbra is látni fogják az utolsó aktív helyzetet.</string>
     <string name="location_sharing_turn_off_title">Helymegosztás kikapcsolása</string>
-    <string name="limited_services_app_name">microG korlátolt szolgáltatások</string>
-    <string name="gms_settings_name">microG beállítások</string>
-    <string name="gms_settings_summary">microG szolgáltatások beállítása.</string>
+    <string name="limited_services_app_name">Capycro-G korlátolt szolgáltatások</string>
+    <string name="gms_settings_name">Capycro-G beállítások</string>
+    <string name="gms_settings_summary">Capycro-G szolgáltatások beállítása.</string>
     <string name="just_a_sec">Egy pillanat…</string>
     <string name="google_account_label">Google</string>
     <string name="ask_permission_tos">A továbblépéssel engedélyezi ezen app és a Google számára, hogy használja információit a hivatalos szerződési feltételek és adatvédelmi nyilatkozat alapján.</string>
@@ -25,7 +25,7 @@
     <string name="auth_package_override_request_title">Engedélyezi a(z) <b><xliff:g example="F-Droid">%1$s</xliff:g></b> számára a <xliff:g example="account@example.com">%2$s</xliff:g> fiókhoz való hozzáférést?</string>
     <string name="auth_package_override_request_message">A(z) <b><xliff:g example="F-Droid">%1$s</xliff:g></b> app úgy akar hozzáférni a fiókjához, mintha <b><xliff:g example="F-Droid">%2$s</xliff:g> by <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b> lenne. Ez magasabb szintű engedélyeket is jelenthet.</string>
     <string name="auth_action_notification_channel_name">Google fiók figyelmeztetések</string>
-    <string name="auth_action_notification_channel_description">Figyelmeztet, amikor a Google fiókja további konfigurálást igényel, vagy ha fiókja nem kompatibilis a microG-vel.</string>
+    <string name="auth_action_notification_channel_description">Figyelmeztet, amikor a Google fiókja további konfigurálást igényel, vagy ha fiókja nem kompatibilis a Capycro-G-vel.</string>
     <string name="auth_action_notification_title">Fiókkal kapcsolatos intézkedés szükséges</string>
     <string name="auth_action_notification_content">A Google fiókja további konfigurálást igényel.</string>
     <string name="auth_action_reauth_notification_title">Fiókkal kapcsolatos intézkedés szükséges</string>
@@ -35,8 +35,8 @@
     <string name="auth_action_step_enable_checkin_description">Legalább egyszer regisztrálnia kell eszközét a Google-el legalább egyszer.\n\nKikapcsolhatja a Google eszköz regisztrációt a fiók beállítást követően.</string>
     <string name="auth_action_step_enable_gcm">Felhő alapú csevegés bekapcsolása</string>
     <string name="auth_action_step_enable_gcm_description">Kikapcsolhatja a felhő alapú csevegést a fiók beállításokat követően.</string>
-    <string name="auth_action_step_allow_microg_gcm">Felhő alapú csevegés engedélyezése a microG számára</string>
-    <string name="auth_action_step_allow_microg_gcm_description">A kérésének megfelelően a microG számára szükséges néhány engedély, hogy regisztrálja magát a felgő alapú csevegéshez.</string>
+    <string name="auth_action_step_allow_microg_gcm">Felhő alapú csevegés engedélyezése a Capycro-G számára</string>
+    <string name="auth_action_step_allow_microg_gcm_description">A kérésének megfelelően a Capycro-G számára szükséges néhány engedély, hogy regisztrálja magát a felgő alapú csevegéshez.</string>
     <string name="auth_action_step_enable_lockscreen">Biztonságos képernyőzár konfigurálása</string>
     <string name="auth_action_step_enable_lockscreen_description">A Google fiókját a munkahelye vagy oktatási intézménye kezeli. A rendszergazda úgy döntött, hogy a fiók adatokhoz, csak biztonságosan lezárható eszközön férhet hozzá.\n\nKérem állítson be jelszót, PIN kódot, vagy mintát a záróképernyőhöz.</string>
     <string name="auth_action_step_perform_content_description">Koppintson a lépés végrehejtásához</string>
@@ -47,7 +47,7 @@
     <string name="signin_picker_add_account_label">Másik fiók hozzáadása</string>
     <string name="signin_confirm_title">A <xliff:g example="F-Droid">%1$s</xliff:g> appba való belépés engedélyezése</string>
     <string name="signin_confirm_button_text">Engedélyezés és megosztás</string>
-    <string name="signin_subtext_sharing">A folytatással beleegyezik, hogy a microG megosztja Google-ös nevét, e-mail címét és profil képét a(z) <xliff:g example="F-Droid">%1$s</xliff:g>-val.</string>
+    <string name="signin_subtext_sharing">A folytatással beleegyezik, hogy a Capycro-G megosztja Google-ös nevét, e-mail címét és profil képét a(z) <xliff:g example="F-Droid">%1$s</xliff:g>-val.</string>
     <string name="signin_subtext_policy">Az app használata előtt tekintse át a %1$s-t és %2$s-t.</string>
     <string name="signin_subtext_policy_privacy">adatkezelés</string>
     <string name="signin_subtext_policy_terms">szerződési feltételek</string>
@@ -57,8 +57,8 @@
     <string name="perm_c2dm_send_label">C2DM üzenetek küldése más appok számára</string>
     <string name="perm_gtalk_svc_label">Üzenetek cseréje és Google szerver szinkronizálási értesítések megjelenítése</string>
     <string name="perm_extended_access_label">Kibővített hozzáférés a Google szolgáltatások számára</string>
-    <string name="perm_provision_label">használat microG szolgáltatásokkal</string>
-    <string name="perm_provision_description">Engedélyezi az app számára, hogy beállítsa a microG szolgáltatásokat beavatkozás nélkül</string>
+    <string name="perm_provision_label">használat Capycro-G szolgáltatásokkal</string>
+    <string name="perm_provision_description">Engedélyezi az app számára, hogy beállítsa a Capycro-G szolgáltatásokat beavatkozás nélkül</string>
     <string name="perm_car_speed_label">Kocsi sebesség</string>
     <string name="perm_car_speed_description">Engedély a kocsi sebességéhez</string>
     <string name="perm_car_info_label">Kocsi információ</string>
@@ -83,7 +83,7 @@
     <string name="place_picker_select_title">Ennek a kiválasztása</string>
     <string name="place_picker_nearby_places">Közeli helyek</string>
     <string name="place_picker_location_lat_lng">(%1$.7f, %2$.7f)</string>
-    <string name="lacking_permission_toast">microG szolgáltatások: A <xliff:g example="have full network acccess">%1$s</xliff:g> eléréséhez nincs meg minden engedély</string>
+    <string name="lacking_permission_toast">Capycro-G szolgáltatások: A <xliff:g example="have full network acccess">%1$s</xliff:g> eléréséhez nincs meg minden engedély</string>
     <string name="network_type_mobile">Mobil hálózat</string>
     <string name="network_type_wifi">Wi-Fi</string>
     <string name="network_type_roaming">Roaming</string>
@@ -97,9 +97,9 @@
     <string name="self_check_resolution_perm_granted">Ez erősen arra utal, hogy habár maga a ROM rendelkezik aláírás maszkolási támogatással, még további beállítás szükséges az aktiváláshoz. Kérem, tekintse meg a dokumentációt a további szükséges lépésekhez.</string>
     <string name="self_check_name_system_spoofs">A rendszer aláírást maszkol:</string>
     <string name="self_check_resolution_system_spoofs">Kérem, tekintse meg a dokumentációt a további szükséges lépésekhez.</string>
-    <string name="self_check_pkg_gms">microG szolgáltatások</string>
-    <string name="self_check_pkg_vending">microG társ / Play Bolt</string>
-    <string name="self_check_pkg_gsf">microG szolgáltatási keretrendszer</string>
+    <string name="self_check_pkg_gms">Capycro-G szolgáltatások</string>
+    <string name="self_check_pkg_vending">Capycro-G társ / Play Bolt</string>
+    <string name="self_check_pkg_gsf">Capycro-G szolgáltatási keretrendszer</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> telepítve:</string>
     <string name="self_check_resolution_app_installed">Telepítse vagy a <xliff:g example="F-Droid">%1$s</xliff:g>-t, vagy egy azzal kompatibilist. Kérem, tekintse meg a dokumentációt a kompatibilis applikációk listájáról.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> a megfelelő aláírással rendelkezik:</string>
@@ -114,7 +114,7 @@
     <string name="prefcat_services">Szolgáltatások</string>
     <string name="prefcat_test">Teszt</string>
     <string name="cond_gcm_bat_title">Akkumulátor optimalizációk engedélyezve</string>
-    <string name="cond_gcm_bat_summary">Bekapcsolta a felhő alapú csevegést, de az akkumulátor optimalizálás továbbra is aktív a microG szolgáltatásoknál. Az értesítések megjelenítéséhez ki kell kapcsolnia.</string>
+    <string name="cond_gcm_bat_summary">Bekapcsolta a felhő alapú csevegést, de az akkumulátor optimalizálás továbbra is aktív a Capycro-G szolgáltatásoknál. Az értesítések megjelenítéséhez ki kell kapcsolnia.</string>
     <string name="cond_gcm_bat_action">Optimalizálás kikapcsolása</string>
     <string name="cond_perm_title">Hiányzó engedély</string>
     <string name="prefs_account">Fiók preferenciák</string>
@@ -132,7 +132,7 @@
     <string name="pref_auth_two_step_verification_summary">Bekapcsolt állapotban az eszköz fogadhat kétlépcsős ellenőrző értesítőket a Google-től (felhő alapú csevegés szüükséges).</string>
     <string name="pref_auth_allow_find_devices_title">A Google Eszköz Keresőre való válasz engedélyezése</string>
     <string name="pref_auth_allow_find_devices_summary">Bekapcsolt állapotban az eszköz válaszolhat a Google Eszközkereső értesítésekre (felhő alapú csevegés szükséges).</string>
-    <string name="pref_checkin_enable_summary">Regisztrálja eszközét a Google szolgáltatásokkal, és egy egyéni eszközazonosítót hoz létre. A microG csak a Google fiók neven kívül minden egyéni azonosítót lecsupaszít a regisztrációs adatokból.</string>
+    <string name="pref_checkin_enable_summary">Regisztrálja eszközét a Google szolgáltatásokkal, és egy egyéni eszközazonosítót hoz létre. A Capycro-G csak a Google fiók neven kívül minden egyéni azonosítót lecsupaszít a regisztrációs adatokból.</string>
     <string name="pref_device_registration_android_id">Android azonosító</string>
     <string name="checkin_not_registered">Nem regisztrált</string>
     <string name="checkin_last_registration"><xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g> a legutolsó regisztráció</string>
@@ -154,7 +154,7 @@
     <string name="pref_gcm_confirm_new_apps_title">Új appok jóváhagyása</string>
     <string name="pref_gcm_confirm_new_apps_summary">Új appok esetén kérdezze meg a push értesítések regisztrációját</string>
     <string name="pref_gcm_ping_interval"><xliff:g example="10 minutes">%1$s</xliff:g> pingelés gyakoriság</string>
-    <string name="pref_about_title">microG szolgáltatás névjegy</string>
+    <string name="pref_about_title">Capycro-G szolgáltatás névjegy</string>
     <string name="pref_about_summary">Verzió információ és használt források</string>
     <string name="gcm_app_error_unregistering">Hiba a regisztráció törlésekor</string>
     <string name="gcm_app_not_installed_anymore">Már nincs telepítve</string>
@@ -180,7 +180,7 @@
     <string name="prefcat_push_apps_registered_title">Regisztrált appok</string>
     <string name="prefcat_push_apps_unregistered_title">Törölt regisztrációjú appok</string>
     <string name="prefcat_push_networks_title">Push értesítést használó hálózatok</string>
-    <string name="safetynet_intro">A Google SafetyNet egy eszköz tanusítványi rendszer, mely biztosítja az eszköz teljes biztonságát és az Android CTS-sel való kompatibilitását. Emiatt egyes applikációk a SafetyNet-et egy biztonsági előfeltételként kezelik, ezzel kiszűrve a jogosulatlan és módosított rendszereket.\n\nHabár a microG GmsCore tartalmaz egy ingyenes SafetyNet implementációt, a SafetyNet kérelmeket egy zártrendszerű DroidGuard rendszerrel kell aláírni.</string>
+    <string name="safetynet_intro">A Google SafetyNet egy eszköz tanusítványi rendszer, mely biztosítja az eszköz teljes biztonságát és az Android CTS-sel való kompatibilitását. Emiatt egyes applikációk a SafetyNet-et egy biztonsági előfeltételként kezelik, ezzel kiszűrve a jogosulatlan és módosított rendszereket.\n\nHabár a Capycro-G tartalmaz egy ingyenes SafetyNet implementációt, a SafetyNet kérelmeket egy zártrendszerű DroidGuard rendszerrel kell aláírni.</string>
     <string name="safetynet_enable_switch">Eszköz hitelesítés engedélyezése</string>
     <string name="pref_safetynet_test_title">SafetyNet hitelesítés tesztelése</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHA tesztelése</string>
@@ -238,7 +238,7 @@
     <string name="pref_vending_summary_licensing_on">Licencelés be</string>
     <string name="pref_vending_licensing_category">Google Play Lincencelés</string>
     <string name="pref_vending_licensing_enable_switch">Válasz a licenc ellenőrzési kérelmekre</string>
-    <string name="pref_vending_license_enable_summary">Egyes appok számára szükséges a Google Play boltból származó vásárlási visszaigazolás. Ilyen kérelem esetén a microG le tud egy visszaigazolást tölteni a Google-től. Ha ez kikapcsolásra kerül, vagy nem kerül Google fiók hozzáadásra, ezt a kérelmet a rendszer figyelmen kívül hagyja.</string>
+    <string name="pref_vending_license_enable_summary">Egyes appok számára szükséges a Google Play boltból származó vásárlási visszaigazolás. Ilyen kérelem esetén a Capycro-G le tud egy visszaigazolást tölteni a Google-től. Ha ez kikapcsolásra kerül, vagy nem kerül Google fiók hozzáadásra, ezt a kérelmet a rendszer figyelmen kívül hagyja.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Ingyenes appok automatikus hozzáadása</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Az ingyenes appok ellenőrizhetik, hogy voltak e már letöltve a Google Play boltból. Ezzel automatikusan bekerülnek a fiók könyvtárába, így mindig sikeresen átmegy az elérhető ingyenes app ellenőrzésen.</string>
     <string name="pref_vending_feature_delivery">Google Play funkció közvetítő</string>
@@ -258,7 +258,7 @@
     <string name="pref_vending_asset_device_sync_switch">Eszköz információs szinkronizálás bekapcsolása</string>
     <string name="pref_workprofile_create_account">Munka fiók beállítás bekapcsolása</string>
     <string name="pref_workprofile_intro">Amikor beállítja a munka profilt a munkahelyéhez vagy oktatási intézményéhez, a telepítő csatlakozhat a Google-höz, hogy appokat töltsön le a profilba.</string>
-    <string name="pref_workprofile_disclaimer">Az Ön felelőssége, hogy a microG használata a munkahelyi rendelkezésekkel nem megy szembe. A microG habár a legjobb tudása szerint megtesz mindent, nem várható el tőle, hogy minden az elvárt módon működjön.</string>
+    <string name="pref_workprofile_disclaimer">Az Ön felelőssége, hogy a Capycro-G használata a munkahelyi rendelkezésekkel nem megy szembe. A Capycro-G habár a legjobb tudása szerint megtesz mindent, nem várható el tőle, hogy minden az elvárt módon működjön.</string>
     <string name="pref_auto_create_player">Play Játék fiók regisztráció engedélyezése</string>
     <string name="pref_auto_create_player_intro">Játék közben szükség van a Play Játékok fiókba való bejelentkezésre, ha a játékkal kapcsolatos funkciókat kíván igénybe venni, mint pl: teljesítmények, ranglista, archívumok, stb. Kikapcsolása esetén olyan Google fiókok amelyek nincsenek összekötve Play Játékok fiókkal, nem fognak automatikusan regisztrálódni, és a játék nem fog belépni vagy elindulni.</string>
     <string name="pref_allow_upload_game_played">Játszott játék feltöltésének engegedélyezése</string>
@@ -282,7 +282,7 @@
     <string name="credentials_assisted_signin_add_account">Fiók hozzáadása</string>
     <string name="credentials_service_sign_in_with_google_label">Bejelentkezés Google-el</string>
     <string name="credentials_service_remote_custom_subtitle">Biztonsági kulcs, okostelefon vagy tablet</string>
-    <string name="limited_services_dialog_information">A microG korlátolt szolgáltatásait használja. A normál verzióval ellentétben ez csak microG tárolós applikációkkal működik, nem pedig a Google Play verziósokkal. Ez azt jelenti, hogy a legtöbb app figyelmen kívül fogja hagyni ezeket a szolgáltatásokat.</string>
+    <string name="limited_services_dialog_information">A Capycro-G korlátolt szolgáltatásait használja. A normál verzióval ellentétben ez csak Capycro-G tárolós applikációkkal működik, nem pedig a Google Play verziósokkal. Ez azt jelenti, hogy a legtöbb app figyelmen kívül fogja hagyni ezeket a szolgáltatásokat.</string>
     <string name="limited_services_dialog_information_ack">Megértettem</string>
     <string name="games_achievement_list_title">Teljesítmények</string>
     <string name="games_achievements_empty_text">Nincsenek teljesítmények ehhez a játékhoz</string>
@@ -368,14 +368,14 @@
     <string name="family_management_invite_sent_date_format">Meghívó kiküldve %s napon</string>
     <string name="family_management_invite_send">Meghívó kiküldve</string>
     <string name="family_management_pwd_error">Hibás jelszó, próbálja újra</string>
-    <string name="barcode_scanner_brand">%1$s számára beolvasta a microG</string>
+    <string name="barcode_scanner_brand">%1$s számára beolvasta a Capycro-G</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">A microG szolgáltatás számára szükséges a kamera hozzáférés, a %1$s kód olvasásához.\n\nA folytatáshoz engedélyezze a microG számára a kamera hozzáférést a Beállításokban.</string>
+    <string name="camera_permission_dialog_message">A Capycro-G szolgáltatás számára szükséges a kamera hozzáférés, a %1$s kód olvasásához.\n\nA folytatáshoz engedélyezze a Capycro-G számára a kamera hozzáférést a Beállításokban.</string>
     <string name="camera_permission_dialog_title">Kamera hozzáférés szükséges</string>
     <string name="pref_app_install_settings_title">App telepítési beállítások</string>
     <string name="pref_app_install_switch_title">App telepítés engedélyezése</string>
     <string name="pref_app_install_other_apps_note">Külső forrásokból származó appok telepítésének engedélyezése.</string>
-    <string name="pref_app_install_permission_instruction">A telepített appok működésének biztosítása érdekében engedélyezze a microG Társat, hogy a külső forrásból származó appok is települjenek.</string>
+    <string name="pref_app_install_permission_instruction">A telepített appok működésének biztosítása érdekében engedélyezze a Capycro-G Társat, hogy a külső forrásból származó appok is települjenek.</string>
     <string name="prefcat_app_install_list_title">App-ok melyek az App telepítőt használják</string>
     <string name="service_name_google_location_sharing">Google Helyzetmegosztás</string>
     <string name="location_sharing_description">Kezelje az élőben megosztott pozícióját a Google appok és szolgáltatások számára ezen az eszközön</string>
@@ -391,7 +391,7 @@
     <string name="location_sharing_confirm_dialog_text">A személyek akikkel megosztja helyzetét mindig látják a következőket:\n·Nevét és fotóit\n·Eszközének utolsó pozíciója, akkor is ha nem Google szolgáltatást használ\n·Eszközének töltösségi szintjét, és töltés alatt van e\n·Érkezésének időpontja és az út hosszát ha helyzetmegosztási értesítés is társul hozzá</string>
     <string name="pref_passkey_manager_title">Azonosítókulcsok kezelése</string>
     <string name="pref_passkey_manager_empty_title">Nincs mentett azonosítókulcs</string>
-    <string name="pref_passkey_manager_description">Ha harmadik fél szoftverei regisztrálnak azonosítókulcsot, a microG helyileg listázza azokat. Ha egy app úgy töröl azonosítókulcsot, hogy nem értesíti a microG-t, ez a lista változatlan marad. Ilyen hátra maradt bejegyzéseket tud itt törölni.</string>
+    <string name="pref_passkey_manager_description">Ha harmadik fél szoftverei regisztrálnak azonosítókulcsot, a Capycro-G helyileg listázza azokat. Ha egy app úgy töröl azonosítókulcsot, hogy nem értesíti a Capycro-G-t, ez a lista változatlan marad. Ilyen hátra maradt bejegyzéseket tud itt törölni.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Azonosítókulcs törlése</string>
     <string name="pref_passkey_manager_delete_dialog_message">Törölje a \"%2$s\" azonosítókulcsát a \"%1$s\" tartományban. Ez nem visszafordítható, egy új azonosítókulcsot kell regisztrálnia az újbóli belépéshez.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Törlés</string>

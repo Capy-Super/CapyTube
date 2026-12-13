@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">فرض الموقع التقريبي</string>
     <string name="pref_location_app_force_coarse_summary">تزويد هذا التطبيق بالموقع التقريبي دائمًا، بصرف النظر عن مستوى الإذن الممنوح له.</string>
     <string name="prefcat_app_last_location">آخر موقع تم الإبلاغ عنه</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">للحصول على تجربة أفضل، فعّل الموقع الجغرافي للجهاز الذي يستخدم خدمة الموقع من microG.</string>
-    <string name="location_settings_dialog_message_title_to_continue">للمتابعة، فعّل الموقع الجغرافي للجهاز الذي يستخدم خدمة الموقع من microG.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">للحصول على تجربة أفضل، فعّل الموقع الجغرافي للجهاز الذي يستخدم خدمة الموقع من Capycro-G.</string>
+    <string name="location_settings_dialog_message_title_to_continue">للمتابعة، فعّل الموقع الجغرافي للجهاز الذي يستخدم خدمة الموقع من Capycro-G.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">سيحتاج جهازك إلى:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">استخدام نظام تحديد المواقع GPS، شبكات Wi‑Fi، شبكات الجوّال، والمستشعرات</string>
-    <string name="location_settings_dialog_message_grant_permissions">منح أذونات الموقع لخدمة microG</string>
-    <string name="location_settings_dialog_message_gls_consent">استخدام خدمة الموقع من microG؛ كجزء من هذه الخدمة، قد يجمع microG بيانات الموقع بشكل دوري ويستخدم هذه البيانات بهوية مجهولة لتحسين دقة تحديد الموقع والخدمات القائمة على الموقع.</string>
+    <string name="location_settings_dialog_message_grant_permissions">منح أذونات الموقع لخدمة Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">استخدام خدمة الموقع من Capycro-G؛ كجزء من هذه الخدمة، قد يجمع Capycro-G بيانات الموقع بشكل دوري ويستخدم هذه البيانات بهوية مجهولة لتحسين دقة تحديد الموقع والخدمات القائمة على الموقع.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">لمعرفة التفاصيل، انتقل إلى إعدادات الموقع الجغرافي.</string>
     <string name="location_settings_dialog_btn_cancel">لا، شكرًا</string>
     <string name="location_settings_dialog_btn_sure">حسنًا</string>

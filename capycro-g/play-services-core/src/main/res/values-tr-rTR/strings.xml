@@ -14,15 +14,15 @@ Verileriniz kaybolmayacaktır"</string>
     <string name="dialog_cancel_button">İptal et</string>
     <string name="snackbar_remove_account">%s hesabı kaldırıldı</string>
     <string name="snackbar_undo_button">Geri al</string>
-    <string name="gms_settings_name">MicroG Ayarları</string>
-    <string name="gms_settings_summary">MicroG hizmetlerini kur.</string>
+    <string name="gms_settings_name">Capycro-G Ayarları</string>
+    <string name="gms_settings_summary">Capycro-G hizmetlerini kur.</string>
     <string name="just_a_sec">Bir saniye…</string>
     <string name="ask_permission_tos">Devam ederek, bu uygulamanın ve Google\'ın bilgilerinizi kendi hizmet şartları ve gizlilik politikalarına uygun olarak kullanmasına izin vermiş oluyorsunuz.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> şunları yapmak istiyor:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> şunları kullanmak istiyor:</string>
     <string name="account_manager_title">Google Hesap Yöneticisi</string>
     <string name="sorry">Üzgünüz…</string>
-    <string name="auth_before_connect">Google hesabınızı microG\'ye bağlayın.\n\nGoogle hesabına bağlanmak için <b>Oturum açın</b> düğmesini kullanın veya bu üreticiye ait bir cihazınız varsa <b>Huawei</b> düğmesini kullanın. Düğmelerden birine bastığınızda hesabınıza giriş yapabileceğiniz sayfaya yönlendirileceksiniz.</string>
+    <string name="auth_before_connect">Google hesabınızı Capycro-G\'ye bağlayın.\n\nGoogle hesabına bağlanmak için <b>Oturum açın</b> düğmesini kullanın veya bu üreticiye ait bir cihazınız varsa <b>Huawei</b> düğmesini kullanın. Düğmelerden birine bastığınızda hesabınıza giriş yapabileceğiniz sayfaya yönlendirileceksiniz.</string>
     <string name="auth_sign_in">Oturum açın</string>
     <string name="auth_connecting">"Cihazınız, oturum açmanız için Google sunucularıyla bağlantı kuruyor.
 
@@ -43,7 +43,7 @@ Bu, birkaç dakika sürebilir."</string>
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> için <xliff:g example="account@example.com">%2$s</xliff:g> hesabına ayrıcalıklı erişime izin verilsin mi?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b>, sanki <b><xliff:g example="F-Droid Inc.">%3$s</xliff:g> tarafından <xliff:g example="F-Droid">%2$s</xliff:g></b> gibi hesabınıza erişmek istiyor. Bu, ona hesabınıza ayrıcalıklı erişim izni verebilir.</string>
     <string name="auth_action_notification_channel_name">Google hesap uyarıları</string>
-    <string name="auth_action_notification_channel_description">Google hesaplarınızdan biri kullanılmadan önce ek kurulum gerektirdiğinde veya bir hesap microG ile uyumsuz olduğunda bildirir.</string>
+    <string name="auth_action_notification_channel_description">Google hesaplarınızdan biri kullanılmadan önce ek kurulum gerektirdiğinde veya bir hesap Capycro-G ile uyumsuz olduğunda bildirir.</string>
     <string name="auth_action_notification_title">Hesap işlemi gerekli</string>
     <string name="auth_action_notification_content">Google hesabınızın ek kuruluma ihtiyacı var.</string>
     <string name="auth_action_reauth_notification_title">Hesap işlemi gerekli</string>
@@ -55,8 +55,8 @@ Bu, birkaç dakika sürebilir."</string>
 Hesap kurulumu tamamlandıktan sonra Google cihaz kaydını devre dışı bırakabilirsiniz."</string>
     <string name="auth_action_step_enable_gcm">Bulut Mesajlaşmayı etkinleştir</string>
     <string name="auth_action_step_enable_gcm_description">Hesap kurulumu tamamlandıktan sonra Bulut Mesajlaşmayı devre dışı bırakabilirsiniz.</string>
-    <string name="auth_action_step_allow_microg_gcm">microG için Bulut Mesajlaşmaya izin ver</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Tercihlerinize göre microG, Bulut Mesajlaşma için kendini kaydedebilmesi adına sizden izin alması gerekiyor.</string>
+    <string name="auth_action_step_allow_microg_gcm">Capycro-G için Bulut Mesajlaşmaya izin ver</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Tercihlerinize göre Capycro-G, Bulut Mesajlaşma için kendini kaydedebilmesi adına sizden izin alması gerekiyor.</string>
     <string name="auth_action_step_enable_lockscreen">Güvenli ekran kilidini yapılandır</string>
     <string name="auth_action_step_enable_lockscreen_description">"Google hesabınız iş yeriniz veya eğitim kurumunuz tarafından yönetiliyor. Yöneticiniz, cihazların hesap verilerine erişebilmesi için güvenli bir ekran kilidine sahip olması gerektiğine karar verdi.
 
@@ -69,15 +69,15 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="signin_picker_add_account_label">Başka bir hesap ekle</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> ile oturum açmana izin ver</string>
     <string name="signin_confirm_button_text">İzin ver ve paylaş</string>
-    <string name="signin_subtext_sharing">Devam etmek için microG, Google Hesabınızın adını, e-posta adresini ve profil resmini <xliff:g example="F-Droid">%1$s</xliff:g> ile paylaşacak.</string>
+    <string name="signin_subtext_sharing">Devam etmek için Capycro-G, Google Hesabınızın adını, e-posta adresini ve profil resmini <xliff:g example="F-Droid">%1$s</xliff:g> ile paylaşacak.</string>
     <string name="perm_status_broadcast_label">dahili durum yayınlarını dinle</string>
     <string name="perm_gsf_read_gservices_label">Google hizmet yapılandırmasını oku</string>
     <string name="perm_c2dm_receive_label">C2DM mesajlarını dinle</string>
     <string name="perm_c2dm_send_label">diğer uygulamalara C2DM mesajları gönder</string>
     <string name="perm_gtalk_svc_label">Google sunucularıyla mesaj alışverişi yap ve senkronizasyon bildirimleri al</string>
     <string name="perm_extended_access_label">Google hizmetlerine genişletilmiş erişim</string>
-    <string name="perm_provision_label">microG hizmetlerini sağla</string>
-    <string name="perm_provision_description">Uygulamanın kullanıcı etkileşimi olmadan microG hizmetlerini yapılandırmasına izin verir</string>
+    <string name="perm_provision_label">Capycro-G hizmetlerini sağla</string>
+    <string name="perm_provision_description">Uygulamanın kullanıcı etkileşimi olmadan Capycro-G hizmetlerini yapılandırmasına izin verir</string>
     <string name="perm_car_speed_label">Araç hızı</string>
     <string name="perm_car_speed_description">"Aracınızın hızına erişin"</string>
     <string name="perm_car_info_label">Araç bilgisi</string>
@@ -109,9 +109,9 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="self_check_cat_system">Sistem</string>
     <string name="self_check_name_system_spoofs">Sistem imzası taklidi: </string>
     <string name="self_check_resolution_system_spoofs">Gerekli olabilecek adımlar hakkında bilgi edinmek için lütfen dokümantasyonu inceleyin.</string>
-    <string name="self_check_pkg_gms">microG Hizmetleri</string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
-    <string name="self_check_pkg_gsf">microG Hizmet Çerçevesi</string>
+    <string name="self_check_pkg_gms">Capycro-G Hizmetleri</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
+    <string name="self_check_pkg_gsf">Capycro-G Hizmet Çerçevesi</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> kurulu: </string>
     <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> veya uyumlu bir uygulama kurun. Hangi uygulamaların uyumlu olduğunu öğrenmek için lütfen belgelere bakın.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> doğru imzaya sahip: </string>
@@ -122,7 +122,7 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="prefcat_about">Hakkında</string>
     <string name="prefcat_details">Detaylar</string>
     <string name="cond_gcm_bat_title">Pil optimizasyonu etkin</string>
-    <string name="cond_gcm_bat_summary">Bulut Mesajlaşmayı etkinleştirdiniz ancak microG Hizmetleri için pil optimizasyonları etkin. Push bildirimlerinin ulaşması için pil optimizasyonlarını yok saymalısınız.</string>
+    <string name="cond_gcm_bat_summary">Bulut Mesajlaşmayı etkinleştirdiniz ancak Capycro-G Hizmetleri için pil optimizasyonları etkin. Push bildirimlerinin ulaşması için pil optimizasyonlarını yok saymalısınız.</string>
     <string name="cond_gcm_bat_action">Optimizasyonları yoksay</string>
     <string name="cond_perm_title">İzin eksik</string>
     <string name="prefs_account">Hesap tercihleri</string>
@@ -141,8 +141,8 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="pref_auth_allow_find_devices_title">Google Cihaz Bulucu\'ya yanıt vermeye izin ver</string>
     <string name="pref_auth_allow_find_devices_summary">Etkinleştirildiğinde, cihaz Google\'dan Cihazımı Bul bildirimlerine yanıt verebilir (Bulut Mesajlaşma gereklidir).</string>
     <string name="pref_auth_trust_package_override_request_title">Tüm uygulamalardan gelen yetkilendirme isteklerini otomatik olarak onayla</string>
-    <string name="pref_auth_trust_package_override_request_summary">Etkinleştirildiğinde, MicroG-RE\'ye kayıtlı olmayan uygulamalardan gelen Google hesabı erişim belirteci isteklerini içeren iletişim kutularını otomatik olarak kabul eder.</string>
-    <string name="pref_checkin_enable_summary">Cihazınızı Google hizmetlerine kaydeder ve benzersiz bir cihaz tanımlayıcısı oluşturur. microG, kayıt verilerinden Google hesap adınız dışındaki tanımlayıcı bilgileri kaldırır.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Etkinleştirildiğinde, Capycro-G\'ye kayıtlı olmayan uygulamalardan gelen Google hesabı erişim belirteci isteklerini içeren iletişim kutularını otomatik olarak kabul eder.</string>
+    <string name="pref_checkin_enable_summary">Cihazınızı Google hizmetlerine kaydeder ve benzersiz bir cihaz tanımlayıcısı oluşturur. Capycro-G, kayıt verilerinden Google hesap adınız dışındaki tanımlayıcı bilgileri kaldırır.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Kayıtlı değil</string>
     <string name="checkin_last_registration">Son kayıt: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -181,19 +181,17 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="pref_gcm_enable_mcs_summary">Bulut Mesajlaşma, birçok üçüncü taraf uygulama tarafından kullanılan bir push bildirim sağlayıcısıdır. Kullanmak için cihaz kaydını etkinleştirmelisiniz.</string>
     <string name="pref_gcm_confirm_new_apps_title">Yeni uygulamaları onayla</string>
     <string name="pref_gcm_confirm_new_apps_summary">Anlık bildirimler almak için yeni bir uygulama kaydederken izin isteyin</string>
-    <string name="pref_about_title">MicroG RE hakkında</string>
+    <string name="pref_about_title">Capycro-G hakkında</string>
     <string name="pref_hide_launcher_icon"> Launcher\'da simgeyi gizle</string>
-    <string name="hide_launcher_icon_dialog_message">Etkinleştirilirse MicroG, uygulama başlatıcınızda gizlenir. MicroG, cihazınızın sistem uygulama listesindeki uygulama bilgilerinden açılabılir.</string>
+    <string name="hide_launcher_icon_dialog_message">Etkinleştirilirse Capycro-G, uygulama başlatıcınızda gizlenir. Capycro-G, cihazınızın sistem uygulama listesindeki uygulama bilgilerinden açılabılir.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Simgesiz sürüme geçilsin mi?</string>
-    <string name="hide_launcher_icon_switch_message">Bu sürüm simgesini gizleyemez. Gizlemek için MicroG RE, GitHub\'dan simgesiz sürümü indirecek ve bunun üzerine yükleyecektir. Hesaplarınız ve ayarlarınız korunur.\n\nArdından, MicroG RE\'yi cihaz ayarlarınızdaki Uygulama bilgileri sayfasından açın.</string>
+    <string name="hide_launcher_icon_switch_message">Bu sürüm simgesini gizleyemez. Gizlemek için Capycro-G, GitHub\'dan simgesiz sürümü indirecek ve bunun üzerine yükleyecektir. Hesaplarınız ve ayarlarınız korunur.\n\nArdından, Capycro-G\'yi cihaz ayarlarınızdaki Uygulama bilgileri sayfasından açın.</string>
     <string name="hide_launcher_icon_switch_action">İndir ve yükle</string>
     <string name="hide_launcher_icon_updating_title">Uygulama güncellenirken lütfen bekleyin</string>
     <string name="pref_language_title">Dil</string>
     <string name="pref_language_system_default">Sistem varsayılanı</string>
     <string name="pref_github_summary">Kaynak kod deposu</string>
-    <string name="pref_update_title">Güncellemeleri kontrol et</string>
-    <string name="pref_update_summary">Daha yeni bir sürüm için GitHub\'u kontrol et.</string>
     <string name="pref_app_settings_title">Uygulama ayarları</string>
     <string name="pref_app_settings_summary">Dil, görünüm, başlatıcı simgesi ve güncellemeler</string>
     <string name="prefcat_app_settings_general">Genel</string>
@@ -233,17 +231,17 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="update_signature_mismatch">Uygulama güncellenemiyor, imzalar farklı.</string>
     <string name="update_failed_title">Güncelleme başarısız</string>
     <string name="update_permission_required_title">İzin gerekli</string>
-    <string name="update_permission_required_message">Güncellemeleri yüklemek için lütfen sistem ayarlarından MicroG\'nin bilinmeyen uygulamalar yüklemesine izin verin.</string>
+    <string name="update_permission_required_message">Güncellemeleri yüklemek için lütfen sistem ayarlarından Capycro-G\'nin bilinmeyen uygulamalar yüklemesine izin verin.</string>
     <string name="update_open_settings">Ayarlar</string>
     <string name="update_check_failed">Güncellemeler kontrol edilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="update_up_to_date_title">Güncel sürümdesiniz</string>
-    <string name="update_up_to_date_message">MicroG RE v%s en güncel sürümdür.</string>
+    <string name="update_up_to_date_message">Capycro-G v%s en güncel sürümdür.</string>
     <string name="about_update_available">Güncelleme mevcut: %s</string>
     <string name="update_notification_title">Güncelleme mevcut</string>
     <string name="update_notification_text">Yeni v%s sürümü mevcut, güncellemek için dokunun</string>
     <string name="update_notification_channel">Güncellemeler</string>
     <string name="update_notification_permission_title">Bildirimler</string>
-    <string name="update_notification_permission_message">Yeni bir güncelleme mevcut olduğunda size haber verebilmesi için MicroG RE\'nin bildirim gönderme iznine ihtiyacı vardır. Güncelleme uyarılarının size ulaşabilmesi için lütfen bildirimlere izin verin.</string>
+    <string name="update_notification_permission_message">Yeni bir güncelleme mevcut olduğunda size haber verebilmesi için Capycro-G\'nin bildirim gönderme iznine ihtiyacı vardır. Güncelleme uyarılarının size ulaşabilmesi için lütfen bildirimlere izin verin.</string>
     <string name="update_notification_permission_allow">İzin ver</string>
     <string name="update_notification_permission_not_now">Şimdi değil</string>
     <string name="update_notification_permission_open_settings">Ayarları açın</string>
@@ -279,7 +277,7 @@ Uygulamaları kaydetmek için yeni bir securityToken ve AndroidID'ye ihtiyacın�
 Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamaların tekrar kayıt talebinde bulunabilmeleri için verilerini temizlemeniz gerekebilir"</string>
     <string name="gcm_remove_registers_toast_message">Anlık bildirimlerden tüm uygulamalar kaldırıldı</string>
     <string name="prefcat_push_networks_title">Anlık bildirimleri kullanan ağlar</string>
-    <string name="safetynet_intro">Google SafetyNet, cihazın uygun şekilde güvenli olduğunu ve Android CTS ile uyumlu olduğunu doğrulayan bir cihaz sertifikasyon sistemidir. Bazı uygulamalar güvenlik nedeniyle veya kurcalamaya karşı korumanın ön koşulu olarak SafetyNet kullanır.\n\nmicroG GmsCore, SafetyNet\'in ücretsiz bir uygulamasını içerir, ancak resmi sunucu SafetyNet isteklerinin tescilli DroidGuard sistemi kullanılarak imzalanmasını gerektirir.</string>
+    <string name="safetynet_intro">Google SafetyNet, cihazın uygun şekilde güvenli olduğunu ve Android CTS ile uyumlu olduğunu doğrulayan bir cihaz sertifikasyon sistemidir. Bazı uygulamalar güvenlik nedeniyle veya kurcalamaya karşı korumanın ön koşulu olarak SafetyNet kullanır.\n\nCapycro-G, SafetyNet\'in ücretsiz bir uygulamasını içerir, ancak resmi sunucu SafetyNet isteklerinin tescilli DroidGuard sistemi kullanılarak imzalanmasını gerektirir.</string>
     <string name="safetynet_enable_switch">Cihaz kanıtlamasına izin ver</string>
     <string name="pref_safetynet_test_title">SafetyNet kanıtlamasını test et</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHA\'yı test et</string>
@@ -334,7 +332,7 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="push_notifications_summary_values_minutes">%s dakika</string>
     <string name="pref_vending_licensing_category">Google Play Lisanslama</string>
     <string name="pref_vending_licensing_enable_switch">Lisans doğrulama isteklerini yanıtla</string>
-    <string name="pref_vending_license_enable_summary">Bazı uygulamalar, bunları Google Play\'den satın aldığınızı doğrulamanızı gerektirir. Bir uygulama istediğinde microG, Google\'dan satın alma kanıtı indirebilir. Devre dışı bırakılırsa veya Google hesabı eklenmemişse, lisans doğrulama istekleri yok sayılır.</string>
+    <string name="pref_vending_license_enable_summary">Bazı uygulamalar, bunları Google Play\'den satın aldığınızı doğrulamanızı gerektirir. Bir uygulama istediğinde Capycro-G, Google\'dan satın alma kanıtı indirebilir. Devre dışı bırakılırsa veya Google hesabı eklenmemişse, lisans doğrulama istekleri yok sayılır.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Ücretsiz uygulamaları kitaplığa otomatik ekle</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Ücretsiz uygulamalar, Google Play\'den indirilip indirilmediklerini kontrol edebilir. Şu anda size sunulan tüm ücretsiz uygulamalar için kontrolü her zaman geçmek üzere ücretsiz uygulamaları hesap kitaplığınıza otomatik olarak ekleyin.</string>
     <string name="pref_vending_feature_delivery">Google Play Özellik Dağıtımı</string>
@@ -354,7 +352,7 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="pref_vending_asset_device_sync_switch">Cihaz bilgisi senkronizasyonunu etkinleştir</string>
     <string name="pref_workprofile_create_account">İş hesabı kurulumuna izin ver</string>
     <string name="pref_workprofile_intro">İş yeriniz veya eğitim kurumunuz için bir iş profili kurarken, kurulum o profile uygulama indirmeyi etkinleştirmek için Google\'a bağlanmayı deneyebilir.</string>
-    <string name="pref_workprofile_disclaimer">microG kullanımınızın kurumsal politikalara uygun olduğundan emin olmak sizin sorumluluğunuzdadır. microG en iyi çaba esasına göre sağlanır ve tam olarak beklendiği gibi davranacağını garanti edemez.</string>
+    <string name="pref_workprofile_disclaimer">Capycro-G kullanımınızın kurumsal politikalara uygun olduğundan emin olmak sizin sorumluluğunuzdadır. Capycro-G en iyi çaba esasına göre sağlanır ve tam olarak beklendiği gibi davranacağını garanti edemez.</string>
     <string name="pref_auto_create_player">Play Oyunlar hesap kaydına izin ver</string>
     <string name="pref_auto_create_player_intro">Oyun oynarken, giriş yapmak ve başarımlar, liderlik tabloları, arşivler vb. gibi oyunla ilgili işlevleri kaydetmek için bir Play Oyunlar hesabı kullanmanız gerekir. Devre dışı bıraktıktan sonra, bir Play Oyunlar hesabına bağlı olmayan Google hesapları otomatik olarak kaydedilmeyecek ve oyun giriş yapıp oynayamayacaktır.</string>
     <string name="pref_allow_upload_game_played">Oynanan oyunun yüklenmesine izin ver</string>
@@ -378,7 +376,7 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="credentials_assisted_signin_add_account">Hesap Ekle</string>
     <string name="credentials_service_sign_in_with_google_label">Google ile oturum açın</string>
     <string name="credentials_service_remote_custom_subtitle">Güvenlik anahtarı, akıllı telefon veya tablet</string>
-    <string name="limited_services_dialog_information">microG Sınırlı Hizmetlerini kullanıyorsunuz. Normal microG Hizmetlerinin aksine, bu sürüm yalnızca microG kitaplıklarını kullanan uygulamalarla çalışır, Google Play\'dekilerle değil. Bu, çoğu uygulamanın bu hizmetleri yok sayacağı anlamına gelir.</string>
+    <string name="limited_services_dialog_information">Capycro-G Sınırlı Hizmetlerini kullanıyorsunuz. Normal Capycro-G Hizmetlerinin aksine, bu sürüm yalnızca Capycro-G kitaplıklarını kullanan uygulamalarla çalışır, Google Play\'dekilerle değil. Bu, çoğu uygulamanın bu hizmetleri yok sayacağı anlamına gelir.</string>
     <string name="limited_services_dialog_information_ack">Anladım</string>
     <string name="games_achievement_list_title">Başarımlar</string>
     <string name="games_achievements_empty_text">Bu oyun için başarım yok</string>
@@ -463,14 +461,14 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="family_management_invite_sent_date_format">Davet %s tarihinde gönderildi</string>
     <string name="family_management_invite_send">Davet gönderildi</string>
     <string name="family_management_pwd_error">Yanlış şifre, lütfen tekrar girin</string>
-    <string name="barcode_scanner_brand">%1$s adına microG tarafından tarandı</string>
+    <string name="barcode_scanner_brand">%1$s adına Capycro-G tarafından tarandı</string>
     <string name="camera_permission_dialog_button">Tamam</string>
-    <string name="camera_permission_dialog_message">microG hizmetlerinin bir kod taramak için cihazınızın kamerasına erişmesi gerekiyor: %1$s.\n\nEtkinleştirmek için Ayarlar\'da microG hizmetlerine kamera izni verin.</string>
+    <string name="camera_permission_dialog_message">Capycro-G hizmetlerinin bir kod taramak için cihazınızın kamerasına erişmesi gerekiyor: %1$s.\n\nEtkinleştirmek için Ayarlar\'da Capycro-G hizmetlerine kamera izni verin.</string>
     <string name="camera_permission_dialog_title">Kamera izni gerekli</string>
     <string name="pref_app_install_settings_title">Uygulama Yükleyici Ayarları</string>
     <string name="pref_app_install_switch_title">Uygulama Yüklemeye İzin Ver</string>
     <string name="pref_app_install_other_apps_note">Yetkilendirme, diğer kaynaklardan sağlanan uygulamaların kurulmasına izin verir.</string>
-    <string name="pref_app_install_permission_instruction">Yüklü uygulamalarınızın düzgün çalıştığından emin olmak için microG Companion\'a başka kaynaklardan indirilen uygulamaları kurma izni verin.</string>
+    <string name="pref_app_install_permission_instruction">Yüklü uygulamalarınızın düzgün çalıştığından emin olmak için Capycro-G Companion\'a başka kaynaklardan indirilen uygulamaları kurma izni verin.</string>
     <string name="prefcat_app_install_list_title">Uygulama Yükleyici kullanan uygulamalar</string>
     <string name="service_name_google_location_sharing">Google Konum Paylaşımı</string>
     <string name="location_sharing_description">Bu cihazdaki konumunuzu Google uygulamaları ve hizmetleri arasında gerçek zamanlı paylaşımı yönetin</string>
@@ -489,7 +487,7 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Anahtarları yönet</string>
     <string name="pref_passkey_manager_empty_title">Kayıtlı anahtar yok</string>
-    <string name="pref_passkey_manager_description">Üçüncü taraf uygulamalar anahtar kaydettiğinde microG yerel bir kayıt tutar. Bir uygulama anahtarı microG\'ye bildirmeden silerse kayıt kalıcı olarak kalabilir. Bu tür kalıntı girişleri buradan kaldırabilirsiniz.</string>
+    <string name="pref_passkey_manager_description">Üçüncü taraf uygulamalar anahtar kaydettiğinde Capycro-G yerel bir kayıt tutar. Bir uygulama anahtarı Capycro-G\'ye bildirmeden silerse kayıt kalıcı olarak kalabilir. Bu tür kalıntı girişleri buradan kaldırabilirsiniz.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Anahtarı sil</string>
     <string name="pref_passkey_manager_delete_dialog_message">\"%2$s\" için \"%1$s\" üzerindeki anahtarı sil. Bu işlem geri alınamaz; tekrar giriş yapmak için yeni bir anahtar kaydetmeniz gerekecek.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Sil</string>
@@ -501,19 +499,19 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="pref_passkey_manager_transport_hybrid">Hibrit</string>
     <string name="pref_passkey_manager_credential_id_format_internal">Kimlik: %1$s</string>
     <string name="self_check_cat_patched_apps">Yamalanmış uygulamalar</string>
-    <string name="self_check_source_morphe">Morphe yamaları</string>
+    <string name="self_check_source_morphe">Capy yamaları</string>
     <string name="self_check_source_alternative">Alternatif yamalar</string>
     <string name="self_check_resolution_patched_app_installed">%1$s kullanan uygulama bulunamadı. Lütfen yamayı uygulayın ve değiştirilmiş uygulamayı yükleyin</string>
     <string name="self_check_name_notifications">Bildirimlere izin verildi</string>
     <string name="self_check_resolution_notifications">Bildirim ayarlarını açmak için buraya dokunun. Bildirimler, pil optimizasyonu etkinleştirildiğinde veya diğer koşullar altında GcmService\'in arka planda çalışmaya devam etmesini sağlamak için kullanılır</string>
     <string name="self_check_name_oem_restriction">Arka plan işlem kısıtlamaları</string>
     <string name="self_check_resolution_oem_restriction">Sisteminiz arka plan işlemlerini kısıtlayabilir. Bu kısıtlamaları nasıl devre dışı bırakacağınızı öğrenmek için buraya dokunun ve Don\'t Kill My App! sitesini açın</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG RE üzerinden Google ile oturum açın</string>
+    <string name="morphe_sign_in_with_google_microg_label">Capycro-G üzerinden Google ile oturum açın</string>
     <string name="self_check_patched_app_installed">%1$s ile çalışıyor</string>
-    <string name="self_check_action_download_morphe">Morphe\'yi indirin</string>
+    <string name="self_check_action_download_morphe">Capy\'yi indirin</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Yanlış mimari varyantı yüklendi</string>
-    <string name="abi_mismatch_message">"Bu MicroG RE sürümü yalnızca 64-bit (arm64) kütüphaneler içeriyor, ancak bu cihaz 32-bit bir kullanıcı alanı çalıştırıyor.
+    <string name="abi_mismatch_message">"Bu Capycro-G sürümü yalnızca 64-bit (arm64) kütüphaneler içeriyor, ancak bu cihaz 32-bit bir kullanıcı alanı çalıştırıyor.
 
 Conscrypt gerektiren özellikler (hesap girişi, akış, BotGuard, Sahte video akışları, SponsorBlock, Return YouTube Dislike vb.) düzgün çalışmayacaktır ve oynatma sorunlarına veya \"Varsayılan bir SSL sağlayıcısı bulunamadı\" hatasına neden olabilir.
 
@@ -521,6 +519,6 @@ Bunun yerine ARMv7 veya Universal APK'yı yükleyin."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK İndir</string>
     <string name="abi_mismatch_downloading_title">Doğru varyant indiriliyor…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">MicroG çökme günlüğü kullanıcı belgelerine kaydedildi: %s</string>
-    <string name="crash_log_saved">MicroG çökme günlüğü kaydedildi: %s</string>
+    <string name="crash_log_saved_documents">Capycro-G çökme günlüğü kullanıcı belgelerine kaydedildi: %s</string>
+    <string name="crash_log_saved">Capycro-G çökme günlüğü kaydedildi: %s</string>
 </resources>

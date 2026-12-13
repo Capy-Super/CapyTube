@@ -20,7 +20,6 @@ package org.microg.gms.ui.updater
 import android.app.Application
 import android.content.Context
 import android.os.Build
-import com.google.android.material.color.DynamicColors
 import org.microg.gms.crashlog.CrashLogWriter
 import org.microg.gms.ui.PureBlack
 
@@ -43,14 +42,7 @@ class UpdaterApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // The values-v31 theme pins the md_theme palette, and this overlay is applied on
-        // top of it, so the wallpaper colours win wherever the system provides them.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            DynamicColors.applyToActivitiesIfAvailable(this)
-        }
-        // After DynamicColors, so pure black lands on top of the wallpaper colors.
+        // Capycro-G keeps the Capy colours (warm paper, tangerine), not the wallpaper's.
         PureBlack.register(this)
-        UpdateCheckScheduler.schedule(this)
-        AppUpdater.persistDevChannelIfNeeded(this)
     }
 }

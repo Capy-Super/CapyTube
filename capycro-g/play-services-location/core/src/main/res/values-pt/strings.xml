@@ -22,12 +22,12 @@
     <string name="pref_location_app_force_coarse_title">Forçar localização geral</string>
     <string name="pref_location_app_force_coarse_summary">Sempre responder com localizações gerais para esta app, ignorando o seu nível de permissão.</string>
     <string name="prefcat_app_last_location">Última localização relatada</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Para uma experiência melhor, ative a localização do dispositivo, que utiliza o serviço de localização do microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Para continuar, ative a localização do dispositivo, que utiliza o serviço de localização do microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Para uma experiência melhor, ative a localização do dispositivo, que utiliza o serviço de localização do Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Para continuar, ative a localização do dispositivo, que utiliza o serviço de localização do Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">O seu dispositivo precisa:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Usar GPS, Wi-Fi, redes móveis e sensores</string>
-    <string name="location_settings_dialog_message_grant_permissions">Permitir permissões de localização aos Serviços microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Utilizar o serviço de localização do microG; como parte deste serviço, o microG poderá coletar dados de localização periodicamente e utilizar estes dados de forma anônima para melhorar a precisão da localização e serviços baseados na localização.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Permitir permissões de localização aos Serviços Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Utilizar o serviço de localização do Capycro-G; como parte deste serviço, o Capycro-G poderá coletar dados de localização periodicamente e utilizar estes dados de forma anônima para melhorar a precisão da localização e serviços baseados na localização.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Para mais pormenores, veja as configurações de localização.</string>
     <string name="location_settings_dialog_btn_cancel">Não, obrigado</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

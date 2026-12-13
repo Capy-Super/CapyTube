@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Dwing growwe ligging</string>
     <string name="pref_location_app_force_coarse_summary">Gee altyd growwe liggings terug aan hierdie toepassing, ignoreer sy toestemmingsvlak.</string>
     <string name="prefcat_app_last_location">Laaste aangemelde ligging</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Vir \'n beter ervaring, skakel toestelligging aan, wat microG se liggingdiens gebruik.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Om voort te gaan, skakel toestelligging aan, wat microG se liggingdiens gebruik.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Vir \'n beter ervaring, skakel toestelligging aan, wat Capycro-G se liggingdiens gebruik.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Om voort te gaan, skakel toestelligging aan, wat Capycro-G se liggingdiens gebruik.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Jou toestel sal moet:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Gebruik GPS, Wi‑Fi, sellulêre netwerke en sensors</string>
-    <string name="location_settings_dialog_message_grant_permissions">Verleen liggingtoestemmings aan microG-diens</string>
-    <string name="location_settings_dialog_message_gls_consent">Gebruik microG-liggingdiens; as deel van hierdie diens kan microG periodiek liggingdata versamel en hierdie data op \'n anonieme manier gebruik om liggingakkuraatheid en ligginggebaseerde dienste te verbeter.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Verleen liggingtoestemmings aan Capycro-G-diens</string>
+    <string name="location_settings_dialog_message_gls_consent">Gebruik Capycro-G-liggingdiens; as deel van hierdie diens kan Capycro-G periodiek liggingdata versamel en hierdie data op \'n anonieme manier gebruik om liggingakkuraatheid en ligginggebaseerde dienste te verbeter.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Vir besonderhede, gaan na die ligginginstellings.</string>
     <string name="location_settings_dialog_btn_cancel">Nee dankie</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

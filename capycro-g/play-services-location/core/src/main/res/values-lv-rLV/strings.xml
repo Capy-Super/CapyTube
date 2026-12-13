@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Piespieduši aptuvenā atrašanās vieta</string>
     <string name="pref_location_app_force_coarse_summary">Šai lietotnei vienmēr atgrieziet aptuvenās atrašanās vietas, ignorējot tās atļauju līmeni.</string>
     <string name="prefcat_app_last_location">Pēdējā ziņotā atrašanās vieta</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Lai nodrošinātu labāku pieredzi, ieslēdziet ierīces atrašanās vietas noteikšanu, kas izmanto microG atrašanās vietas pakalpojumu</string>
-    <string name="location_settings_dialog_message_title_to_continue">Lai turpinātu, ieslēdziet ierīces atrašanās vietas noteikšanu, kas izmanto microG atrašanās vietas pakalpojumu</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Lai nodrošinātu labāku pieredzi, ieslēdziet ierīces atrašanās vietas noteikšanu, kas izmanto Capycro-G atrašanās vietas pakalpojumu</string>
+    <string name="location_settings_dialog_message_title_to_continue">Lai turpinātu, ieslēdziet ierīces atrašanās vietas noteikšanu, kas izmanto Capycro-G atrašanās vietas pakalpojumu</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Jūsu ierīcei būs jāveic šādi darbījumi:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Izmantot GPS, Wi‑Fi, mobilos tīklus un sensorus</string>
-    <string name="location_settings_dialog_message_grant_permissions">Piešķirt atrašanās vietas atļaujas microG pakalpojumam</string>
-    <string name="location_settings_dialog_message_gls_consent">Izmantot microG atrašanās vietas pakalpojumu; kā daļa no šī pakalpojuma microG var periodiski vākt atrašanās vietas datus un izmantot šos datus anonīmā veidā, lai uzlabotu atrašanās vietas precizitāti un ar atrašanās vietu saistītos pakalpojumus.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Piešķirt atrašanās vietas atļaujas Capycro-G pakalpojumam</string>
+    <string name="location_settings_dialog_message_gls_consent">Izmantot Capycro-G atrašanās vietas pakalpojumu; kā daļa no šī pakalpojuma Capycro-G var periodiski vākt atrašanās vietas datus un izmantot šos datus anonīmā veidā, lai uzlabotu atrašanās vietas precizitāti un ar atrašanās vietu saistītos pakalpojumus.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Pārliecībaiiesiet uz atrašanās vietas iestatījumiem.</string>
     <string name="location_settings_dialog_btn_cancel">Nē, paldies</string>
     <string name="location_settings_dialog_btn_sure">Labi</string>

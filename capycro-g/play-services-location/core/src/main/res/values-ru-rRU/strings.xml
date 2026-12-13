@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Только приблизительное местоположение</string>
     <string name="pref_location_app_force_coarse_summary">Всегда передавать этому приложению приблизительное местоположение независимо от уровня его разрешений.</string>
     <string name="prefcat_app_last_location">Последнее переданное местоположение</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Для более удобной работы включите на устройстве определение местоположения, использующее службу геолокации microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Чтобы продолжить, включите определение местоположения устройства, которое использует сервис местоположения microG.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Для более удобной работы включите на устройстве определение местоположения, использующее службу геолокации Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Чтобы продолжить, включите определение местоположения устройства, которое использует сервис местоположения Capycro-G.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Ваше устройство должно будет:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Использовать GPS, Wi-Fi, сотовые сети и датчики</string>
-    <string name="location_settings_dialog_message_grant_permissions">Предоставить разрешения на местоположение сервису microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Использовать сервис местоположения microG; в рамках этого сервиса microG может периодически собирать данные о местоположении и использовать эти данные анонимно для улучшения точности определения местоположения и услуг на основе местоположения.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Предоставить разрешения на местоположение сервису Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Использовать сервис местоположения Capycro-G; в рамках этого сервиса Capycro-G может периодически собирать данные о местоположении и использовать эти данные анонимно для улучшения точности определения местоположения и услуг на основе местоположения.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Подробнее см. в настройках местоположения.</string>
     <string name="location_settings_dialog_btn_cancel">Нет, спасибо</string>
     <string name="location_settings_dialog_btn_sure">ОК</string>

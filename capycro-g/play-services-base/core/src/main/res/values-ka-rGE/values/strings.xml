@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">აქტიურია ფონურ რეჟიმში</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> მუშაობს ფონურ რეჟიმში.</string>
-    <string name="foreground_service_notification_big_text">გამორიცხეთ <xliff:g example="microG Services">%1$s</xliff:g> ელემენტის ოპტიმიზაციისგან ან შეცვალეთ შეტყობინებების პარამეტრები ამ შეტყობინების დასამალად.</string>
+    <string name="foreground_service_notification_big_text">გამორიცხეთ <xliff:g example="Capycro-G">%1$s</xliff:g> ელემენტის ოპტიმიზაციისგან ან შეცვალეთ შეტყობინებების პარამეტრები ამ შეტყობინების დასამალად.</string>
     <string name="foreground_action_battery_optimization">ბატარეის ოპტიმიზაცია</string>
     <string name="foreground_action_notification_settings">პარამეტრები</string>
     <string name="menu_advanced">გაფართოებული</string>

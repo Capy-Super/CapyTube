@@ -20,8 +20,8 @@
         <item quantity="other">Apps <xliff:g example="123">%1$d</xliff:g> zilizosajiliwa</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Ruhusa inayohitajika kwa utendaji sahihi wa Huduma za microG haijatolewa.</item>
-        <item quantity="other">Ruhusa zinazohitajika kwa utendaji sahihi wa Huduma za microG hazijatolewa.</item>
+        <item quantity="one">Ruhusa inayohitajika kwa utendaji sahihi wa Huduma za Capycro-G haijatolewa.</item>
+        <item quantity="other">Ruhusa zinazohitajika kwa utendaji sahihi wa Huduma za Capycro-G hazijatolewa.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Omba ruhusa inayokosekana</item>

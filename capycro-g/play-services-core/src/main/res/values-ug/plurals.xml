@@ -9,8 +9,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> ئەپ تىزىملىتىلغان</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">microG مۇلازىمىتى ئادەتتىكىدەك ئىشلەشكە زۆرۈر ئىجازەتكە ئېھتىياجلىق.</item>
-        <item quantity="other">microG مۇلازىمىتى ئادەتتىكىدەك ئىشلەشكە زۆرۈر ئىجازەتكە ئېھتىياجلىق.</item>
+        <item quantity="one">Capycro-G مۇلازىمىتى ئادەتتىكىدەك ئىشلەشكە زۆرۈر ئىجازەتكە ئېھتىياجلىق.</item>
+        <item quantity="other">Capycro-G مۇلازىمىتى ئادەتتىكىدەك ئىشلەشكە زۆرۈر ئىجازەتكە ئېھتىياجلىق.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">كەم ئىجازەت ئىلتىماسى</item>

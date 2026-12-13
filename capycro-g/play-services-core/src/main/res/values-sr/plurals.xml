@@ -20,9 +20,9 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> регистрованих апликација</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Дозвола потребна за исправну функционалност microG услуга није дата.</item>
-        <item quantity="few">Дозволе потребне за исправну функционалност microG услуга нису дате.</item>
-        <item quantity="other">Дозволе потребне за исправну функционалност microG услуга нису дате.</item>
+        <item quantity="one">Дозвола потребна за исправну функционалност Capycro-G услуга није дата.</item>
+        <item quantity="few">Дозволе потребне за исправну функционалност Capycro-G услуга нису дате.</item>
+        <item quantity="other">Дозволе потребне за исправну функционалност Capycro-G услуга нису дате.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Захтевај недостајућу дозволу</item>

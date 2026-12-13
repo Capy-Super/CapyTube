@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Байршлыг албадмал хязгаарлах</string>
     <string name="pref_location_app_force_coarse_summary">Энэ аппликейшний зөвшөөрлийн түвшинг үл тоомсорлон, үргэлж хязгаарлагдмал байршлыг буцаана.</string>
     <string name="prefcat_app_last_location">Сүүлд мэдээлсэн байршил</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Илүү сайн туршлагад зориулж төхөөрөмжийн байршлыг идэвхжүүлнэ үү, энэ нь microG-ийн байршлын үйлчилгээг ашигладаг</string>
-    <string name="location_settings_dialog_message_title_to_continue">Үргэлжлүүлэхийн тулд төхөөрөмжийн байршлыг идэвхжүүлнэ үү, энэ нь microG-ийн байршлын үйлчилгээг ашигладаг</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Илүү сайн туршлагад зориулж төхөөрөмжийн байршлыг идэвхжүүлнэ үү, энэ нь Capycro-G-ийн байршлын үйлчилгээг ашигладаг</string>
+    <string name="location_settings_dialog_message_title_to_continue">Үргэлжлүүлэхийн тулд төхөөрөмжийн байршлыг идэвхжүүлнэ үү, энэ нь Capycro-G-ийн байршлын үйлчилгээг ашигладаг</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Таны төхөөрөмжид дараах үйлдлүүд шаардлагатай болно:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, үүрэнсүлжээ болон мэдрэгчдийг ашиглах</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG үйлчилгээнд байршлын зөвшөөрөл олгох</string>
-    <string name="location_settings_dialog_message_gls_consent">microG байршлын үйлчилгээг ашиглах; энэ үйлчилгээний хүрээнд microG байршлын өгөгдлийг тогтмол цуглуулж, байршлын нарийвчлал болон байршилд суурилсан үйлчилгээг сайжруулахын тулд уг өгөгдлийг нэрээ нууцалсан хэлбэрээр ашиглаж болно.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G үйлчилгээнд байршлын зөвшөөрөл олгох</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G байршлын үйлчилгээг ашиглах; энэ үйлчилгээний хүрээнд Capycro-G байршлын өгөгдлийг тогтмол цуглуулж, байршлын нарийвчлал болон байршилд суурилсан үйлчилгээг сайжруулахын тулд уг өгөгдлийг нэрээ нууцалсан хэлбэрээр ашиглаж болно.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Дэлгэрэнгүй мэдээллийг байршлын тохиргооноос харна уу.</string>
     <string name="location_settings_dialog_btn_cancel">Үгүй, баярлалаа</string>
     <string name="location_settings_dialog_btn_sure">ОК</string>

@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> катталган колдонмолор</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">microG кызматтарынын туура иштеши үчүн талап кылынган уруксат берилген эмес.</item>
-        <item quantity="other">microG кызматтарынын туура иштеши үчүн талап кылынган уруксаттар берилген эмес.</item>
+        <item quantity="one">Capycro-G кызматтарынын туура иштеши үчүн талап кылынган уруксат берилген эмес.</item>
+        <item quantity="other">Capycro-G кызматтарынын туура иштеши үчүн талап кылынган уруксаттар берилген эмес.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Жеткилбеген уруксатты суроо</item>

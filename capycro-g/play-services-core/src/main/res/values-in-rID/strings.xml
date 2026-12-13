@@ -14,15 +14,15 @@ Data Anda tidak akan hilang"</string>
     <string name="dialog_cancel_button">Batal</string>
     <string name="snackbar_remove_account">Akun %s dihapus</string>
     <string name="snackbar_undo_button">Urungkan</string>
-    <string name="gms_settings_name">Setelan MicroG</string>
-    <string name="gms_settings_summary">Penyiapan layanan MicroG.</string>
+    <string name="gms_settings_name">Setelan Capycro-G</string>
+    <string name="gms_settings_summary">Penyiapan layanan Capycro-G.</string>
     <string name="just_a_sec">Tunggu sebentar…</string>
     <string name="ask_permission_tos">Dengan melanjutkan, Anda memberikan izin kepada aplikasi ini dan Google untuk menggunakan informasi Anda sesuai dengan syarat dan ketentuan serta kebijakan privasi masing-masing.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> ingin:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> ingin menggunakan:</string>
     <string name="account_manager_title">Pengelola Akun Google</string>
     <string name="sorry">Maaf…</string>
-    <string name="auth_before_connect">Sambungkan akun Google dengan microG.\n\nMari kita sambungkan ke akun Google, gunakan tombol <b>Masuk</b> atau tombol <b>Huawei</b> jika Anda memiliki perangkat dengan merek ini. Dengan menekan salah satu tombol, Anda akan dialihkan ke halaman untuk masuk ke akun Anda.</string>
+    <string name="auth_before_connect">Sambungkan akun Google dengan Capycro-G.\n\nMari kita sambungkan ke akun Google, gunakan tombol <b>Masuk</b> atau tombol <b>Huawei</b> jika Anda memiliki perangkat dengan merek ini. Dengan menekan salah satu tombol, Anda akan dialihkan ke halaman untuk masuk ke akun Anda.</string>
     <string name="auth_sign_in">Masuk</string>
     <string name="auth_connecting">"Perangkat Anda sedang terhubung ke server Google untuk masuk.
 
@@ -43,7 +43,7 @@ Proses ini dapat memakan waktu beberapa saat."</string>
     <string name="auth_package_override_request_title">Izinkan <b><xliff:g example="F-Droid">%1$s</xliff:g></b> akses istimewa ke <xliff:g example="account@example.com">%2$s</xliff:g>?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> ingin mengakses akun Anda seolah-olah itu adalah <b><xliff:g example="F-Droid">%2$s</xliff:g> oleh <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. Hal ini mungkin memberikan akses istimewa ke akun Anda.</string>
     <string name="auth_action_notification_channel_name">Peringatan akun Google</string>
-    <string name="auth_action_notification_channel_description">Memberikan notifikasi ketika salah satu akun Google Anda memerlukan penyiapan tambahan sebelum dapat digunakan atau ketika akun tersebut tidak kompatibel dengan microG.</string>
+    <string name="auth_action_notification_channel_description">Memberikan notifikasi ketika salah satu akun Google Anda memerlukan penyiapan tambahan sebelum dapat digunakan atau ketika akun tersebut tidak kompatibel dengan Capycro-G.</string>
     <string name="auth_action_notification_title">Tindakan akun diperlukan</string>
     <string name="auth_action_notification_content">Akun Google Anda memerlukan penyiapan tambahan.</string>
     <string name="auth_action_reauth_notification_title">Tindakan akun diperlukan</string>
@@ -55,8 +55,8 @@ Proses ini dapat memakan waktu beberapa saat."</string>
 Anda dapat menonaktifkan pendaftaran perangkat Google setelah penyiapan akun selesai."</string>
     <string name="auth_action_step_enable_gcm">Aktifkan Cloud Messaging</string>
     <string name="auth_action_step_enable_gcm_description">Anda dapat menonaktifkan Cloud Messaging setelah proses penyiapan akun selesai.</string>
-    <string name="auth_action_step_allow_microg_gcm">Izinkan Cloud Messaging untuk microG</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Sesuai dengan preferensi Anda, microG memerlukan izin dari Anda sebelum dapat mendaftarkan dirinya untuk Cloud Messaging.</string>
+    <string name="auth_action_step_allow_microg_gcm">Izinkan Cloud Messaging untuk Capycro-G</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Sesuai dengan preferensi Anda, Capycro-G memerlukan izin dari Anda sebelum dapat mendaftarkan dirinya untuk Cloud Messaging.</string>
     <string name="auth_action_step_enable_lockscreen">Konfigurasikan kunci layar aman</string>
     <string name="auth_action_step_enable_lockscreen_description">"Akun Google Anda dikelola oleh tempat kerja atau institusi pendidikan Anda. Administrator Anda telah memutuskan bahwa perangkat memerlukan kunci layar yang aman sebelum dapat mengakses data akun.
 
@@ -69,15 +69,15 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="signin_picker_add_account_label">Tambahkan akun lain</string>
     <string name="signin_confirm_title">Izinkan untuk masuk ke akun Anda <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Izinkan dan bagikan</string>
-    <string name="signin_subtext_sharing">Untuk melanjutkan, microG akan membagikan nama, alamat email, dan foto profil Akun Google Anda dengan <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="signin_subtext_sharing">Untuk melanjutkan, Capycro-G akan membagikan nama, alamat email, dan foto profil Akun Google Anda dengan <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
     <string name="perm_status_broadcast_label">mendengarkan status internal yang disiarkan</string>
     <string name="perm_gsf_read_gservices_label">baca konfigurasi layanan Google</string>
     <string name="perm_c2dm_receive_label">mendengar pesan C2DM</string>
     <string name="perm_c2dm_send_label">kirim pesan C2DM ke aplikasi lain</string>
     <string name="perm_gtalk_svc_label">bertukar pesan dan menerima notifikasi sinkronisasi dari server Google</string>
     <string name="perm_extended_access_label">Akses lanjutan ke layanan Google</string>
-    <string name="perm_provision_label">penyediaan layanan microG</string>
-    <string name="perm_provision_description">Mengizinkan aplikasi untuk mengonfigurasi layanan microG tanpa interaksi pengguna</string>
+    <string name="perm_provision_label">penyediaan layanan Capycro-G</string>
+    <string name="perm_provision_description">Mengizinkan aplikasi untuk mengonfigurasi layanan Capycro-G tanpa interaksi pengguna</string>
     <string name="perm_car_speed_label">Kecepatan mobil</string>
     <string name="perm_car_speed_description">"Periksa kecepatan mobil Anda"</string>
     <string name="perm_car_info_label">Informasi mobil</string>
@@ -109,9 +109,9 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="self_check_cat_system">Sistem</string>
     <string name="self_check_name_system_spoofs">Pemalsuan tanda tangan sistem: </string>
     <string name="self_check_resolution_system_spoofs">Silakan periksa dokumentasi untuk mengetahui langkah-langkah apa saja yang mungkin diperlukan.</string>
-    <string name="self_check_pkg_gms">Layanan microG</string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
-    <string name="self_check_pkg_gsf">Framework Layanan microG</string>
+    <string name="self_check_pkg_gms">Layanan Capycro-G</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
+    <string name="self_check_pkg_gsf">Framework Layanan Capycro-G</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> terpasang: </string>
     <string name="self_check_resolution_app_installed">Pasang aplikasi <xliff:g example="F-Droid">%1$s</xliff:g> atau aplikasi yang kompatibel. Silakan periksa dokumentasi untuk mengetahui aplikasi mana yang kompatibel.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> memiliki tanda tangan yang benar: </string>
@@ -122,7 +122,7 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="prefcat_about">Tentang</string>
     <string name="prefcat_details">Rincian</string>
     <string name="cond_gcm_bat_title">Optimasi baterai diaktifkan</string>
-    <string name="cond_gcm_bat_summary">Anda telah mengaktifkan Cloud Messaging, tetapi pengoptimalan baterai untuk Layanan microG masih aktif. Agar notifikasi dorong dapat diterima, Anda harus menonaktifkan pengoptimalan baterai.</string>
+    <string name="cond_gcm_bat_summary">Anda telah mengaktifkan Cloud Messaging, tetapi pengoptimalan baterai untuk Layanan Capycro-G masih aktif. Agar notifikasi dorong dapat diterima, Anda harus menonaktifkan pengoptimalan baterai.</string>
     <string name="cond_gcm_bat_action">Abaikan optimasi</string>
     <string name="cond_perm_title">Perizinan hilang</string>
     <string name="prefs_account">Preferensi akun</string>
@@ -141,8 +141,8 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="pref_auth_allow_find_devices_title">Izinkan respons terhadap Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Jika diaktifkan, perangkat ini dapat merespons notifikasi Temukan Perangkat Saya dari Google (diperlukan layanan Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Berikan permintaan otorisasi secara otomatis dari semua aplikasi</string>
-    <string name="pref_auth_trust_package_override_request_summary">Jika diaktifkan, ini akan secara otomatis menerima dialog yang meminta token akses akun Google dari aplikasi yang tidak terdaftar di MicroG-RE.</string>
-    <string name="pref_checkin_enable_summary">Daftarkan perangkat Anda ke layanan Google dan membuat identitas perangkat unik. microG menghapus bagian-bagian yang mengidentifikasi selain nama akun Google Anda dari data pendaftaran.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Jika diaktifkan, ini akan secara otomatis menerima dialog yang meminta token akses akun Google dari aplikasi yang tidak terdaftar di Capycro-G.</string>
+    <string name="pref_checkin_enable_summary">Daftarkan perangkat Anda ke layanan Google dan membuat identitas perangkat unik. Capycro-G menghapus bagian-bagian yang mengidentifikasi selain nama akun Google Anda dari data pendaftaran.</string>
     <string name="pref_device_registration_android_id">ID Android</string>
     <string name="checkin_not_registered">Tidak terdaftar</string>
     <string name="checkin_last_registration">Pendaftaran terakhir: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -181,19 +181,17 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging adalah penyedia notifikasi push yang digunakan oleh banyak aplikasi pihak ketiga. Untuk menggunakannya, Anda harus mengaktifkan pendaftaran perangkat.</string>
     <string name="pref_gcm_confirm_new_apps_title">Konfirmasi aplikasi baru</string>
     <string name="pref_gcm_confirm_new_apps_summary">Tanya sebelum mendaftarkan aplikasi baru untuk menerima notifikasi dorong</string>
-    <string name="pref_about_title">Tentang MicroG RE</string>
+    <string name="pref_about_title">Tentang Capycro-G</string>
     <string name="pref_hide_launcher_icon">Sembunyikan ikon di peluncur</string>
-    <string name="hide_launcher_icon_dialog_message">Jika diaktifkan, MicroG akan disembunyikan di peluncur aplikasi Anda. MicroG dapat dibuka dari info aplikasi yang ada di daftar aplikasi sistem perangkat Anda.</string>
+    <string name="hide_launcher_icon_dialog_message">Jika diaktifkan, Capycro-G akan disembunyikan di peluncur aplikasi Anda. Capycro-G dapat dibuka dari info aplikasi yang ada di daftar aplikasi sistem perangkat Anda.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Beralih ke build tanpa ikon?</string>
-    <string name="hide_launcher_icon_switch_message">Build ini tidak dapat menyembunyikan ikonnya. Untuk menyembunyikannya, MicroG RE akan mengunduh build tanpa ikon dari GitHub dan memasangnya di atas build ini. Akun dan setelan Anda akan tetap tersimpan.\n\nSetelah itu, buka MicroG RE dari halaman info aplikasinya di setelan perangkat Anda.</string>
+    <string name="hide_launcher_icon_switch_message">Build ini tidak dapat menyembunyikan ikonnya. Untuk menyembunyikannya, Capycro-G akan mengunduh build tanpa ikon dari GitHub dan memasangnya di atas build ini. Akun dan setelan Anda akan tetap tersimpan.\n\nSetelah itu, buka Capycro-G dari halaman info aplikasinya di setelan perangkat Anda.</string>
     <string name="hide_launcher_icon_switch_action">Unduh dan pasang</string>
     <string name="hide_launcher_icon_updating_title">Mohon tunggu sementara aplikasi diperbarui</string>
     <string name="pref_language_title">Bahasa</string>
     <string name="pref_language_system_default">Bawaan sistem</string>
     <string name="pref_github_summary">Repositori sumber kode</string>
-    <string name="pref_update_title">Periksa pembaruan</string>
-    <string name="pref_update_summary">Periksa GitHub untuk versi yang lebih baru.</string>
     <string name="pref_app_settings_title">Setelan aplikasi</string>
     <string name="pref_app_settings_summary">Bahasa, tampilan, ikon peluncur, dan pembaruan</string>
     <string name="prefcat_app_settings_general">Umum</string>
@@ -233,17 +231,17 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="update_signature_mismatch">Aplikasi tidak dapat diperbarui karena tanda tangannya berbeda.</string>
     <string name="update_failed_title">Pembaruan gagal</string>
     <string name="update_permission_required_title">Izin diperlukan</string>
-    <string name="update_permission_required_message">Untuk memasang pembaruan, harap izinkan MicroG memasang aplikasi tidak dikenal di setelan sistem.</string>
+    <string name="update_permission_required_message">Untuk memasang pembaruan, harap izinkan Capycro-G memasang aplikasi tidak dikenal di setelan sistem.</string>
     <string name="update_open_settings">Setelan</string>
     <string name="update_check_failed">Tidak dapat memeriksa pembaruan. Periksa koneksi Anda dan coba lagi.</string>
     <string name="update_up_to_date_title">Anda sudah menggunakan versi terbaru</string>
-    <string name="update_up_to_date_message">MicroG RE v%s adalah versi terbaru.</string>
+    <string name="update_up_to_date_message">Capycro-G v%s adalah versi terbaru.</string>
     <string name="about_update_available">Tersedia pembaruan: %s</string>
     <string name="update_notification_title">Pembaruan tersedia</string>
     <string name="update_notification_text">Versi baru v%s tersedia, ketuk untuk memperbarui</string>
     <string name="update_notification_channel">Pembaruan</string>
     <string name="update_notification_permission_title">Notifikasi</string>
-    <string name="update_notification_permission_message">Untuk memberi tahu Anda saat pembaruan baru tersedia, MicroG RE memerlukan izin untuk mengirim notifikasi. Harap izinkan notifikasi agar peringatan pembaruan dapat sampai kepada Anda.</string>
+    <string name="update_notification_permission_message">Untuk memberi tahu Anda saat pembaruan baru tersedia, Capycro-G memerlukan izin untuk mengirim notifikasi. Harap izinkan notifikasi agar peringatan pembaruan dapat sampai kepada Anda.</string>
     <string name="update_notification_permission_allow">Izinkan</string>
     <string name="update_notification_permission_not_now">Nanti saja</string>
     <string name="update_notification_permission_open_settings">Buka setelan</string>
@@ -279,7 +277,7 @@ Anda akan membutuhkan Token keamanan dan AndroidID baru untuk mendaftarkan aplik
 Beberapa aplikasi mungkin tidak dapat mendaftar lagi setelah melakukan ini. Anda mungkin perlu menghapus data aplikasi-aplikasi tersebut sebelum mereka dapat meminta pendaftaran lagi"</string>
     <string name="gcm_remove_registers_toast_message">Semua aplikasi dihapus dari notifikasi paksa</string>
     <string name="prefcat_push_networks_title">Jaringan untuk digunakan untuk notifikasi dorong</string>
-    <string name="safetynet_intro">Google SafetyNet adalah sistem sertifikasi perangkat yang memastikan perangkat tersebut aman dan kompatibel dengan Android CTS. Beberapa aplikasi menggunakan SafetyNet untuk alasan keamanan atau sebagai prasyarat untuk perlindungan terhadap manipulasi.\n\nmicroG GmsCore mengandung implementasi gratis dari SafetyNet, tetapi server resmi mengharuskan permintaan SafetyNet ditandatangani menggunakan sistem DroidGuard yang eksklusif.</string>
+    <string name="safetynet_intro">Google SafetyNet adalah sistem sertifikasi perangkat yang memastikan perangkat tersebut aman dan kompatibel dengan Android CTS. Beberapa aplikasi menggunakan SafetyNet untuk alasan keamanan atau sebagai prasyarat untuk perlindungan terhadap manipulasi.\n\nCapycro-G mengandung implementasi gratis dari SafetyNet, tetapi server resmi mengharuskan permintaan SafetyNet ditandatangani menggunakan sistem DroidGuard yang eksklusif.</string>
     <string name="safetynet_enable_switch">Izinkan verifikasi perangkat</string>
     <string name="pref_safetynet_test_title">Uji Sertifikasi SafetyNet</string>
     <string name="pref_recaptcha_test_title">Uji ReCAPTCHA</string>
@@ -334,7 +332,7 @@ Beberapa aplikasi mungkin tidak dapat mendaftar lagi setelah melakukan ini. Anda
     <string name="push_notifications_summary_values_minutes">%s menit</string>
     <string name="pref_vending_licensing_category">Lisensi Google Play</string>
     <string name="pref_vending_licensing_enable_switch">Menanggapi permintaan verifikasi lisensi</string>
-    <string name="pref_vending_license_enable_summary">Beberapa aplikasi memerlukan verifikasi bahwa Anda telah membelinya di Google Play. Saat diminta oleh aplikasi, microG dapat mengunduh bukti pembelian dari Google. Jika dinonaktifkan, atau jika tidak ada akun Google yang ditambahkan, permintaan verifikasi lisensi akan diabaikan.</string>
+    <string name="pref_vending_license_enable_summary">Beberapa aplikasi memerlukan verifikasi bahwa Anda telah membelinya di Google Play. Saat diminta oleh aplikasi, Capycro-G dapat mengunduh bukti pembelian dari Google. Jika dinonaktifkan, atau jika tidak ada akun Google yang ditambahkan, permintaan verifikasi lisensi akan diabaikan.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Tambahkan aplikasi gratis secara otomatis ke koleksi</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Aplikasi gratis dapat memeriksa apakah mereka telah diunduh dari Google Play. Tambahkan secara otomatis aplikasi gratis ke koleksi akun Anda agar selalu lolos pemeriksaan untuk semua aplikasi gratis yang saat ini tersedia bagi Anda.</string>
     <string name="pref_vending_feature_delivery">Pengiriman Fitur Google Play</string>
@@ -355,8 +353,8 @@ Beberapa aplikasi mungkin tidak dapat mendaftar lagi setelah melakukan ini. Anda
     <string name="pref_workprofile_create_account">Izinkan penyiapan akun kerja</string>
     <string name="pref_workprofile_intro">Saat membuat profil kerja untuk tempat kerja atau institusi pendidikan Anda,
         proses penyiapan mungkin mencoba terhubung ke Google untuk mengaktifkan unduhan aplikasi ke profil tersebut.</string>
-    <string name="pref_workprofile_disclaimer">Anda bertanggung jawab untuk memastikan bahwa penggunaan microG Anda sesuai dengan kebijakan perusahaan.
-        microG disediakan berdasarkan upaya terbaik dan tidak dapat menjamin bahwa perilakunya akan persis seperti yang diharapkan.</string>
+    <string name="pref_workprofile_disclaimer">Anda bertanggung jawab untuk memastikan bahwa penggunaan Capycro-G Anda sesuai dengan kebijakan perusahaan.
+        Capycro-G disediakan berdasarkan upaya terbaik dan tidak dapat menjamin bahwa perilakunya akan persis seperti yang diharapkan.</string>
     <string name="pref_auto_create_player">Izinkan pendaftaran akun Play Games</string>
     <string name="pref_auto_create_player_intro">Saat bermain game, Anda perlu menggunakan akun Play Games untuk masuk dan mencatat berbagai fungsi terkait game, seperti pencapaian, papan peringkat, data tersimpan, dan sebagainya. Jika fitur ini dinonaktifkan, akun Google yang tidak ditautkan ke akun Play Games tidak akan didaftarkan secara otomatis, sehingga game tidak dapat digunakan untuk masuk maupun dimainkan.</string>
     <string name="pref_allow_upload_game_played">Izinkan pengunggahan permainan yang dimainkan</string>
@@ -380,7 +378,7 @@ Beberapa aplikasi mungkin tidak dapat mendaftar lagi setelah melakukan ini. Anda
     <string name="credentials_assisted_signin_add_account">Tambahkan Akun</string>
     <string name="credentials_service_sign_in_with_google_label">Masuk dengan Google</string>
     <string name="credentials_service_remote_custom_subtitle">Kunci keamanan, ponsel pintar, atau tablet</string>
-    <string name="limited_services_dialog_information">Anda sedang menggunakan Layanan microG Terbatas. Berbeda dengan Layanan microG biasa, varian ini hanya berfungsi dengan aplikasi yang menggunakan perpustakaan microG, bukan yang ada di Google Play. Artinya, sebagian besar aplikasi akan mengabaikan layanan ini.</string>
+    <string name="limited_services_dialog_information">Anda sedang menggunakan Layanan Capycro-G Terbatas. Berbeda dengan Layanan Capycro-G biasa, varian ini hanya berfungsi dengan aplikasi yang menggunakan perpustakaan Capycro-G, bukan yang ada di Google Play. Artinya, sebagian besar aplikasi akan mengabaikan layanan ini.</string>
     <string name="limited_services_dialog_information_ack">Saya mengerti</string>
     <string name="games_achievement_list_title">Pencapaian</string>
     <string name="games_achievements_empty_text">Tidak ada pencapaian untuk game ini</string>
@@ -465,14 +463,14 @@ Beberapa aplikasi mungkin tidak dapat mendaftar lagi setelah melakukan ini. Anda
     <string name="family_management_invite_sent_date_format">Undangan dikirim pada %s</string>
     <string name="family_management_invite_send">Undangan telah dikirim</string>
     <string name="family_management_pwd_error">Kata sandi salah, silakan masukkan kembali</string>
-    <string name="barcode_scanner_brand">Dipindai oleh microG atas nama %1$s</string>
+    <string name="barcode_scanner_brand">Dipindai oleh Capycro-G atas nama %1$s</string>
     <string name="camera_permission_dialog_button">Oke</string>
-    <string name="camera_permission_dialog_message">Layanan microG memerlukan akses ke kamera perangkat Anda untuk memindai kode untuk %1$s.\n\nUntuk mengaktifkan, silakan berikan izin kamera kepada layanan microG di Setelan.</string>
+    <string name="camera_permission_dialog_message">Layanan Capycro-G memerlukan akses ke kamera perangkat Anda untuk memindai kode untuk %1$s.\n\nUntuk mengaktifkan, silakan berikan izin kamera kepada layanan Capycro-G di Setelan.</string>
     <string name="camera_permission_dialog_title">Izin kamera diperlukan</string>
     <string name="pref_app_install_settings_title">Setelan Pemasang Aplikasi</string>
     <string name="pref_app_install_switch_title">Izinkan Pemasang Aplikasi</string>
     <string name="pref_app_install_other_apps_note">Otorisasi memungkinkan pemasangan aplikasi yang disediakan dari sumber lain.</string>
-    <string name="pref_app_install_permission_instruction">Untuk memastikan bahwa aplikasi yang Anda pasang berfungsi dengan baik, silakan berikan izin kepada microG Companion untuk memasang aplikasi yang diunduh dari sumber lain.</string>
+    <string name="pref_app_install_permission_instruction">Untuk memastikan bahwa aplikasi yang Anda pasang berfungsi dengan baik, silakan berikan izin kepada Capycro-G Companion untuk memasang aplikasi yang diunduh dari sumber lain.</string>
     <string name="prefcat_app_install_list_title">Aplikasi yang menggunakan Pemasang Aplikasi</string>
     <string name="service_name_google_location_sharing">Berbagi Lokasi Google</string>
     <string name="location_sharing_description">Kelola berbagi lokasi real-time Anda di seluruh aplikasi dan layanan Google dari perangkat ini</string>
@@ -491,7 +489,7 @@ Beberapa aplikasi mungkin tidak dapat mendaftar lagi setelah melakukan ini. Anda
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Kelola passkey</string>
     <string name="pref_passkey_manager_empty_title">Tidak ada passkey yang tersimpan</string>
-    <string name="pref_passkey_manager_description">Saat aplikasi pihak ketiga mendaftarkan passkey, microG menyimpan catatan lokalnya. Jika aplikasi menghapus passkey tanpa memberi tahu microG, catatan tersebut bisa tertinggal begitu saja. Anda dapat menghapus entri sisa semacam itu di sini.</string>
+    <string name="pref_passkey_manager_description">Saat aplikasi pihak ketiga mendaftarkan passkey, Capycro-G menyimpan catatan lokalnya. Jika aplikasi menghapus passkey tanpa memberi tahu Capycro-G, catatan tersebut bisa tertinggal begitu saja. Anda dapat menghapus entri sisa semacam itu di sini.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Hapus passkey</string>
     <string name="pref_passkey_manager_delete_dialog_message">Hapus passkey untuk \"%2$s\" di \"%1$s\". Tindakan ini tidak dapat dibatalkan; Anda perlu mendaftarkan passkey baru untuk masuk kembali.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Hapus</string>
@@ -503,19 +501,19 @@ Beberapa aplikasi mungkin tidak dapat mendaftar lagi setelah melakukan ini. Anda
     <string name="pref_passkey_manager_transport_hybrid">Hybrid</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_cat_patched_apps">Aplikasi yang ditambal</string>
-    <string name="self_check_source_morphe">Tambalan Morphe</string>
+    <string name="self_check_source_morphe">Tambalan Capy</string>
     <string name="self_check_source_alternative">tambalan alternatif</string>
     <string name="self_check_resolution_patched_app_installed">Aplikasi yang menggunakan %1$s tidak ditemukan. Silakan tambal dan pasang aplikasi yang dimodifikasi</string>
     <string name="self_check_name_notifications">Notifikasi diizinkan</string>
     <string name="self_check_resolution_notifications">Ketuk di sini untuk membuka setelan notifikasi. Notifikasi digunakan untuk menjaga GcmService berjalan di latar belakang ketika optimasi baterai diaktifkan atau dalam keadaan lain</string>
     <string name="self_check_name_oem_restriction">Batasi proses latar belakang</string>
     <string name="self_check_resolution_oem_restriction">Sistem Anda mungkin membatasi proses latar belakang. Klik di sini untuk membuka situs Don’t Kill My App! dan mempelajari bagaimana menonaktifkan batasan ini</string>
-    <string name="morphe_sign_in_with_google_microg_label">Masuk dengan Google melalui MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Masuk dengan Google melalui Capycro-G</string>
     <string name="self_check_patched_app_installed">Berjalan dengan %1$s</string>
-    <string name="self_check_action_download_morphe">Unduh Morphe</string>
+    <string name="self_check_action_download_morphe">Unduh Capy</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Varian arsitektur yang salah diinstal</string>
-    <string name="abi_mismatch_message">"Build MicroG RE ini hanya berisi pustaka 64-bit (arm64), tetapi perangkat ini menjalankan userspace 32-bit.
+    <string name="abi_mismatch_message">"Build Capycro-G ini hanya berisi pustaka 64-bit (arm64), tetapi perangkat ini menjalankan userspace 32-bit.
 
 Fitur yang membutuhkan Conscrypt (login akun, streaming, BotGuard, Spoof video streams, SponsorBlock, Return YouTube Dislike, dll.) tidak akan berfungsi dengan benar dan dapat menyebabkan masalah pemutaran atau \"Unable to find a default SSL provider\".
 
@@ -523,6 +521,6 @@ Instal APK ARMv7 atau Universal sebagai gantinya."</string>
     <string name="abi_mismatch_download_armv7">Unduh APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Mengunduh varian yang benar…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">Log crash MicroG disimpan ke dokumen pengguna: %s</string>
-    <string name="crash_log_saved">Log crash MicroG disimpan: %s</string>
+    <string name="crash_log_saved_documents">Log crash Capycro-G disimpan ke dokumen pengguna: %s</string>
+    <string name="crash_log_saved">Log crash Capycro-G disimpan: %s</string>
 </resources>

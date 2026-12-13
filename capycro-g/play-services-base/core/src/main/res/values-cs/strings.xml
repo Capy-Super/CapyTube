@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Aktivní na pozadí</string>
     <string name="foreground_service_notification_text"><xliff:g example="Oznámení o možném kontaktu">%1$s</xliff:g> běží na pozadí.</string>
-    <string name="foreground_service_notification_big_text">Pro skrytí tohoto oznámení vypněte optimalizaci baterie pro <xliff:g example="Služby microG">%1$s</xliff:g> nebo změňte nastavení oznámení.</string>
+    <string name="foreground_service_notification_big_text">Pro skrytí tohoto oznámení vypněte optimalizaci baterie pro <xliff:g example="Služby Capycro-G">%1$s</xliff:g> nebo změňte nastavení oznámení.</string>
     <string name="list_no_item_none">Žádné</string>
     <string name="list_item_see_all">Zobrazit vše</string>
     <string name="open_app">Otevřít</string>

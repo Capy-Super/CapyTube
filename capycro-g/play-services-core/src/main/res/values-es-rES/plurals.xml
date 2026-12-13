@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> aplicaciones registradas</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">No se ha concedido un permiso necesario para que funcione correctamente el servicio microG.</item>
-        <item quantity="other">No se han concedido los permisos necesarios para el correcto funcionamiento de los servicios de microG.</item>
+        <item quantity="one">No se ha concedido un permiso necesario para que funcione correctamente el servicio Capycro-G.</item>
+        <item quantity="other">No se han concedido los permisos necesarios para el correcto funcionamiento de los servicios de Capycro-G.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Solicitar permisos faltantes</item>

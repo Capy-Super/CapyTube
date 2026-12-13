@@ -6,7 +6,7 @@
     <string name="deny">رەت قىل</string>
     <string name="auth_notification_title">سالاھىيەت دەلىللەش زۆرۈر</string>
     <string name="auth_action_notification_channel_name">Google ھېسابات ئاگاھلاندۇرۇشى</string>
-    <string name="auth_action_notification_channel_description">سىزنىڭ كۆپ Google ھېساباتىڭىزدىن بىرىنى ئىشلىتىشتىن ئىلگىرى قوشۇمچە تەڭشەش زۆرۈر بولسا ياكى بىر ھېساباتىڭىز microG بىلەن ماسلاشمىسا ئۇقتۇرىدۇ.</string>
+    <string name="auth_action_notification_channel_description">سىزنىڭ كۆپ Google ھېساباتىڭىزدىن بىرىنى ئىشلىتىشتىن ئىلگىرى قوشۇمچە تەڭشەش زۆرۈر بولسا ياكى بىر ھېساباتىڭىز Capycro-G بىلەن ماسلاشمىسا ئۇقتۇرىدۇ.</string>
     <string name="auth_action_notification_title">ھېسابات مەشغۇلاتى زۆرۈر</string>
     <string name="auth_action_notification_content">Google ھېساباتىڭىز قوشۇمچە تەڭشەشكە موھتاج.</string>
     <string name="auth_action_activity_header">Google ھېساباتىڭىزنى تەڭشەشنى تاماملايدۇ</string>
@@ -19,8 +19,8 @@
     <string name="auth_action_step_perform_content_description">چېكىلسە قەدەم باسقۇچنى ئىجرا قىلىدۇ</string>
     <string name="auth_action_step_completed_content_description">قەدەم باسقۇچ تاماملاندى</string>
     <string name="auth_action_step_enable_gcm_description">ھېسابات تەڭشەش تاماملانغاندىن كېيىن بۇلۇت ئۇچۇرلىشىشنى چەكلىيەلەيسىز.</string>
-    <string name="auth_action_step_allow_microg_gcm">microG نىڭ بۇلۇت ئۇچۇرلىشىشىغا يول قويىدۇ</string>
-    <string name="auth_action_step_allow_microg_gcm_description">مايىللىقىڭىزغا ئاساسەن، microG ئۆزىنى بۇلۇت ئۇچۇرلىشىش سۈپىتىدە تىزىملىتىشى ئۈچۈن سىزنىڭ ئىجازىتىڭىزگە موھتاج.</string>
+    <string name="auth_action_step_allow_microg_gcm">Capycro-G نىڭ بۇلۇت ئۇچۇرلىشىشىغا يول قويىدۇ</string>
+    <string name="auth_action_step_allow_microg_gcm_description">مايىللىقىڭىزغا ئاساسەن، Capycro-G ئۆزىنى بۇلۇت ئۇچۇرلىشىش سۈپىتىدە تىزىملىتىشى ئۈچۈن سىزنىڭ ئىجازىتىڭىزگە موھتاج.</string>
     <string name="signin_picker_title">ھېسابات تاللىنىدۇ</string>
     <string name="signin_picker_add_account_label">باشقا ھېسابات قوش</string>
     <string name="signin_confirm_button_text">يول قوي ۋە ھەمبەھىرلە</string>
@@ -34,8 +34,8 @@
     <string name="perm_c2dm_send_label">باشقا ئەپكە C2DM ئۇچۇرى يوللايدۇ</string>
     <string name="perm_gtalk_svc_label">Google مۇلازىمېتىرىدىن ئۇچۇر ئالماشتۇرىدۇ ۋە قەدەمداش ئۇقتۇرۇشى تاپشۇرۇۋالىدۇ</string>
     <string name="perm_extended_access_label">كېڭەيتىلگەن Google مۇلازىمىتىنى زىيارەت قىلىدۇ</string>
-    <string name="perm_provision_label">ئالدىن سەپلەنگەن microG مۇلازىمىتى</string>
-    <string name="perm_provision_description">ئەپنىڭ ئىشلەتكۈچى ئارىلاشمىغان ئەھۋالدا microG مۇلازىمىتىنى سەپلىشىگە يول قويىدۇ</string>
+    <string name="perm_provision_label">ئالدىن سەپلەنگەن Capycro-G مۇلازىمىتى</string>
+    <string name="perm_provision_description">ئەپنىڭ ئىشلەتكۈچى ئارىلاشمىغان ئەھۋالدا Capycro-G مۇلازىمىتىنى سەپلىشىگە يول قويىدۇ</string>
     <string name="perm_car_speed_label">ماشىنا سۈرئىتى</string>
     <string name="perm_car_speed_description">ماشىنىڭىزنىڭ سۈرئىتىنى زىيارەت قىلىدۇ</string>
     <string name="perm_car_info_label">ماشىنا ئۇچۇرى</string>
@@ -65,14 +65,14 @@
     <string name="network_type_roaming">كەزمە</string>
     <string name="network_type_other">باشقا تور</string>
     <string name="self_check_name_fake_sig_perm">سىستېما ئىمزا نىقابلاشنى قوللايدۇ:</string>
-    <string name="self_check_resolution_fake_sig_perm">سىزنىڭ ROM ڭىز ئىمزا نىقابلاشنى قوللىمايدۇ. سىز Xposed ياكى ئىمزا نىقابلاشنى قوللايدىغان سىستېمىنى ئىشلەتسىڭىز بولىدۇ. قوللانمىنى تەكشۈرۈپ قايسى ROM نىڭ ئىمزا نىقابلاشنى قوللايدىغانلىقىنى تەكشۈرۈپ ھەمدە قوللىمايدىغان ROM دا microG ئىشلىتىشنى ئۆگىنىڭ.</string>
+    <string name="self_check_resolution_fake_sig_perm">سىزنىڭ ROM ڭىز ئىمزا نىقابلاشنى قوللىمايدۇ. سىز Xposed ياكى ئىمزا نىقابلاشنى قوللايدىغان سىستېمىنى ئىشلەتسىڭىز بولىدۇ. قوللانمىنى تەكشۈرۈپ قايسى ROM نىڭ ئىمزا نىقابلاشنى قوللايدىغانلىقىنى تەكشۈرۈپ ھەمدە قوللىمايدىغان ROM دا Capycro-G ئىشلىتىشنى ئۆگىنىڭ.</string>
     <string name="self_check_name_perm_granted">سىستېما ئىمزا نىقابلاش ئىجازىتىنى بەردى:</string>
     <string name="self_check_name_system_spoofs">سىستېما ئىمزانى نىقابلايدۇ:</string>
     <string name="self_check_resolution_system_spoofs">قايسى قەدەم باسقۇچنىڭ زۆرۈرلۈكىنى قوللانمىدىن تەكشۈرۈڭ.</string>
-    <string name="self_check_pkg_gms">microG مۇلازىمىتى</string>
+    <string name="self_check_pkg_gms">Capycro-G مۇلازىمىتى</string>
     <string name="self_check_resolution_perm_granted">بۇ سىستېمىڭىزنىڭ ئىمزا نىقابلاشنى قوللاش مۇمكىنچىلىكىنىڭ كۈچلۈكلۈكىنى بىلدۈرىدۇ ئەمما يەنىمۇ ئىلگىرىلىگەن ھالدا مەشغۇلات قىلىپ ئاكتىپلاش كېرەك. قايسى قەدەم باسقۇچلارنىڭ زۆرۈرلۈكىنى قوللانمىدىن تەكشۈرۈڭ.</string>
-    <string name="self_check_pkg_vending">microG بۆلىكى/ Play دۇكىنى</string>
-    <string name="self_check_pkg_gsf">microG مۇلازىمەت قۇرۇلمىسى</string>
+    <string name="self_check_pkg_vending">Capycro-G بۆلىكى/ Play دۇكىنى</string>
+    <string name="self_check_pkg_gsf">Capycro-G مۇلازىمەت قۇرۇلمىسى</string>
     <string name="self_check_name_battery_optimizations">توكدان ئەلالاشتۇرۇشقا پەرۋا قىلمىدى:</string>
     <string name="self_check_resolution_battery_optimizations">بۇ جاي چېكىلسە توكدان ئەلالاشتۇرۇشنى چەكلەيدۇ. بۇنداق قىلمىغاندا ئەپ قىلمىشىدا مەسىلە كۆرۈلۈشى مۇمكىن.</string>
     <string name="pref_auth_strip_device_name_summary">قوزغىتىلغاندا، سالاھىيەت دەلىللەش ئىلتىماسى ئۈسكۈنە ئىسمىنى ئۆز ئىچىگە ئالمايدۇ، سالاھىيىتى دەلىللەنمىگەن ئۈسكۈنىدە تىزىمغا كىرىشكە يول قويۇشى مۇمكىن، ئەمما ئويلىشىلمىغان ئاقىۋەت كېلىپ چىقىشى مۇمكىن.</string>
@@ -84,7 +84,7 @@
     <string name="prefcat_services">مۇلازىمەت</string>
     <string name="prefcat_test">سىناق</string>
     <string name="cond_gcm_bat_title">توكدان ئەلالاشتۇرۇش قوزغىتىلدى</string>
-    <string name="cond_gcm_bat_summary">microG مۇلازىمىتىنىڭ توكدان ئەلالاشتۇرۇشىنى ئاكتىپلانغاندىن كېيىن بۇلۇت ئۇچۇرلىشىشنى قوزغاتتىڭىز. يەتكۈزۈش ئۇقتۇرۇشىنىڭ ئادەتتىكىدەك يېتىپ بېرىشى ئۈچۈن توكدان ئەلالاشتۇرۇشقا پەرۋا قىلماسلىقىڭىز كېرەك.</string>
+    <string name="cond_gcm_bat_summary">Capycro-G مۇلازىمىتىنىڭ توكدان ئەلالاشتۇرۇشىنى ئاكتىپلانغاندىن كېيىن بۇلۇت ئۇچۇرلىشىشنى قوزغاتتىڭىز. يەتكۈزۈش ئۇقتۇرۇشىنىڭ ئادەتتىكىدەك يېتىپ بېرىشى ئۈچۈن توكدان ئەلالاشتۇرۇشقا پەرۋا قىلماسلىقىڭىز كېرەك.</string>
     <string name="cond_gcm_bat_action">ئەلالاشتۇرۇشقا پەرۋا قىلما</string>
     <string name="cond_perm_title">ئىجازەت كەم</string>
     <string name="prefs_account">ھېسابات مايىللىقى</string>
@@ -95,7 +95,7 @@
     <string name="pref_auth_include_android_id_title">ئۈسكۈنە تىزىملىتىش ئۇچۇرى بىلەن دەلىللەيدۇ</string>
     <string name="pref_auth_include_android_id_summary">چەكلەنگەندە، سالاھىيەت دەلىللەش ئىلتىماسى ئۈسكۈنە تىزىملىتىش ئۇچۇرىغا باغلانمايدۇ، سالاھىيىتى دەلىللەنمىگەن ئۈسكۈنىدە تىزىمغا كىرىشكە يول قويۇشى مۇمكىن، ئەمما ئويلىشىلمىغان ئاقىۋەت كېلىپ چىقىشى مۇمكىن.</string>
     <string name="pref_auth_strip_device_name_title">سالاھىيەت دەلىللەش ئۈچۈن ئۈسكۈنە ئىسمىنى ئاجرىتىدۇ</string>
-    <string name="pref_checkin_enable_summary">ئۈسكۈنىڭىزنى Google مۇلازىمىتىگە تىزىملىتىپ، بىردىنبىر ئۈسكۈنە پەرقلەندۈرگۈچ ھاسىللايدۇ. microG تىزىملىتىش سانلىق مەلۇماتىدىكى Google ھېساباتىڭىزنىڭ ئىسمىدىن باشقا پەرقلەندۈرۈشكە ئىشلىتىدىغان ئۇچۇرلارنى چىقىرىۋېتىدۇ.</string>
+    <string name="pref_checkin_enable_summary">ئۈسكۈنىڭىزنى Google مۇلازىمىتىگە تىزىملىتىپ، بىردىنبىر ئۈسكۈنە پەرقلەندۈرگۈچ ھاسىللايدۇ. Capycro-G تىزىملىتىش سانلىق مەلۇماتىدىكى Google ھېساباتىڭىزنىڭ ئىسمىدىن باشقا پەرقلەندۈرۈشكە ئىشلىتىدىغان ئۇچۇرلارنى چىقىرىۋېتىدۇ.</string>
     <string name="pref_device_registration_android_id">Android كىملىكى</string>
     <string name="checkin_not_registered">تىزىملىتىلمىغان</string>
     <string name="checkin_enable_switch">ئۈسكۈنە تىزىملىتىش</string>
@@ -116,7 +116,7 @@
     <string name="pref_gcm_apps_summary">نۆۋەتتە بۇلۇت ئۇچۇرلىشىشقا تىزىملاتقان ئەپ تىزىمى.</string>
     <string name="pref_gcm_confirm_new_apps_title">يېڭى ئەپنى جەزملەش</string>
     <string name="pref_gcm_confirm_new_apps_summary">يېڭى ئەپ يەتكۈزۈش ئۇقتۇرۇشىنى تىزىملىتىشتىن ئىلگىرى سورايدۇ</string>
-    <string name="pref_about_title">microG مۇلازىمىتى ھەققىدە</string>
+    <string name="pref_about_title">Capycro-G مۇلازىمىتى ھەققىدە</string>
     <string name="gcm_app_not_installed_anymore">ئۆچۈرۈلگەن</string>
     <string name="gcm_unregister_app">تىزىملىتىشنى بىكار قىل</string>
     <string name="gcm_not_registered">تىزىملىتىلمىغان</string>
@@ -134,7 +134,7 @@
     <string name="prefcat_push_apps_title">يەتكۈزۈش ئۇقتۇرۇشى ئىشلىتىدىغان ئەپ</string>
     <string name="prefcat_push_apps_registered_title">تىزىملاتقان ئەپ</string>
     <string name="prefcat_push_apps_unregistered_title">تىزىملاتمىغان ئەپ</string>
-    <string name="safetynet_intro">Google SafetyNet ئۈسكۈنە گۇۋاھنامە سىستېمىسى، ئۈسكۈنىنىڭ مۇۋاپىق بىخەتەرلىككە ئىگە ئىكەنلىكى ۋە Android CTS بىلەن ماسلىشىشىغا كاپالەتلىك قىلىدۇ. بەزى ئەپلەر بىخەتەرلىك سەۋەبىدىن ياكى ئۆزگەرتىشنىڭ ئالدىنى ئېلىش ئالدىنقى شەرتى بىلەن SafetyNet نى ئىشلىتىدۇ.\n\nmicroG GmsCore دا SafetyNet نىڭ ئەركىن ئەمەلىيلىشىشى جايلاشتۇرۇلغان، ئەمما رەسمىي مۇلازىمېتىر SafetyNet ئۆزىنىڭ مەخسۇس DroidGuard سىستېما ئىمزاسىنى ئىشلىتىشنى تەلەپ قىلىدۇ.</string>
+    <string name="safetynet_intro">Google SafetyNet ئۈسكۈنە گۇۋاھنامە سىستېمىسى، ئۈسكۈنىنىڭ مۇۋاپىق بىخەتەرلىككە ئىگە ئىكەنلىكى ۋە Android CTS بىلەن ماسلىشىشىغا كاپالەتلىك قىلىدۇ. بەزى ئەپلەر بىخەتەرلىك سەۋەبىدىن ياكى ئۆزگەرتىشنىڭ ئالدىنى ئېلىش ئالدىنقى شەرتى بىلەن SafetyNet نى ئىشلىتىدۇ.\n\nCapycro-G دا SafetyNet نىڭ ئەركىن ئەمەلىيلىشىشى جايلاشتۇرۇلغان، ئەمما رەسمىي مۇلازىمېتىر SafetyNet ئۆزىنىڭ مەخسۇس DroidGuard سىستېما ئىمزاسىنى ئىشلىتىشنى تەلەپ قىلىدۇ.</string>
     <string name="safetynet_enable_switch">ئۈسكۈنە دەلىللەشكە يول قويىدۇ</string>
     <string name="pref_safetynet_test_title">SafetyNet دەلىللەشنى سىنايدۇ</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHA نى سىنايدۇ</string>
@@ -187,7 +187,7 @@
     <string name="pref_vending_summary_licensing_off">ئىجازەت دەلىللەش تاقاق</string>
     <string name="pref_vending_summary_licensing_on">ئىجازەت دەلىللەش ئوچۇق</string>
     <string name="pref_vending_licensing_category">Google Play ئىجازىتى</string>
-    <string name="pref_vending_license_enable_summary">بەزى ئەپلەر سىزنىڭ Google Play دە سېتىۋالغانلىقىڭىزنى دەلىللەشنى تەلەپ قىلىدۇ. ئەپ تەلەپ قىلغاندا microG سېتىۋالغانلىق ئىسپاتىنى Google دىن چۈشۈرەلەيدۇ. ئەگەر بۇ تەڭشەك چەكلەنسە ياكى ئەگەر Google ھېساباتى قوشۇلمىغان بولسا، ئىجازەتنامە دەلىللەشنىڭ تەلىپىگە سەل قارىلىدۇ.</string>
+    <string name="pref_vending_license_enable_summary">بەزى ئەپلەر سىزنىڭ Google Play دە سېتىۋالغانلىقىڭىزنى دەلىللەشنى تەلەپ قىلىدۇ. ئەپ تەلەپ قىلغاندا Capycro-G سېتىۋالغانلىق ئىسپاتىنى Google دىن چۈشۈرەلەيدۇ. ئەگەر بۇ تەڭشەك چەكلەنسە ياكى ئەگەر Google ھېساباتى قوشۇلمىغان بولسا، ئىجازەتنامە دەلىللەشنىڭ تەلىپىگە سەل قارىلىدۇ.</string>
     <string name="pref_vending_licensing_enable_switch">ئىجازەتنامە تەكشۈرۈش ئىلتىماس جاۋابى</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">ھەقسىز ئەپنى ئامبارغا ئۆزلۈكىدىن قوشىدۇ</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">ھەقسىز ئەپ ئۇلارنىڭ ئىلگىرى Google Play دىن چۈشۈرۈلگەن ياكى چۈشۈرۈلمىگەنلىكىنى تەكشۈرۈشى مۇمكىن. ھەقسىز ئەپنى ھېسابات ئامبىرىڭىزغا ئۆزلۈكىدىن قوشسا سىزنىڭ نۆۋەتتىكى ئىشلىتەلەيدىغان ھەممە ھەقسىز ئەپلىرىڭىزنى ھەمىشە تەكشۈرۈشتىن ئۆتكۈزۈۋېتىدۇ.</string>
@@ -226,9 +226,9 @@
     <string name="games_delete_snapshot_dialog_cancel">ۋاز كەچ</string>
     <string name="games_delete_snapshot_error">ئۆچۈرەلمىدى، سەل تۇرۇپ قايتا سىناڭ</string>
     <string name="games_delete_snapshot_dialog_ok">جەزملە</string>
-    <string name="limited_services_app_name">Microg چەكلىك مۇلازىمىتى</string>
-    <string name="gms_settings_name">Microg تەڭشىكى</string>
-    <string name="gms_settings_summary">microG مۇلازىمىتى تەڭشىكى.</string>
+    <string name="limited_services_app_name">Capycro-G چەكلىك مۇلازىمىتى</string>
+    <string name="gms_settings_name">Capycro-G تەڭشىكى</string>
+    <string name="gms_settings_summary">Capycro-G مۇلازىمىتى تەڭشىكى.</string>
     <string name="just_a_sec">سەل كۈتۈڭ…</string>
     <string name="google_account_label">Google</string>
     <string name="ask_permission_tos">داۋاملاشتۇرۇلسا، بۇ ئەپ ۋە Google نىڭ ھەر قايسىسىنىڭ مۇلازىمەت شەرتلىرى ۋە شەخسىيەت تۈزۈمى بويىچە ئۇچۇرلىرىڭىزنى ئىشلىتىشىگە يول قويغان بولىسىز.</string>
@@ -245,9 +245,9 @@
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> ھېساباتىڭىزنى زىيارەت قىلماقچى، ئۇ <b><xliff:g example="F-Droid">%2$s</xliff:g> <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b> دەك قىلىدۇ. بۇ ھېساباتىڭىزنى زىيارەت قىلىشقا ئىجازەت بېرىشى مۇمكىن.</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g> نى داۋاملاشتۇرۇشتا</string>
     <string name="signin_confirm_title">سىزنىڭ <xliff:g example="F-Droid">%1$s</xliff:g> قا تىزىمغا كىرىشىڭىزگە يول قويىدۇ</string>
-    <string name="signin_subtext_sharing">داۋاملاشتۇرۇلسا، microG سىزنىڭ Google ھېساباتىڭىزنىڭ ئىسمى، ئېلخەت ئادرېسى ۋە تەرجىمىھال رەسىمىنى <xliff:g example="F-Droid">%1$s</xliff:g> غا ھەمبەھىرلەيدۇ.</string>
+    <string name="signin_subtext_sharing">داۋاملاشتۇرۇلسا، Capycro-G سىزنىڭ Google ھېساباتىڭىزنىڭ ئىسمى، ئېلخەت ئادرېسى ۋە تەرجىمىھال رەسىمىنى <xliff:g example="F-Droid">%1$s</xliff:g> غا ھەمبەھىرلەيدۇ.</string>
     <string name="games_info_title"><xliff:g example="F-Droid">%1$s</xliff:g> Play ئويۇنىنى ئىشلەتمەكچى</string>
-    <string name="lacking_permission_toast">microG مۇلازىمىتى: <xliff:g example="have full network acccess">%1$s</xliff:g> ئىجازىتى كەم</string>
+    <string name="lacking_permission_toast">Capycro-G مۇلازىمىتى: <xliff:g example="have full network acccess">%1$s</xliff:g> ئىجازىتى كەم</string>
     <string name="prefs_account_privacy">شەخسىي ئۇچۇر ۋە شەخسىيەت</string>
     <string name="prefs_account_security">تىزىمغا كىرىش ۋە بىخەتەرلىك</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> ئورنىتىلدى:</string>
@@ -269,21 +269,21 @@
     <string name="credentials_assisted_choose_account_label">ھېسابات تاللىنىدۇ</string>
     <string name="credentials_assisted_choose_account_subtitle">%1$s نى ئىشلىتىشنى داۋاملاشتۇرىدۇ</string>
     <string name="credentials_assisted_signin_button_text_long">Google ئارقىلىق تىزىمغا كىرىڭ</string>
-    <string name="limited_services_dialog_information">سىز microG چەكلىك مۇلازىمەت نەشرىنى ئىشلىتىۋاتىسىز. ئادەتتىكى microG مۇلازىمىتى بىلەن ئوخشىمايدىغىنى، مەزكۇر نەشرى پەقەت microG ئامبىرىنى ئىشلىتىدىغان ئەپكىلا ماس كېلىدۇ، Google Play دىكى ئەپكە ئەمەس. كۆپىنچە ئەپلەر بۇ مۇلازىمەتلەرگە پەرۋا قىلمايدىغانلىقىنى بىلدۈرىدۇ.</string>
+    <string name="limited_services_dialog_information">سىز Capycro-G چەكلىك مۇلازىمەت نەشرىنى ئىشلىتىۋاتىسىز. ئادەتتىكى Capycro-G مۇلازىمىتى بىلەن ئوخشىمايدىغىنى، مەزكۇر نەشرى پەقەت Capycro-G ئامبىرىنى ئىشلىتىدىغان ئەپكىلا ماس كېلىدۇ، Google Play دىكى ئەپكە ئەمەس. كۆپىنچە ئەپلەر بۇ مۇلازىمەتلەرگە پەرۋا قىلمايدىغانلىقىنى بىلدۈرىدۇ.</string>
     <string name="limited_services_dialog_information_ack">چۈشەندىم</string>
     <string name="pref_vending_split_install_switch">ئېھتىياجغا قاراپ بۆلەك ئورنىتىش</string>
     <string name="camera_permission_dialog_button">جەزملە</string>
     <string name="pref_workprofile_create_account">خىزمەت ھېساباتىنى تەڭشەشكە يول قويىدۇ</string>
     <string name="pref_vending_licensing_split_install_summary">ئەپنىڭ قوشۇمچە بۆلەكنى چۈشۈرۈپ ۋە ئورنىتىشىغا يول قويىدۇ</string>
-    <string name="barcode_scanner_brand">«%1$s» غا ۋاكالىتەن microG تارىغان</string>
-    <string name="pref_workprofile_disclaimer">microG نى ئىشلىتىش شىركىتىڭىزنىڭ تۈزۈمىگە ئۇيغۇن بولۇشىنى جەزملەش سىزنىڭ مەسئۇلىيىتىڭىز. microG ئەڭ زور تىرىشچانلىق كۆرسىتىپ تەمىنلەنگەن، پۈتۈنلەي كۆڭۈلدىكىدەك ئىجرا قىلىنىشىغا كاپالەتلىك قىلمايدۇ.</string>
+    <string name="barcode_scanner_brand">«%1$s» غا ۋاكالىتەن Capycro-G تارىغان</string>
+    <string name="pref_workprofile_disclaimer">Capycro-G نى ئىشلىتىش شىركىتىڭىزنىڭ تۈزۈمىگە ئۇيغۇن بولۇشىنى جەزملەش سىزنىڭ مەسئۇلىيىتىڭىز. Capycro-G ئەڭ زور تىرىشچانلىق كۆرسىتىپ تەمىنلەنگەن، پۈتۈنلەي كۆڭۈلدىكىدەك ئىجرا قىلىنىشىغا كاپالەتلىك قىلمايدۇ.</string>
     <string name="service_name_work_profile">خىزمەت تەرجىمىھالى</string>
     <string name="pref_workprofile_intro">خىزمە ئورنىڭىز ياكى مائارىپ ئورۇنلىرىغا خىزمەت تەرجىمىھالى تەڭشىگەندە، تەڭشەش پىروگراممىسى Google غا باغلىنىپ تەرجىمىھالغا كېرەكلىك ئەپلەرنى چۈشۈرۈشنى سىنىشى مۇمكىن.</string>
     <string name="pref_vending_feature_delivery">Google Play ئىقتىدار يەتكۈزۈش</string>
     <string name="credentials_assisted_choose_account_error_tips">ھېسابات نورمالسىزلىقى</string>
     <string name="credentials_assisted_signin_add_account">ھېسابات قوش</string>
     <string name="camera_permission_dialog_title">كامېرا ئىجازىتى زۆرۈر</string>
-    <string name="camera_permission_dialog_message">microG مۇلازىمىتى %1$s نىڭ كودىنى تاراش ئۈچۈن ئۈسكۈنىڭىزنىڭ كامېراسىنى زىيارەت قىلىشقا ئېھتىياجلىق.\n\nقوزغىتىشتا، تەڭشەكتىن microG غا كامېرا زىيارەت ئىجازىتى بېرىڭ.</string>
+    <string name="camera_permission_dialog_message">Capycro-G مۇلازىمىتى %1$s نىڭ كودىنى تاراش ئۈچۈن ئۈسكۈنىڭىزنىڭ كامېراسىنى زىيارەت قىلىشقا ئېھتىياجلىق.\n\nقوزغىتىشتا، تەڭشەكتىن Capycro-G غا كامېرا زىيارەت ئىجازىتى بېرىڭ.</string>
     <string name="auth_action_reauth_notification_title">ھېسابات مەشغۇلاتى زۆرۈر</string>
     <string name="pref_auth_two_step_verification_title">ئىككى قەدەملىك دەلىللەش ئۇچۇرىنى قويۇل قىلىدۇ</string>
     <string name="pref_auth_two_step_verification_summary">قوزغىتىلغاندا، ئۈسكۈنە Google (بۇلۇت ئۇچۇرلىشىش زۆرۈر) دىن ئىككى قەدەملىك دەلىللەش ئۇقتۇرۇشىنى تاپشۇرۇۋالالايدۇ.</string>
@@ -365,7 +365,7 @@
     <string name="pref_app_install_settings_title">ئەپ ئورناتقۇچ تەڭشىكى</string>
     <string name="pref_app_install_switch_title">ئەپ ئورنىتىشقا يول قويىدۇ</string>
     <string name="pref_app_install_other_apps_note">سالاھىيەت دەلىللەش باشقا مەنبەدىن تەمىنلەنگەن ئەپنى ئورنىتىشقا يول قويىدۇ.</string>
-    <string name="pref_app_install_permission_instruction">ئورناتقان ئەپنىڭ ئادەتتىكىدەك ئىشلىشى ئۈچۈن، microG ھەمكارلاشقۇچىنىڭ باشقا مەنبەدىن چۈشۈرگەن ئەپنى ئورنىتىشىغا يول قويۇڭ.</string>
+    <string name="pref_app_install_permission_instruction">ئورناتقان ئەپنىڭ ئادەتتىكىدەك ئىشلىشى ئۈچۈن، Capycro-G ھەمكارلاشقۇچىنىڭ باشقا مەنبەدىن چۈشۈرگەن ئەپنى ئورنىتىشىغا يول قويۇڭ.</string>
     <string name="prefcat_app_install_list_title">ئەپ ئورناتقۇچ ئىشلىتىدىغان ئەپ</string>
     <string name="service_name_google_location_sharing">Google ئورۇن ھەمبەھىر</string>
     <string name="location_sharing_description">بۇ ئۈسكۈنىدىكى Google ئەپ ۋە مۇلازىمەتنىڭ شۇئان ئورۇن ئۇچۇرىنى ھەمبەھىرلەشنى باشقۇرىدۇ</string>

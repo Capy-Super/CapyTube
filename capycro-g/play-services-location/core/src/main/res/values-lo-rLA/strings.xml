@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">ບັງຄັບໃຊ້ຕຳແໜ່ງແບບຫຍໍ້</string>
     <string name="pref_location_app_force_coarse_summary">ສົ່ງຄືນຕຳແໜ່ງແບບຫຍໍ້ໃຫ້ແອັບນີ້ສະເໝີ, ໂດຍບໍ່ສົນໃຈລະດັບການອະນຸຍາດຂອງມັນ.</string>
     <string name="prefcat_app_last_location">ຕຳແໜ່ງທີ່ລາຍງານຫຼ້າສຸດ</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">ເພື່ອປະສົບການທີ່ດີຂຶ້ນ, ໃຫ້ເປີດຕຳແໜ່ງຂອງອຸປະກອນ, ເຊິ່ງຈະໃຊ້ບໍລິການຕຳແໜ່ງຂອງ microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">ເພື່ອດຳເນີນການຕໍ່, ໃຫ້ເປີດຕຳແໜ່ງຂອງອຸປະກອນ, ເຊິ່ງຈະໃຊ້ບໍລິການຕຳແໜ່ງຂອງ microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">ເພື່ອປະສົບການທີ່ດີຂຶ້ນ, ໃຫ້ເປີດຕຳແໜ່ງຂອງອຸປະກອນ, ເຊິ່ງຈະໃຊ້ບໍລິການຕຳແໜ່ງຂອງ Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">ເພື່ອດຳເນີນການຕໍ່, ໃຫ້ເປີດຕຳແໜ່ງຂອງອຸປະກອນ, ເຊິ່ງຈະໃຊ້ບໍລິການຕຳແໜ່ງຂອງ Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">ອຸປະກອນຂອງທ່ານຈະຕ້ອງ:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">ໃຊ້ GPS, Wi‑Fi, ເຄືອຂ່າຍໂທລະສັບ, ແລະ ເຊັນເຊີ</string>
-    <string name="location_settings_dialog_message_grant_permissions">ອະນຸຍາດການເຂົ້າເຖິງຕຳແໜ່ງໃຫ້ກັບບໍລິການ microG</string>
-    <string name="location_settings_dialog_message_gls_consent">ໃຊ້ບໍລິການຕຳແໜ່ງຂອງ microG; ເຊິ່ງເປັນສ່ວນໜຶ່ງຂອງບໍລິການນີ້, microG ອາດຈະເກັບກຳຂໍ້ມູນຕຳແໜ່ງເປັນໄລຍະ ແລະ ໃຊ້ຂໍ້ມູນນີ້ແບບບໍ່ລະບຸຕົວຕົນ ເພື່ອປັບປຸງຄວາມຖືກຕ້ອງຂອງຕຳແໜ່ງ ແລະ ບໍລິການທີ່ອີງຕາມຕຳແໜ່ງ.</string>
+    <string name="location_settings_dialog_message_grant_permissions">ອະນຸຍາດການເຂົ້າເຖິງຕຳແໜ່ງໃຫ້ກັບບໍລິການ Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">ໃຊ້ບໍລິການຕຳແໜ່ງຂອງ Capycro-G; ເຊິ່ງເປັນສ່ວນໜຶ່ງຂອງບໍລິການນີ້, Capycro-G ອາດຈະເກັບກຳຂໍ້ມູນຕຳແໜ່ງເປັນໄລຍະ ແລະ ໃຊ້ຂໍ້ມູນນີ້ແບບບໍ່ລະບຸຕົວຕົນ ເພື່ອປັບປຸງຄວາມຖືກຕ້ອງຂອງຕຳແໜ່ງ ແລະ ບໍລິການທີ່ອີງຕາມຕຳແໜ່ງ.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">ສຳລັບລາຍລະອຽດ, ໃຫ້ໄປທີ່ການຕັ້ງຄ່າສະຖານທີ່.</string>
     <string name="location_settings_dialog_btn_cancel">ບໍ່, ຂອບໃຈ</string>
     <string name="location_settings_dialog_btn_sure">ຕົກລົງ</string>

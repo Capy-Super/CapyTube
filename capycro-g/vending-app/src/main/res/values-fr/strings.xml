@@ -6,7 +6,7 @@
     <string name="license_notification_sign_in">S\'identifier</string>
     <string name="license_notification_channel_name">Notifications de licence</string>
     <string name="license_notification_ignore">Ignorer</string>
-    <string name="app_name">Compagnon microG</string>
+    <string name="app_name">Compagnon Capycro-G</string>
     <string name="pay_disabled">Pay actuellement impossible</string>
     <string name="confirm_purchase">Confirmer l\'achat</string>
     <string name="error_network">Non connecté à internet. Merci de vérifier que le Wi-Fi ou les données mobiles sont actifs et réessayer.</string>
@@ -17,8 +17,8 @@
     <string name="tips_forget_passwd">Mot de passe oublié ?</string>
     <string name="tips_more_details">En savoir plus</string>
     <string name="text_verify_button">Vérifier</string>
-    <string name="toast_not_installed">Le compagnon microG ne peut pas être utilisé seul. Merci d\'installer les services microG pour utiliser microG.</string>
-    <string name="toast_installed">Le compagnon microG ne peut pas être directement utilisé. Consultez plutôt les paramètres des services microG.</string>
+    <string name="toast_not_installed">Le compagnon Capycro-G ne peut pas être utilisé seul. Merci d\'installer les services Capycro-G pour utiliser Capycro-G.</string>
+    <string name="toast_installed">Le compagnon Capycro-G ne peut pas être directement utilisé. Consultez plutôt les paramètres des services Capycro-G.</string>
     <string name="download_notification_attachment_file">Fichiers additionnels pour %s</string>
     <string name="download_notification_tips">Téléchargement en cours</string>
     <string name="vending_overview_enterprise_row_offered">Applis disponibles</string>
@@ -49,8 +49,8 @@
     <string name="billing_permission_label">Service de facturation Google Play</string>
     <string name="app_install_needs_permissions_title">Installateur d\'applications</string>
     <string name="app_install_permission_allowed">Autoriser</string>
-    <string name="app_install_allow_to_install_third_app">Autoriser « microG Companion » à installer les applications téléchargées depuis « %1$s »</string>
+    <string name="app_install_allow_to_install_third_app">Autoriser « Capycro-G Companion » à installer les applications téléchargées depuis « %1$s »</string>
     <string name="app_install_refuse_permission_remind">Si vous refusez, l’installation de l’application échouera.</string>
-    <string name="app_install_refuse_permission_remind_sub">Vous pouvez modifier les autorisations d’état d’autorisation à tout moment dans les paramètres du service microG.</string>
+    <string name="app_install_refuse_permission_remind_sub">Vous pouvez modifier les autorisations d’état d’autorisation à tout moment dans les paramètres du service Capycro-G.</string>
     <string name="app_install_not_remind_again">Gardez cette sélection et ne demandez plus</string>
 </resources>

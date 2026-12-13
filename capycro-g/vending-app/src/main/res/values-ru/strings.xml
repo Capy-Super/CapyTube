@@ -6,9 +6,9 @@
     <string name="license_notification_body">Если приложение работает неправильно, войдите в учетную запись Google, с помощью которой вы купили приложение.</string>
     <string name="license_notification_sign_in">Войти</string>
     <string name="license_notification_ignore">Игнорировать</string>
-    <string name="app_name">Компаньон microG</string>
-    <string name="toast_installed">Компаньон microG не может использоваться отдельно. Открываются настройки сервисов microG.</string>
-    <string name="toast_not_installed">Компаньон microG не может использоваться отдельно. Пожалуйста, установите сервисы microG чтобы использовать microG.</string>
+    <string name="app_name">Компаньон Capycro-G</string>
+    <string name="toast_installed">Компаньон Capycro-G не может использоваться отдельно. Открываются настройки сервисов Capycro-G.</string>
+    <string name="toast_not_installed">Компаньон Capycro-G не может использоваться отдельно. Пожалуйста, установите сервисы Capycro-G чтобы использовать Capycro-G.</string>
     <string name="pay_disabled">Функция оплаты недоступна</string>
     <string name="error_unknown">Неизвестная ошибка. Выйдите и повторите попытку.</string>
     <string name="tips_more_details">Подробнее</string>
@@ -49,8 +49,8 @@
     <string name="installer_notification_progress_splitinstall_click_install">Нажмите, чтобы установить компоненты, необходимые %s</string>
     <string name="app_install_permission_allowed">Разрешить</string>
     <string name="app_install_needs_permissions_title">Установщик приложений</string>
-    <string name="app_install_allow_to_install_third_app">Разрешить \"microG Companion\" устанавливать приложения скачанные с \"%1$s\"</string>
+    <string name="app_install_allow_to_install_third_app">Разрешить \"Capycro-G Companion\" устанавливать приложения скачанные с \"%1$s\"</string>
     <string name="app_install_refuse_permission_remind">Если вы отклоните, установка приложения не удастся.</string>
-    <string name="app_install_refuse_permission_remind_sub">Вы можете изменить состояние разрешений авторизации в любое время в настройках microG Service.</string>
+    <string name="app_install_refuse_permission_remind_sub">Вы можете изменить состояние разрешений авторизации в любое время в настройках Capycro-G.</string>
     <string name="app_install_not_remind_again">Запомнить выбор и больше не спрашивать</string>
 </resources>

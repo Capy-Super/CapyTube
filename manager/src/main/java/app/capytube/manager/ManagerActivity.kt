@@ -430,9 +430,6 @@ private fun InstallSheet(app: Capy, manager: Manager, onClose: () -> Unit) {
     val pop by animateFloatAsState(if (done) 1f else 0f, bouncy(), label = "pop")
     val burst by animateFloatAsState(if (done) 1f else 0f, tween(900), label = "burst")
     val failed = step is Step.Failed
-    // The ring waves while work goes on and smooths out when it is over.
-    val wave by animateFloatAsState(if (step.busy) 1f else 0f, spring(1f, 60f), label = "wave")
-    val phase by rememberInfiniteTransition(label = "phase").animateFloat(0f, (2 * Math.PI).toFloat(), infiniteRepeatable(tween(1600, easing = LinearEasing)), label = "phase")
 
     Column(Modifier.fillMaxWidth().padding(24.dp, 26.dp, 24.dp, 22.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
         Box(Modifier.size(156.dp), Alignment.Center) {
@@ -446,15 +443,15 @@ private fun InstallSheet(app: Capy, manager: Manager, onClose: () -> Unit) {
                     if (burst in 0.01f..0.99f) drawCircle(colors.primary.copy(alpha = 0.35f * (1 - burst)), radius = size.minDimension / 2 * (0.75f + burst * 0.5f))
                     val round = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
                     drawArc(colors.surfaceVariant, 0f, 360f, false, at, arc, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke * 0.6f))
-                    // The filled part is a wave running round the circle, turning with the light.
+                    // The filled part is a wave whose crests stand still: it only grows round the
+                    // circle as the work goes on, and keeps its shape once it is over.
                     val radius = arc.width / 2
-                    val amplitude = 2.2.dp.toPx() * wave
+                    val amplitude = 2.2.dp.toPx()
                     val path = androidx.compose.ui.graphics.Path()
                     val steps = (360 * ring).toInt().coerceAtLeast(1)
                     for (i in 0..steps) {
                         val angle = Math.toRadians(i - 90.0)
-                        // The crests run round the circle; the start stays at the top.
-                        val r = radius + amplitude * kotlin.math.sin(angle * 12 - phase).toFloat()
+                        val r = radius + amplitude * kotlin.math.sin(angle * 12).toFloat()
                         val x = center.x + r * kotlin.math.cos(angle).toFloat()
                         val y = center.y + r * kotlin.math.sin(angle).toFloat()
                         if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)

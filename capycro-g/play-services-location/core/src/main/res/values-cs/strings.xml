@@ -11,10 +11,10 @@
     <string name="location_app_last_access_at">Poslední přístup: <xliff:g example="včera v 14:20">%1$s</xliff:g></string>
     <string name="pref_location_app_force_coarse_title">Vynutit přibližnou polohu</string>
     <string name="pref_location_app_force_coarse_summary">Této aplikaci vždy vrátit přibližnou polohu, nezávisle na její úrovni oprávnění.</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Pro lepší zážitek povolte polohu zařízení, která používá službu polohy microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Pro lepší zážitek povolte polohu zařízení, která používá službu polohy Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Vaše zařízení musí:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Používat GPS, Wi-Fi, mobilní sítě a senzory</string>
-    <string name="location_settings_dialog_message_grant_permissions">Udělit oprávnění polohy Službě microG</string>
+    <string name="location_settings_dialog_message_grant_permissions">Udělit oprávnění polohy Službě Capycro-G</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Pro více informací viz nastavení polohy.</string>
     <string name="location_settings_dialog_btn_cancel">Ne, díky</string>
     <string name="location_settings_dialog_btn_sure">OK</string>
@@ -26,8 +26,8 @@
     <string name="pref_location_wifi_learning_enabled_title">Zapamatovat z GPS</string>
     <string name="pref_location_cell_learning_enabled_title">Zapamatovat z GPS</string>
     <string name="pref_geocoder_nominatim_enabled_summary">Překládat adresy pomocí služby OpenStreetMap Nominatim.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Pro pokračování povolte polohu zařízení, která používá službu polohy microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Použít službu polohy microG; jako součást této služby může microG pravidelně sbírat data o poloze a anonymně tato data používat pro zlepšení přesnosti polohy a služeb založených na poloze.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Pro pokračování povolte polohu zařízení, která používá službu polohy Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Použít službu polohy Capycro-G; jako součást této služby může Capycro-G pravidelně sbírat data o poloze a anonymně tato data používat pro zlepšení přesnosti polohy a služeb založených na poloze.</string>
     <string name="pref_location_custom_url_input_hint">Vlastní adresa služby</string>
     <string name="pref_location_wifi_online_enabled_title">Požadavek z online služby</string>
     <string name="pref_location_wifi_online_enabled_summary">Získat polohu založenou na Wi-Fi z online polohovacích služeb.</string>

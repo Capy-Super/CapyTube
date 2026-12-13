@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Paksa lokasi kasar</string>
     <string name="pref_location_app_force_coarse_summary">Sentiasa pulangkan lokasi kasar kepada aplikasi ini, mengabaikan tahap kebenarannya.</string>
     <string name="prefcat_app_last_location">Lokasi terakhir dilaporkan</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Untuk pengalaman yang lebih baik, hidupkan lokasi peranti, yang menggunakan perkhidmatan lokasi microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Untuk meneruskan, hidupkan lokasi peranti, yang menggunakan perkhidmatan lokasi microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Untuk pengalaman yang lebih baik, hidupkan lokasi peranti, yang menggunakan perkhidmatan lokasi Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Untuk meneruskan, hidupkan lokasi peranti, yang menggunakan perkhidmatan lokasi Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Peranti anda perlu:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Gunakan GPS, Wi‑Fi, rangkaian selular, dan penderia</string>
-    <string name="location_settings_dialog_message_grant_permissions">Berikan kebenaran lokasi kepada Perkhidmatan microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Gunakan perkhidmatan lokasi microG; sebagai sebahagian daripada perkhidmatan ini, microG mungkin mengumpul data lokasi secara berkala dan menggunakan data ini secara tanpa nama untuk meningkatkan ketepatan lokasi dan perkhidmatan berasaskan lokasi.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Berikan kebenaran lokasi kepada Perkhidmatan Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Gunakan perkhidmatan lokasi Capycro-G; sebagai sebahagian daripada perkhidmatan ini, Capycro-G mungkin mengumpul data lokasi secara berkala dan menggunakan data ini secara tanpa nama untuk meningkatkan ketepatan lokasi dan perkhidmatan berasaskan lokasi.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Untuk butiran lanjut, pergi ke tetapan lokasi.</string>
     <string name="location_settings_dialog_btn_cancel">Tidak, terima kasih</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

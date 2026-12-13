@@ -12,11 +12,11 @@
     <string name="tips_input_passwd">ئىم كىرگۈزۈلىدۇ</string>
     <string name="tips_remember_login_info">بۇ ئۈسكۈنىدە تىزىمغا كىرگىنىمنى ئەستە تۇت</string>
     <string name="download_notification_attachment_file">%s نىڭ قوشۇمچە ھۆججىتى</string>
-    <string name="toast_installed">microG Companion نى ئايرىم ئىشلەتكىلى بولمايدۇ. ئورنىغا microG مۇلازىمەت تەڭشىكىنى ئاچتى.</string>
-    <string name="toast_not_installed">microG Companion نى ئايرىم ئىشلەتكىلى بولمايدۇ. microG نى ئىشلىتىش ئۈچۈن microG مۇلازىمىتىنى ئورنىتىڭ.</string>
+    <string name="toast_installed">Capycro-G Companion نى ئايرىم ئىشلەتكىلى بولمايدۇ. ئورنىغا Capycro-G مۇلازىمەت تەڭشىكىنى ئاچتى.</string>
+    <string name="toast_not_installed">Capycro-G Companion نى ئايرىم ئىشلەتكىلى بولمايدۇ. Capycro-G نى ئىشلىتىش ئۈچۈن Capycro-G مۇلازىمىتىنى ئورنىتىڭ.</string>
     <string name="license_notification_channel_name">ئىجازەتنامە ئۇقتۇرۇشى</string>
     <string name="license_notification_sign_in">تىزىمغا كىرىڭ</string>
-    <string name="app_name">microG شېرىكلىرى</string>
+    <string name="app_name">Capycro-G شېرىكلىرى</string>
     <string name="tips_forget_passwd">ئىم ئۇنتۇلغانمۇ؟</string>
     <string name="tips_more_details">تېخىمۇ كۆپ بىلىملەر</string>
     <string name="text_verify_button">دەلىللە</string>
@@ -49,8 +49,8 @@
     <string name="billing_permission_label">Google Play ھېسابات مۇلازىمىتى</string>
     <string name="app_install_permission_allowed">يول قوي</string>
     <string name="app_install_needs_permissions_title">ئەپ ئورناتقۇچ</string>
-    <string name="app_install_allow_to_install_third_app">«microG بۆلىكى» نىڭ «%1$s» دىن چۈشۈرگەن ئەپنى ئورنىتىشىغا يول قويىدۇ</string>
+    <string name="app_install_allow_to_install_third_app">«Capycro-G بۆلىكى» نىڭ «%1$s» دىن چۈشۈرگەن ئەپنى ئورنىتىشىغا يول قويىدۇ</string>
     <string name="app_install_refuse_permission_remind">ئەگەر رەت قىلسىڭىز، ئەپ ئورنىتىش مەغلۇپ بولىدۇ.</string>
-    <string name="app_install_refuse_permission_remind_sub">سىز microG مۇلازىمەت تەڭشىكىدىن خالىغان ۋاقىتتا سالاھىيەت دەلىللەش ئىجازەت ھالىتىنى ئۆزگەرتەلەيسىز.</string>
+    <string name="app_install_refuse_permission_remind_sub">سىز Capycro-G مۇلازىمەت تەڭشىكىدىن خالىغان ۋاقىتتا سالاھىيەت دەلىللەش ئىجازەت ھالىتىنى ئۆزگەرتەلەيسىز.</string>
     <string name="app_install_not_remind_again">بۇ تاللانمىنى ساقلاپ قالپ ۋە قايتا سورىما</string>
 </resources>

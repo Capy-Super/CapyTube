@@ -42,6 +42,7 @@ import app.capytube.data.SkipSegment
 import app.capytube.data.attempt
 import app.capytube.data.extractor.best
 import app.capytube.data.local.Saved
+import app.capytube.data.local.Choice
 import app.capytube.data.local.Switch
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
@@ -89,6 +90,14 @@ class PlaybackService : MediaSessionService() {
             .setInitialBitrateEstimate(C.NETWORK_TYPE_5G_SA, startingSpeed(mobile, 12_000_000))
             .setInitialBitrateEstimate(C.NETWORK_TYPE_4G, startingSpeed(mobile, 7_000_000))
             .build()
+        // The skip length chosen in the settings; it takes effect the next time the player starts.
+        val step = app.settings.value(Choice.SeekStep)
+        val (back, ahead) = when (step) {
+            5 -> CommandButton.ICON_SKIP_BACK_5 to CommandButton.ICON_SKIP_FORWARD_5
+            15 -> CommandButton.ICON_SKIP_BACK_15 to CommandButton.ICON_SKIP_FORWARD_15
+            30 -> CommandButton.ICON_SKIP_BACK_30 to CommandButton.ICON_SKIP_FORWARD_30
+            else -> CommandButton.ICON_SKIP_BACK_10 to CommandButton.ICON_SKIP_FORWARD_10
+        }
         player = ExoPlayer.Builder(this)
             .setBandwidthMeter(speed)
             // Left alone, the player would first show everything it had loaded in a low quality, up to a
@@ -107,8 +116,8 @@ class PlaybackService : MediaSessionService() {
             .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
             .setHandleAudioBecomingNoisy(true)
             .setWakeMode(C.WAKE_MODE_NETWORK)
-            .setSeekBackIncrementMs(10_000)
-            .setSeekForwardIncrementMs(10_000)
+            .setSeekBackIncrementMs(step * 1000L)
+            .setSeekForwardIncrementMs(step * 1000L)
             .build()
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
             .setPreferredVideoMimeTypes(MimeTypes.VIDEO_AV1, MimeTypes.VIDEO_VP9, MimeTypes.VIDEO_H264)
@@ -144,8 +153,8 @@ class PlaybackService : MediaSessionService() {
         session = MediaSession.Builder(this, player).setCallback(Callback()).setSessionActivity(open)
             .setMediaButtonPreferences(
                 listOf(
-                    button(CommandButton.ICON_SKIP_BACK_10, Player.COMMAND_SEEK_BACK, R.string.seek_back, CommandButton.SLOT_BACK_SECONDARY),
-                    button(CommandButton.ICON_SKIP_FORWARD_10, Player.COMMAND_SEEK_FORWARD, R.string.seek_forward, CommandButton.SLOT_FORWARD_SECONDARY),
+                    button(back, Player.COMMAND_SEEK_BACK, R.string.seek_back, CommandButton.SLOT_BACK_SECONDARY),
+                    button(ahead, Player.COMMAND_SEEK_FORWARD, R.string.seek_forward, CommandButton.SLOT_FORWARD_SECONDARY),
                 ),
             )
             .build()

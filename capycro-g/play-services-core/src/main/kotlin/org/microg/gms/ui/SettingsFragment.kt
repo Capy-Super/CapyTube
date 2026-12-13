@@ -27,7 +27,7 @@ import org.microg.gms.gcm.GcmPrefs
 import org.microg.gms.safetynet.SafetyNetPreferences
 import org.microg.gms.ui.settings.SettingsProvider
 import org.microg.gms.ui.settings.getAllSettingsProviders
-import org.microg.gms.ui.updater.AppUpdater
+import org.microg.gms.ui.updater.CapyApps
 import org.microg.tools.ui.ResourceSettingsFragment
 
 class SettingsFragment : ResourceSettingsFragment() {
@@ -139,11 +139,7 @@ class SettingsFragment : ResourceSettingsFragment() {
     override fun onResume() {
         super.onResume()
         updateBatteryOptimizationPreference()
-        view?.post {
-            if (isAdded && activity != null && !requireActivity().isFinishing) {
-                AppUpdater.maybeWarnWrongAbiVariant(requireActivity())
-            }
-        }
+        findPreference<CapyHomePreference>("pref_capy_home")?.refresh()
         val context = requireContext()
         if (GcmPrefs.get(requireContext()).isEnabled) {
             val database = GcmDatabase(context)
@@ -215,7 +211,7 @@ class SettingsFragment : ResourceSettingsFragment() {
         const val PREF_PRIVACY = "pref_privacy"
         const val PREF_IGNORE_BATTERY_OPTIMIZATION = "pref_ignore_battery_optimization"
 
-        private const val PREF_GITHUB_URL = "https://github.com/MorpheApp/MicroG-RE"
+        private const val PREF_GITHUB_URL = CapyApps.REPOSITORY
     }
 
     init {

@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">মোটামুটি অবস্থান বাধ্য করুন</string>
     <string name="pref_location_app_force_coarse_summary">এই অ্যাপে সর্বদা মোটামুটি অবস্থান ফেরত দিন, এর অনুমতি স্তর উপেক্ষা করে।</string>
     <string name="prefcat_app_last_location">সর্বশেষ রিপোর্ট করা অবস্থান</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">উন্নত অভিজ্ঞতার জন্য, ডিভাইস অবস্থান চালু করুন, যা microG-এর অবস্থান পরিষেবা ব্যবহার করে</string>
-    <string name="location_settings_dialog_message_title_to_continue">চালিয়ে যেতে, ডিভাইস অবস্থান চালু করুন, যা microG-এর অবস্থান পরিষেবা ব্যবহার করে</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">উন্নত অভিজ্ঞতার জন্য, ডিভাইস অবস্থান চালু করুন, যা Capycro-G-এর অবস্থান পরিষেবা ব্যবহার করে</string>
+    <string name="location_settings_dialog_message_title_to_continue">চালিয়ে যেতে, ডিভাইস অবস্থান চালু করুন, যা Capycro-G-এর অবস্থান পরিষেবা ব্যবহার করে</string>
     <string name="location_settings_dialog_message_details_start_paragraph">আপনার ডিভাইসে নিম্নলিখিত কাজগুলো করতে হবে:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, ওয়াই-ফাই, সেল নেটওয়ার্ক এবং সেন্সর ব্যবহার করুন</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG পরিষেবায় অবস্থান অনুমতি দিন</string>
-    <string name="location_settings_dialog_message_gls_consent">microG অবস্থান পরিষেবা ব্যবহার করুন; এই পরিষেবার অংশ হিসাবে, microG পর্যায়ক্রমে অবস্থান ডেটা সংগ্রহ করতে পারে এবং অবস্থান নির্ভুলতা এবং অবস্থান-ভিত্তিক পরিষেবাগুলি উন্নত করতে এই ডেটা বেনামী উপায়ে ব্যবহার করতে পারে।</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G পরিষেবায় অবস্থান অনুমতি দিন</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G অবস্থান পরিষেবা ব্যবহার করুন; এই পরিষেবার অংশ হিসাবে, Capycro-G পর্যায়ক্রমে অবস্থান ডেটা সংগ্রহ করতে পারে এবং অবস্থান নির্ভুলতা এবং অবস্থান-ভিত্তিক পরিষেবাগুলি উন্নত করতে এই ডেটা বেনামী উপায়ে ব্যবহার করতে পারে।</string>
     <string name="location_settings_dialog_message_details_end_paragraph">বিস্তারিত জানতে, অবস্থান সেটিংসে যান।</string>
     <string name="location_settings_dialog_btn_cancel">ধন্যবাদ নেই</string>
     <string name="location_settings_dialog_btn_sure">ঠিক আছে</string>

@@ -22,10 +22,10 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> registruotų programėlių</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Leidimas reikalingas teisingam microG paslaugų veikimui nesuteiktas</item>
-        <item quantity="few">Leidimai reikalingi teisingam microG paslaugų veikimui nesuteikti</item>
-        <item quantity="many">Leidimai reikalingi teisingam microG paslaugų veikimui nesuteikti</item>
-        <item quantity="other">Leidimai reikalingi teisingam microG paslaugų veikimui nesuteikti</item>
+        <item quantity="one">Leidimas reikalingas teisingam Capycro-G paslaugų veikimui nesuteiktas</item>
+        <item quantity="few">Leidimai reikalingi teisingam Capycro-G paslaugų veikimui nesuteikti</item>
+        <item quantity="many">Leidimai reikalingi teisingam Capycro-G paslaugų veikimui nesuteikti</item>
+        <item quantity="other">Leidimai reikalingi teisingam Capycro-G paslaugų veikimui nesuteikti</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Prašyti trūkstamo leidimo</item>

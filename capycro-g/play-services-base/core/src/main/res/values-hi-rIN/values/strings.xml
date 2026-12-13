@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">बैकग्राउंड में चल रहा है</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> बैकग्राउंड में चल रहा है।</string>
-    <string name="foreground_service_notification_big_text"><xliff:g example="microG Services">%1$s</xliff:g> को बैटरी ऑप्टिमाइज़ेशन से बाहर रखें या इस नोटिफिकेशन को छिपाने के लिए नोटिफिकेशन सेटिंग्स बदलें।</string>
+    <string name="foreground_service_notification_big_text"><xliff:g example="Capycro-G">%1$s</xliff:g> को बैटरी ऑप्टिमाइज़ेशन से बाहर रखें या इस नोटिफिकेशन को छिपाने के लिए नोटिफिकेशन सेटिंग्स बदलें।</string>
     <string name="foreground_action_battery_optimization">बैटरी ऑप्टिमाइज़ेशन</string>
     <string name="foreground_action_notification_settings">सेटिंग्स</string>
     <string name="menu_advanced">अधिक</string>

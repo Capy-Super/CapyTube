@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Acompanhante do microG</string>
-    <string name="toast_installed">O acompanhante do microG não pode ser utilizado sozinho. Abrindo as configurações dos Serviços microG.</string>
-    <string name="toast_not_installed">O acompanhante do microG não pode ser utilizado sozinho. Instale os Serviços microG para utilizar o microG.</string>
+    <string name="app_name">Acompanhante do Capycro-G</string>
+    <string name="toast_installed">O acompanhante do Capycro-G não pode ser utilizado sozinho. Abrindo as configurações dos Serviços Capycro-G.</string>
+    <string name="toast_not_installed">O acompanhante do Capycro-G não pode ser utilizado sozinho. Instale os Serviços Capycro-G para utilizar o Capycro-G.</string>
     <string name="license_notification_channel_name">Notificações de licença</string>
     <string name="license_notification_channel_description">Notifica quando uma app tenta validar a sua licença, mas não está conectado a uma conta do Google.</string>
     <string name="license_notification_title">%1$s não conseguiu verificar a sua licença</string>
@@ -51,6 +51,6 @@
     <string name="app_install_needs_permissions_title">Instalador</string>
     <string name="app_install_allow_to_install_third_app">Permito que \"micro Companion\" instale as aplicações descarregadas de \"%1$s\"</string>
     <string name="app_install_refuse_permission_remind">Se rejeitar, a instalação irá ser cancelada.</string>
-    <string name="app_install_refuse_permission_remind_sub">Pode modificar o estatuto de permissão em qualquer altura nas definições de microG.</string>
+    <string name="app_install_refuse_permission_remind_sub">Pode modificar o estatuto de permissão em qualquer altura nas definições de Capycro-G.</string>
     <string name="app_install_not_remind_again">Mantém esta seleção e não volte a perguntar</string>
 </resources>

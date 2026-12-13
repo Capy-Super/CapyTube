@@ -19,7 +19,7 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> Aplikasi terdaftar</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="other">Perizinan yang diperlukan untuk fungsi yang baik dari Layanan microG tidak diberikan.</item>
+        <item quantity="other">Perizinan yang diperlukan untuk fungsi yang baik dari Layanan Capycro-G tidak diberikan.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="other">Minta perizinan yang hilang</item>

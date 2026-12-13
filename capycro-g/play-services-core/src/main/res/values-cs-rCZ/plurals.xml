@@ -22,10 +22,10 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> zaregistrovaných aplikací</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Oprávnění požadované pro správnou funkci microG nebylo uděleno.</item>
-        <item quantity="few">Pro správnou funkci služeb microG je nutné povolit určité oprávnění.</item>
-        <item quantity="many">Pro správnou funkci služeb microG je nutné povolit určité oprávnění.</item>
-        <item quantity="other">Pro správnou funkci služeb microG je nutné povolit určité oprávnění.</item>
+        <item quantity="one">Oprávnění požadované pro správnou funkci Capycro-G nebylo uděleno.</item>
+        <item quantity="few">Pro správnou funkci služeb Capycro-G je nutné povolit určité oprávnění.</item>
+        <item quantity="many">Pro správnou funkci služeb Capycro-G je nutné povolit určité oprávnění.</item>
+        <item quantity="other">Pro správnou funkci služeb Capycro-G je nutné povolit určité oprávnění.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Požadovat chybějící oprávnění</item>

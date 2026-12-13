@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">ກຳລັງເຮັດວຽກຢູ່ໃນພື້ນຫຼັງ</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> ກຳລັງເຮັດວຽກຢູ່ໃນພື້ນຫຼັງ.</string>
-    <string name="foreground_service_notification_big_text">ຍົກເວັ້ນ <xliff:g example="microG Services">%1$s</xliff:g> ອອກຈາກການປັບປຸງແບັດເຕີຣີ ຫຼື ປ່ຽນການຕັ້ງຄ່າການແຈ້ງເຕືອນເພື່ອເຊື່ອງການແຈ້ງເຕືອນນີ້.</string>
+    <string name="foreground_service_notification_big_text">ຍົກເວັ້ນ <xliff:g example="Capycro-G">%1$s</xliff:g> ອອກຈາກການປັບປຸງແບັດເຕີຣີ ຫຼື ປ່ຽນການຕັ້ງຄ່າການແຈ້ງເຕືອນເພື່ອເຊື່ອງການແຈ້ງເຕືອນນີ້.</string>
     <string name="foreground_action_battery_optimization">ການປັບແຕ່ງແບັດເຕີຣີໃຫ້ເໝາະສົມ</string>
     <string name="foreground_action_notification_settings">ການຕັ້ງຄ່າ</string>
     <string name="menu_advanced">ຂັ້ນສູງ</string>

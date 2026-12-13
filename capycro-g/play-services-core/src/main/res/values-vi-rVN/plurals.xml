@@ -19,7 +19,7 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> ứng dụng đã đăng ký.</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="other">MicroG chưa được cấp đủ quyền để hoạt động bình thường.</item>
+        <item quantity="other">Capycro-G chưa được cấp đủ quyền để hoạt động bình thường.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="other">Yêu cầu quyền truy cập bị thiếu</item>

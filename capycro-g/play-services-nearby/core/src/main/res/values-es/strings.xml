@@ -50,7 +50,7 @@
     <string name="exposure_confirm_keys_title">¿Quiere compartir sus identificaciones con <xliff:g example="Corona-Warn">%1$s</xliff:g>\?</string>
     <string name="exposure_confirm_keys_summary">Sus identificaciones de los últimos 14 días se utilizarán para ayudar a notificar a otras personas que ha estado cerca de una posible exposición.\n\nSu identidad o el resultado de la prueba no se compartirán con otras personas.</string>
     <string name="exposure_confirm_keys_button">Compartir</string>
-    <string name="exposure_confirm_permission_description"><xliff:g example="microG Services">%1$s</xliff:g> necesita permisos adicionales.</string>
+    <string name="exposure_confirm_permission_description"><xliff:g example="Capycro-G">%1$s</xliff:g> necesita permisos adicionales.</string>
     <string name="exposure_confirm_permission_button">Conceder</string>
     <string name="exposure_confirm_bluetooth_description">El Bluetooth debe estar activado.</string>
     <string name="exposure_confirm_location_description">Se requiere acceso a la ubicación.</string>

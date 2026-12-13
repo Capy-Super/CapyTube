@@ -12,7 +12,7 @@
     <string name="service_status_enabled">Омогућено</string>
     <string name="open_app">Отвори</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> ради у позадини.</string>
-    <string name="foreground_service_notification_big_text">Искључите <xliff:g example="microG Services"> %1$s</xliff:g> из оптимизације батерије или промените подешавања обавештења да бисте сакрили ово обавештење.</string>
+    <string name="foreground_service_notification_big_text">Искључите <xliff:g example="Capycro-G"> %1$s</xliff:g> из оптимизације батерије или промените подешавања обавештења да бисте сакрили ово обавештење.</string>
     <string name="list_item_see_all">Види све</string>
     <string name="service_status_disabled_short">Искључено</string>
     <string name="service_status_manual">Ручно</string>

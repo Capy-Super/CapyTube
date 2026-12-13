@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="license_notification_ignore">Huwag pansinin</string>
-    <string name="app_name">Kasamahan ng microG</string>
-    <string name="toast_installed">Hindi magagamit ang Kasamahan ng microG nang nakapag-iisa. Binuksan na lang ang mga setting ng Mga Serbisyo ng microG sa halip.</string>
-    <string name="toast_not_installed">Hindi magagamit ang Kasamahan ng microG nang nakapag-iisa. Paki-install ang Mga Serbisyo ng microG para gamitin ang microG.</string>
+    <string name="app_name">Kasamahan ng Capycro-G</string>
+    <string name="toast_installed">Hindi magagamit ang Kasamahan ng Capycro-G nang nakapag-iisa. Binuksan na lang ang mga setting ng Mga Serbisyo ng Capycro-G sa halip.</string>
+    <string name="toast_not_installed">Hindi magagamit ang Kasamahan ng Capycro-G nang nakapag-iisa. Paki-install ang Mga Serbisyo ng Capycro-G para gamitin ang Capycro-G.</string>
     <string name="license_notification_channel_name">Mga notification ng lisensya</string>
     <string name="license_notification_channel_description">Aabisuhan kapag sinusubukan ng isang app na patunayin ang lisensya, ngunit hindi ka naka-sign in sa anumang Google account.</string>
     <string name="license_notification_title">Hindi mapatunay ng %1$s ang lisensya</string>

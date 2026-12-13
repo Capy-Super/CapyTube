@@ -14,15 +14,15 @@
     <string name="dialog_cancel_button">Откажи</string>
     <string name="snackbar_remove_account">Профил/сметка %s отстранета</string>
     <string name="snackbar_undo_button">Врати</string>
-    <string name="gms_settings_name">MicroG Settings</string>
-    <string name="gms_settings_summary">Подесување на MicroG услугите.</string>
+    <string name="gms_settings_name">Capycro-G Settings</string>
+    <string name="gms_settings_summary">Подесување на Capycro-G услугите.</string>
     <string name="just_a_sec">Само момент…</string>
     <string name="ask_permission_tos">Со продолжување, дозволувате оваа апликација и Google да ги користат вашите информации во согласност со нивните услови за користење и политики за приватност.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> би сакал да:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> би сакал да користи:</string>
     <string name="account_manager_title">Менаџер за Google сметки</string>
     <string name="sorry">Се извинуваме...</string>
-    <string name="auth_before_connect">Поврзете Google сметка со microG.\n\nАј да се поврземе со Google сметка, користи го копчето <b>Најави се</b> или користи го <b>Huawei</b> ако имате уред од овој производител. Притискањето на едно од копчињата ќе ве пренасочи на страницата за најавување на вашиот профил.</string>
+    <string name="auth_before_connect">Поврзете Google сметка со Capycro-G.\n\nАј да се поврземе со Google сметка, користи го копчето <b>Најави се</b> или користи го <b>Huawei</b> ако имате уред од овој производител. Притискањето на едно од копчињата ќе ве пренасочи на страницата за најавување на вашиот профил.</string>
     <string name="auth_sign_in">Најави се</string>
     <string name="auth_connecting">"Вашиот уред воспоставува врска со серверите на Google за се најавите.
 
@@ -43,7 +43,7 @@
     <string name="auth_package_override_request_title">Дозволи привилегиран пристап на &lt;b&gt;&lt;xliff:g example="F-Droid"&gt;%1$s&lt;/xliff:g&gt; до &lt;xliff:g example="account@example.com"&gt;%2$s&lt;/xliff:g&gt;?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> сака да пристапи до вашата сметка како да е <b><xliff:g example="F-Droid">%2$s</xliff:g> од <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. Ова може да му додели привилегиран пристап до вашата сметка.</string>
     <string name="auth_action_notification_channel_name">Известувања за Google-ов налог</string>
-    <string name="auth_action_notification_channel_description">Известува кога е потребно дополнително поставување на еден од вашите Google-ови налози пред да може да се користи или кога налогот е некомпабилен со microG.</string>
+    <string name="auth_action_notification_channel_description">Известува кога е потребно дополнително поставување на еден од вашите Google-ови налози пред да може да се користи или кога налогот е некомпабилен со Capycro-G.</string>
     <string name="auth_action_notification_title">Потребна е акција за сметката</string>
     <string name="auth_action_notification_content">Вашата Google сметка бара дополнително поставување.</string>
     <string name="auth_action_reauth_notification_title">Потребна е акција за сметката</string>
@@ -55,8 +55,8 @@
 Можете да ја оневозмочите регистрацијата на Google уредот откако ќе заврши поставувањето на сметката."</string>
     <string name="auth_action_step_enable_gcm">Овозможете го Cloud Messaging</string>
     <string name="auth_action_step_enable_gcm_description">Можете да го оневозможите Cloud Messaging откако ќе заврши поставувањето на сметката.</string>
-    <string name="auth_action_step_allow_microg_gcm">Дозволи Cloud Messaging за microG</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Според вашите преференции, microG треба дозвола од вас пред да може да се регистрира за Cloud Messaging.</string>
+    <string name="auth_action_step_allow_microg_gcm">Дозволи Cloud Messaging за Capycro-G</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Според вашите преференции, Capycro-G треба дозвола од вас пред да може да се регистрира за Cloud Messaging.</string>
     <string name="auth_action_step_enable_lockscreen">Конфигурирајте безбедна заклучена екрана</string>
     <string name="auth_action_step_enable_lockscreen_description">"Вашата Google сметка е управувана од вашето работно место или образовна институција. Вашиот администратор одлучи дека уредите треба да имаат безбедна заклучена екрана пред да можат да пристапат до податоците на сметката.
 
@@ -69,15 +69,15 @@
     <string name="signin_picker_add_account_label">Додај друга сметка</string>
     <string name="signin_confirm_title">Дозволете да се најавите во <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Дозволи и сподели</string>
-    <string name="signin_subtext_sharing">За да продолжите, microG ќе ги сподели името, е-адресата и профилната слика од вашата Google сметка со <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="signin_subtext_sharing">За да продолжите, Capycro-G ќе ги сподели името, е-адресата и профилната слика од вашата Google сметка со <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
     <string name="perm_status_broadcast_label">слушајте внатрешни преноси на статус</string>
     <string name="perm_gsf_read_gservices_label">прочитај Google service конфигурација</string>
     <string name="perm_c2dm_receive_label">слушај C2DM пораки</string>
     <string name="perm_c2dm_send_label">испраќај C2DM пораки до други апликации</string>
     <string name="perm_gtalk_svc_label">разменувајте пораки и примајте известувања за синхронизација од серверите на Google</string>
     <string name="perm_extended_access_label">Проширен пристап до услугите на Google</string>
-    <string name="perm_provision_label">опремување на microG услугите</string>
-    <string name="perm_provision_description">И дозволува на апликацијата да ги конфигурира microG услугите без интеракција со корисникот</string>
+    <string name="perm_provision_label">опремување на Capycro-G услугите</string>
+    <string name="perm_provision_description">И дозволува на апликацијата да ги конфигурира Capycro-G услугите без интеракција со корисникот</string>
     <string name="perm_car_speed_label">Брзина на автомобилот</string>
     <string name="perm_car_speed_description">"Пристапете до брзината на вашиот автомобил"</string>
     <string name="perm_car_info_label">Информации за автомобилот</string>
@@ -109,9 +109,9 @@
     <string name="self_check_cat_system">Систем</string>
     <string name="self_check_name_system_spoofs">Системски лажен потпис: </string>
     <string name="self_check_resolution_system_spoofs">Ве молиме проверете ја документацијата за потребните чекори.</string>
-    <string name="self_check_pkg_gms">microG услуги</string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
-    <string name="self_check_pkg_gsf">microG Services Framework</string>
+    <string name="self_check_pkg_gms">Capycro-G услуги</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
+    <string name="self_check_pkg_gsf">Capycro-G Services Framework</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> е инсталиран: </string>
     <string name="self_check_resolution_app_installed">Инсталирајте ја апликацијата <xliff:g example="F-Droid">%1$s</xliff:g> или некоја компатибилна. Ве молиме проверете ја документацијата за кои апликации се компатибилни.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> има правилен потпис: </string>
@@ -122,7 +122,7 @@
     <string name="prefcat_about">За</string>
     <string name="prefcat_details">Детали</string>
     <string name="cond_gcm_bat_title">Оптимизации за батерија се овозможени</string>
-    <string name="cond_gcm_bat_summary">Овозможивте размена на пораки во облак, но имате активни оптимизации на батеријата за microG услугите. За да пристигнуваат push известувања, треба да ги игнорирате оптимизациите на батеријата.</string>
+    <string name="cond_gcm_bat_summary">Овозможивте размена на пораки во облак, но имате активни оптимизации на батеријата за Capycro-G услугите. За да пристигнуваат push известувања, треба да ги игнорирате оптимизациите на батеријата.</string>
     <string name="cond_gcm_bat_action">Игнорирај оптимизации</string>
     <string name="cond_perm_title">Дозволата фали</string>
     <string name="prefs_account">Поставки за сметката</string>
@@ -141,8 +141,8 @@
     <string name="pref_auth_allow_find_devices_title">Дозволи одговарање на Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Кога е овозможено, уредот може да одговори на известувањата Find My Device од Google (потребно е Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Автоматски одобри барања за авторитација од сите апликации</string>
-    <string name="pref_auth_trust_package_override_request_summary">Кога е овозможено, автоматски ги прифаќа дијалозите што бараат токени за пристап до Google сметка од апликации кои не се регистрирани во MicroG-RE.</string>
-    <string name="pref_checkin_enable_summary">Го регистрира вашиот уред на Google services и креира уникатен идентификатор на уред. microG ги отстранува идентификациските делови освен името на вашата сметка на Google од податоците за регистрација.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Кога е овозможено, автоматски ги прифаќа дијалозите што бараат токени за пристап до Google сметка од апликации кои не се регистрирани во Capycro-G.</string>
+    <string name="pref_checkin_enable_summary">Го регистрира вашиот уред на Google services и креира уникатен идентификатор на уред. Capycro-G ги отстранува идентификациските делови освен името на вашата сметка на Google од податоците за регистрација.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Нерегистриран</string>
     <string name="checkin_last_registration">Последна регистрација: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -180,19 +180,17 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging е давател на push известувања што се користи од многу апликации од трети страни. За да го користите, мора да овозможите регистрација на уредот.</string>
     <string name="pref_gcm_confirm_new_apps_title">Потврди ги новите апликации</string>
     <string name="pref_gcm_confirm_new_apps_summary">Прашајте пред да регистрирате нова апликација за да примате push известувања</string>
-    <string name="pref_about_title">За “MicroG RE„</string>
+    <string name="pref_about_title">За “Capycro-G„</string>
     <string name="pref_hide_launcher_icon">Сокриј ја иконата во launcher-от</string>
-    <string name="hide_launcher_icon_dialog_message">Ако е овозможено, MicroG ќе биде skjалан во вашиот ланчер за апликации. MicroG може да се отвори од информациите за апликацијата што се наоѓаат во листата на системски апликации на вашиот уред.</string>
+    <string name="hide_launcher_icon_dialog_message">Ако е овозможено, Capycro-G ќе биде skjалан во вашиот ланчер за апликации. Capycro-G може да се отвори од информациите за апликацијата што се наоѓаат во листата на системски апликации на вашиот уред.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Префрли на верзија без икона?</string>
-    <string name="hide_launcher_icon_switch_message">Оваа верзија не може да ја сокрие својата икона. За да ја сокрие, MicroG RE ќе ја преземе верзијата без икона од GitHub и ќе ја инсталира врз оваа. Вашите сметки и поставки се зачувани.\n\nПотоа, отворете го MicroG RE од страницата за информации за апликацијата во поставките на вашиот уред.</string>
+    <string name="hide_launcher_icon_switch_message">Оваа верзија не може да ја сокрие својата икона. За да ја сокрие, Capycro-G ќе ја преземе верзијата без икона од GitHub и ќе ја инсталира врз оваа. Вашите сметки и поставки се зачувани.\n\nПотоа, отворете го Capycro-G од страницата за информации за апликацијата во поставките на вашиот уред.</string>
     <string name="hide_launcher_icon_switch_action">Преземи и инсталирај</string>
     <string name="hide_launcher_icon_updating_title">Ве молиме почекајте додека апликацијата се ажурира</string>
     <string name="pref_language_title">Јазик</string>
     <string name="pref_language_system_default">Системски стандард</string>
     <string name="pref_github_summary">Репозиториум на source code</string>
-    <string name="pref_update_title">Провери за ажурирања</string>
-    <string name="pref_update_summary">Проверете на GitHub за понова верзија.</string>
     <string name="pref_app_settings_title">Поставки на апликацијата</string>
     <string name="pref_app_settings_summary">Јазик, изглед, икона на стартувачот и ажурирања</string>
     <string name="prefcat_app_settings_general">Општо</string>
@@ -232,17 +230,17 @@
     <string name="update_signature_mismatch">Апликацијата не може да се ажурира, потписите се различни.</string>
     <string name="update_failed_title">Ажурирањето не успеа</string>
     <string name="update_permission_required_title">Потребна е дозвола</string>
-    <string name="update_permission_required_message">За да инсталирате ажурирања, ве молиме дозволете MicroG да инсталира непознати апликации во системските поставки.</string>
+    <string name="update_permission_required_message">За да инсталирате ажурирања, ве молиме дозволете Capycro-G да инсталира непознати апликации во системските поставки.</string>
     <string name="update_open_settings">Поставки</string>
     <string name="update_check_failed">Не може да се провери за ажурирања. Проверете ја вашата конекција и обидете се повторно.</string>
     <string name="update_up_to_date_title">Вашата верзија е најнова</string>
-    <string name="update_up_to_date_message">MicroG RE v%s е најновата верзија.</string>
+    <string name="update_up_to_date_message">Capycro-G v%s е најновата верзија.</string>
     <string name="about_update_available">Достапно ажурирање: %s</string>
     <string name="update_notification_title">Достапно е ажурирање</string>
     <string name="update_notification_text">Достапна е нова верзија v%s, допрете за да ажурирате</string>
     <string name="update_notification_channel">Ажурирања</string>
     <string name="update_notification_permission_title">Известувања</string>
-    <string name="update_notification_permission_message">За да ве известиме кога е достапно ново ажурирање, на MicroG RE му е потребна дозвола за испраќање известувања. Ве молиме дозволете ги известувањата за да можете да ги добивате известувањата за ажурирање.</string>
+    <string name="update_notification_permission_message">За да ве известиме кога е достапно ново ажурирање, на Capycro-G му е потребна дозвола за испраќање известувања. Ве молиме дозволете ги известувањата за да можете да ги добивате известувањата за ажурирање.</string>
     <string name="update_notification_permission_allow">Дозволи</string>
     <string name="update_notification_permission_not_now">Не сега</string>
     <string name="update_notification_permission_open_settings">Отвори ги поставките</string>
@@ -278,7 +276,7 @@
 Некои апликации можеби нема да можат повторно да се регистрираат по оваа акција. Можеби ќе треба да ги избришете податоците за овие апликации пред да можат повторно да побараат регистрација."</string>
     <string name="gcm_remove_registers_toast_message">Сите апликации се отстранети од push нотификација</string>
     <string name="prefcat_push_networks_title">Мрежи што ќе се користат за push известувања</string>
-    <string name="safetynet_intro">Google SafetyNet е систем за сертификација на уреди, кој гарантира дека уредот е правилно засигурен и компатибилен со Android CTS. Некои апликации го користат SafetyNet од безбедносни причини или како предуслов за заштита од неовластени измени.\n\nmicroG GmsCore содржи бесплатна имплементација на SafetyNet, но официјалниот сервер бара барањата за SafetyNet да бидат потпишани со користење на проприетарниот систем DroidGuard.</string>
+    <string name="safetynet_intro">Google SafetyNet е систем за сертификација на уреди, кој гарантира дека уредот е правилно засигурен и компатибилен со Android CTS. Некои апликации го користат SafetyNet од безбедносни причини или како предуслов за заштита од неовластени измени.\n\nCapycro-G содржи бесплатна имплементација на SafetyNet, но официјалниот сервер бара барањата за SafetyNet да бидат потпишани со користење на проприетарниот систем DroidGuard.</string>
     <string name="safetynet_enable_switch">Дозволи аттестација на уредот</string>
     <string name="pref_safetynet_test_title">Тестирај SafetyNet аттестација</string>
     <string name="pref_recaptcha_test_title">Тестирај ReCAPTCHA</string>
@@ -333,7 +331,7 @@
     <string name="push_notifications_summary_values_minutes">%s минути</string>
     <string name="pref_vending_licensing_category">Лиценцирање на Google Play</string>
     <string name="pref_vending_licensing_enable_switch">Одговори на барањата за проверка на лиценцата</string>
-    <string name="pref_vending_license_enable_summary">Некои апликации бараат верификација дека сте ги купиле на Google Play. Кога апликацијата ќе побара, microG може да преземе доказ за купување од Google. Ако е оневозможено, или ако не е додадена Google сметка, барањата за верификација на лиценцата се игнорираат.</string>
+    <string name="pref_vending_license_enable_summary">Некои апликации бараат верификација дека сте ги купиле на Google Play. Кога апликацијата ќе побара, Capycro-G може да преземе доказ за купување од Google. Ако е оневозможено, или ако не е додадена Google сметка, барањата за верификација на лиценцата се игнорираат.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Автоматски додавај бесплатни апликации во библиотеката</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Бесплатните апликации може да проверат дали биле преземени од Google Play. Автоматски додавајте бесплатни апликации во библиотеката на вашата сметка за секогаш да ја поминете проверката за сите бесплатни апликации што ви се достапни во моментот.</string>
     <string name="pref_vending_feature_delivery">Google Play Feature Delivery</string>
@@ -354,8 +352,8 @@
     <string name="pref_workprofile_create_account">Дозволи поставување на работна сметка</string>
     <string name="pref_workprofile_intro">При поставувањето на работен профил за вашето работно место или образовна институција,
         поставувањето може да се обиде да се поврзе со Google за да овозможи преземање апликации за тој профил.</string>
-    <string name="pref_workprofile_disclaimer">Ваша одговорност е да се осигурате дека вашата употреба на microG е во согласност со корпоративните политики.
-        microG се обезбедува на база на најдобар труд и не може да гарантира дека ќе се однесува точно како што се очекува.</string>
+    <string name="pref_workprofile_disclaimer">Ваша одговорност е да се осигурате дека вашата употреба на Capycro-G е во согласност со корпоративните политики.
+        Capycro-G се обезбедува на база на најдобар труд и не може да гарантира дека ќе се однесува точно како што се очекува.</string>
     <string name="pref_auto_create_player">Дозволи регистрација на сметка за Play Games</string>
     <string name="pref_auto_create_player_intro">При играње игри, треба да користите сметка за Play Games за да се најавите и да ги евидентирате функциите поврзани со играта, како што се достигнувањата, табелите со лидери, архивите итн. По исклучувањето, Google сметките кои не се врзани со сметка за Play Games нема да се регистрираат автоматски, а играта нема да може да се најави и да се игра.</string>
     <string name="pref_allow_upload_game_played">Дозволи прикачување на изиграната игра</string>
@@ -379,7 +377,7 @@
     <string name="credentials_assisted_signin_add_account">Додај сметка</string>
     <string name="credentials_service_sign_in_with_google_label">Најавете се со Google</string>
     <string name="credentials_service_remote_custom_subtitle">Клуч за безбедност, паметен телефон или таблет</string>
-    <string name="limited_services_dialog_information">Ги користите Ограничени услуги на microG. За разлика од вообичаените услуги на microG, оваа верзија работи само со апликации што ги користат библиотеките на microG, а не со оние од Google Play. Ова значи дека повеќето апликации ќе ги игнорираат овие услуги.</string>
+    <string name="limited_services_dialog_information">Ги користите Ограничени услуги на Capycro-G. За разлика од вообичаените услуги на Capycro-G, оваа верзија работи само со апликации што ги користат библиотеките на Capycro-G, а не со оние од Google Play. Ова значи дека повеќето апликации ќе ги игнорираат овие услуги.</string>
     <string name="limited_services_dialog_information_ack">Разбирам</string>
     <string name="games_achievement_list_title">Постигнувања</string>
     <string name="games_achievements_empty_text">Нема постигнувања за оваа игра</string>
@@ -463,14 +461,14 @@
     <string name="family_management_invite_sent_date_format">Покана испратена на %s</string>
     <string name="family_management_invite_send">Покана испратена</string>
     <string name="family_management_pwd_error">Погрешна лозинка, ве молиме внесете ја повторно</string>
-    <string name="barcode_scanner_brand">Скенирано од microG во име на %1$s</string>
+    <string name="barcode_scanner_brand">Скенирано од Capycro-G во име на %1$s</string>
     <string name="camera_permission_dialog_button">Во ред</string>
-    <string name="camera_permission_dialog_message">Услугите на microG треба да пристапат до камерата на вашиот уред за да скенираат код за %1$s.\n\nЗа да овозможите тоа, ве молиме доделете дозвола за камера на услугите на microG во Подесувања.</string>
+    <string name="camera_permission_dialog_message">Услугите на Capycro-G треба да пристапат до камерата на вашиот уред за да скенираат код за %1$s.\n\nЗа да овозможите тоа, ве молиме доделете дозвола за камера на услугите на Capycro-G во Подесувања.</string>
     <string name="camera_permission_dialog_title">Потребна е дозвола за камера</string>
     <string name="pref_app_install_settings_title">Подесувања за инсталација на апликации</string>
     <string name="pref_app_install_switch_title">Дозволи инсталација на апликации</string>
     <string name="pref_app_install_other_apps_note">Авторизацијата овозможува инсталирање на апликации доставени од други извори.</string>
-    <string name="pref_app_install_permission_instruction">За да се осигурате дека инсталираните апликации работат правилно, ве молиме авторизирајте го microG Companion да инсталира апликации преземени од други извори.</string>
+    <string name="pref_app_install_permission_instruction">За да се осигурате дека инсталираните апликации работат правилно, ве молиме авторизирајте го Capycro-G Companion да инсталира апликации преземени од други извори.</string>
     <string name="prefcat_app_install_list_title">Апликации што го користат App Installer</string>
     <string name="service_name_google_location_sharing">Google споделување на локација</string>
     <string name="location_sharing_description">Управувајте со вашето споделување на локација во реално време низ Google апликациите и услугите од овој уред</string>
@@ -489,7 +487,7 @@
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Управувај со пропусни клучеви</string>
     <string name="pref_passkey_manager_empty_title">Нема зачувани пропусни клучеви</string>
-    <string name="pref_passkey_manager_description">Кога апликации од трети страни регистрираат пропусни клучеви, microG чува локална евиденција. Ако некоја апликација избрише пропусен клуч без да извести microG, записот може да остане заглавен. Можете да ги отстраните таквите преостанати записи овде.</string>
+    <string name="pref_passkey_manager_description">Кога апликации од трети страни регистрираат пропусни клучеви, Capycro-G чува локална евиденција. Ако некоја апликација избрише пропусен клуч без да извести Capycro-G, записот може да остане заглавен. Можете да ги отстраните таквите преостанати записи овде.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Избриши го клучот за пристап</string>
     <string name="pref_passkey_manager_delete_dialog_message">Избришете го клучот за пристап за \"%2$s\" на \"%1$s\". Ова не може да се поништи; ќе треба да регистрирате нов клуч за пристап за повторно најавување.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Избриши</string>
@@ -501,19 +499,19 @@
     <string name="pref_passkey_manager_transport_hybrid">Хибриден</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ИД: %1$s</string>
     <string name="self_check_cat_patched_apps">Закрпени апликации</string>
-    <string name="self_check_source_morphe">Morphe закрпи</string>
+    <string name="self_check_source_morphe">Capy закрпи</string>
     <string name="self_check_source_alternative">алтернативни закрпи</string>
     <string name="self_check_resolution_patched_app_installed">Не се пронајдени апликации што го користат %1$s. Ве молиме поправете ја и инсталирајте ја изменетата апликација.</string>
     <string name="self_check_name_notifications">Известувања дозволени</string>
     <string name="self_check_resolution_notifications">Притиснете тука за да ги отворите поставките за известувања. Известувањата се користат за да се одржи GcmService да работи во позадина кога е овозможена оптимизацијата на батеријата или под други услови.</string>
     <string name="self_check_name_oem_restriction">Ограничувања на процесите во позадина</string>
     <string name="self_check_resolution_oem_restriction">Вашиот систем може да ги ограничи процесите во позадина. Допрете тука за да ја отворите страницата „Don’t Kill My App!“ за да дознаете како да ги оневозможите овие ограничувања</string>
-    <string name="morphe_sign_in_with_google_microg_label">Најавете се со Google преку MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Најавете се со Google преку Capycro-G</string>
     <string name="self_check_patched_app_installed">Running with %1$s</string>
-    <string name="self_check_action_download_morphe">Преземи Morphe</string>
+    <string name="self_check_action_download_morphe">Преземи Capy</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Инсталирана е погрешна варијанта на архитектурата</string>
-    <string name="abi_mismatch_message">"Оваа MicroG RE верзија содржи само 64-битни (arm64) библиотеки, но овој уред користи 32-битен кориснички простор.
+    <string name="abi_mismatch_message">"Оваа Capycro-G верзија содржи само 64-битни (arm64) библиотеки, но овој уред користи 32-битен кориснички простор.
 
 Функциите на кои им е потребен Conscrypt (најава во профил, стриминг, BotGuard, лажирање на видео стримови, SponsorBlock, Return YouTube Dislike итн.) нема да работат правилно и можат да предизвикаат проблеми при репродукцијата или пораката \"Не може да се најде стандарден SSL провајдер\".
 
@@ -521,6 +519,6 @@
     <string name="abi_mismatch_download_armv7">Преземете го ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Преземање на точната варијанта…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">Дневникот за падови на MicroG е зачуван во корисничките документи: %s</string>
-    <string name="crash_log_saved">Дневникот за падови на MicroG е зачуван: %s</string>
+    <string name="crash_log_saved_documents">Дневникот за падови на Capycro-G е зачуван во корисничките документи: %s</string>
+    <string name="crash_log_saved">Дневникот за падови на Capycro-G е зачуван: %s</string>
 </resources>

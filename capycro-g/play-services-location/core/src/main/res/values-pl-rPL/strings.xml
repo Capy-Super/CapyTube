@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Wymuś przybliżoną lokalizację</string>
     <string name="pref_location_app_force_coarse_summary">Zawsze zwracaj tej aplikacji przybliżoną lokalizację, ignorując jej poziom uprawnień.</string>
     <string name="prefcat_app_last_location">Ostatnia zgłoszona lokalizacja</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Dla lepszego działania włącz lokalizację urządzenia, która korzysta z usługi lokalizacyjnej microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Aby kontynuować, włącz lokalizację urządzenia, która korzysta z usługi lokalizacyjnej microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Dla lepszego działania włącz lokalizację urządzenia, która korzysta z usługi lokalizacyjnej Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Aby kontynuować, włącz lokalizację urządzenia, która korzysta z usługi lokalizacyjnej Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Twoje urządzenie będzie musiało:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Korzystać z GPS, Wi-Fi, sieci komórkowych i czujników</string>
-    <string name="location_settings_dialog_message_grant_permissions">Przyznać uprawnienia do lokalizacji usłudze microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Korzystać z usługi lokalizacyjnej microG, w ramach tej usługi microG może okresowo zbierać dane o lokalizacji i używać ich w sposób anonimowy do poprawy dokładności lokalizacji i usług opartych na lokalizacji.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Przyznać uprawnienia do lokalizacji usłudze Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Korzystać z usługi lokalizacyjnej Capycro-G, w ramach tej usługi Capycro-G może okresowo zbierać dane o lokalizacji i używać ich w sposób anonimowy do poprawy dokładności lokalizacji i usług opartych na lokalizacji.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Aby uzyskać szczegółowe informacje, przejdź do ustawień lokalizacji.</string>
     <string name="location_settings_dialog_btn_cancel">Nie, dziękuję</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

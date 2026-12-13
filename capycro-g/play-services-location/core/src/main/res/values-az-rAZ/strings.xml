@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Təxmini məkanı məcburi et</string>
     <string name="pref_location_app_force_coarse_summary">İcazə səviyyəsindən asılı olmayaraq, bu tətbiqə həmişə təxmini məkan təqdim et.</string>
     <string name="prefcat_app_last_location">Son bildirilən məkan</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Daha yaxşı təcrübə üçün microG-nin məkan xidmətin istifadə edən cihaz məkanını aktivləşdir</string>
-    <string name="location_settings_dialog_message_title_to_continue">Davam etmək üçün microG-nin məkan xidmətin istifadə edən cihaz məkanını aktivləşdir</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Daha yaxşı təcrübə üçün Capycro-G-nin məkan xidmətin istifadə edən cihaz məkanını aktivləşdir</string>
+    <string name="location_settings_dialog_message_title_to_continue">Davam etmək üçün Capycro-G-nin məkan xidmətin istifadə edən cihaz məkanını aktivləşdir</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Cihazınız aşağıdakıları etməlidir:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi-Fi, mobil şəbəkələr və sensorlar istifadə et</string>
-    <string name="location_settings_dialog_message_grant_permissions">MicroG Xidmətinə məkan icazələri ver</string>
-    <string name="location_settings_dialog_message_gls_consent">MicroG məkan xidmətin istifadə edin; bu xidmətin bir hissəsi olaraq microG vaxtaşırı məkan məlumatlarını toplaya bilər və məkan dəqiqliyini, həmçinin məkana əsaslanan xidmətləri təkmilləşdirmək üçün bu məlumatları anonim şəkildə istifadə edə bilər.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G Xidmətinə məkan icazələri ver</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G məkan xidmətin istifadə edin; bu xidmətin bir hissəsi olaraq Capycro-G vaxtaşırı məkan məlumatlarını toplaya bilər və məkan dəqiqliyini, həmçinin məkana əsaslanan xidmətləri təkmilləşdirmək üçün bu məlumatları anonim şəkildə istifadə edə bilər.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Təfərrüatlar üçün məkan tənzimləmələrinə keçin.</string>
     <string name="location_settings_dialog_btn_cancel">Xeyr təşəkkürlər</string>
     <string name="location_settings_dialog_btn_sure">Oldu</string>

@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Ակտիվ է հետնապլանում</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g>-ն աշխատում է հետնապլանում:</string>
-    <string name="foreground_service_notification_big_text">Բացառեք <xliff:g example="microG Services">%1$s</xliff:g>-ը մարտկոցի օպտիմալացումից կամ փոխեք ծանուցումների կարգավորումները այս ծանուցումը թաքցնելու համար:</string>
+    <string name="foreground_service_notification_big_text">Բացառեք <xliff:g example="Capycro-G">%1$s</xliff:g>-ը մարտկոցի օպտիմալացումից կամ փոխեք ծանուցումների կարգավորումները այս ծանուցումը թաքցնելու համար:</string>
     <string name="foreground_action_battery_optimization">Մարտկոցի օպտիմալացում</string>
     <string name="foreground_action_notification_settings">Կարգավորումներ</string>
     <string name="menu_advanced">Ընդլայնված</string>

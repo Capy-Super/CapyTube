@@ -14,15 +14,15 @@ Sinu andmed ei lähe kaotsi"</string>
     <string name="dialog_cancel_button">Tühista</string>
     <string name="snackbar_remove_account">Konto %s eemaldatud</string>
     <string name="snackbar_undo_button">Võta tagasi</string>
-    <string name="gms_settings_name">MicroG seaded</string>
-    <string name="gms_settings_summary">Seadista MicroG teenused.</string>
+    <string name="gms_settings_name">Capycro-G seaded</string>
+    <string name="gms_settings_summary">Seadista Capycro-G teenused.</string>
     <string name="just_a_sec">Oota üks hetk…</string>
     <string name="ask_permission_tos">Jätkamisel lubad sellel rakendusel ja Google\'il kasutada oma andmeid vastavalt nende teenusetingimustele ja privaatsuspoliitikale.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> soovib:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> soovib kasutada:</string>
     <string name="account_manager_title">Google konto haldaja</string>
     <string name="sorry">Vabandust...</string>
-    <string name="auth_before_connect">Ühenda Google\'i konto teenusega microG.\n\nÜhendame Google\'i konto – kasuta nuppu <b>Logi sisse</b> või nuppu <b>Huawei</b>, kui sul on selle tootja seade,. Nupule vajutamisel suunatakse sind konto sisselogimislehele.</string>
+    <string name="auth_before_connect">Ühenda Google\'i konto teenusega Capycro-G.\n\nÜhendame Google\'i konto – kasuta nuppu <b>Logi sisse</b> või nuppu <b>Huawei</b>, kui sul on selle tootja seade,. Nupule vajutamisel suunatakse sind konto sisselogimislehele.</string>
     <string name="auth_sign_in">Logi sisse</string>
     <string name="auth_connecting">"Seade loob sisse logimiseks ühendust Google'i serveritega.
 
@@ -43,7 +43,7 @@ Selleks võib kuluda paar minutit."</string>
     <string name="auth_package_override_request_title">Kas lubada rakendusele <b><xliff:g example="F-Droid">%1$s</xliff:g></b> privilegeeritud juurdepääs kontole <xliff:g example="account@example.com">%2$s</xliff:g>?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> soovib juurdepääsu sinu kontole, nagu see oleks rakendus <b><xliff:g example="F-Droid">%2$s</xliff:g>, mille arendaja on <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. See võib anda sellele privilegeeritud juurdepääsu sinu kontole.</string>
     <string name="auth_action_notification_channel_name">Google\'i konto teavitused</string>
-    <string name="auth_action_notification_channel_description">Teavitab, kui üks sinu Google\'i kontodest vajab enne kasutamist täiendavat seadistamist või kui konto ei ühildu microG teenusega.</string>
+    <string name="auth_action_notification_channel_description">Teavitab, kui üks sinu Google\'i kontodest vajab enne kasutamist täiendavat seadistamist või kui konto ei ühildu Capycro-G teenusega.</string>
     <string name="auth_action_notification_title">Kontoga on vaja tegeleda</string>
     <string name="auth_action_notification_content">Sinu Google\'i konto vajab täiendavat seadistamist.</string>
     <string name="auth_action_reauth_notification_title">Kontoga on vaja tegeleda</string>
@@ -55,8 +55,8 @@ Selleks võib kuluda paar minutit."</string>
 Pärast konto seadistamise lõpetamist saad seadme registreerimise Google'is keelata."</string>
     <string name="auth_action_step_enable_gcm">Luba pilvsõnumiside</string>
     <string name="auth_action_step_enable_gcm_description">Pärast konto seadistamise lõpetamist saad pilvsõnumside keelata.</string>
-    <string name="auth_action_step_allow_microg_gcm">Luba teenusel microG kasutada pilvsõnumsidet</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Vastavalt sinu eelistustele vajab microG enne pilvsõnumside jaoks registreerumist sinu luba.</string>
+    <string name="auth_action_step_allow_microg_gcm">Luba teenusel Capycro-G kasutada pilvsõnumsidet</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Vastavalt sinu eelistustele vajab Capycro-G enne pilvsõnumside jaoks registreerumist sinu luba.</string>
     <string name="auth_action_step_enable_lockscreen">Seadista turvaline ekraanilukk</string>
     <string name="auth_action_step_enable_lockscreen_description">"Sinu Google'i kontot haldab sinu töökoht või õppeasutus. Sinu administraator on otsustanud, et seadmetel peab enne konto andmetele juurdepääsu saamist olema turvaline ekraanilukk.
 
@@ -69,15 +69,15 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="signin_picker_add_account_label">Lisa teine konto</string>
     <string name="signin_confirm_title">Luba sisselogimine rakendusse <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Luba ja jaga</string>
-    <string name="signin_subtext_sharing">Jätkamiseks jagab microG sinu Google\'i konto nime, e-posti aadressi ja profiilipildi rakendusega <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="signin_subtext_sharing">Jätkamiseks jagab Capycro-G sinu Google\'i konto nime, e-posti aadressi ja profiilipildi rakendusega <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
     <string name="perm_status_broadcast_label">kuulata sisemisi olekuteateid</string>
     <string name="perm_gsf_read_gservices_label">loe Google\'i teenuse konfiguratsiooni</string>
     <string name="perm_c2dm_receive_label">kuula C2DM sõnumid</string>
     <string name="perm_c2dm_send_label">saada C2DM sõnumeid teistele rakendustele</string>
     <string name="perm_gtalk_svc_label">vahetada sõnumeid ja võtta vastu sünkroonimisteavitusi Google\'i serveritest</string>
     <string name="perm_extended_access_label">Laiendatud juurdepääs Google\'i teenustele</string>
-    <string name="perm_provision_label">seadistada microG teenuseid</string>
-    <string name="perm_provision_description">Võimaldab rakendusel seadistada microG teenuseid ilma kasutaja sekkumiseta</string>
+    <string name="perm_provision_label">seadistada Capycro-G teenuseid</string>
+    <string name="perm_provision_description">Võimaldab rakendusel seadistada Capycro-G teenuseid ilma kasutaja sekkumiseta</string>
     <string name="perm_car_speed_label">Auto kiirus</string>
     <string name="perm_car_speed_description">"Juurdepääs auto kiirusele"</string>
     <string name="perm_car_info_label">Auto teave</string>
@@ -109,9 +109,9 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="self_check_cat_system">Süsteem</string>
     <string name="self_check_name_system_spoofs">Süsteem võltsib allkirja: </string>
     <string name="self_check_resolution_system_spoofs">Vaata dokumentatsioonist, millised sammud võivad olla vajalikud.</string>
-    <string name="self_check_pkg_gms">microG teenused</string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
-    <string name="self_check_pkg_gsf">microG Services Framework</string>
+    <string name="self_check_pkg_gms">Capycro-G teenused</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
+    <string name="self_check_pkg_gsf">Capycro-G Services Framework</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> on installitud: </string>
     <string name="self_check_resolution_app_installed">Installi rakendus <xliff:g example="F-Droid">%1$s</xliff:g> või sellega ühilduv rakendus. Vaata dokumentatsioonist, millised rakendused on ühilduvad.</string>
     <string name="self_check_name_correct_sig">Rakendusel <xliff:g example="F-Droid">%1$s</xliff:g> on õige allkiri:</string>
@@ -122,7 +122,7 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="prefcat_about">Teave</string>
     <string name="prefcat_details">Üksikasjad</string>
     <string name="cond_gcm_bat_title">Aku optimeerimine on lubatud</string>
-    <string name="cond_gcm_bat_summary">Lülitasid sisse pilvsõnumside, kuid microG aku optimeerimine on aktiivne. Tõukemärguannete kohalejõudmiseks peaksid eirama aku optimeerimist.</string>
+    <string name="cond_gcm_bat_summary">Lülitasid sisse pilvsõnumside, kuid Capycro-G aku optimeerimine on aktiivne. Tõukemärguannete kohalejõudmiseks peaksid eirama aku optimeerimist.</string>
     <string name="cond_gcm_bat_action">Eira optimeerimist</string>
     <string name="cond_perm_title">Luba puudub</string>
     <string name="prefs_account">Konto eelistused</string>
@@ -141,8 +141,8 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="pref_auth_allow_find_devices_title">Luba reageerimine Google\'i seadmeotsingule</string>
     <string name="pref_auth_allow_find_devices_summary">Kui see on lubatud, saab seade vastata Google\'i „Leia minu seade“ märguannetele (nõuab pilvsõnumsidet).</string>
     <string name="pref_auth_trust_package_override_request_title">Luba automaatselt autoriseerimistaotlused kõigilt rakendustelt</string>
-    <string name="pref_auth_trust_package_override_request_summary">Kui see on aktiveeritud, siis nõustutakse automaatselt dialoogidega, mis küsivad Google\'i konto juurdepääsetokene rakendustelt, mis ei ole registreeritud MicroG-RE-ga.</string>
-    <string name="pref_checkin_enable_summary">Registreerib sinu seadme Google\'i teenustes ja loob unikaalse seadmetunnuse. microG eemaldab registreerimisandmetest muud tuvastavad tunnused peale sinu Google\'i konto nime.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Kui see on aktiveeritud, siis nõustutakse automaatselt dialoogidega, mis küsivad Google\'i konto juurdepääsetokene rakendustelt, mis ei ole registreeritud Capycro-G-ga.</string>
+    <string name="pref_checkin_enable_summary">Registreerib sinu seadme Google\'i teenustes ja loob unikaalse seadmetunnuse. Capycro-G eemaldab registreerimisandmetest muud tuvastavad tunnused peale sinu Google\'i konto nime.</string>
     <string name="pref_device_registration_android_id">Androidi ID</string>
     <string name="checkin_not_registered">Pole registreeritud</string>
     <string name="checkin_last_registration">Viimane registreeringimine: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -181,19 +181,17 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="pref_gcm_enable_mcs_summary">Pilvsõnumside on tõukemärguannete teenusepakkuja, mida kasutavad paljud kolmandate osapoolte rakendused. Selle kasutamiseks pead lubama seadme registreerimise.</string>
     <string name="pref_gcm_confirm_new_apps_title">Kinnita uued rakendused</string>
     <string name="pref_gcm_confirm_new_apps_summary">Küsi enne uue rakenduse registreerimist tõukemärguannete vastuvõtmiseks</string>
-    <string name="pref_about_title">MicroG RE kohta</string>
+    <string name="pref_about_title">Capycro-G kohta</string>
     <string name="pref_hide_launcher_icon">Peida ikoon käivitajast</string>
-    <string name="hide_launcher_icon_dialog_message">Kui see on lubatud, peidetakse microG sinu rakenduste käivitajas. microG-d saab avada sinu seadme süsteemirakenduste loendis olevast rakenduse teabest.</string>
+    <string name="hide_launcher_icon_dialog_message">Kui see on lubatud, peidetakse Capycro-G sinu rakenduste käivitajas. Capycro-G-d saab avada sinu seadme süsteemirakenduste loendis olevast rakenduse teabest.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Lülitada versioonile ilma ikoonita?</string>
-    <string name="hide_launcher_icon_switch_message">Selle versiooni ikooni ei saa peita. Selleks, et see oleks peidetud, laadib MicroG RE GitHubist alla versiooni ilma ikoonita ja installib selle praeguse peale. Teie kontod ja seaded säilivad.\n\nPärast seda avage MicroG RE seadete rakenduse teavolehelt.</string>
+    <string name="hide_launcher_icon_switch_message">Selle versiooni ikooni ei saa peita. Selleks, et see oleks peidetud, laadib Capycro-G GitHubist alla versiooni ilma ikoonita ja installib selle praeguse peale. Teie kontod ja seaded säilivad.\n\nPärast seda avage Capycro-G seadete rakenduse teavolehelt.</string>
     <string name="hide_launcher_icon_switch_action">Laada alla ja installi</string>
     <string name="hide_launcher_icon_updating_title">Palun oodata, kuni rakendust uuendatakse</string>
     <string name="pref_language_title">Keel</string>
     <string name="pref_language_system_default">Süsteemi vaikeseade</string>
     <string name="pref_github_summary">Lähtekoodi hoidla</string>
-    <string name="pref_update_title">Kontrolli uuendusi</string>
-    <string name="pref_update_summary">Kontrolli GitHubist uuema versiooni olemasolu.</string>
     <string name="pref_app_settings_title">Rakenduse seaded</string>
     <string name="pref_app_settings_summary">Keel, välimus, käivitusikoon ja uuendused</string>
     <string name="prefcat_app_settings_general">Üldine</string>
@@ -233,17 +231,17 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="update_signature_mismatch">Rakendust ei saa värskendada, allkirjad on erinevad.</string>
     <string name="update_failed_title">Uuendamine nurjus</string>
     <string name="update_permission_required_title">Vajalik luba</string>
-    <string name="update_permission_required_message">Uuenduste paigaldamiseks luba süsteemiseadetes microG-l tundmatuid rakendusi paigaldada.</string>
+    <string name="update_permission_required_message">Uuenduste paigaldamiseks luba süsteemiseadetes Capycro-G-l tundmatuid rakendusi paigaldada.</string>
     <string name="update_open_settings">Seaded</string>
     <string name="update_check_failed">Uuenduste kontrollimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="update_up_to_date_title">Sinu versioon on värske</string>
-    <string name="update_up_to_date_message">MicroG RE v%s on uusim versioon.</string>
+    <string name="update_up_to_date_message">Capycro-G v%s on uusim versioon.</string>
     <string name="about_update_available">Uuendus on saadaval: %s</string>
     <string name="update_notification_title">Uuendus on saadaval</string>
     <string name="update_notification_text">Saadaval on uus versioon v%s, puuduta uuendamiseks</string>
     <string name="update_notification_channel">Uuendused</string>
     <string name="update_notification_permission_title">Teavitused</string>
-    <string name="update_notification_permission_message">Et anda teada, kui saadaval on uus uuendus, vajab MicroG RE luba märguannete saatmiseks. Palun luba märguanded, et uuendusteated jõuaksid sinuni.</string>
+    <string name="update_notification_permission_message">Et anda teada, kui saadaval on uus uuendus, vajab Capycro-G luba märguannete saatmiseks. Palun luba märguanded, et uuendusteated jõuaksid sinuni.</string>
     <string name="update_notification_permission_allow">Luba</string>
     <string name="update_notification_permission_not_now">Mitte praegu</string>
     <string name="update_notification_permission_open_settings">Ava seaded</string>
@@ -279,7 +277,7 @@ Rakenduste registreerimiseks vajate uut securityTokenit ja AndroidID-d. Kontroll
 Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut registreerimis请求i võib olla vaja kustutada nende rakenduste andmed"</string>
     <string name="gcm_remove_registers_toast_message">Kõik rakendused eemaldatud tõuketeavitustelt</string>
     <string name="prefcat_push_networks_title">Push-teavituste jaoks kasutatavad võrgud</string>
-    <string name="safetynet_intro">Google SafetyNet on seadme sertifitseerimissüsteem, mis tagab, et seade on korralikult kaitstud ja yhteilv Androidi CTS-iga. Mõned rakendused kasutavad SafetyNeti turvalisuse tõstamiseks või kui eeltingimust manipuleerimiskaitseks.\n\nmicroG GmsCore sisaldab SafetyNeti tasuta implementatsiooni, kuid ametlik server nõuab, et SafetyNeti päringud oleks allkirjastatud proprietary DroidGuard süsteemiga.</string>
+    <string name="safetynet_intro">Google SafetyNet on seadme sertifitseerimissüsteem, mis tagab, et seade on korralikult kaitstud ja yhteilv Androidi CTS-iga. Mõned rakendused kasutavad SafetyNeti turvalisuse tõstamiseks või kui eeltingimust manipuleerimiskaitseks.\n\nCapycro-G sisaldab SafetyNeti tasuta implementatsiooni, kuid ametlik server nõuab, et SafetyNeti päringud oleks allkirjastatud proprietary DroidGuard süsteemiga.</string>
     <string name="safetynet_enable_switch">Luba seadme attestatsioon</string>
     <string name="pref_safetynet_test_title">Testi SafetyNeti attestatsiooni</string>
     <string name="pref_recaptcha_test_title">Testi ReCAPTCHA-t</string>
@@ -334,7 +332,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="push_notifications_summary_values_minutes">%s minutit</string>
     <string name="pref_vending_licensing_category">Google Play litsentsimine</string>
     <string name="pref_vending_licensing_enable_switch">Vasta litsentsiverifitseerimise päringutele</string>
-    <string name="pref_vending_license_enable_summary">Mõned rakendused nõuavad kinnitust, et olete need ostnud Google Playst. Kui rakendus seda palub, saab microG alla laadida ostukinnituse Google\'ilt. Kui see on pole aktiveeritud või pole lisatud Google\'i kontot, ignoreeritakse litsentsiverifitseerimise päringuid.</string>
+    <string name="pref_vending_license_enable_summary">Mõned rakendused nõuavad kinnitust, et olete need ostnud Google Playst. Kui rakendus seda palub, saab Capycro-G alla laadida ostukinnituse Google\'ilt. Kui see on pole aktiveeritud või pole lisatud Google\'i kontot, ignoreeritakse litsentsiverifitseerimise päringuid.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Lisa tasuta rakendused automaatselt raamatukku</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Tasuta rakendused võivad kontrollida, kas need on alla laaditud Google Playst. Lisage tasuta rakendused automaatselt oma konto raamatukku, et läbida alati kontroll kõigi praegu teie jaoks saadaval olevate tasuta rakenduste puhul.</string>
     <string name="pref_vending_feature_delivery">Google Play funktsioonide kohaldamine</string>
@@ -354,8 +352,8 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="pref_vending_asset_device_sync_switch">Aktiveeri seadmete teabe sünkroonimine</string>
     <string name="pref_workprofile_create_account">Luba töökonte konto loomine</string>
     <string name="pref_workprofile_intro">Tööprofiili loomisel oma töökohale või õppeasutusele võib seadistamise käigus proovida ühendust loobida Google\'iga, et võimaldada rakenduste allalaadimist selle profiili jaoks.</string>
-    <string name="pref_workprofile_disclaimer">On teie kohustus tagada, et microG kasutamine on vastavus ettevõtte poliitikatega.
-        microG on saadud parimate võimaluste alusel ja ei saa garanteerida täpselt oodatavat käitumist.</string>
+    <string name="pref_workprofile_disclaimer">On teie kohustus tagada, et Capycro-G kasutamine on vastavus ettevõtte poliitikatega.
+        Capycro-G on saadud parimate võimaluste alusel ja ei saa garanteerida täpselt oodatavat käitumist.</string>
     <string name="pref_auto_create_player">Luba Play Gamesi konto registreerimine</string>
     <string name="pref_auto_create_player_intro">Mängimisel peate sisselogimiseks ja mänguga seotud funktsioonide, nagu saavutused, edetabelid, arhiivid jne, salvestamiseks kasutama Play Gamesi kontot. Pärast keelamist ei registreerita Google\'i kontod, mis ei ole seotud Play Gamesi kontoga, automaatselt ning mäng ei saa sisse logida ega mängida.</string>
     <string name="pref_allow_upload_game_played">Luba mängitud mängude üleslaadimine</string>
@@ -379,7 +377,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="credentials_assisted_signin_add_account">Lisa konto</string>
     <string name="credentials_service_sign_in_with_google_label">Logi sisse Google\'iga</string>
     <string name="credentials_service_remote_custom_subtitle">Turvavõti, nutitelefon või tahvler</string>
-    <string name="limited_services_dialog_information">Kasutad microG piiratud teenuseid. Erinevalt tavalistest microG teenustest töötab see versioon ainult rakendustega, mis kasutavad microG raamatukke, mitte Google Playst saadud rakendustega. See tähendab, et enamik rakendusi ignoreerib neid teenuseid.</string>
+    <string name="limited_services_dialog_information">Kasutad Capycro-G piiratud teenuseid. Erinevalt tavalistest Capycro-G teenustest töötab see versioon ainult rakendustega, mis kasutavad Capycro-G raamatukke, mitte Google Playst saadud rakendustega. See tähendab, et enamik rakendusi ignoreerib neid teenuseid.</string>
     <string name="limited_services_dialog_information_ack">Saan aru</string>
     <string name="games_achievement_list_title">Saavutused</string>
     <string name="games_achievements_empty_text">Selle mängu jaoks puuduvad saavutused</string>
@@ -464,14 +462,14 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="family_management_invite_sent_date_format">Kutse saadetud %s</string>
     <string name="family_management_invite_send">Kutse saadetud</string>
     <string name="family_management_pwd_error">Vale parool, palun sisestage uuesti</string>
-    <string name="barcode_scanner_brand">Skaneeris microG %1$s nimel</string>
+    <string name="barcode_scanner_brand">Skaneeris Capycro-G %1$s nimel</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">microG teenustel on vaja juضاعu teie seadme kaameraga, et skaneerida koodi %1$s jaoks.\n\nLubamiseks andke seadete alt microG teenustele kaamera puudutusluba.</string>
+    <string name="camera_permission_dialog_message">Capycro-G teenustel on vaja juضاعu teie seadme kaameraga, et skaneerida koodi %1$s jaoks.\n\nLubamiseks andke seadete alt Capycro-G teenustele kaamera puudutusluba.</string>
     <string name="camera_permission_dialog_title">Vajalik kaamera puudutusluba</string>
     <string name="pref_app_install_settings_title">Rakenduse installimise seaded</string>
     <string name="pref_app_install_switch_title">Luba rakenduste installimine</string>
     <string name="pref_app_install_other_apps_note">Autoriseerimine võimaldab installida rakendusi muudest allikatest.</string>
-    <string name="pref_app_install_permission_instruction">Et tagada installitud rakenduste nõuside kohaselt toimimine, autoriseerige microG Companion rakenduste installimiseks, mis on alla laaditud muudest allikatest.</string>
+    <string name="pref_app_install_permission_instruction">Et tagada installitud rakenduste nõuside kohaselt toimimine, autoriseerige Capycro-G Companion rakenduste installimiseks, mis on alla laaditud muudest allikatest.</string>
     <string name="prefcat_app_install_list_title">Rakendused, mis kasutavad rakenduse installijat</string>
     <string name="service_name_google_location_sharing">Google\'i asukoha jagamine</string>
     <string name="location_sharing_description">Halda selle seadme abil oma asukoha jagamist reaalajas Google\'i rakendustes ja teenustes</string>
@@ -490,7 +488,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Halli passvõtmeid</string>
     <string name="pref_passkey_manager_empty_title">Salvestatud passvõtmeid pole</string>
-    <string name="pref_passkey_manager_description">Kui kolmandate osapoolte rakendused registreerivad passvõtmeid, hoiab microG kohaliku kirja. Kui rakendus kustutab passvõtme teavitamata microG-d, võib kirje jääda alles. Saate selliseid jäänuskirjeid siit eemaldada.</string>
+    <string name="pref_passkey_manager_description">Kui kolmandate osapoolte rakendused registreerivad passvõtmeid, hoiab Capycro-G kohaliku kirja. Kui rakendus kustutab passvõtme teavitamata Capycro-G-d, võib kirje jääda alles. Saate selliseid jäänuskirjeid siit eemaldada.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Kustuta läbikäivavõti</string>
     <string name="pref_passkey_manager_delete_dialog_message">Kustuta läbikäivavõti kasutajale \"%2$s\" seadmes \"%1$s\". Seda toimingut ei saa tagasi pöördata; uue läbikäivavõtme registreerimiseks on vaja uuesti sisselogida.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Kustuta</string>
@@ -502,19 +500,19 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="pref_passkey_manager_transport_hybrid">Hübriid</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_cat_patched_apps">Paigutatud rakendused</string>
-    <string name="self_check_source_morphe">Morphe paigutused</string>
+    <string name="self_check_source_morphe">Capy paigutused</string>
     <string name="self_check_source_alternative">alternatiivsed paigutused</string>
     <string name="self_check_resolution_patched_app_installed">Rakendusi, mis kasutavad %1$s-i, ei leitud. Palun paigutage ja installige muudetud rakendus</string>
     <string name="self_check_name_notifications">Teavitused on lubatud</string>
     <string name="self_check_resolution_notifications">Puudutage siia, et avada teavituste seaded. Teavitusi kasutatakse GcmService\'i taustamil tööletamiseks, kui akkumahavõrdimine on aktiveeritud või muude tingimuste korral</string>
     <string name="self_check_name_oem_restriction">Taustaprotsesside piirangud</string>
     <string name="self_check_resolution_oem_restriction">Teie süsteem võib piirata taustaprotsesse. Puudutage siid, et avada leht Don\'t Kill My App! ja saada teada, kuidas need piirangud keelata</string>
-    <string name="morphe_sign_in_with_google_microg_label">Logi sisse Googleiga läbi MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Logi sisse Googleiga läbi Capycro-G</string>
     <string name="self_check_patched_app_installed">Käib %1$s-iga</string>
-    <string name="self_check_action_download_morphe">Laadi alla Morphe</string>
+    <string name="self_check_action_download_morphe">Laadi alla Capy</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Installitud on vale arhitektuuri variant</string>
-    <string name="abi_mismatch_message">"Selles MicroG RE versioonis on ainult 64-bitised (arm64) raamatukoonad, kuid see seade kasutab 32-bitist kasutajaruumi.
+    <string name="abi_mismatch_message">"Selles Capycro-G versioonis on ainult 64-bitised (arm64) raamatukoonad, kuid see seade kasutab 32-bitist kasutajaruumi.
 
 Funktsioonid, mis vajavad Conscrypti (konto sisselogimine, striiming, BotGuard, videovoogude imiteerimine, SponsorBlock, Return YouTube Dislike jne), ei tööta korralikult ja need võivad põhjustada taasestamise probleemid või vea \"Unable to find a default SSL provider\".
 
@@ -522,6 +520,6 @@ Installige selle asemel ARMv7 või universaalne APK."</string>
     <string name="abi_mismatch_download_armv7">Laadi alla ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Laaditakse õiget variantt…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">MicroG crashi logi on salvestatud kasutaja dokumentidele: %s</string>
-    <string name="crash_log_saved">MicroG crashi logi on salvestatud: %s</string>
+    <string name="crash_log_saved_documents">Capycro-G crashi logi on salvestatud kasutaja dokumentidele: %s</string>
+    <string name="crash_log_saved">Capycro-G crashi logi on salvestatud: %s</string>
 </resources>

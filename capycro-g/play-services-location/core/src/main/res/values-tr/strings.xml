@@ -16,13 +16,13 @@
     <string name="location_settings_dialog_message_details_start_paragraph">Cihazınız şun(lar)a ihtiyaç duyuyor:</string>
     <string name="pref_location_app_force_coarse_title">Yaklaşık konum vermeye zorla</string>
     <string name="pref_location_app_force_coarse_summary">Uygulamaya verilen izinden bağımsız olarak, bu uygulamaya her zaman yaklaşık konum sağla.</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Daha iyi bir deneyim için, microG\'nin konum servislerinden yararlanan cihaz konumunu etkinleştirin</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Daha iyi bir deneyim için, Capycro-G\'nin konum servislerinden yararlanan cihaz konumunu etkinleştirin</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi-Fi, mobil ağlar ve sensörleri kullanmasına</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Detaylar için, konum ayarlarına gidin.</string>
     <string name="location_settings_dialog_btn_cancel">Hayır, teşekkürler</string>
     <string name="location_settings_dialog_btn_sure">Tamam</string>
     <string name="pref_location_custom_url_summary">Bu, özel bir servis sağlayıcısı URL\'si belirtmenize olanak tanır. Yanlış ayarlama sonucunda, konum servisleri yanıt vermeyi durdurabilir veya tamamen mevcut olmayabilir.</string>
-    <string name="location_settings_dialog_message_gls_consent">microG konum servislerini kullanın; bu servisin bir parçası olarak, microG periyodik olarak konum verisi toplayabilir ve bu verileri anonim bir şekilde konum doğruluğunu iyileştirmek ve daha iyi bir konum tabanlı servis sunmak için kullanabilir.</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G konum servislerini kullanın; bu servisin bir parçası olarak, Capycro-G periyodik olarak konum verisi toplayabilir ve bu verileri anonim bir şekilde konum doğruluğunu iyileştirmek ve daha iyi bir konum tabanlı servis sunmak için kullanabilir.</string>
     <string name="pref_location_source_terms">Koşullar / Gizlilik</string>
     <string name="pref_location_source_suggested">Önerilen</string>
     <string name="pref_location_custom_url_details">Belirtilen URL\'ye /v1/geolocate yolu kendiliğinden eklenecektir. Konum sağlayıcısı, eğer bir erişim anahtarına ihtiyaç duyuyor ise kök URL\'ye sorgu parametresi olarak eklenebilir.</string>
@@ -36,14 +36,14 @@
     <string name="location_app_last_access_at">Son erişim: <xliff:g example="Dün, 02:20 ÖS">%1$s</xliff:g></string>
     <string name="pref_location_custom_source_title">Özel</string>
     <string name="pref_location_import_export_title">Konum verisini içe veya dışarı aktar</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG Servisleri\'ne konum izninin verilmesine</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G Servisleri\'ne konum izninin verilmesine</string>
     <string name="pref_location_custom_url_input_hint">Özel hizmet URL\'si</string>
     <string name="notification_config_required_title">Ayarlama gerekiyor</string>
     <string name="pref_location_source_title">Çevrimiçi konum sağlayıcısı seç</string>
     <string name="pref_geocoder_nominatim_enabled_summary">Adresleri OpenStreetMap Nominatim hizmeti ile çöz.</string>
     <string name="pref_location_cell_learning_enabled_title">GPS\'ten hatırla</string>
     <string name="pref_location_wifi_moving_enabled_summary">Bağlanıldığında Wi-Fi konumunu direkt olarak desteklenen mobil erişim noktalarından (hotspot) al.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Devam etmek için, microG\'nin konum servislerinden yararlanan cihaz konumunu etkinleştirin</string>
+    <string name="location_settings_dialog_message_title_to_continue">Devam etmek için, Capycro-G\'nin konum servislerinden yararlanan cihaz konumunu etkinleştirin</string>
     <string name="prefcat_app_last_location">Son bildirilen konum</string>
     <string name="prefcat_location_timeline_title">Google Haritalar Zaman Çizelgesi</string>
     <string name="pref_location_timeline_title">Konum geçmişini etkinleştir</string>

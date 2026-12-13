@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Болбосо так эмес жайгашууну мажбурлоо</string>
     <string name="pref_location_app_force_coarse_summary">Уруксат деңгээлин эске албастан, бул колдонмого дайыма так эмес жайгашууну кайтаруу.</string>
     <string name="prefcat_app_last_location">Акыркы билдирилген жайгашуу</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Жакшыраак колдонуу үчүн, microG\'дин жайгашуу кызматын колдонгон түзүлүштүн жайгашуусун күйгүзүңүз</string>
-    <string name="location_settings_dialog_message_title_to_continue">Улантуу үчүн, microG\'дин жайгашуу кызматын колдонгон түзүлүштүн жайгашуусун күйгүзүңүз</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Жакшыраак колдонуу үчүн, Capycro-G\'дин жайгашуу кызматын колдонгон түзүлүштүн жайгашуусун күйгүзүңүз</string>
+    <string name="location_settings_dialog_message_title_to_continue">Улантуу үчүн, Capycro-G\'дин жайгашуу кызматын колдонгон түзүлүштүн жайгашуусун күйгүзүңүз</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Түзүлүшүңүзгө төмөнкүлөр керек болот:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, уюлдук тармактарды жана сенсорлорду колдонуу</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG кызматына жайгашуу уруксаттарын бериңиз</string>
-    <string name="location_settings_dialog_message_gls_consent">microG жайгашуу кызматын колдонуу; бул кызматтын бир бөлүгү катары, microG жайгашуунун тактыгын жана жайгашууга негизделген кызматтарды жакшыртуу үчүн жайгашуу маалыматтарын мезгил-мезгил менен чогултушу жана бул маалыматтарды анонимдүү түрдө колдонушу мүмкүн.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G кызматына жайгашуу уруксаттарын бериңиз</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G жайгашуу кызматын колдонуу; бул кызматтын бир бөлүгү катары, Capycro-G жайгашуунун тактыгын жана жайгашууга негизделген кызматтарды жакшыртуу үчүн жайгашуу маалыматтарын мезгил-мезгил менен чогултушу жана бул маалыматтарды анонимдүү түрдө колдонушу мүмкүн.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Кененирээк маалымат алуу үчүн жайгашуу жөндөөлөрүнө өтүңүз.</string>
     <string name="location_settings_dialog_btn_cancel">Жок, рахмат</string>
     <string name="location_settings_dialog_btn_sure">Макул</string>

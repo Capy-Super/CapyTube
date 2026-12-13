@@ -19,7 +19,7 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> 개의 등록된 앱</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="other">microG 서비스의 정상적인 기능을 위해 필요한 권한이 부여되지 않았습니다.</item>
+        <item quantity="other">Capycro-G 서비스의 정상적인 기능을 위해 필요한 권한이 부여되지 않았습니다.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="other">누락된 권한 요청</item>

@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Tving grov placering</string>
     <string name="pref_location_app_force_coarse_summary">Returnér altid grove placeringer til denne app, uanset dens tilladelsesniveau.</string>
     <string name="prefcat_app_last_location">Senest rapporteret placering</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">For en bedre oplevelse skal du slå enhedsplacering til, som bruger microG\'s placeringstjeneste</string>
-    <string name="location_settings_dialog_message_title_to_continue">For at fortsætte skal du slå enhedsplacering til, som bruger microG\'s placeringstjeneste</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">For en bedre oplevelse skal du slå enhedsplacering til, som bruger Capycro-G\'s placeringstjeneste</string>
+    <string name="location_settings_dialog_message_title_to_continue">For at fortsætte skal du slå enhedsplacering til, som bruger Capycro-G\'s placeringstjeneste</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Din enhed skal:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Brug GPS, Wi-Fi, mobilnetværk og sensorer</string>
-    <string name="location_settings_dialog_message_grant_permissions">Giv placeringstilladelser til microG Service</string>
-    <string name="location_settings_dialog_message_gls_consent">Brug microG placeringstjeneste; som en del af denne tjeneste kan microG periodisk indsamle placeringsdata og bruge disse data på en anonym måde til at forbedre placeringsnøjagtigheden og lokalitetsbaserede tjenester.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Giv placeringstilladelser til Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Brug Capycro-G placeringstjeneste; som en del af denne tjeneste kan Capycro-G periodisk indsamle placeringsdata og bruge disse data på en anonym måde til at forbedre placeringsnøjagtigheden og lokalitetsbaserede tjenester.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">For detaljer, gå til placeringsindstillingerne.</string>
     <string name="location_settings_dialog_btn_cancel">Nej tak</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

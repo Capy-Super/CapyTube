@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">microG-følgeapp</string>
-    <string name="toast_installed">microG-følgeappen kan ikke brukes alene. Åpnet microG-tjenesteinnstillinger istedenfor.</string>
-    <string name="toast_not_installed">microG-følgeappen kan ikke brukes alene. Installer microG-tjenestene for å bruke microG.</string>
+    <string name="app_name">Capycro-G-følgeapp</string>
+    <string name="toast_installed">Capycro-G-følgeappen kan ikke brukes alene. Åpnet Capycro-G-tjenesteinnstillinger istedenfor.</string>
+    <string name="toast_not_installed">Capycro-G-følgeappen kan ikke brukes alene. Installer Capycro-G-tjenestene for å bruke Capycro-G.</string>
     <string name="license_notification_channel_name">Lisensvarsler</string>
     <string name="license_notification_channel_description">Varsler når appen prøver å validere lisensen sin, men du ikke er logget inn med en Google-konto.</string>
     <string name="license_notification_title">%1$s kunne ikke bekrefte lisensen sin</string>
@@ -49,8 +49,8 @@
     <string name="billing_permission_label">Google Play-faktureringstjeneste</string>
     <string name="app_install_permission_allowed">Tillat</string>
     <string name="app_install_needs_permissions_title">Appinstallerer</string>
-    <string name="app_install_allow_to_install_third_app">La «microG-følgeapp» installere apper lastet ned fra «%1$s»</string>
+    <string name="app_install_allow_to_install_third_app">La «Capycro-G-følgeapp» installere apper lastet ned fra «%1$s»</string>
     <string name="app_install_refuse_permission_remind">Om du nekter kommer installasjonen til å mislykkes.</string>
-    <string name="app_install_refuse_permission_remind_sub">Du kan modifisere autoriseringsstatusen når som helst i microGs serviceinnstillinger.</string>
+    <string name="app_install_refuse_permission_remind_sub">Du kan modifisere autoriseringsstatusen når som helst i Capycro-Gs serviceinnstillinger.</string>
     <string name="app_install_not_remind_again">Behold dette valget og ikke spør igjen</string>
 </resources>

@@ -13,7 +13,7 @@
         <item quantity="other">Configuráronse <xliff:g example="1">%1$d</xliff:g> back-ends</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Nun se concedió un permisu riquíu pal funcionamientu correutu de los servicios de microG.</item>
-        <item quantity="other">Nun se concedieron los permisos riquíos pal funcionamientu correutu de los servicios de microG.</item>
+        <item quantity="one">Nun se concedió un permisu riquíu pal funcionamientu correutu de los servicios de Capycro-G.</item>
+        <item quantity="other">Nun se concedieron los permisos riquíos pal funcionamientu correutu de los servicios de Capycro-G.</item>
     </plurals>
 </resources>

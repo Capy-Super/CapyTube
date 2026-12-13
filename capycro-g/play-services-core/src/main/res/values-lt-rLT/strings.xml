@@ -14,15 +14,15 @@ Jūsų duomenys nebus prarasti"</string>
     <string name="dialog_cancel_button">Atšaukti</string>
     <string name="snackbar_remove_account">Paskyra %s pašalinta</string>
     <string name="snackbar_undo_button">Anuliuoti</string>
-    <string name="gms_settings_name">MicroG Nustatymai</string>
-    <string name="gms_settings_summary">Nustatyti MicroG paslaugas.</string>
+    <string name="gms_settings_name">Capycro-G Nustatymai</string>
+    <string name="gms_settings_summary">Nustatyti Capycro-G paslaugas.</string>
     <string name="just_a_sec">Sekundėlę…</string>
     <string name="ask_permission_tos">Tęsdami jūs leidžiate šiai programai ir Google naudoti jūsų informaciją pagal jų atitinkamas paslaugų teikimo sąlygas ir privatumo politikas.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> norėtų:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> norėtų naudoti:</string>
     <string name="account_manager_title">Google paskyrų tvarkytuvė</string>
     <string name="sorry">Atsiprašome…</string>
-    <string name="auth_before_connect">Prijunkite „Google“ paskyrą prie microG.\n\nNorėdami prisijungti prie „Google“ paskyros, naudokite <b>Prisijungti</b> mygtuką arba <b>Huawei</b> mygtuką, jei turite šio gamintojo įrenginį. Paspaudę vieną iš mygtukų būsite nukreipti į puslapį, kuriame galėsite prisijungti prie savo paskyros.</string>
+    <string name="auth_before_connect">Prijunkite „Google“ paskyrą prie Capycro-G.\n\nNorėdami prisijungti prie „Google“ paskyros, naudokite <b>Prisijungti</b> mygtuką arba <b>Huawei</b> mygtuką, jei turite šio gamintojo įrenginį. Paspaudę vieną iš mygtukų būsite nukreipti į puslapį, kuriame galėsite prisijungti prie savo paskyros.</string>
     <string name="auth_sign_in">Prisijungti</string>
     <string name="auth_connecting">"Jūsų įrenginys užmezga ryšį su Google serveriais, kad galėtumėte prisijungti.
 
@@ -43,7 +43,7 @@ Tai gali užtrukti porą minučių."</string>
     <string name="auth_package_override_request_title">Leisti <b><xliff:g example="F-Droid">%1$s</xliff:g></b> privilegijuotą prieigą prie <xliff:g example="account@example.com">%2$s</xliff:g>?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> nori pasiekti jūsų paskyrą taip, lyg būtų <b><xliff:g example="F-Droid">%2$s</xliff:g>, kurią sukūrė <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. Tai gali suteikti jai privilegijuotą prieigą prie jūsų paskyros.</string>
     <string name="auth_action_notification_channel_name">Google paskyros įspėjimai</string>
-    <string name="auth_action_notification_channel_description">Pranešama, kai vienai iš jūsų Google paskyrų reikia papildomos sąrankos, kad ją būtų galima naudoti, arba kai paskyra nesuderinama su microG.</string>
+    <string name="auth_action_notification_channel_description">Pranešama, kai vienai iš jūsų Google paskyrų reikia papildomos sąrankos, kad ją būtų galima naudoti, arba kai paskyra nesuderinama su Capycro-G.</string>
     <string name="auth_action_notification_title">Reikalingas paskyros veiksmas</string>
     <string name="auth_action_notification_content">Jūsų Google paskyrai reikia papildomos sąrankos.</string>
     <string name="auth_action_reauth_notification_title">Reikalingas paskyros veiksmas</string>
@@ -55,8 +55,8 @@ Tai gali užtrukti porą minučių."</string>
 Atlikę paskyros sąranką, galėsite išjungti „Google“ įrenginio registraciją."</string>
     <string name="auth_action_step_enable_gcm">Įjungti Cloud Messaging</string>
     <string name="auth_action_step_enable_gcm_description">Baigę paskyros sąranką galėsite išjungti Cloud Messaging.</string>
-    <string name="auth_action_step_allow_microg_gcm">Leisti microG naudoti Cloud Messaging</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Atsižvelgiant į jūsų nuostatas, microG turi gauti jūsų leidimą, kad galėtų užsiregistruoti Cloud Messaging paslaugai.</string>
+    <string name="auth_action_step_allow_microg_gcm">Leisti Capycro-G naudoti Cloud Messaging</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Atsižvelgiant į jūsų nuostatas, Capycro-G turi gauti jūsų leidimą, kad galėtų užsiregistruoti Cloud Messaging paslaugai.</string>
     <string name="auth_action_step_enable_lockscreen">Nustatyti saugų ekrano užraktą</string>
     <string name="auth_action_step_enable_lockscreen_description">"Jūsų Google paskyra valdoma jūsų darbo vietos arba mokymo įstaigos. Jūsų administratorius nusprendė, kad įrenginiuose turi būti nustatytas saugus ekrano užraktas, kad jie galėtų pasiekti paskyros duomenis.
 
@@ -69,15 +69,15 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="signin_picker_add_account_label">Pridėti papildomą paskyrą</string>
     <string name="signin_confirm_title">Leisti jums prisijungti prie <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Leisti ir dalintis</string>
-    <string name="signin_subtext_sharing">Kad galėtumėte tęsti, microG pasidalins jūsų Google paskyros vardu, jos el. pašto adresu ir profilio nuotrauka su <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="signin_subtext_sharing">Kad galėtumėte tęsti, Capycro-G pasidalins jūsų Google paskyros vardu, jos el. pašto adresu ir profilio nuotrauka su <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
     <string name="perm_status_broadcast_label">sekti vidinius būsenos pranešimus</string>
     <string name="perm_gsf_read_gservices_label">skaityti „Google“ paslaugos konfigūraciją</string>
     <string name="perm_c2dm_receive_label">sekti C2DM žinutes</string>
     <string name="perm_c2dm_send_label">siųsti C2DM žinutes į kitas programėles</string>
     <string name="perm_gtalk_svc_label">keistis žinutėmis ir gauti sinchronizavimo pranešimus iš „Google“ serverių</string>
     <string name="perm_extended_access_label">Išplėstinė prieiga prie „Google“ paslaugų</string>
-    <string name="perm_provision_label">konfigūruoti microG paslaugas</string>
-    <string name="perm_provision_description">Leidžia programai be vartotojo sąveikos konfigūruoti microG paslaugas</string>
+    <string name="perm_provision_label">konfigūruoti Capycro-G paslaugas</string>
+    <string name="perm_provision_description">Leidžia programai be vartotojo sąveikos konfigūruoti Capycro-G paslaugas</string>
     <string name="perm_car_speed_label">Automobilio greitis</string>
     <string name="perm_car_speed_description">"Gauti jūsų automobilio greitį"</string>
     <string name="perm_car_info_label">Automobilio informacija</string>
@@ -109,9 +109,9 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="self_check_cat_system">Sistema</string>
     <string name="self_check_name_system_spoofs">Sistema klastoja parašą: </string>
     <string name="self_check_resolution_system_spoofs">Dokumentacijoje patikrinkite, kokių veiksmų gali prireikti.</string>
-    <string name="self_check_pkg_gms">microG paslaugos</string>
-    <string name="self_check_pkg_vending">microG palydovas / Play Store</string>
-    <string name="self_check_pkg_gsf">microG paslaugų sistema</string>
+    <string name="self_check_pkg_gms">Capycro-G paslaugos</string>
+    <string name="self_check_pkg_vending">Capycro-G palydovas / Play Store</string>
+    <string name="self_check_pkg_gsf">Capycro-G paslaugų sistema</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> įdiegta: </string>
     <string name="self_check_resolution_app_installed">Įdiekite programą <xliff:g example="F-Droid">%1$s</xliff:g> arba suderinamą. Dokumentacijoje patikrinkite, kurios programos yra suderinamos.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> turi teisingą parašą: </string>
@@ -122,7 +122,7 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="prefcat_about">Apie</string>
     <string name="prefcat_details">Informacija</string>
     <string name="cond_gcm_bat_title">Akumuliatoriaus optimizavimas įjungtas</string>
-    <string name="cond_gcm_bat_summary">Įjungėte Cloud Messaging, bet microG paslaugoms taikomas baterijos optimizavimas. Kad gautumėte stumiamuosius pranešimus, turėtumėte nepaisyti baterijos optimizavimo.</string>
+    <string name="cond_gcm_bat_summary">Įjungėte Cloud Messaging, bet Capycro-G paslaugoms taikomas baterijos optimizavimas. Kad gautumėte stumiamuosius pranešimus, turėtumėte nepaisyti baterijos optimizavimo.</string>
     <string name="cond_gcm_bat_action">Ignoruoti optimizavimą</string>
     <string name="cond_perm_title">Trūksta leidimo</string>
     <string name="prefs_account">Paskyros nuostatos</string>
@@ -141,8 +141,8 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="pref_auth_allow_find_devices_title">Leisti reaguoti į Google įrenginio paiešką</string>
     <string name="pref_auth_allow_find_devices_summary">Kai įjungta, įrenginys gali reaguoti į „Find My Device“ pranešimus iš Google (reikia Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Automatiškai sutikti su visų programėlių autorizacijos užklausomis</string>
-    <string name="pref_auth_trust_package_override_request_summary">Įjungus šią funkciją, automatiškai priimami dialogai, kuriuose programėlės, nesregistruotos „MicroG-RE“, prašo „Google“ paskyros prieigimo raktų.</string>
-    <string name="pref_checkin_enable_summary">Registruoja jūsų įrenginį Google paslaugose ir sukuria unikalų įrenginio identifikatorių. microG pašalina iš registracijos duomenų identifikuojančias dalis, išskyrus jūsų Google paskyros pavadinimą.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Įjungus šią funkciją, automatiškai priimami dialogai, kuriuose programėlės, nesregistruotos „Capycro-G“, prašo „Google“ paskyros prieigimo raktų.</string>
+    <string name="pref_checkin_enable_summary">Registruoja jūsų įrenginį Google paslaugose ir sukuria unikalų įrenginio identifikatorių. Capycro-G pašalina iš registracijos duomenų identifikuojančias dalis, išskyrus jūsų Google paskyros pavadinimą.</string>
     <string name="pref_device_registration_android_id">„Android“ ID</string>
     <string name="checkin_not_registered">Neužregistruota</string>
     <string name="checkin_last_registration">Paskutinė registracija: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -181,19 +181,17 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging yra stumiamųjų pranešimų teikėjas, kurį naudoja daug trečiųjų šalių programų. Norėdami naudotis šia paslauga, turite įjungti įrenginio registraciją.</string>
     <string name="pref_gcm_confirm_new_apps_title">Patvirtinti naujas programėles</string>
     <string name="pref_gcm_confirm_new_apps_summary">Klausti prieš registruojant naują programėlę stumimo pranešimų gavimui</string>
-    <string name="pref_about_title">Apie MicroG RE</string>
+    <string name="pref_about_title">Apie Capycro-G</string>
     <string name="pref_hide_launcher_icon">Slėpti piktogramą programų sąraše</string>
-    <string name="hide_launcher_icon_dialog_message">Jei įjungta, MicroG bus paslėptas programų sąraše. MicroG galima atidaryti iš programos informacijos, esančios įrenginio sistemos programų sąraše.</string>
+    <string name="hide_launcher_icon_dialog_message">Jei įjungta, Capycro-G bus paslėptas programų sąraše. Capycro-G galima atidaryti iš programos informacijos, esančios įrenginio sistemos programų sąraše.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Pereйти prie versijos be piktogramos?</string>
-    <string name="hide_launcher_icon_switch_message">Ši versija negali paslėpti savo piktogramos. Norėdami ją paslėpti, \"MicroG RE\" atsisiųs versiją be piktogramos iš \"GitHub\" ir įdiegs ją vietoje šios. Jūsų paskyros ir nustatymai bus išsaugoti.\n\nPo to atidarykite \"MicroG RE\" iš programėlės informacijos puslapio savo įrenginio nustatymuose.</string>
+    <string name="hide_launcher_icon_switch_message">Ši versija negali paslėpti savo piktogramos. Norėdami ją paslėpti, \"Capycro-G\" atsisiųs versiją be piktogramos iš \"GitHub\" ir įdiegs ją vietoje šios. Jūsų paskyros ir nustatymai bus išsaugoti.\n\nPo to atidarykite \"Capycro-G\" iš programėlės informacijos puslapio savo įrenginio nustatymuose.</string>
     <string name="hide_launcher_icon_switch_action">Atsisiųsti ir įdiegti</string>
     <string name="hide_launcher_icon_updating_title">Palaukite, kol programa atnaujinama</string>
     <string name="pref_language_title">Kalba</string>
     <string name="pref_language_system_default">Sistemos numatytoji</string>
     <string name="pref_github_summary">Ištekio kodo repozitorijus</string>
-    <string name="pref_update_title">Patikrinti ar yra atnaujinimų</string>
-    <string name="pref_update_summary">Naujesnės versijos ieškokite „GitHub“.</string>
     <string name="pref_app_settings_title">Programėlės nustatymai</string>
     <string name="pref_app_settings_summary">Kalba, išvaizda, paleidimo piktograma ir atnaujinimai</string>
     <string name="prefcat_app_settings_general">Bendra</string>
@@ -233,17 +231,17 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="update_signature_mismatch">Programa negali būti atnaujinta, nes parašai skiriasi.</string>
     <string name="update_failed_title">Nepavyko atnaujinti</string>
     <string name="update_permission_required_title">Būtinas leidimas</string>
-    <string name="update_permission_required_message">Norėdami įdiegti naujinimus, leiskite MicroG diegti nežinomas programas sistemos nustatymuose.</string>
+    <string name="update_permission_required_message">Norėdami įdiegti naujinimus, leiskite Capycro-G diegti nežinomas programas sistemos nustatymuose.</string>
     <string name="update_open_settings">Nustatymai</string>
     <string name="update_check_failed">Nepavyko patikrinti naujinimų. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="update_up_to_date_title">Turite naujausią versiją</string>
-    <string name="update_up_to_date_message">MicroG RE v%s yra naujausia versija.</string>
+    <string name="update_up_to_date_message">Capycro-G v%s yra naujausia versija.</string>
     <string name="about_update_available">Yra atnaujinimas: %s</string>
     <string name="update_notification_title">Galimas naujinimas</string>
     <string name="update_notification_text">Galima nauja v%s versija – bakstelėkite, kad atnaujintumėte</string>
     <string name="update_notification_channel">Atnaujinimai</string>
     <string name="update_notification_permission_title">Pranešimai</string>
-    <string name="update_notification_permission_message">Kad galėtume pranešti, kai pasirodytų naujas atnaujinimas, „MicroG RE“ reikia leidimo siųsti pranešimus. Prašome leisti pranešimus, kad gautumėte pranešimus apie atnaujinimus.</string>
+    <string name="update_notification_permission_message">Kad galėtume pranešti, kai pasirodytų naujas atnaujinimas, „Capycro-G“ reikia leidimo siųsti pranešimus. Prašome leisti pranešimus, kad gautumėte pranešimus apie atnaujinimus.</string>
     <string name="update_notification_permission_allow">Leisti</string>
     <string name="update_notification_permission_not_now">Ne dabar</string>
     <string name="update_notification_permission_open_settings">Atidaryti nustatymus</string>
@@ -279,7 +277,7 @@ Norint registruoti programėles, reikės naujo saugumo žymeno securityToken ir 
 Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš suregistravus jas iš naujo, gali tekti išvalyti jų duomenis"</string>
     <string name="gcm_remove_registers_toast_message">Visos programėlės pašalintos iš stumimo pranešimų</string>
     <string name="prefcat_push_networks_title">Tinklai, kurie bus naudojami stumiamosioms pranešimams</string>
-    <string name="safetynet_intro">„Google SafetyNet“ yra įrenginio sertifikavimo sistema, užtikrinanti, kad įrenginys yra tinkamai apsaugotas ir suderinamas su Android CTS. Kai kurios programos naudoja SafetyNet saugumo sumetimais arba kaip būtiną sąlygą apsaugai nuo klastojimo.\n\nmicroG GmsCore yra laisvas SafetyNet įgyvendinimas, tačiau oficialus serveris reikalauja, kad SafetyNet užklausos būtų pasirašomos naudojant nuosavybinę DroidGuard sistemą.</string>
+    <string name="safetynet_intro">„Google SafetyNet“ yra įrenginio sertifikavimo sistema, užtikrinanti, kad įrenginys yra tinkamai apsaugotas ir suderinamas su Android CTS. Kai kurios programos naudoja SafetyNet saugumo sumetimais arba kaip būtiną sąlygą apsaugai nuo klastojimo.\n\nCapycro-G yra laisvas SafetyNet įgyvendinimas, tačiau oficialus serveris reikalauja, kad SafetyNet užklausos būtų pasirašomos naudojant nuosavybinę DroidGuard sistemą.</string>
     <string name="safetynet_enable_switch">Leisti įrenginio atestavimą</string>
     <string name="pref_safetynet_test_title">Išbandyti SafetyNet atestavimą</string>
     <string name="pref_recaptcha_test_title">Išbandyti ReCAPTCHA</string>
@@ -334,7 +332,7 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <string name="push_notifications_summary_values_minutes">%s minutės</string>
     <string name="pref_vending_licensing_category">Google Play licencijavimas</string>
     <string name="pref_vending_licensing_enable_switch">Atsakyti į licencijų tikrinimo užklausas</string>
-    <string name="pref_vending_license_enable_summary">Kai kurios programos reikalauja patvirtinimo, kad jas įsigijote „Google Play“. Kai programa to paprašo, microG gali atsisiųsti pirkimo įrodymą iš Google. Jei parinktis išjungta arba nepridėta jokia Google paskyra, licencijos patikrinimo užklausos ignoruojamos.</string>
+    <string name="pref_vending_license_enable_summary">Kai kurios programos reikalauja patvirtinimo, kad jas įsigijote „Google Play“. Kai programa to paprašo, Capycro-G gali atsisiųsti pirkimo įrodymą iš Google. Jei parinktis išjungta arba nepridėta jokia Google paskyra, licencijos patikrinimo užklausos ignoruojamos.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Automatiškai pridėti nemokamas programas į biblioteką</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Nemokamos programos gali tikrinti, ar jos buvo atsisiųstos iš „Google Play“. Automatiškai pridėkite nemokamas programas į savo paskyros biblioteką, kad visos jums šiuo metu prieinamos nemokamos programos visada praeitų patikrinimą.</string>
     <string name="pref_vending_feature_delivery">„Google Play“ funkcijų pristatymas</string>
@@ -355,8 +353,8 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <string name="pref_workprofile_create_account">Leisti darbo paskyros sąranką</string>
     <string name="pref_workprofile_intro">Kuriant darbo profilį savo darbo vietai arba švietimo įstaigai,
         nustatant gali būti bandoma prisijungti prie „Google“, kad būtų galima atsisiųsti programas į tą profilį.</string>
-    <string name="pref_workprofile_disclaimer">Jūs esate atsakingi už tai, kad jūsų microG naudojimas atitiktų įmonės politiką.
-        microG teikiamas pagal geriausias pastangas ir negali garantuoti, kad elgsis tiksliai taip, kaip tikimasi.</string>
+    <string name="pref_workprofile_disclaimer">Jūs esate atsakingi už tai, kad jūsų Capycro-G naudojimas atitiktų įmonės politiką.
+        Capycro-G teikiamas pagal geriausias pastangas ir negali garantuoti, kad elgsis tiksliai taip, kaip tikimasi.</string>
     <string name="pref_auto_create_player">Leisti „Play Games“ paskyros registraciją</string>
     <string name="pref_auto_create_player_intro">Žaisdami žaidimus turite naudoti „Play Games“ paskyrą, kad prisijungtumėte ir registruotumėte su žaidimu susijusias funkcijas, pvz., pasiekimus, rekordų lenteles, archyvus ir kt. Išjungus, „Google“ paskyros, nesusietos su „Play Games“ paskyra, nebus automatiškai registruojamos, o žaidimas negalės prisijungti ir žaisti.</string>
     <string name="pref_allow_upload_game_played">Leisti įkelti sužaisto žaidimo būseną</string>
@@ -380,7 +378,7 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <string name="credentials_assisted_signin_add_account">Pridėti paskyrą</string>
     <string name="credentials_service_sign_in_with_google_label">Prisijungti naudojant „Google“</string>
     <string name="credentials_service_remote_custom_subtitle">Saugos raktas, išmanusis telefonas arba planšetinis kompiuteris</string>
-    <string name="limited_services_dialog_information">Naudojate ribotas microG paslaugas. Skirtingai nuo įprastų microG paslaugų, ši versija veikia tik su programomis, kurios naudoja microG bibliotekas, o ne su tomis, kurios yra „Google Play“. Tai reiškia, kad dauguma programų nepaisys šių paslaugų.</string>
+    <string name="limited_services_dialog_information">Naudojate ribotas Capycro-G paslaugas. Skirtingai nuo įprastų Capycro-G paslaugų, ši versija veikia tik su programomis, kurios naudoja Capycro-G bibliotekas, o ne su tomis, kurios yra „Google Play“. Tai reiškia, kad dauguma programų nepaisys šių paslaugų.</string>
     <string name="limited_services_dialog_information_ack">Suprantu</string>
     <string name="games_achievement_list_title">Pasiekimai</string>
     <string name="games_achievements_empty_text">Šiam žaidimui nėra pasiekimų</string>
@@ -465,14 +463,14 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <string name="family_management_invite_sent_date_format">Kvietimas išsiųstas %s</string>
     <string name="family_management_invite_send">Kvietimas išsiųstas</string>
     <string name="family_management_pwd_error">Neteisingas slaptažodis, įveskite dar kartą</string>
-    <string name="barcode_scanner_brand">Nuskaityta microG, atstovaujant %1$s</string>
+    <string name="barcode_scanner_brand">Nuskaityta Capycro-G, atstovaujant %1$s</string>
     <string name="camera_permission_dialog_button">Gerai</string>
-    <string name="camera_permission_dialog_message">microG paslaugoms reikia prieigos prie jūsų įrenginio kameros, kad nuskaitytų kodą, skirtą %1$s.\n\nNorėdami įgalinti, suteikite microG paslaugoms kameros leidimą nustatymuose.</string>
+    <string name="camera_permission_dialog_message">Capycro-G paslaugoms reikia prieigos prie jūsų įrenginio kameros, kad nuskaitytų kodą, skirtą %1$s.\n\nNorėdami įgalinti, suteikite Capycro-G paslaugoms kameros leidimą nustatymuose.</string>
     <string name="camera_permission_dialog_title">Būtinas kameros leidimas</string>
     <string name="pref_app_install_settings_title">Programų diegimo nustatymai</string>
     <string name="pref_app_install_switch_title">Leisti programų diegimą</string>
     <string name="pref_app_install_other_apps_note">Įgaliojimas leidžia diegti programas iš kitų šaltinių.</string>
-    <string name="pref_app_install_permission_instruction">Kad įdiegtos programos veiktų tinkamai, suteikite microG Companion leidimą diegti programas, atsisiųstas iš kitų šaltinių.</string>
+    <string name="pref_app_install_permission_instruction">Kad įdiegtos programos veiktų tinkamai, suteikite Capycro-G Companion leidimą diegti programas, atsisiųstas iš kitų šaltinių.</string>
     <string name="prefcat_app_install_list_title">Programos, naudojančios programų diegimo priemonę</string>
     <string name="service_name_google_location_sharing">„Google“ vietos bendrinimas</string>
     <string name="location_sharing_description">Valdykite savo realaus laiko vietos bendrinimą „Google“ programose ir paslaugose iš šio įrenginio</string>
@@ -491,7 +489,7 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Tvarkyti prisijungimo raktus</string>
     <string name="pref_passkey_manager_empty_title">Nėra išsaugotų prisijungimo raktų</string>
-    <string name="pref_passkey_manager_description">Kai trečiųjų šalių programos registruoja prisijungimo raktus, microG saugo vietinį įrašą. Jei programa ištrina prisijungimo raktą nepranešusi microG, įrašas gali likti įstrigęs. Čia galite pašalinti tokius likusius įrašus.</string>
+    <string name="pref_passkey_manager_description">Kai trečiųjų šalių programos registruoja prisijungimo raktus, Capycro-G saugo vietinį įrašą. Jei programa ištrina prisijungimo raktą nepranešusi Capycro-G, įrašas gali likti įstrigęs. Čia galite pašalinti tokius likusius įrašus.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Ištrinti prisijungimo raktą</string>
     <string name="pref_passkey_manager_delete_dialog_message">Ištrinti prisijungimo raktą, skirtą „%2$s“, įrenginyje „%1$s“. Šio veiksmo negalima atšaukti; norėdami vėl prisijungti, turėsite užregistruoti naują prisijungimo raktą.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Ištrinti</string>
@@ -503,19 +501,19 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <string name="pref_passkey_manager_transport_hybrid">Hibridinis</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_cat_patched_apps">Pataisytos programėlės</string>
-    <string name="self_check_source_morphe">Morphe modifikacijos</string>
+    <string name="self_check_source_morphe">Capy modifikacijos</string>
     <string name="self_check_source_alternative">alternatyvios modifikacijos</string>
     <string name="self_check_resolution_patched_app_installed">Programėlių, naudojančių %1$s, nerasta. Patikslinkite ir įdiegkite modifikuotą programėlę</string>
     <string name="self_check_name_notifications">Pranešimai leidžiami</string>
     <string name="self_check_resolution_notifications">Bakstelėkite čia, kad atidarytumėte pranešimų nustatymus. Pranešimai naudojami, kad „GcmService“ veiktų fonine režimu, kai įjungta baterijos optimizavimas arba kitomis sąlygomis</string>
     <string name="self_check_name_oem_restriction">Foninių procesų apribojimai</string>
     <string name="self_check_resolution_oem_restriction">Jūsų sistema gali apriboti foninius procesus. Bakstelėkite čia, kad atidarytumėte svetainę „Don\'t Kill My App!“ ir sužinotumėte, kaip išjungti šiuos apribojimus</string>
-    <string name="morphe_sign_in_with_google_microg_label">Prisijunkite su „Google“ per „MicroG RE“</string>
+    <string name="morphe_sign_in_with_google_microg_label">Prisijunkite su „Google“ per „Capycro-G“</string>
     <string name="self_check_patched_app_installed">Veikia su %1$s</string>
-    <string name="self_check_action_download_morphe">Atsisiųsti „Morphe“</string>
+    <string name="self_check_action_download_morphe">Atsisiųsti „Capy“</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Įdiegtas netinkamas architektūros variantas</string>
-    <string name="abi_mismatch_message">"Šiame „MicroG RE“ versijoje yra tik 64 bitų (arm64) bibliotekos, tačiau ši įrenginio vartotojo erdvė yra 32 bitų.
+    <string name="abi_mismatch_message">"Šiame „Capycro-G“ versijoje yra tik 64 bitų (arm64) bibliotekos, tačiau ši įrenginio vartotojo erdvė yra 32 bitų.
 
 Funkcijos, kurioms reikia „Conscrypt“ (prisijungimas prie paskyros, srautinio perdavimo, „BotGuard“, vaizdo srautų imitavimo, „SponsorBlock“, „Return YouTube Dislike“ ir kt.), neveiks tinkamai ir gali sukelti problemų atkuriant vaizdą arba klaidą „Unable to find a default SSL provider“.
 
@@ -523,6 +521,6 @@ Vietoj to įdiegkite ARMv7 arba universalią APK."</string>
     <string name="abi_mismatch_download_armv7">Atsisiųsti ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Atsisiunčiamas tinkamas variantas…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">\"MicroG\" kraso žurnalas išsaugotas vartotojo dokumentuose: %s</string>
-    <string name="crash_log_saved">\"MicroG\" kraso žurnalas išsaugotas: %s</string>
+    <string name="crash_log_saved_documents">\"Capycro-G\" kraso žurnalas išsaugotas vartotojo dokumentuose: %s</string>
+    <string name="crash_log_saved">\"Capycro-G\" kraso žurnalas išsaugotas: %s</string>
 </resources>

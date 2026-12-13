@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Buộc vị trí thô</string>
     <string name="pref_location_app_force_coarse_summary">Luôn trả về vị trí thô cho ứng dụng này, bỏ qua mức quyền của nó.</string>
     <string name="prefcat_app_last_location">Vị trí báo cáo cuối cùng</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Để trải nghiệm tốt hơn, hãy bật vị trí thiết bị, sử dụng dịch vụ định vị của microG</string>
-    <string name="location_settings_dialog_message_title_to_continue">Để tiếp tục, hãy bật vị trí thiết bị, sử dụng dịch vụ định vị của microG</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Để trải nghiệm tốt hơn, hãy bật vị trí thiết bị, sử dụng dịch vụ định vị của Capycro-G</string>
+    <string name="location_settings_dialog_message_title_to_continue">Để tiếp tục, hãy bật vị trí thiết bị, sử dụng dịch vụ định vị của Capycro-G</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Thiết bị của bạn sẽ cần:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Sử dụng GPS, Wi‑Fi, mạng di động và cảm biến</string>
-    <string name="location_settings_dialog_message_grant_permissions">Cấp quyền vị trí cho microG Service</string>
-    <string name="location_settings_dialog_message_gls_consent">Sử dụng dịch vụ định vị microG; như một phần của dịch vụ này, microG có thể thu thập dữ liệu vị trí định kỳ và sử dụng dữ liệu này một cách ẩn danh để cải thiện độ chính xác vị trí và các dịch vụ dựa trên vị trí.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Cấp quyền vị trí cho Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Sử dụng dịch vụ định vị Capycro-G; như một phần của dịch vụ này, Capycro-G có thể thu thập dữ liệu vị trí định kỳ và sử dụng dữ liệu này một cách ẩn danh để cải thiện độ chính xác vị trí và các dịch vụ dựa trên vị trí.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Để biết chi tiết, hãy đến cài đặt vị trí.</string>
     <string name="location_settings_dialog_btn_cancel">Không, cảm ơn</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

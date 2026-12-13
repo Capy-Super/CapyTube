@@ -7,7 +7,7 @@
     <string name="checkin_last_registration">Senaste registrering: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_auth_trust_google_title">Lita på Google för appbehörigheter</string>
     <string name="gcm_no_message_yet">Inga meddelanden hittills</string>
-    <string name="pref_about_title">Om MicroG-tjänster</string>
+    <string name="pref_about_title">Om Capycro-G-tjänster</string>
     <string name="signin_subtext_policy_privacy">Sekretesspolicy</string>
     <string name="pick_place_title">Välj en plats</string>
     <string name="games_info_content">För att använda Play Games krävs det att du installerar appen Google Play Games. Appen kan fortsätta utan Play Games, men det är möjligt att den kommer att bete sig oväntat.</string>
@@ -53,7 +53,7 @@
     <string name="pref_gcm_heartbeat_title">Cloud Messaging hjärtslagsintervall</string>
     <string name="signin_picker_subtitle">för att fortsätta till <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_title">Tillåt att logga in på <xliff:g example="F-Droid">%1$s</xliff:g></string>
-    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
+    <string name="self_check_pkg_vending">Capycro-G Companion / Play Store</string>
     <string name="self_check_resolution_battery_optimizations">Tryck här för att inaktivera batterioptimering. Att inte göra detta kan leda till att appar inte fungerar.</string>
     <string name="sorry">Tyvärr…</string>
     <string name="pref_gcm_confirm_new_apps_summary">Fråga innan en ny app registreras för att få push-meddelanden</string>
@@ -81,7 +81,7 @@
     <string name="gcm_network_state_disconnected">Bortkopplad</string>
     <string name="service_name_checkin">Google enhetsregistrering</string>
     <string name="signin_picker_add_account_label">Lägg till ett annat konto</string>
-    <string name="self_check_pkg_gsf">MicroG RE Framework</string>
+    <string name="self_check_pkg_gsf">Capycro-G Framework</string>
     <string name="auth_connecting">Din enhet upprättar en anslutning till Googles servrar för att logga in dig.
 \n
 \nDet kan ta några sekunder.</string>
@@ -97,7 +97,7 @@
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> vill:</string>
     <string name="prefcat_push_apps_unregistered_title">Oregistrerade appar</string>
     <string name="self_check_resolution_perm_granted">Detta är en stark indikator på att din ROM stödjer signaturspoofing, men kräver ytterligare åtgärder för att aktivera den. Kontrollera dokumentationen om vilka åtgärder som kan krävas.</string>
-    <string name="gms_settings_name">microG-inställningar</string>
+    <string name="gms_settings_name">Capycro-G-inställningar</string>
     <string name="cond_gcm_bat_title">Batterioptimering aktiverad</string>
     <string name="pref_add_account_title">Konto</string>
     <string name="signin_subtext_policy">Innan du använder den här appen, granska dess %1$s och %2$s.</string>
@@ -109,20 +109,20 @@
     <string name="self_check_name_system_spoofs">Systemets spoofsignatur:</string>
     <string name="prefcat_push_apps_title">Appar som använder push-meddelanden</string>
     <string name="prefs_account">Kontoinställningar</string>
-    <string name="self_check_pkg_gms">MicroG RE</string>
-    <string name="lacking_permission_toast">microG-tjänster: Saknar behörighet att <xliff:g example="have full network acccess">%1$s</xliff:g></string>
+    <string name="self_check_pkg_gms">Capycro-G</string>
+    <string name="lacking_permission_toast">Capycro-G-tjänster: Saknar behörighet att <xliff:g example="have full network acccess">%1$s</xliff:g></string>
     <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> kräver din autentisering för att komma åt ditt Google-konto.</string>
     <string name="self_check_name_perm_granted">Systemet ger signaturspoofingtillstånd:</string>
     <string name="auth_before_connect">En app på din enhet försöker logga in på ett Google-konto.\n\nOm detta var avsiktligt, använd knappen <b>Logga in</b> för att ansluta till Googles inloggningssida, om inte, tryck på <b>Avbryt</b> för att gå tillbaka till programmet som gjorde att den här dialogrutan dök upp.</string>
     <string name="self_check_name_battery_optimizations">Batterioptimering ignorerad:</string>
-    <string name="signin_subtext_sharing">För att fortsätta kommer microG att dela namn, e-postadress och profilbild för ditt Google-konto med <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="signin_subtext_sharing">För att fortsätta kommer Capycro-G att dela namn, e-postadress och profilbild för ditt Google-konto med <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
     <string name="auth_notification_title">Autentisering krävs</string>
     <string name="pref_auth_include_android_id_title">Autentisera med enhetsregistrering</string>
     <string name="pref_push_app_allow_register_title">Tillåt registrering</string>
     <string name="allow">Tillåt</string>
     <string name="prefs_account_security">Inloggning och säkerhet</string>
     <string name="pref_gcm_ping_interval">Pingintervall: <xliff:g example="10 minutes">%1$s</xliff:g></string>
-    <string name="gms_settings_summary">Konfigurera microG-tjänster.</string>
+    <string name="gms_settings_summary">Konfigurera Capycro-G-tjänster.</string>
     <string name="pref_add_account_summary">Lägg till Google-konto</string>
     <string name="self_check_resolution_fake_sig_perm">Din ROM har inget inhemskt stöd för signaturspoofing. Du kan fortfarande använda Xposed eller andra system för att spoofa signaturen. Kontrollera dokumentationen vilka ROM som stödjer signaturspoofing och hur man använder mikroG på ROM som inte gör det.</string>
     <string name="auth_finalize">Din enhet kontaktar Google för att spara information på ditt konto.
@@ -151,7 +151,7 @@
     <string name="pref_safetynet_test_no_result">Inget resultat</string>
     <string name="safetynet_intro">Google SafetyNet är ett enhetscertifieringssystem, vilket säkerställer att enheten är korrekt säkrad och kompatibel med Android CTS. Vissa program använder SafetyNet av säkerhetsskäl eller som en förutsättning för manipuleringsskydd.
 \n
-\nMicroG GmsCore innehåller en fri implementering av SafetyNet, men den officiella servern kräver att SafetyNet-förfrågningar undertecknas med hjälp av det proprietära DroidGuard-systemet.</string>
+\nCapycro-G GmsCore innehåller en fri implementering av SafetyNet, men den officiella servern kräver att SafetyNet-förfrågningar undertecknas med hjälp av det proprietära DroidGuard-systemet.</string>
     <string name="pref_device_registration_import_custom_profile_summary">Importera enhetsprofil från fil</string>
     <string name="pref_safetynet_recent_copy_json">Kopiera JSON JWS-data</string>
     <string name="pref_test_summary_failed">Misslyckat: %s</string>
@@ -199,7 +199,7 @@
     <string name="pref_safetynet_recent_eval_type">Evalueringstyp</string>
     <string name="pref_vending_summary_licensing_on">Licensiering på</string>
     <string name="pref_vending_licensing_enable_switch">Svara på förfrågningar om licensverifiering</string>
-    <string name="pref_vending_license_enable_summary">Vissa appar kräver verifiering att du har köpt dem på Google Play. På begäran av en app kan microG ladda ner ett köpbevis från Google. Om det är inaktiverat, eller om inget Google-konto lagts till, ignoreras förfrågan om licensverifiering.</string>
+    <string name="pref_vending_license_enable_summary">Vissa appar kräver verifiering att du har köpt dem på Google Play. På begäran av en app kan Capycro-G ladda ner ett köpbevis från Google. Om det är inaktiverat, eller om inget Google-konto lagts till, ignoreras förfrågan om licensverifiering.</string>
     <string name="pref_vending_summary_licensing_off">Licensiering av</string>
     <string name="service_name_vending">Play Store-tjänster</string>
     <string name="feedback_disabled">Återkoppling är inte möjligt för närvarande</string>
@@ -242,22 +242,22 @@
     <string name="pref_vending_licensing_purchase_free_apps_switch">Lägg automatiskt till gratisappar i biblioteket</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Gratisappar kan kontrollera om de har laddats ner från Google Play. Lägg automatiskt till gratisappar i ditt kontobibliotek för att alltid klara kontrollen för alla gratisappar som för närvarande är tillgängliga för dig.</string>
     <string name="limited_services_dialog_information_ack">Jag förstår</string>
-    <string name="limited_services_app_name">microG Limited Services</string>
-    <string name="limited_services_dialog_information">Du använder microG Limited Services. Till skillnad från de vanliga mikroG-tjänsterna fungerar denna version endast med appar som använder mikroG-bibliotek, inte de på Google Play. Det innebär att de flesta appar ignorerar dessa tjänster.</string>
+    <string name="limited_services_app_name">Capycro-G Limited Services</string>
+    <string name="limited_services_dialog_information">Du använder Capycro-G Limited Services. Till skillnad från de vanliga mikroG-tjänsterna fungerar denna version endast med appar som använder mikroG-bibliotek, inte de på Google Play. Det innebär att de flesta appar ignorerar dessa tjänster.</string>
     <string name="auth_action_notification_content">Ditt Google-konto behöver ytterligare inställning.</string>
-    <string name="auth_action_step_allow_microg_gcm">Tillåt Cloud Messaging för microG</string>
+    <string name="auth_action_step_allow_microg_gcm">Tillåt Cloud Messaging för Capycro-G</string>
     <string name="auth_action_step_enable_lockscreen">Konfigurera säkert skärmlås</string>
     <string name="auth_action_step_perform_content_description">Tryck för att utföra steg</string>
     <string name="auth_action_notification_title">Kontoåtgärder krävs</string>
     <string name="auth_action_notification_channel_name">Google kontomeddelanden</string>
     <string name="auth_action_activity_explanation">Slutför följande steg för att kunna använda ditt Google-konto %s på den här enheten.</string>
-    <string name="auth_action_notification_channel_description">Meddelar när en av dina Google-konton kräver ytterligare inställning innan det kan användas eller när ett konto är oförenligt med microG.</string>
+    <string name="auth_action_notification_channel_description">Meddelar när en av dina Google-konton kräver ytterligare inställning innan det kan användas eller när ett konto är oförenligt med Capycro-G.</string>
     <string name="auth_action_activity_header">Slutför installation av ditt Google-konto</string>
     <string name="auth_action_step_enable_checkin">Aktivera enhetsregistrering</string>
     <string name="auth_action_step_enable_checkin_description">Din enhet måste registreras hos Google minst en gång.\n\nDu kan inaktivera Googles enhetsregistrering efter att kontoinställningen är klar.</string>
     <string name="auth_action_step_enable_gcm">Aktivera Cloud Messaging</string>
     <string name="auth_action_step_enable_gcm_description">Du kan inaktivera Cloud Messaging efter att kontoinställningen är klar.</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Enligt dina inställningar, behöver microG tillstånd från dig innan det kan registreras för Cloud Messaging.</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Enligt dina inställningar, behöver Capycro-G tillstånd från dig innan det kan registreras för Cloud Messaging.</string>
     <string name="auth_action_activity_finish">Slutför</string>
     <string name="auth_action_step_enable_lockscreen_description">Ditt Google-konto hanteras av din arbetsplats eller utbildningsinstitution. Din administratör bestämde att enheter behöver ett säkert skärmlås innan de kan komma åt kontodata.\n\nAnge ett lösenord, PIN eller mönsterlåsskärm.</string>
     <string name="auth_action_step_completed_content_description">Steg färdigställt</string>
@@ -288,7 +288,7 @@
     <string name="camera_permission_dialog_button">OK</string>
     <string name="camera_permission_dialog_title">Kameratillstånd krävs</string>
     <string name="pref_workprofile_create_account">Tillåt arbetskontoinställning</string>
-    <string name="barcode_scanner_brand">Skannad av microG på uppdrag av %1$s</string>
+    <string name="barcode_scanner_brand">Skannad av Capycro-G på uppdrag av %1$s</string>
     <string name="pref_workprofile_intro">När du ställer in en arbetsprofil för din arbetsplats eller utbildningsinstitution kan installationen försöka ansluta till Google för att aktivera nedladdning av appar till den profilen.</string>
     <string name="pref_vending_licensing_split_install_summary">Tillåt appar att ladda ner och installera ytterligare komponenter</string>
     <string name="camera_permission_dialog_message">mikro mikroG-tjänster måste komma åt din enhets kamera för att skanna en kod för %1$s.\n\nFör att möjliggöra detta, behöver du ge kamerabehörighet till mikroG-tjänster i Inställningar.</string>

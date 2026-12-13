@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Prisilno grubo lociraj</string>
     <string name="pref_location_app_force_coarse_summary">Uvijek vraćaj grube lokacije ovoj aplikaciji, ignorišući njezinu razinu dopuštenja.</string>
     <string name="prefcat_app_last_location">Posljednja prijavljena lokacija</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Za bolje iskustvo uključite lokaciju uređaja koja koristi microG-ovu uslugu lokacije</string>
-    <string name="location_settings_dialog_message_title_to_continue">Za nastavak uključite lokaciju uređaja koja koristi microG-ovu uslugu lokacije</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Za bolje iskustvo uključite lokaciju uređaja koja koristi Capycro-G-ovu uslugu lokacije</string>
+    <string name="location_settings_dialog_message_title_to_continue">Za nastavak uključite lokaciju uređaja koja koristi Capycro-G-ovu uslugu lokacije</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Vaš uređaj će trebati:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Koristiti GPS, Wi-Fi, mobilne mreže i senzore</string>
-    <string name="location_settings_dialog_message_grant_permissions">Dodijelite dopuštenja za lokaciju usluzi microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Koristite uslugu lokacije tvrtke microG; kao dio ove usluge, microG može periodično prikupljati podatke o lokaciji i koristiti te podatke na anoniman način za poboljšanje točnosti lokacije i usluga temeljenih na lokaciji.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Dodijelite dopuštenja za lokaciju usluzi Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Koristite uslugu lokacije tvrtke Capycro-G; kao dio ove usluge, Capycro-G može periodično prikupljati podatke o lokaciji i koristiti te podatke na anoniman način za poboljšanje točnosti lokacije i usluga temeljenih na lokaciji.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Za detalje idite na postavke lokacije.</string>
     <string name="location_settings_dialog_btn_cancel">Ne hvala</string>
     <string name="location_settings_dialog_btn_sure">U redu</string>

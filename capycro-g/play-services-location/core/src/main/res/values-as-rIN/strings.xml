@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">কাৰ্স লোকেচন জোৰ কৰক</string>
     <string name="pref_location_app_force_coarse_summary">এই এপৰ অনুমতিৰ স্তৰক আওকাণ কৰি সদায় কাৰ্স লোকেচন প্ৰদান কৰক।</string>
     <string name="prefcat_app_last_location">শেষৰপৰ্যায়ে প্ৰদান কৰা লোকেচন</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">ভাল অভিজ্ঞতাৰ বাবে, ডিভাইচ লোকেচন অন কৰক, যিয়ে microG-ৰ লোকেচন সেৱা ব্যৱহাৰ কৰে</string>
-    <string name="location_settings_dialog_message_title_to_continue">আগবাঢ়িবলৈ, ডিভাইচ লোকেচন অন কৰক, যিয়ে microG-ৰ লোকেচন সেৱা ব্যৱহাৰ কৰে</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">ভাল অভিজ্ঞতাৰ বাবে, ডিভাইচ লোকেচন অন কৰক, যিয়ে Capycro-G-ৰ লোকেচন সেৱা ব্যৱহাৰ কৰে</string>
+    <string name="location_settings_dialog_message_title_to_continue">আগবাঢ়িবলৈ, ডিভাইচ লোকেচন অন কৰক, যিয়ে Capycro-G-ৰ লোকেচন সেৱা ব্যৱহাৰ কৰে</string>
     <string name="location_settings_dialog_message_details_start_paragraph">আপোনাৰ ডিভাইচটোৰ প্ৰয়োজন হ\'ব:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, চেল নেটৱৰ্ক আৰু চেঞ্চৰসমূহ ব্যৱহাৰ কৰক</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG সেৱাক লোকেচন পাৰমিছন প্ৰদান কৰক</string>
-    <string name="location_settings_dialog_message_gls_consent">microG লোকেচন সেৱা ব্যৱহাৰ কৰক; এই সেৱাৰ অংশ হিচাপে, microG-ই পৰ্যায়িকভাৱে লোকেচন ডাটা সংগ্ৰহ কৰিব পাৰে আৰু লোকেচনৰ সঠিকতা আৰু লোকেচন-ভিত্তিক সেৱাসমূহ উন্নত কৰিবলৈ এই ডাটা বেনামী পদ্ধতিৰে ব্যৱহাৰ কৰিব পাৰে।</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G সেৱাক লোকেচন পাৰমিছন প্ৰদান কৰক</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G লোকেচন সেৱা ব্যৱহাৰ কৰক; এই সেৱাৰ অংশ হিচাপে, Capycro-G-ই পৰ্যায়িকভাৱে লোকেচন ডাটা সংগ্ৰহ কৰিব পাৰে আৰু লোকেচনৰ সঠিকতা আৰু লোকেচন-ভিত্তিক সেৱাসমূহ উন্নত কৰিবলৈ এই ডাটা বেনামী পদ্ধতিৰে ব্যৱহাৰ কৰিব পাৰে।</string>
     <string name="location_settings_dialog_message_details_end_paragraph">বিশদ জানিবলৈ, স্থানৰ ছেটিংছলৈ যাওক।</string>
     <string name="location_settings_dialog_btn_cancel">না লাগত নকৰিব</string>
     <string name="location_settings_dialog_btn_sure">ঠিক আছে</string>

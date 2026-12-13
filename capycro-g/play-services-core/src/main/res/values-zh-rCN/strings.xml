@@ -14,15 +14,15 @@
     <string name="dialog_cancel_button">取消</string>
     <string name="snackbar_remove_account">已移除账户 %s</string>
     <string name="snackbar_undo_button">撤销</string>
-    <string name="gms_settings_name">MicroG 设置</string>
-    <string name="gms_settings_summary">设置 MicroG 服务。</string>
+    <string name="gms_settings_name">Capycro-G 设置</string>
+    <string name="gms_settings_summary">设置 Capycro-G 服务。</string>
     <string name="just_a_sec">稍等片刻…</string>
     <string name="ask_permission_tos">继续操作即表示您允许此应用和 Google 按照其各自的服务条款和隐私政策使用您的信息。</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> 想要：</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> 想要使用：</string>
     <string name="account_manager_title">Google 帐户管理器</string>
     <string name="sorry">抱歉…</string>
-    <string name="auth_before_connect">将 Google 帐户与 microG 关联。\n\n让我们关联一个 Google 帐户，使用<b>登录</b>按钮，如果您有此制造商的设备，也可以使用<b>华为</b>按钮。按其中一个按钮后，您将被重定向到登录页面以登录您的帐户。</string>
+    <string name="auth_before_connect">将 Google 帐户与 Capycro-G 关联。\n\n让我们关联一个 Google 帐户，使用<b>登录</b>按钮，如果您有此制造商的设备，也可以使用<b>华为</b>按钮。按其中一个按钮后，您将被重定向到登录页面以登录您的帐户。</string>
     <string name="auth_sign_in">登录</string>
     <string name="auth_connecting">"您的设备正在与 Google 服务器建立连接以完成登录。
 
@@ -43,7 +43,7 @@
     <string name="auth_package_override_request_title">允许 <b><xliff:g example="F-Droid">%1$s</xliff:g></b> 获取对 <xliff:g example="account@example.com">%2$s</xliff:g> 的特权访问权限？</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> 想访问你的账户，就像它是 <b>由 <xliff:g example="F-Droid Inc.">%3$s</xliff:g> 开发的 <xliff:g example="F-Droid">%2$s</xliff:g></b> 一样。这可能会让它获得对你的账户的特权访问权限。</string>
     <string name="auth_action_notification_channel_name">Google 帐户提醒</string>
-    <string name="auth_action_notification_channel_description">当您的某个 Google 帐户需要额外设置才能使用，或某个帐户与 microG 不兼容时发出通知。</string>
+    <string name="auth_action_notification_channel_description">当您的某个 Google 帐户需要额外设置才能使用，或某个帐户与 Capycro-G 不兼容时发出通知。</string>
     <string name="auth_action_notification_title">需要帐户操作</string>
     <string name="auth_action_notification_content">您的 Google 帐户需要额外设置。</string>
     <string name="auth_action_reauth_notification_title">需要帐户操作</string>
@@ -55,8 +55,8 @@
 完成账户设置后，您可以停用 Google 设备注册。"</string>
     <string name="auth_action_step_enable_gcm">启用云消息传递</string>
     <string name="auth_action_step_enable_gcm_description">完成帐户设置后，您可以禁用云消息传递。</string>
-    <string name="auth_action_step_allow_microg_gcm">允许 microG 使用云消息传递</string>
-    <string name="auth_action_step_allow_microg_gcm_description">根据您的偏好，microG 需要获得您的许可才能注册云消息传递。</string>
+    <string name="auth_action_step_allow_microg_gcm">允许 Capycro-G 使用云消息传递</string>
+    <string name="auth_action_step_allow_microg_gcm_description">根据您的偏好，Capycro-G 需要获得您的许可才能注册云消息传递。</string>
     <string name="auth_action_step_enable_lockscreen">配置安全屏幕锁定</string>
     <string name="auth_action_step_enable_lockscreen_description">"您的 Google 帐户由您的工作单位或教育机构管理。管理员决定设备在访问帐户数据前需要设置安全屏幕锁定。
 
@@ -69,15 +69,15 @@
     <string name="signin_picker_add_account_label">添加另一个账户</string>
     <string name="signin_confirm_title">允许登录到 <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">允许并共享</string>
-    <string name="signin_subtext_sharing">要继续，microG 将与 <xliff:g example="F-Droid">%1$s</xliff:g> 共享您的 Google 帐户的姓名、电子邮件地址和个人资料图片。</string>
+    <string name="signin_subtext_sharing">要继续，Capycro-G 将与 <xliff:g example="F-Droid">%1$s</xliff:g> 共享您的 Google 帐户的姓名、电子邮件地址和个人资料图片。</string>
     <string name="perm_status_broadcast_label">监听内部状态广播</string>
     <string name="perm_gsf_read_gservices_label">读取 Google 服务配置</string>
     <string name="perm_c2dm_receive_label">接收 C2DM 消息</string>
     <string name="perm_c2dm_send_label">发送 C2DM 消息给其他应用</string>
     <string name="perm_gtalk_svc_label">与 Google 服务器交换消息并接收同步通知</string>
     <string name="perm_extended_access_label">扩展 Google 服务访问</string>
-    <string name="perm_provision_label">提供 microG 服务</string>
-    <string name="perm_provision_description">允许应用在无需用户交互的情况下配置 microG 服务</string>
+    <string name="perm_provision_label">提供 Capycro-G 服务</string>
+    <string name="perm_provision_description">允许应用在无需用户交互的情况下配置 Capycro-G 服务</string>
     <string name="perm_car_speed_label">车速</string>
     <string name="perm_car_speed_description">"访问您的汽车速度"</string>
     <string name="perm_car_info_label">汽车信息</string>
@@ -109,9 +109,9 @@
     <string name="self_check_cat_system">系统</string>
     <string name="self_check_name_system_spoofs">系统伪装的签名：</string>
     <string name="self_check_resolution_system_spoofs">请查阅文档，了解可能需要的步骤。</string>
-    <string name="self_check_pkg_gms">microG 服务</string>
-    <string name="self_check_pkg_vending">microG 伴侣 / Play 商店</string>
-    <string name="self_check_pkg_gsf">microG 服务框架</string>
+    <string name="self_check_pkg_gms">Capycro-G 服务</string>
+    <string name="self_check_pkg_vending">Capycro-G 伴侣 / Play 商店</string>
+    <string name="self_check_pkg_gsf">Capycro-G 服务框架</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> 已安装：</string>
     <string name="self_check_resolution_app_installed">安装应用 <xliff:g example="F-Droid">%1$s</xliff:g> 或兼容的应用。请查阅文档了解哪些应用兼容。</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> 具有正确的签名：</string>
@@ -122,7 +122,7 @@
     <string name="prefcat_about">关于</string>
     <string name="prefcat_details">详情</string>
     <string name="cond_gcm_bat_title">电池优化已启用</string>
-    <string name="cond_gcm_bat_summary">您已启用云消息传递，但 microG 服务处于电池优化状态。为了接收推送通知，您应该忽略电池优化。</string>
+    <string name="cond_gcm_bat_summary">您已启用云消息传递，但 Capycro-G 服务处于电池优化状态。为了接收推送通知，您应该忽略电池优化。</string>
     <string name="cond_gcm_bat_action">忽略优化</string>
     <string name="cond_perm_title">权限缺失</string>
     <string name="prefs_account">帐户偏好设置</string>
@@ -141,8 +141,8 @@
     <string name="pref_auth_allow_find_devices_title">允许响应 Google 设备查找</string>
     <string name="pref_auth_allow_find_devices_summary">启用后，设备可以响应来自 Google 的“查找我的设备”通知（需要云消息传递）。</string>
     <string name="pref_auth_trust_package_override_request_title">自动授予所有应用的授权请求</string>
-    <string name="pref_auth_trust_package_override_request_summary">启用后，它将自动接受来自未在 MicroG-RE 注册的应用请求 Google 账户访问令牌的对话框。</string>
-    <string name="pref_checkin_enable_summary">将您的设备注册到 Google 服务，并创建唯一的设备标识符。microG 会从注册数据中移除除您的 Google 账户名称之外的标识信息。</string>
+    <string name="pref_auth_trust_package_override_request_summary">启用后，它将自动接受来自未在 Capycro-G 注册的应用请求 Google 账户访问令牌的对话框。</string>
+    <string name="pref_checkin_enable_summary">将您的设备注册到 Google 服务，并创建唯一的设备标识符。Capycro-G 会从注册数据中移除除您的 Google 账户名称之外的标识信息。</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">未注册</string>
     <string name="checkin_last_registration">上次注册：<xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -181,19 +181,17 @@
     <string name="pref_gcm_enable_mcs_summary">云消息传递是许多第三方应用使用的推送通知提供商。要使用它，您必须启用设备注册。</string>
     <string name="pref_gcm_confirm_new_apps_title">确认新应用</string>
     <string name="pref_gcm_confirm_new_apps_summary">在注册新应用以接收推送通知之前，请求确认</string>
-    <string name="pref_about_title">关于 MicroG RE</string>
+    <string name="pref_about_title">关于 Capycro-G</string>
     <string name="pref_hide_launcher_icon">隐藏在启动器中的图标</string>
-    <string name="hide_launcher_icon_dialog_message">如果启用，MicroG 将从您的应用程序启动器中隐藏。您可以在设备系统应用列表中的应用信息中找到并打开 MicroG。</string>
+    <string name="hide_launcher_icon_dialog_message">如果启用，Capycro-G 将从您的应用程序启动器中隐藏。您可以在设备系统应用列表中的应用信息中找到并打开 Capycro-G。</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">切换到无图标版本？</string>
-    <string name="hide_launcher_icon_switch_message">此版本无法隐藏图标。要隐藏图标，MicroG RE 将从 GitHub 下载无图标版本并覆盖安装。您的账户和设置将予以保留。\n\n之后，请从设备设置中的“应用信息”页面打开 MicroG RE。</string>
+    <string name="hide_launcher_icon_switch_message">此版本无法隐藏图标。要隐藏图标，Capycro-G 将从 GitHub 下载无图标版本并覆盖安装。您的账户和设置将予以保留。\n\n之后，请从设备设置中的“应用信息”页面打开 Capycro-G。</string>
     <string name="hide_launcher_icon_switch_action">下载并安装</string>
     <string name="hide_launcher_icon_updating_title">正在更新应用程序，请稍候</string>
     <string name="pref_language_title">语言</string>
     <string name="pref_language_system_default">系统默认</string>
     <string name="pref_github_summary">源代码仓库</string>
-    <string name="pref_update_title">检查更新</string>
-    <string name="pref_update_summary">检查GitHub以获取新版本。</string>
     <string name="pref_app_settings_title">应用设置</string>
     <string name="pref_app_settings_summary">语言、外观、启动器图标和更新</string>
     <string name="prefcat_app_settings_general">常规</string>
@@ -233,17 +231,17 @@
     <string name="update_signature_mismatch">应用程序无法更新，签名不同。</string>
     <string name="update_failed_title">更新失败</string>
     <string name="update_permission_required_title">需要权限</string>
-    <string name="update_permission_required_message">要安装更新，请在系统设置中允许 MicroG 安装未知应用。</string>
+    <string name="update_permission_required_message">要安装更新，请在系统设置中允许 Capycro-G 安装未知应用。</string>
     <string name="update_open_settings">设置</string>
     <string name="update_check_failed">无法检查更新。请检查您的连接并重试。</string>
     <string name="update_up_to_date_title">您已是最新版本</string>
-    <string name="update_up_to_date_message">MicroG RE v%s 是最新版本。</string>
+    <string name="update_up_to_date_message">Capycro-G v%s 是最新版本。</string>
     <string name="about_update_available">有可用更新：%s</string>
     <string name="update_notification_title">有可用更新</string>
     <string name="update_notification_text">新版本 v%s 可用，点击更新</string>
     <string name="update_notification_channel">更新</string>
     <string name="update_notification_permission_title">通知</string>
-    <string name="update_notification_permission_message">为了在有新更新时通知您，MicroG RE 需要发送通知的权限。请允许通知，以便您能收到更新提醒。</string>
+    <string name="update_notification_permission_message">为了在有新更新时通知您，Capycro-G 需要发送通知的权限。请允许通知，以便您能收到更新提醒。</string>
     <string name="update_notification_permission_allow">允许</string>
     <string name="update_notification_permission_not_now">暂不</string>
     <string name="update_notification_permission_open_settings">打开设置</string>
@@ -279,7 +277,7 @@
 一些应用程序可能无法再次注册。在它们能够请求重新注册之前，您可能需要清除这些应用程序的数据。"</string>
     <string name="gcm_remove_registers_toast_message">所有应用程序已从推送通知中删除</string>
     <string name="prefcat_push_networks_title">推送通知使用的网络</string>
-    <string name="safetynet_intro">Google SafetyNet 是一个设备认证系统，确保设备得到适当保护并兼容 Android CTS。某些应用出于安全原因或作为防篡改的先决条件使用 SafetyNet。\n\nmicroG GmsCore 包含免费实现的 SafetyNet，但官方服务器要求 SafetyNet 请求使用专有的 DroidGuard 系统签名。</string>
+    <string name="safetynet_intro">Google SafetyNet 是一个设备认证系统，确保设备得到适当保护并兼容 Android CTS。某些应用出于安全原因或作为防篡改的先决条件使用 SafetyNet。\n\nCapycro-G 包含免费实现的 SafetyNet，但官方服务器要求 SafetyNet 请求使用专有的 DroidGuard 系统签名。</string>
     <string name="safetynet_enable_switch">允许设备认证</string>
     <string name="pref_safetynet_test_title">测试 SafetyNet 认证</string>
     <string name="pref_recaptcha_test_title">测试 ReCAPTCHA</string>
@@ -334,7 +332,7 @@
     <string name="push_notifications_summary_values_minutes">%s 分钟</string>
     <string name="pref_vending_licensing_category">Google Play 许可</string>
     <string name="pref_vending_licensing_enable_switch">回答许可证验证请求</string>
-    <string name="pref_vending_license_enable_summary">某些应用需要验证您已在 Google Play 上购买。当应用请求时，microG 可以从 Google 下载购买证明。如果禁用，或未添加 Google 帐户，则忽略许可证验证请求。</string>
+    <string name="pref_vending_license_enable_summary">某些应用需要验证您已在 Google Play 上购买。当应用请求时，Capycro-G 可以从 Google 下载购买证明。如果禁用，或未添加 Google 帐户，则忽略许可证验证请求。</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">自动将免费应用添加到库</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">免费应用可能会检查它们是否是从 Google Play 下载的。自动将免费应用添加到您的帐户库，以始终通过当前所有可用免费应用的检查。</string>
     <string name="pref_vending_feature_delivery">Google Play 功能交付</string>
@@ -355,8 +353,8 @@
     <string name="pref_workprofile_create_account">允许工作帐户设置</string>
     <string name="pref_workprofile_intro">为工作单位或教育机构设置工作资料时，
         设置可能会尝试连接到 Google 以允许将应用下载到该资料。</string>
-    <string name="pref_workprofile_disclaimer">您有责任确保您对 microG 的使用符合公司政策。
-        microG 基于尽力而为提供，不能保证行为完全符合预期。</string>
+    <string name="pref_workprofile_disclaimer">您有责任确保您对 Capycro-G 的使用符合公司政策。
+        Capycro-G 基于尽力而为提供，不能保证行为完全符合预期。</string>
     <string name="pref_auto_create_player">允许 Play 游戏帐户注册</string>
     <string name="pref_auto_create_player_intro">玩游戏时，您需要使用 Play 游戏帐户登录并记录游戏相关功能，例如成就、排行榜、存档等。禁用后，未绑定到 Play 游戏帐户的 Google 帐户将不会自动注册，游戏将无法登录和游玩。</string>
     <string name="pref_allow_upload_game_played">允许上传游戏状态</string>
@@ -380,7 +378,7 @@
     <string name="credentials_assisted_signin_add_account">添加帐户</string>
     <string name="credentials_service_sign_in_with_google_label">使用 Google 登录</string>
     <string name="credentials_service_remote_custom_subtitle">安全密钥、智能手机或平板电脑</string>
-    <string name="limited_services_dialog_information">您正在使用 microG 受限服务。与常规的 microG 服务不同，此版本仅适用于使用 microG 库的应用，而非 Google Play 上的应用。这意味着大多数应用将忽略这些服务。</string>
+    <string name="limited_services_dialog_information">您正在使用 Capycro-G 受限服务。与常规的 Capycro-G 服务不同，此版本仅适用于使用 Capycro-G 库的应用，而非 Google Play 上的应用。这意味着大多数应用将忽略这些服务。</string>
     <string name="limited_services_dialog_information_ack">我了解</string>
     <string name="games_achievement_list_title">成就</string>
     <string name="games_achievements_empty_text">此游戏没有成就</string>
@@ -465,14 +463,14 @@
     <string name="family_management_invite_sent_date_format">邀请已于 %s 发送</string>
     <string name="family_management_invite_send">邀请已发送</string>
     <string name="family_management_pwd_error">密码错误，请重新输入</string>
-    <string name="barcode_scanner_brand">由 microG 代表 %1$s 扫描</string>
+    <string name="barcode_scanner_brand">由 Capycro-G 代表 %1$s 扫描</string>
     <string name="camera_permission_dialog_button">确定</string>
-    <string name="camera_permission_dialog_message">microG 服务需要访问您设备的相机以扫描 %1$s 的代码。\n\n要启用，请在设置中授予 microG 服务相机权限。</string>
+    <string name="camera_permission_dialog_message">Capycro-G 服务需要访问您设备的相机以扫描 %1$s 的代码。\n\n要启用，请在设置中授予 Capycro-G 服务相机权限。</string>
     <string name="camera_permission_dialog_title">需要相机权限</string>
     <string name="pref_app_install_settings_title">应用安装程序设置</string>
     <string name="pref_app_install_switch_title">允许安装应用</string>
     <string name="pref_app_install_other_apps_note">授权后，可以安装从其他来源提供的应用。</string>
-    <string name="pref_app_install_permission_instruction">为确保已安装的应用正常运行，请授权 microG Companion 安装从其他来源下载的应用。</string>
+    <string name="pref_app_install_permission_instruction">为确保已安装的应用正常运行，请授权 Capycro-G Companion 安装从其他来源下载的应用。</string>
     <string name="prefcat_app_install_list_title">使用应用安装程序的应用</string>
     <string name="service_name_google_location_sharing">Google 位置共享</string>
     <string name="location_sharing_description">从这台设备管理您在 Google 应用和服务中的实时位置共享</string>
@@ -491,7 +489,7 @@
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">管理密钥</string>
     <string name="pref_passkey_manager_empty_title">没有已保存的密钥</string>
-    <string name="pref_passkey_manager_description">当第三方应用注册密钥时，microG 会在本地保存记录。如果应用删除了密钥但未通知 microG，这些记录可能会残留。您可以在此删除此类残留条目。</string>
+    <string name="pref_passkey_manager_description">当第三方应用注册密钥时，Capycro-G 会在本地保存记录。如果应用删除了密钥但未通知 Capycro-G，这些记录可能会残留。您可以在此删除此类残留条目。</string>
     <string name="pref_passkey_manager_delete_dialog_title">删除密钥</string>
     <string name="pref_passkey_manager_delete_dialog_message">删除“%1$s”上的“%2$s”的密钥。此操作无法撤销；您需要重新注册新密钥才能再次登录。</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">删除</string>
@@ -503,19 +501,19 @@
     <string name="pref_passkey_manager_transport_hybrid">混合</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID：%1$s</string>
     <string name="self_check_cat_patched_apps">已修补应用</string>
-    <string name="self_check_source_morphe">Morphe 补丁</string>
+    <string name="self_check_source_morphe">Capy 补丁</string>
     <string name="self_check_source_alternative">不兼容的补丁</string>
     <string name="self_check_resolution_patched_app_installed">找不到使用 %1$s 的应用程序。请修补并安装修改后的应用程序</string>
     <string name="self_check_name_notifications">已启用通知</string>
     <string name="self_check_resolution_notifications">点击此处打开通知设置。启用通知以在启用电池优化时保持 GcmService 在后台运行</string>
     <string name="self_check_name_oem_restriction">系统可能会限制后台进程。点击此处打开“Don’t Kill My App!”网站，了解如何禁用这些限制</string>
     <string name="self_check_resolution_oem_restriction">您的系统可能限制后台进程。点击此处打开“Don\'t Kill My App!”网站，了解如何禁用这些限制</string>
-    <string name="morphe_sign_in_with_google_microg_label">通过 MicroG RE 使用 Google 登录</string>
+    <string name="morphe_sign_in_with_google_microg_label">通过 Capycro-G 使用 Google 登录</string>
     <string name="self_check_patched_app_installed">使用 %1$s 运行</string>
-    <string name="self_check_action_download_morphe">下载 Morphe</string>
+    <string name="self_check_action_download_morphe">下载 Capy</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">已安装错误的架构变体</string>
-    <string name="abi_mismatch_message">"此 MicroG RE 版本仅包含 64 位 (arm64) 库，但此设备运行的是 32 位用户空间。
+    <string name="abi_mismatch_message">"此 Capycro-G 版本仅包含 64 位 (arm64) 库，但此设备运行的是 32 位用户空间。
 
 需要 Conscrypt 的功能（账户登录、流媒体、BotGuard、模拟视频流、SponsorBlock、Return YouTube Dislike 等）将无法正常工作，并可能导致播放问题或出现 \"Unable to find a default SSL provider\" 错误。
 
@@ -523,6 +521,6 @@
     <string name="abi_mismatch_download_armv7">下载 ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">正在下载正确的变体…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">MicroG 崩溃日志已保存至用户文档：%s</string>
-    <string name="crash_log_saved">MicroG 崩溃日志已保存：%s</string>
+    <string name="crash_log_saved_documents">Capycro-G 崩溃日志已保存至用户文档：%s</string>
+    <string name="crash_log_saved">Capycro-G 崩溃日志已保存：%s</string>
 </resources>

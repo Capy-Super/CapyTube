@@ -100,7 +100,9 @@ private fun ChoosePlaylist(video: VideoItem, lists: List<Saved>, state: AppState
     }
 }
 
-fun share(context: Context, videoId: String) {
-    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "https://youtu.be/$videoId")
+/** [atMs] makes the link start where the viewer is now. */
+fun share(context: Context, videoId: String, atMs: Long = 0) {
+    val start = if (atMs >= 1000) "?t=${atMs / 1000}" else ""
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "https://youtu.be/$videoId$start")
     context.startActivity(Intent.createChooser(send, null))
 }

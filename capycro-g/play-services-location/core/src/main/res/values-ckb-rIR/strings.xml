@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">سەپاندنی شوێنی گشتی</string>
     <string name="pref_location_app_force_coarse_summary">هەمیشە شوێنە گشتییەکان بۆ ئەم ئەپڵیکەیشنە بنێرە، بێ گوێدانە ئاستی مۆڵەتی.</string>
     <string name="prefcat_app_last_location">دوایین شوێنی ڕاپۆرتکراو</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">بۆ ئەزموونێکی باشتر، شوێنی ئامێرەکە چالاک بکە، کە خزمەتگوزاری شوێنی microG بەکاردەهێنێت</string>
-    <string name="location_settings_dialog_message_title_to_continue">بۆ بەردەوامبوون، شوێنی ئامێرەکە چالاک بکە، کە خزمەتگوزاری شوێنی microG بەکاردەهێنێت</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">بۆ ئەزموونێکی باشتر، شوێنی ئامێرەکە چالاک بکە، کە خزمەتگوزاری شوێنی Capycro-G بەکاردەهێنێت</string>
+    <string name="location_settings_dialog_message_title_to_continue">بۆ بەردەوامبوون، شوێنی ئامێرەکە چالاک بکە، کە خزمەتگوزاری شوێنی Capycro-G بەکاردەهێنێت</string>
     <string name="location_settings_dialog_message_details_start_paragraph">ئامێرەکەت پێویستی دەبێت بە:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">بەکارهێنانی GPS، Wi‑Fi، تۆڕەکانی مۆبایل، و هەستەوەرەکان</string>
-    <string name="location_settings_dialog_message_grant_permissions">بەخشینی مۆڵەتی شوێن بە خزمەتگوزاری microG</string>
-    <string name="location_settings_dialog_message_gls_consent">خزمەتگوزاری شوێنی microG بەکاربهێنە؛ وەک بەشێک لەم خزمەتگوزارییە، microG ڕەنگە بە شێوەیەکی خولانە داتای شوێن کۆبکاتەوە و ئەم داتایە بە شێوەیەکی بەناو نەناسرێت بەکاربهێنێت بۆ باشترکردنی وردی شوێن و خزمەتگوزارییە بنەماکەیان لەسەر شوێن.</string>
+    <string name="location_settings_dialog_message_grant_permissions">بەخشینی مۆڵەتی شوێن بە خزمەتگوزاری Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">خزمەتگوزاری شوێنی Capycro-G بەکاربهێنە؛ وەک بەشێک لەم خزمەتگوزارییە، Capycro-G ڕەنگە بە شێوەیەکی خولانە داتای شوێن کۆبکاتەوە و ئەم داتایە بە شێوەیەکی بەناو نەناسرێت بەکاربهێنێت بۆ باشترکردنی وردی شوێن و خزمەتگوزارییە بنەماکەیان لەسەر شوێن.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">بۆ زانیاری زیاتر، بڕۆ بۆ ڕێکخستنەکانی شوێن.</string>
     <string name="location_settings_dialog_btn_cancel">نەخێر، سوپاس</string>
     <string name="location_settings_dialog_btn_sure">باشە</string>

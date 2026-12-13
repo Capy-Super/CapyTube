@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="toast_installed">Companionul microG nu poate fi utilizat independent. În schimb, deschide setările microG Services.</string>
-    <string name="toast_not_installed">Companionul microG nu poate fi utilizat independent. Instalează serviciile microG pentru a utiliza microG.</string>
-    <string name="app_name">Companion microG</string>
+    <string name="toast_installed">Companionul Capycro-G nu poate fi utilizat independent. În schimb, deschide setările Capycro-G.</string>
+    <string name="toast_not_installed">Companionul Capycro-G nu poate fi utilizat independent. Instalează serviciile Capycro-G pentru a utiliza Capycro-G.</string>
+    <string name="app_name">Companion Capycro-G</string>
     <string name="license_notification_channel_description">Notifică când o aplicație încearcă să-și valideze licența, dar nu ești conectat la niciun cont Google.</string>
     <string name="license_notification_channel_name">Notificări de licență</string>
     <string name="license_notification_title">%1$s nu poate verifica licența</string>
@@ -49,8 +49,8 @@
     <string name="installer_notification_progress_splitinstall_click_install">Clic pentru a instala componentele cerute de %s</string>
     <string name="app_install_permission_allowed">Permite</string>
     <string name="app_install_needs_permissions_title">Instalator de aplicații</string>
-    <string name="app_install_allow_to_install_third_app">Permite ca „microG Companion” să instaleze aplicații descărcate de la „%1$s”</string>
+    <string name="app_install_allow_to_install_third_app">Permite ca „Capycro-G Companion” să instaleze aplicații descărcate de la „%1$s”</string>
     <string name="app_install_refuse_permission_remind">Dacă refuzi, instalarea aplicației va eșua.</string>
-    <string name="app_install_refuse_permission_remind_sub">Poți modifica oricând permisiunile privind starea autorizației în Setările serviciului microG.</string>
+    <string name="app_install_refuse_permission_remind_sub">Poți modifica oricând permisiunile privind starea autorizației în Setările serviciului Capycro-G.</string>
     <string name="app_install_not_remind_again">Memorizează această opțiune și nu mai întreba</string>
 </resources>

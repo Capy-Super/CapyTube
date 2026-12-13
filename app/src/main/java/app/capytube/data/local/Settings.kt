@@ -39,8 +39,23 @@ enum class Switch(val key: String, val default: Boolean) {
     NewVideos("new_videos", false),
     TranslateCaptions("translate_captions", false),
     Incognito("incognito", false),
+    PureBlack("pure_black", false),
+    HideComments("hide_comments", false),
+    HideRelated("hide_related", false),
+    CaptionsAlways("captions_always", false),
+    ExitFullscreenAtEnd("exit_fullscreen_end", false),
     /** On by default where makers are known to hide Android's own media controls behind their own. */
     OwnCard("own_card", Build.MANUFACTURER.orEmpty().lowercase() !in KEEP_CONTROLS),
+}
+
+/** Settings that are one of a few numbers. Tapping the row goes to the next of [options]. */
+enum class Choice(val key: String, val default: Int, val options: List<Int>) {
+    /** 0 Home, 1 Shorts, 2 Following, 3 Library. */
+    StartPage("start_page", 0, listOf(0, 1, 2, 3)),
+    /** Seconds that a double tap and the skip buttons go back or ahead. */
+    SeekStep("seek_step", 10, listOf(5, 10, 15, 30)),
+    /** Percent of normal speed every video starts at. */
+    Speed("default_speed", 100, listOf(75, 100, 125, 150, 175, 200)),
 }
 
 class Settings(private val context: Context, scope: CoroutineScope) {
@@ -53,6 +68,18 @@ class Settings(private val context: Context, scope: CoroutineScope) {
 
     fun isOn(switch: Switch): Boolean = switches.value.getValue(switch)
     suspend fun set(switch: Switch, on: Boolean) = write(booleanPreferencesKey(switch.key), on)
+
+    val choices: StateFlow<Map<Choice, Int>> = data.map { p -> Choice.entries.associateWith { p[intPreferencesKey(it.key)] ?: it.default } }
+        .stateIn(scope, SharingStarted.Eagerly, Choice.entries.associateWith { it.default })
+    fun value(choice: Choice): Int = choices.value.getValue(choice)
+    /** Read from disk, for the moments before [choices] has been loaded. */
+    suspend fun read(choice: Choice): Int = data.first()[intPreferencesKey(choice.key)] ?: choice.default
+    suspend fun next(choice: Choice) {
+        val now = read(choice)
+        write(intPreferencesKey(choice.key), choice.options[(choice.options.indexOf(now) + 1) % choice.options.size])
+    }
+
+    suspend fun clearSearches() = editSearches { emptyList() }
 
     /** The quality to start every video with, by its short side. 0 leaves it to the player. */
     val quality: Flow<Int> = data.map { it[QUALITY] ?: 0 }

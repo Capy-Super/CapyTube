@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> App registrate</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Una autorizzazione necessaria per il corretto funzionamento dei servizi microG non è stata concessa.</item>
-        <item quantity="other">Le autorizzazioni necessarie per il corretto funzionamento dei servizi microG non sono state concesse.</item>
+        <item quantity="one">Una autorizzazione necessaria per il corretto funzionamento dei servizi Capycro-G non è stata concessa.</item>
+        <item quantity="other">Le autorizzazioni necessarie per il corretto funzionamento dei servizi Capycro-G non sono state concesse.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Richiedi autorizzazione mancante</item>

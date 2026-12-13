@@ -30,11 +30,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.gms.R
 import com.google.android.material.color.MaterialColors
-import org.microg.gms.ui.updater.AppUpdater
+import org.microg.gms.ui.updater.CapyApps
 import org.microg.tools.ui.WindowInsetsHelper
 
 /**
- * Full-screen About page (laid out like Morphe Manager's About screen). Hosts [AboutFragment]
+ * Full-screen About page. Hosts [AboutFragment]
  * edge to edge without an app bar; Close and system back return to the settings.
  */
 class AboutActivity : AppCompatActivity() {
@@ -66,21 +66,16 @@ class AboutActivity : AppCompatActivity() {
 }
 
 /**
- * Fills the About version card's status from the release check, as Morphe's About shows its own:
- * the answer the last check came back with straight away, then a fresh check that rewords it.
- * "Up to date", or "Update available: <version>" with an Update pill that opens the update
- * sheet. Nothing stands there before a check or after a failed one: neither means up to date.
+ * Fills the About version card's status from the latest Capy release: "Up to date", or
+ * "Update available: <version>" with a pill that opens Capy Manager, which does the update.
+ * Nothing stands there when GitHub can't be reached: that does not mean up to date.
  */
 fun bindAboutUpdateStatus(activity: Activity, status: TextView, divider: View) {
-    showAboutUpdateStatus(activity, status, divider, AppUpdater.lastSeenLatest(activity))
-    val noIconVariant = activity.resources.getBoolean(R.bool.hide_launcher_icon_available)
-    val includePrerelease = AppUpdater.includePrerelease(activity)
     Thread {
-        val update = AppUpdater.fetchLatestUpdate(noIconVariant, includePrerelease)
-        AppUpdater.rememberLatest(activity, update, includePrerelease)
+        val latest = CapyApps.latest()
         activity.runOnUiThread {
             if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
-            showAboutUpdateStatus(activity, status, divider, update?.version)
+            showAboutUpdateStatus(activity, status, divider, latest)
         }
     }.start()
 }
@@ -88,7 +83,7 @@ fun bindAboutUpdateStatus(activity: Activity, status: TextView, divider: View) {
 private fun showAboutUpdateStatus(activity: Activity, status: TextView, divider: View, latest: String?) {
     val card = status.rootView
     val updateRow = card.findViewById<View>(org.microg.tools.ui.R.id.about_update_row)
-    val available = latest != null && AppUpdater.isNewerThanInstalled(latest)
+    val available = latest != null && CapyApps.isNewer(latest, CapyApps.version(activity))
     divider.visibility = if (latest != null) View.VISIBLE else View.GONE
     status.visibility = if (latest != null && !available) View.VISIBLE else View.GONE
     status.setText(org.microg.tools.ui.R.string.about_morphe_up_to_date)
@@ -98,7 +93,7 @@ private fun showAboutUpdateStatus(activity: Activity, status: TextView, divider:
             activity.getString(R.string.about_update_available, BidiFormatter.getInstance().unicodeWrap(latest))
         card.findViewById<TextView>(org.microg.tools.ui.R.id.about_update_badge)?.apply {
             setText(R.string.update_now)
-            setOnClickListener { AppUpdater.checkManually(activity) }
+            setOnClickListener { CapyApps.open(activity, CapyApps.MANAGER) }
         }
     }
 }

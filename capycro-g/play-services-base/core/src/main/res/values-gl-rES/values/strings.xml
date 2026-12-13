@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Activo en segundo plano</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> está a executarse en segundo plano.</string>
-    <string name="foreground_service_notification_big_text">Exclúe <xliff:g example="microG Services">%1$s</xliff:g> das optimizacións de batería ou cambia a configuración das notificacións para ocultar esta notificación.</string>
+    <string name="foreground_service_notification_big_text">Exclúe <xliff:g example="Capycro-G">%1$s</xliff:g> das optimizacións de batería ou cambia a configuración das notificacións para ocultar esta notificación.</string>
     <string name="foreground_action_battery_optimization">Optimización da batería</string>
     <string name="foreground_action_notification_settings">Axustes</string>
     <string name="menu_advanced">Avanzado</string>

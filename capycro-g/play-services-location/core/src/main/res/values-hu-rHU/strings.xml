@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Durva helymeghatározás kényszerítése</string>
     <string name="pref_location_app_force_coarse_summary">Mindig adjon durva helyet ennek az alkalmazásnak, figyelmen kívül hagyva annak jogosultsági szintjét.</string>
     <string name="prefcat_app_last_location">Utolsó jelentett hely</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">A jobb élmény érdekében kapcsolja be a készülék helymeghatározását, amely a microG helymeghatározó szolgáltatását használja.</string>
-    <string name="location_settings_dialog_message_title_to_continue">A folytatáshoz kapcsolja be a készülék helymeghatározását, amely a microG helymeghatározó szolgáltatását használja.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">A jobb élmény érdekében kapcsolja be a készülék helymeghatározását, amely a Capycro-G helymeghatározó szolgáltatását használja.</string>
+    <string name="location_settings_dialog_message_title_to_continue">A folytatáshoz kapcsolja be a készülék helymeghatározását, amely a Capycro-G helymeghatározó szolgáltatását használja.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Az eszközének szüksége lesz:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi-Fi, mobilhálózatok és érzékelők használata</string>
-    <string name="location_settings_dialog_message_grant_permissions">Helymeghatározási engedélyek megadása a microG szolgáltatásnak</string>
-    <string name="location_settings_dialog_message_gls_consent">Használja a microG helymeghatározó szolgáltatást; ennek keretében a microG időszakosan gyűjthet helyadatokat, és ezeket anonim módon használhatja fel a helymeghatározás pontosságának és a helyalapú szolgáltatások javítására.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Helymeghatározási engedélyek megadása a Capycro-G szolgáltatásnak</string>
+    <string name="location_settings_dialog_message_gls_consent">Használja a Capycro-G helymeghatározó szolgáltatást; ennek keretében a Capycro-G időszakosan gyűjthet helyadatokat, és ezeket anonim módon használhatja fel a helymeghatározás pontosságának és a helyalapú szolgáltatások javítására.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">A részletekért lépjen a helymeghatározási beállításokhoz.</string>
     <string name="location_settings_dialog_btn_cancel">Nem, köszönöm</string>
     <string name="location_settings_dialog_btn_sure">Rendben</string>

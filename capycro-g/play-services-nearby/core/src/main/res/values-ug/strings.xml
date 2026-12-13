@@ -54,7 +54,7 @@
     <string name="exposure_confirm_location_description">ئورۇن ئۇچۇرى زىيارەت ئىجازىتى زۆرۈر.</string>
     <string name="exposure_confirm_button">قوزغات</string>
     <string name="exposure_confirm_keys_title"><xliff:g example="Corona-Warn">%1$s</xliff:g> غا كىملىكىڭىزنى ھەمبەھىرلەمدۇ؟</string>
-    <string name="exposure_confirm_permission_description"><xliff:g example="microG Services">%1$s</xliff:g> قوشۇمچە ئىجازەتكە موھتاج.</string>
+    <string name="exposure_confirm_permission_description"><xliff:g example="Capycro-G">%1$s</xliff:g> قوشۇمچە ئىجازەتكە موھتاج.</string>
     <string name="pref_exposure_error_nearby_not_granted_title">ھېچقانداق ئىجازەت كېرەك ئەمەس</string>
     <string name="pref_exposure_error_nearby_not_granted_description">چېكىلسە ئۇچرىشىش ئۇقتۇرۇشىغا زۆرۈر ئىجازەت بېرىلىدۇ</string>
     <string name="exposure_grant_background_location_description">تۈگەي دېدى! كېيىنكى ئېكراندا «ھەمىشە يول قوي» نى تاللاپ ئارقا سۇپىدا ئورۇن ئۇچۇرىنى زىيارەت قىلىش ئىجازىتى بېرىپ، ئاندىن قايت توپچىنى چېكىڭ.</string>

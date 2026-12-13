@@ -16,17 +16,17 @@
     <string name="location_app_last_access_at">Son giriş: <xliff:g example="Dünən, 02:20 PM"> %1$s</xliff:g></string>
     <string name="pref_location_app_force_coarse_title">Kobud yeri zorla</string>
     <string name="pref_location_app_force_coarse_summary">İcazə səviyyəsinə məhəl qoymadan həmişə bu tətbiqə kobud yerləri qaytarın.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Davam etmək üçün microG-nin məkan xidmətin istifadə edən cihaz məkanın aktiv et</string>
+    <string name="location_settings_dialog_message_title_to_continue">Davam etmək üçün Capycro-G-nin məkan xidmətin istifadə edən cihaz məkanın aktiv et</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Cihazınız aşağıdakıları tələb edəcək:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, mobil şəbəkələr və sensorları istifadə edin</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG Xidmətinə məkan icazələri ver</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G Xidmətinə məkan icazələri ver</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Təfərrüatlar üçün məkan tənzimləmələrinə keçin.</string>
     <string name="location_settings_dialog_btn_cancel">Xeyr, təşəkkür</string>
     <string name="location_settings_dialog_btn_sure">Oldu</string>
     <string name="pref_location_custom_url_details">/v1/geolocate yolu avtomatik olaraq əlavə olunur. Məkan təminatçısı açar tələb edirsə, o, kök URL-ə sorğu faktoru kimi əlavə edilə bilər.</string>
     <string name="pref_location_custom_url_input_hint">Fərdi xidmət URL-i</string>
     <string name="pref_geocoder_nominatim_enabled_summary">OpenStreetMap Nominatim istifadə edərək ünvanları qəbul et.</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Daha yaxşı təcrübə üçün microG-nin məkan xidmətin istifadə edən cihazın məkanın aktiv et</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Daha yaxşı təcrübə üçün Capycro-G-nin məkan xidmətin istifadə edən cihazın məkanın aktiv et</string>
     <string name="pref_location_custom_url_summary">Bu, fərdi xidmət URL-i təyin etməyə imkan verir. Yanlış dəyərlər məkan xidmətlərinin cavab verməməsi və ya tamamilə əlçatan olmaması ilə nəticələnə bilər.</string>
-    <string name="location_settings_dialog_message_gls_consent">microG məkan xidmətin istifadə edin; bu xidmətin bir hissəsi kimi microG məkan məlumatını vaxtaşırı toplaya və məkan dəqiqliyini və məkan əsaslı xidmətləri təkmilləşdirmək üçün bu məlumatı gizli şəkildə istifadə edə bilər.</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G məkan xidmətin istifadə edin; bu xidmətin bir hissəsi kimi Capycro-G məkan məlumatını vaxtaşırı toplaya və məkan dəqiqliyini və məkan əsaslı xidmətləri təkmilləşdirmək üçün bu məlumatı gizli şəkildə istifadə edə bilər.</string>
 </resources>

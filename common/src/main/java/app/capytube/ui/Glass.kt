@@ -237,7 +237,7 @@ fun SeekBar(
     val thickness by animateDpAsState(if (held) 11.dp else 5.dp, bouncy(), label = "seek")
     val change by rememberUpdatedState(onChange)
     val done by rememberUpdatedState(onDone)
-    val wave = rememberRipple(playing && !held)
+    val wave = rememberRipple()
     Box(
         modifier.fillMaxWidth().height(36.dp)
             .semantics {
@@ -298,7 +298,10 @@ fun SeekBar(
     )
 }
 
-/** The ripple of a line that shows something playing: it runs while there is sound and calms down with it. */
+/**
+ * The ripple of a line that shows something playing. It stands still: its crests are fixed along
+ * the line, so it only grows as the time reaches further, and keeps its shape when paused.
+ */
 class Ripple(private val strength: State<Float>, private val phase: FloatState) {
     /** Draws the part from the left edge to [end], around the height [y]. */
     fun DrawScope.ripple(end: Float, y: Float, thickness: Float, color: Color, height: Float, length: Float) {
@@ -317,18 +320,8 @@ class Ripple(private val strength: State<Float>, private val phase: FloatState) 
 }
 
 @Composable
-fun rememberRipple(moving: Boolean): Ripple {
-    val strength = animateFloatAsState(if (moving) 1f else 0f, spring(1f, 160f), label = "ripple")
-    val phase = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(moving) {
-        var before = 0L
-        while (moving) withFrameNanos { now ->
-            if (before != 0L) phase.floatValue = (phase.floatValue + (now - before) / 1.5e9f) % 1f
-            before = now
-        }
-    }
-    return remember { Ripple(strength, phase) }
-}
+fun rememberRipple(): Ripple =
+    remember { Ripple(mutableFloatStateOf(1f), mutableFloatStateOf(0f)) }
 
 /** Hairline that keeps pictures from melting into a background of the same colour. */
 @Composable

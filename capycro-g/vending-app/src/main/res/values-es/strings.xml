@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Acompañante de microG</string>
-    <string name="toast_installed">No se puede utilizar el Acompañante de microG de forma independiente. Se abrió la configuración de microG en su lugar.</string>
-    <string name="toast_not_installed">El Acompañante de microG no puede utilizarse de forma independiente. Instale los servicios de microG para utilizar microG.</string>
+    <string name="app_name">Acompañante de Capycro-G</string>
+    <string name="toast_installed">No se puede utilizar el Acompañante de Capycro-G de forma independiente. Se abrió la configuración de Capycro-G en su lugar.</string>
+    <string name="toast_not_installed">El Acompañante de Capycro-G no puede utilizarse de forma independiente. Instale los servicios de Capycro-G para utilizar Capycro-G.</string>
     <string name="license_notification_title">%1$s no pudo verificar la licencia</string>
     <string name="license_notification_body">Si la aplicación no funciona correctamente, accede a la cuenta de Google con la que compraste la aplicación.</string>
     <string name="license_notification_sign_in">Acceder</string>
@@ -49,8 +49,8 @@
     <string name="billing_permission_label">Servicio de facturación de Google Play</string>
     <string name="app_install_permission_allowed">Permitir</string>
     <string name="app_install_needs_permissions_title">Instalador de Apps</string>
-    <string name="app_install_allow_to_install_third_app">Permitir que \"microG Companion\" instale Apps descargadas desde \"%1$s\"</string>
+    <string name="app_install_allow_to_install_third_app">Permitir que \"Capycro-G Companion\" instale Apps descargadas desde \"%1$s\"</string>
     <string name="app_install_refuse_permission_remind">Si lo rechaza, la instalación de la aplicación fallará.</string>
-    <string name="app_install_refuse_permission_remind_sub">Puede modificar el estado de autorización de los permisos en cualquier momento en la configuración de los Servicios de microG.</string>
+    <string name="app_install_refuse_permission_remind_sub">Puede modificar el estado de autorización de los permisos en cualquier momento en la configuración de los Servicios de Capycro-G.</string>
     <string name="app_install_not_remind_again">Mantener esta selección y no volver a preguntar</string>
 </resources>

@@ -5,7 +5,7 @@
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Активный в фоновом режиме</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> работает в фоновом режиме.</string>
-    <string name="foreground_service_notification_big_text">Отключите экономию заряда батареи для <xliff:g example="microG Services">%1$s</xliff:g>, чтобы убрать это уведомление.</string>
+    <string name="foreground_service_notification_big_text">Отключите экономию заряда батареи для <xliff:g example="Capycro-G">%1$s</xliff:g>, чтобы убрать это уведомление.</string>
     <string name="menu_advanced">Дополнительно</string>
     <string name="list_no_item_none">Пусто</string>
     <string name="list_item_see_all">Показать всё</string>

@@ -28,13 +28,13 @@
     <string name="pref_location_app_force_coarse_title">Forcer la localisation approximative</string>
     <string name="pref_location_app_force_coarse_summary">Toujours renvoyer des localisations approximatives à cette application, en ignorant son niveau d\'autorisation.</string>
     <string name="prefcat_app_last_location">Dernière localisation signalée</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Pour une meilleure expérience, activez la localisation de l\'appareil, qui utilise le service de localisation de microG.
+    <string name="location_settings_dialog_message_title_for_better_experience">Pour une meilleure expérience, activez la localisation de l\'appareil, qui utilise le service de localisation de Capycro-G.
 </string>
-    <string name="location_settings_dialog_message_title_to_continue">Pour continuer, activez la localisation de l\'appareil, qui utilise le service de localisation de microG.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Pour continuer, activez la localisation de l\'appareil, qui utilise le service de localisation de Capycro-G.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Votre appareil devra :</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Utiliser le GPS, le Wi-Fi, les réseaux mobiles et les capteurs</string>
-    <string name="location_settings_dialog_message_grant_permissions">Accorder les autorisations de localisation à microG Service</string>
-    <string name="location_settings_dialog_message_gls_consent">Utiliser le service de localisation de microG ; dans le cadre de ce service, microG peut collecter périodiquement des données de localisation et les utiliser de manière anonyme pour améliorer la précision de la localisation et les services basés sur la localisation.
+    <string name="location_settings_dialog_message_grant_permissions">Accorder les autorisations de localisation à Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Utiliser le service de localisation de Capycro-G ; dans le cadre de ce service, Capycro-G peut collecter périodiquement des données de localisation et les utiliser de manière anonyme pour améliorer la précision de la localisation et les services basés sur la localisation.
 </string>
     <string name="location_settings_dialog_message_details_end_paragraph">Pour plus de détails, accédez aux paramètres de localisation.</string>
     <string name="location_settings_dialog_btn_cancel">Non merci</string>

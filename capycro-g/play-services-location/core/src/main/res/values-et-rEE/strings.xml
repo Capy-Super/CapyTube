@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Sunni ligikaudne asukoht</string>
     <string name="pref_location_app_force_coarse_summary">Tagasta sellele rakendusele alati ligikaudsed asukohad, ignoreerides selle õiguste taset.</string>
     <string name="prefcat_app_last_location">Viimane teatatud asukoht</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Parema kogukustuse jaoks lülitage sisse seadme asukohateenus, mis kasutab microG asukohateenust</string>
-    <string name="location_settings_dialog_message_title_to_continue">Jätkamiseks lülitage sisse seadme asukohateenus, mis kasutab microG asukohateenust</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Parema kogukustuse jaoks lülitage sisse seadme asukohateenus, mis kasutab Capycro-G asukohateenust</string>
+    <string name="location_settings_dialog_message_title_to_continue">Jätkamiseks lülitage sisse seadme asukohateenus, mis kasutab Capycro-G asukohateenust</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Teie seadmel on vaja:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Kasutada GPS-i, Wi-Fi-d, mobiilvõrke ja sensoreid</string>
-    <string name="location_settings_dialog_message_grant_permissions">Anda asukoha õigused microG teenusele</string>
-    <string name="location_settings_dialog_message_gls_consent">Kasutada microG asukohateenust; selle teenuse raames võib microG perioodiliselt koguda asukohandmeid ja kasutada neid andmeid anonüümselt, et parandada asukoha täpsust ja asukohapõhiseid teenuseid.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Anda asukoha õigused Capycro-G teenusele</string>
+    <string name="location_settings_dialog_message_gls_consent">Kasutada Capycro-G asukohateenust; selle teenuse raames võib Capycro-G perioodiliselt koguda asukohandmeid ja kasutada neid andmeid anonüümselt, et parandada asukoha täpsust ja asukohapõhiseid teenuseid.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Väata lähemalt asukohasättetest.</string>
     <string name="location_settings_dialog_btn_cancel">Ei tänud</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

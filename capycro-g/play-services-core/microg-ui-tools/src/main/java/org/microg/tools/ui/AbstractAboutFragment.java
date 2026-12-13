@@ -119,8 +119,24 @@ public abstract class AbstractAboutFragment extends Fragment {
         return null;
     }
 
-    /** Morphe's official links, the same targets Morphe Manager uses. */
-    private static final String URL_WEBSITE = "https://morphe.software";
+    /** Where the Capy apps live: one repository, one release with all three apps. */
+    private static final String URL_REPOSITORY = "https://github.com/CodeForFee/CapyTube";
+    private static final String PACKAGE_MANAGER = "app.capytube.manager";
+    private static final String PACKAGE_TUBE = "app.capytube";
+
+    /** Opens a Capy app, or the release page to get it when it is not installed. */
+    private void openApp(String packageName) {
+        Intent launch = requireContext().getPackageManager().getLaunchIntentForPackage(packageName);
+        if (launch != null) {
+            try {
+                startActivity(launch);
+                return;
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to open " + packageName, e);
+            }
+        }
+        openUrl(URL_REPOSITORY + "/releases/latest");
+    }
 
     /**
      * Fills the version card's status row (up to date / update available). The app module
@@ -167,13 +183,11 @@ public abstract class AbstractAboutFragment extends Fragment {
         loadUpdateStatus(aboutRoot.findViewById(R.id.about_status), aboutRoot.findViewById(R.id.about_status_divider));
 
         // Official links.
-        bindLink(aboutRoot, R.id.morphe_donate, URL_WEBSITE + "/donate");
-        bindLink(aboutRoot, R.id.morphe_website, URL_WEBSITE);
-        bindLink(aboutRoot, R.id.morphe_github, "https://github.com/MorpheApp");
-        bindLink(aboutRoot, R.id.morphe_reddit, "https://reddit.com/r/MorpheApp");
-        bindLink(aboutRoot, R.id.morphe_translations, URL_WEBSITE + "/translate");
-        aboutRoot.findViewById(R.id.morphe_contributors).setOnClickListener(v -> openContributors());
-        aboutRoot.findViewById(R.id.morphe_supporters).setOnClickListener(v -> openSupporters());
+        aboutRoot.findViewById(R.id.morphe_donate).setOnClickListener(v -> openApp(PACKAGE_MANAGER));
+        aboutRoot.findViewById(R.id.morphe_website).setOnClickListener(v -> openApp(PACKAGE_TUBE));
+        bindLink(aboutRoot, R.id.morphe_github, URL_REPOSITORY);
+        bindLink(aboutRoot, R.id.morphe_reddit, URL_REPOSITORY + "/issues");
+        bindLink(aboutRoot, R.id.morphe_translations, URL_REPOSITORY + "/releases");
 
         // Two links per row, stacked when a label does not fit its half of the row (large system
         // font or long translations), so labels are never broken in the middle of a word.
@@ -251,15 +265,6 @@ public abstract class AbstractAboutFragment extends Fragment {
         return aboutRoot;
     }
 
-    /** Shows who contributed. The app module lists them in the app; by default, the web page. */
-    protected void openContributors() {
-        openUrl("https://github.com/MorpheApp/MicroG-RE/graphs/contributors");
-    }
-
-    /** Shows who supports Morphe. The app module lists them in the app; by default, the web page. */
-    protected void openSupporters() {
-        openUrl("https://opencollective.com/morpheapp");
-    }
 
     /**
      * Lays out each row of links side by side if every label fits on one line in half the row,

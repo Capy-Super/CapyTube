@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="toast_installed">Nie można używać microG Companion niezależnie. Zamiast tego otwarto ustawienia usług microG.</string>
-    <string name="toast_not_installed">Nie można używać microG Companion niezależnie. Zainstaluj usługi microG, aby korzystać z microG.</string>
-    <string name="app_name">microG Companion</string>
+    <string name="toast_installed">Nie można używać Capycro-G Companion niezależnie. Zamiast tego otwarto ustawienia usług Capycro-G.</string>
+    <string name="toast_not_installed">Nie można używać Capycro-G Companion niezależnie. Zainstaluj usługi Capycro-G, aby korzystać z Capycro-G.</string>
+    <string name="app_name">Capycro-G Companion</string>
     <string name="pay_disabled">Płatność nie jest obecnie możliwa</string>
     <string name="error_passwd">Wprowadzone hasło jest nieprawidłowe.</string>
     <string name="error_unknown">Nieznany błąd, wyjdź i spróbuj ponownie.</string>
@@ -49,8 +49,8 @@
     <string name="installer_notification_progress_splitinstall_click_install">Dotknij aby zainstalować komponenty wymagane przez %s</string>
     <string name="app_install_permission_allowed">Zezwól</string>
     <string name="app_install_needs_permissions_title">Instalator aplikacji</string>
-    <string name="app_install_allow_to_install_third_app">Zezwalaj aplikacji „microG Companion” na instalowanie aplikacji pobranych z „%1$s”</string>
+    <string name="app_install_allow_to_install_third_app">Zezwalaj aplikacji „Capycro-G Companion” na instalowanie aplikacji pobranych z „%1$s”</string>
     <string name="app_install_refuse_permission_remind">Jeśli odmówisz, instalacja aplikacji nie powiedzie się.</string>
-    <string name="app_install_refuse_permission_remind_sub">W dowolnym momencie można zmodyfikować uprawnienia statusu autoryzacji w ustawieniach usługi microG.</string>
+    <string name="app_install_refuse_permission_remind_sub">W dowolnym momencie można zmodyfikować uprawnienia statusu autoryzacji w ustawieniach usługi Capycro-G.</string>
     <string name="app_install_not_remind_again">Zachowaj ten wybór i nie pytaj ponownie</string>
 </resources>

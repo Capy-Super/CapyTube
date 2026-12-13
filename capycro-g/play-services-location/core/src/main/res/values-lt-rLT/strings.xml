@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Priverstinai teikti apytikslę vietą</string>
     <string name="pref_location_app_force_coarse_summary">Visada šiai programai teikti apytikslias vietas, nepaisant jos leidimų lygio.</string>
     <string name="prefcat_app_last_location">Paskutinė pranešta vieta</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Kad patirtis būtų geresnė, įjunkite įrenginio vietos nustatymą, kuris naudoja microG vietos nustatymo paslaugą</string>
-    <string name="location_settings_dialog_message_title_to_continue">Norėdami tęsti, įjunkite įrenginio vietos nustatymą, kuris naudoja microG vietos nustatymo paslaugą</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Kad patirtis būtų geresnė, įjunkite įrenginio vietos nustatymą, kuris naudoja Capycro-G vietos nustatymo paslaugą</string>
+    <string name="location_settings_dialog_message_title_to_continue">Norėdami tęsti, įjunkite įrenginio vietos nustatymą, kuris naudoja Capycro-G vietos nustatymo paslaugą</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Jūsų įrenginiui reikės:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Naudoti GPS, Wi-Fi, mobiliojo ryšio tinklus ir jutiklius</string>
-    <string name="location_settings_dialog_message_grant_permissions">Suteikti vietos nustatymo leidimus microG paslaugai</string>
-    <string name="location_settings_dialog_message_gls_consent">Naudoti microG vietos nustatymo paslaugą; kaip šios paslaugos dalį, microG gali periodiškai rinkti vietos duomenis ir anonimiškai juos naudoti siekdamas pagerinti vietos nustatymo tikslumą ir su vieta susijusias paslaugas.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Suteikti vietos nustatymo leidimus Capycro-G paslaugai</string>
+    <string name="location_settings_dialog_message_gls_consent">Naudoti Capycro-G vietos nustatymo paslaugą; kaip šios paslaugos dalį, Capycro-G gali periodiškai rinkti vietos duomenis ir anonimiškai juos naudoti siekdamas pagerinti vietos nustatymo tikslumą ir su vieta susijusias paslaugas.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Išsamesnės informacijos rasite vietos nustatymo nuostatose.</string>
     <string name="location_settings_dialog_btn_cancel">Ne, ačiū</string>
     <string name="location_settings_dialog_btn_sure">Gerai</string>

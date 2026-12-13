@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> регистрирани апликации</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Дозволата потребна за правилно функционирање на microG услугите не е дадена.</item>
-        <item quantity="other">Дозволите потребни за правилно функционирање на услугите на microG не се доделуваат.</item>
+        <item quantity="one">Дозволата потребна за правилно функционирање на Capycro-G услугите не е дадена.</item>
+        <item quantity="other">Дозволите потребни за правилно функционирање на услугите на Capycro-G не се доделуваат.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Барањето недостасува дозвола</item>

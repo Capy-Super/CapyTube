@@ -214,6 +214,8 @@
         <intent>
             <action android:name="com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService" />
         </intent>
+        <package android:name="app.capytube" />
+        <package android:name="app.capytube.manager" />
     </queries>
     <!-- // RE changes end -->
 
@@ -1020,7 +1022,7 @@
         <activity
             android:name="org.microg.gms.ui.SettingsDashboardActivity"
             android:icon="@mipmap/ic_launcher"
-            android:label="Legacy microG Settings"
+            android:label="Legacy Capycro-G Settings"
             android:process=":ui"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:taskAffinity="org.microg.gms.settings" />
@@ -1752,20 +1754,6 @@
         <meta-data
             android:name="org.microg.gms.settings.gcm_enable_mcs_service"
             android:value="true" />
-
-        <receiver
-            android:name="org.microg.gms.ui.updater.UpdateCheckReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="org.microg.gms.ui.updater.CHECK" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-        </receiver>
     </application>
 
 </manifest>

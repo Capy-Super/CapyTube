@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Sisebenza ngemuva</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> isebenza ngemuva.</string>
-    <string name="foreground_service_notification_big_text">Khipha u<xliff:g example="microG Services">%1$s</xliff:g> ekuhambelaneni nokulondolozwa kwamandla ebhethri noma ushintshe izilungiselelo zezaziso ukuze ufihle le nozzles aziso.</string>
+    <string name="foreground_service_notification_big_text">Khipha u<xliff:g example="Capycro-G">%1$s</xliff:g> ekuhambelaneni nokulondolozwa kwamandla ebhethri noma ushintshe izilungiselelo zezaziso ukuze ufihle le nozzles aziso.</string>
     <string name="foreground_action_battery_optimization">Ukuhambisana kwebhethri</string>
     <string name="foreground_action_notification_settings">Izilungiselelo</string>
     <string name="menu_advanced">Okuthuthukile</string>

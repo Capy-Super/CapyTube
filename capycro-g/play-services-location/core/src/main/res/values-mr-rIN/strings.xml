@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">अंदाजित स्थान जबरदस्ती करा</string>
     <string name="pref_location_app_force_coarse_summary">या अॅपला नेहमी अंदाजित स्थान परत करा, त्याची परवानगी पातळीकडे दुर्लक्ष करा.</string>
     <string name="prefcat_app_last_location">शेवटचे नोंदवलेले स्थान</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">चांगल्या अनुभवासाठी, डिव्हाइस स्थान चालू करा, जे microG ची स्थान सेवा वापरते.</string>
-    <string name="location_settings_dialog_message_title_to_continue">सुरू ठेवण्यासाठी, डिव्हाइस स्थान चालू करा, जे microG ची स्थान सेवा वापरते.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">चांगल्या अनुभवासाठी, डिव्हाइस स्थान चालू करा, जे Capycro-G ची स्थान सेवा वापरते.</string>
+    <string name="location_settings_dialog_message_title_to_continue">सुरू ठेवण्यासाठी, डिव्हाइस स्थान चालू करा, जे Capycro-G ची स्थान सेवा वापरते.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">तुमच्या डिव्हाइसला आवश्यक असेल:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, सेल नेटवर्क आणि सेन्सर वापरा</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG सेवेला स्थान परवानग्या द्या</string>
-    <string name="location_settings_dialog_message_gls_consent">microG स्थान सेवा वापरा; या सेवेचा भाग म्हणून, microG स्थान डेटा नियमितपणे संग्रहित करू शकते आणि या डेटाचा अज्ञात रितीने वापर करून स्थान अचूकता आणि स्थान-आधारित सेवा सुधारू शकते.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G सेवेला स्थान परवानग्या द्या</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G स्थान सेवा वापरा; या सेवेचा भाग म्हणून, Capycro-G स्थान डेटा नियमितपणे संग्रहित करू शकते आणि या डेटाचा अज्ञात रितीने वापर करून स्थान अचूकता आणि स्थान-आधारित सेवा सुधारू शकते.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">तपशीलांसाठी, स्थान सेटिंग्जवर जा.</string>
     <string name="location_settings_dialog_btn_cancel">नको, धन्यवाद</string>
     <string name="location_settings_dialog_btn_sure">ठीक आहे</string>

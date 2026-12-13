@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">በስተጀርባ ንቁ ነው</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> በስተጀርባ እየሰራ ነው።</string>
-    <string name="foreground_service_notification_big_text">ይህንን ማሳወቂያ ለመደበቅ <xliff:g example="microG Services">%1$s</xliff:g>ን ከባትሪ ማመቻቻዎች ውጭ ያድርጉ ወይም የማሳወቂያ ቅንብሮችን ይቀይሩ።</string>
+    <string name="foreground_service_notification_big_text">ይህንን ማሳወቂያ ለመደበቅ <xliff:g example="Capycro-G">%1$s</xliff:g>ን ከባትሪ ማመቻቻዎች ውጭ ያድርጉ ወይም የማሳወቂያ ቅንብሮችን ይቀይሩ።</string>
     <string name="foreground_action_battery_optimization">የባትሪ ማመቻቸት</string>
     <string name="foreground_action_notification_settings">ቅንብሮች</string>
     <string name="menu_advanced">የላቀ</string>

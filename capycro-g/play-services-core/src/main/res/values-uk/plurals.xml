@@ -27,10 +27,10 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> застосунків зареєстровано</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Не надано дозвіл, якій необхідний для нормальної роботи microG Services.</item>
-        <item quantity="few">Не надано дозволи, які необхідні для нормальної роботи microG Services.</item>
-        <item quantity="many">Не надано дозволів, які необхідні для нормальної роботи microG Services.</item>
-        <item quantity="other">Не надано дозволів, які необхідні для нормальної роботи microG Services.</item>
+        <item quantity="one">Не надано дозвіл, якій необхідний для нормальної роботи Capycro-G.</item>
+        <item quantity="few">Не надано дозволи, які необхідні для нормальної роботи Capycro-G.</item>
+        <item quantity="many">Не надано дозволів, які необхідні для нормальної роботи Capycro-G.</item>
+        <item quantity="other">Не надано дозволів, які необхідні для нормальної роботи Capycro-G.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Запитати відсутній дозвіл</item>

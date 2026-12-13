@@ -25,9 +25,9 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> applications enregistrées</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Une autorisation requise pour le bon fonctionnement des services microG est manquante.</item>
-        <item quantity="many">Plusieurs autorisations requises pour le bon fonctionnement des services microG sont manquantes.</item>
-        <item quantity="other">Plusieurs autorisations requises pour le bon fonctionnement des services microG sont manquantes.</item>
+        <item quantity="one">Une autorisation requise pour le bon fonctionnement des services Capycro-G est manquante.</item>
+        <item quantity="many">Plusieurs autorisations requises pour le bon fonctionnement des services Capycro-G sont manquantes.</item>
+        <item quantity="other">Plusieurs autorisations requises pour le bon fonctionnement des services Capycro-G sont manquantes.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Demander l\'autorisation manquante</item>

@@ -20,8 +20,8 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> тіркелген қолданба</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">microG қызметтерінің дұрыс жұмыс істеуі үшін қажетті рұқсат берілмеді.</item>
-        <item quantity="other">microG қызметтерінің дұрыс жұмыс істеуі үшін қажетті рұқсаттар берілмеді.</item>
+        <item quantity="one">Capycro-G қызметтерінің дұрыс жұмыс істеуі үшін қажетті рұқсат берілмеді.</item>
+        <item quantity="other">Capycro-G қызметтерінің дұрыс жұмыс істеуі үшін қажетті рұқсаттар берілмеді.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Жетіспейтін рұқсатты сұрау</item>

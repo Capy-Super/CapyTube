@@ -58,8 +58,11 @@ private val Type = Typography(
     labelSmall = TextStyle(fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium),
 )
 
+/** Dark with a truly black page, for OLED screens: those pixels are simply off. */
+private val Black = Dark.copy(background = Color.Black, surface = Color(0xCC161514), surfaceContainerHigh = Color(0xFF181716), surfaceContainerHighest = Color(0xFF262422))
+
 @Composable
-fun CapyTheme(glass: Boolean, content: @Composable () -> Unit) =
-    MaterialTheme(if (isSystemInDarkTheme()) Dark else Light, typography = Type) {
+fun CapyTheme(glass: Boolean, pureBlack: Boolean = false, content: @Composable () -> Unit) =
+    MaterialTheme(if (!isSystemInDarkTheme()) Light else if (pureBlack) Black else Dark, typography = Type) {
         CompositionLocalProvider(LocalGlassEnabled provides glass, content = content)
     }

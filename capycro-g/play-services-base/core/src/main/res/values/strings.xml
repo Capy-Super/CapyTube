@@ -7,7 +7,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Active in background</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> is running in background.</string>
-    <string name="foreground_service_notification_big_text">Exclude <xliff:g example="microG Services">%1$s</xliff:g> from battery optimizations or change notification settings to hide this notification.</string>
+    <string name="foreground_service_notification_big_text">Exclude <xliff:g example="Capycro-G">%1$s</xliff:g> from battery optimizations or change notification settings to hide this notification.</string>
     <string name="foreground_action_battery_optimization">Battery optimization</string>
     <string name="foreground_action_notification_settings">Settings</string>
 
@@ -26,7 +26,7 @@
     <string name="service_status_manual">Manual</string>
     <string name="service_status_enabled_short">On</string>
     <string name="service_status_disabled_short">Off</string>
-    <string name="morphe" translatable="false">Morphe</string>
+    <string name="morphe" translatable="false">Capy</string>
     <string name="vanced" translatable="false">Vanced</string>
     <string name="revanced" translatable="false">ReVanced</string>
     <string name="youtube_advanced" translatable="false">YT Advanced</string>

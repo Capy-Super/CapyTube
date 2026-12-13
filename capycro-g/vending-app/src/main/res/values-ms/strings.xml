@@ -21,7 +21,7 @@
     <string name="billing_permission_desc">Membolehkan pengguna membeli item melalui Google Play dari dalam aplikasi ini.</string>
     <string name="app_install_permission_allowed">Benarkan</string>
     <string name="app_install_needs_permissions_title">Pemasang Aplikasi</string>
-    <string name="app_install_allow_to_install_third_app">Benarkan \"microG Companion\" memasang aplikasi yang dimuat turun daripada \"%1$s\"</string>
+    <string name="app_install_allow_to_install_third_app">Benarkan \"Capycro-G Companion\" memasang aplikasi yang dimuat turun daripada \"%1$s\"</string>
     <string name="app_install_refuse_permission_remind">Jika anda menolak, pemasangan aplikasi akan gagal.</string>
     <string name="app_install_not_remind_again">Kekalkan pilihan ini dan jangan tanya lagi</string>
 </resources>

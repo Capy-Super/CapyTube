@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Groben Standort erzwingen</string>
     <string name="pref_location_app_force_coarse_summary">Immer grobe Standorte an diese App zurückgeben, unabhängig von ihrer Berechtigungsstufe.</string>
     <string name="prefcat_app_last_location">Zuletzt gemeldeter Standort</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Für eine bessere Erfahrung aktivieren Sie den Gerätestandort, der den Standortdienst von microG verwendet.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Um fortzufahren, aktivieren Sie den Gerätestandort, der den Standortdienst von microG verwendet.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Für eine bessere Erfahrung aktivieren Sie den Gerätestandort, der den Standortdienst von Capycro-G verwendet.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Um fortzufahren, aktivieren Sie den Gerätestandort, der den Standortdienst von Capycro-G verwendet.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Ihr Gerät muss Folgendes tun:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, WLAN, Mobilfunknetze und Sensoren verwenden</string>
-    <string name="location_settings_dialog_message_grant_permissions">Standortberechtigungen an den microG-Dienst erteilen</string>
-    <string name="location_settings_dialog_message_gls_consent">Den microG-Standortdienst verwenden; im Rahmen dieses Dienstes kann microG regelmäßig Standortdaten sammeln und diese Daten anonym verwenden, um die Standortgenauigkeit und standortbezogene Dienste zu verbessern.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Standortberechtigungen an den Capycro-G-Dienst erteilen</string>
+    <string name="location_settings_dialog_message_gls_consent">Den Capycro-G-Standortdienst verwenden; im Rahmen dieses Dienstes kann Capycro-G regelmäßig Standortdaten sammeln und diese Daten anonym verwenden, um die Standortgenauigkeit und standortbezogene Dienste zu verbessern.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Details finden Sie in den Standorteinstellungen.</string>
     <string name="location_settings_dialog_btn_cancel">Nein danke</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

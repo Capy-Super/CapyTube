@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">اجبار مکان تقریبی</string>
     <string name="pref_location_app_force_coarse_summary">همیشه مکان‌های تقریبی را به این برنامه برمی‌گرداند و سطح مجوز آن را نادیده می‌گیرد.</string>
     <string name="prefcat_app_last_location">آخرین مکان گزارش‌شده</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">برای تجربهٔ بهتر، مکان دستگاه را که از سرویس مکان microG استفاده می‌کند روشن کنید</string>
-    <string name="location_settings_dialog_message_title_to_continue">برای ادامه، مکان دستگاه را که از سرویس مکان microG استفاده می‌کند روشن کنید</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">برای تجربهٔ بهتر، مکان دستگاه را که از سرویس مکان Capycro-G استفاده می‌کند روشن کنید</string>
+    <string name="location_settings_dialog_message_title_to_continue">برای ادامه، مکان دستگاه را که از سرویس مکان Capycro-G استفاده می‌کند روشن کنید</string>
     <string name="location_settings_dialog_message_details_start_paragraph">دستگاه شما باید این کارها را انجام دهد:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">از GPS، Wi‑Fi، شبکه‌های تلفن همراه و حسگرها استفاده کند</string>
-    <string name="location_settings_dialog_message_grant_permissions">مجوزهای مکان را به سرویس microG اعطا کند</string>
-    <string name="location_settings_dialog_message_gls_consent">از سرویس مکان microG استفاده کند؛ microG ممکن است به‌عنوان بخشی از این سرویس، به‌طور دوره‌ای داده‌های مکان را جمع‌آوری و برای بهبود دقت مکان و سرویس‌های مبتنی بر مکان، به‌صورت ناشناس استفاده کند.</string>
+    <string name="location_settings_dialog_message_grant_permissions">مجوزهای مکان را به سرویس Capycro-G اعطا کند</string>
+    <string name="location_settings_dialog_message_gls_consent">از سرویس مکان Capycro-G استفاده کند؛ Capycro-G ممکن است به‌عنوان بخشی از این سرویس، به‌طور دوره‌ای داده‌های مکان را جمع‌آوری و برای بهبود دقت مکان و سرویس‌های مبتنی بر مکان، به‌صورت ناشناس استفاده کند.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">برای جزئیات، به تنظیمات مکان بروید.</string>
     <string name="location_settings_dialog_btn_cancel">نه، متشکرم</string>
     <string name="location_settings_dialog_btn_sure">تأیید</string>

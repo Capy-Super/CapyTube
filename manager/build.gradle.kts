@@ -4,7 +4,7 @@ plugins {
 }
 
 // Raised by hand when Manager changes; every CapyTube release ships the current one.
-val version = "1.0.0"
+val version = "1.0.1"
 val keystore = providers.environmentVariable("KEYSTORE_FILE").orNull
 
 android {

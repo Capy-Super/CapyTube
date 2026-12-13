@@ -13,7 +13,7 @@
     <string name="service_status_enabled_short">Ввімк</string>
     <string name="open_app">Відкрити</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> працює у фоновому режимі.</string>
-    <string name="foreground_service_notification_big_text">Виключити <xliff:g example="microG Services">%1$s</xliff:g> з оптимізації батареї або змінити налаштування сповіщень, щоб приховати це сповіщення.</string>
+    <string name="foreground_service_notification_big_text">Виключити <xliff:g example="Capycro-G">%1$s</xliff:g> з оптимізації батареї або змінити налаштування сповіщень, щоб приховати це сповіщення.</string>
     <string name="list_item_see_all">Показати все</string>
     <string name="service_status_disabled_short">Вимк</string>
     <string name="menu_game_managed">Керування ігровими обліковими записами</string>

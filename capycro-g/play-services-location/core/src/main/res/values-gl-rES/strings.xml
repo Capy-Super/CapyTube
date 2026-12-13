@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Forzar a localización aproximada</string>
     <string name="pref_location_app_force_coarse_summary">Devolve sempre localizacións aproximadas a esta aplicación, ignorando o seu nivel de permiso.</string>
     <string name="prefcat_app_last_location">Última localización rexistrada</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Para unha mellor experiencia, activa a localización do dispositivo, que utiliza o servizo de localización de microG.</string>
-    <string name="location_settings_dialog_message_title_to_continue">Para continuar, activa a localización do dispositivo, que utiliza o servizo de localización de microG.</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Para unha mellor experiencia, activa a localización do dispositivo, que utiliza o servizo de localización de Capycro-G.</string>
+    <string name="location_settings_dialog_message_title_to_continue">Para continuar, activa a localización do dispositivo, que utiliza o servizo de localización de Capycro-G.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">O teu dispositivo deberá:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Usa GPS, Wi-Fi, redes móbiles e sensores</string>
-    <string name="location_settings_dialog_message_grant_permissions">Concede permisos de localización ao servizo microG</string>
-    <string name="location_settings_dialog_message_gls_consent">Utiliza o servizo de localización de microG; como parte deste servizo, microG pode recompilar datos de localización periodicamente e utilizalos de forma anónima para mellorar a precisión da localización e os servizos baseados na localización.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Concede permisos de localización ao servizo Capycro-G</string>
+    <string name="location_settings_dialog_message_gls_consent">Utiliza o servizo de localización de Capycro-G; como parte deste servizo, Capycro-G pode recompilar datos de localización periodicamente e utilizalos de forma anónima para mellorar a precisión da localización e os servizos baseados na localización.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Para obter máis detalles, vai á configuración de localización.</string>
     <string name="location_settings_dialog_btn_cancel">Non, grazas</string>
     <string name="location_settings_dialog_btn_sure">OK</string>

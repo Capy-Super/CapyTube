@@ -11,9 +11,9 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> aplicacions registrades</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Un permís requerit per al correcte funcionament dels serveis microG no s\'ha garantit.</item>
-        <item quantity="many">Permisos requerits per al correcte funcionament dels serveis microG no s\'han garantit.</item>
-        <item quantity="other">Permisos requerits per al correcte funcionament dels serveis microG no s\'han garantit.</item>
+        <item quantity="one">Un permís requerit per al correcte funcionament dels serveis Capycro-G no s\'ha garantit.</item>
+        <item quantity="many">Permisos requerits per al correcte funcionament dels serveis Capycro-G no s\'han garantit.</item>
+        <item quantity="other">Permisos requerits per al correcte funcionament dels serveis Capycro-G no s\'han garantit.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Sol·licita el permís que falta</item>

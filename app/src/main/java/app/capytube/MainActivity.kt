@@ -77,6 +77,7 @@ class MainActivity : ComponentActivity() {
             // Leaving the small window while the app is not visible means the user closed it.
             if (!pip && !listening && !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) state.player.controller?.pause()
         }
+        val fresh = savedInstanceState == null && intent?.action == android.content.Intent.ACTION_MAIN && !app.capytube.player.PlaybackService.running
         setContent {
             val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
             val full = state.watching != null && state.expanded && !pip && (portraitFullscreen || landscape)
@@ -86,12 +87,18 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(darkPage) { WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !darkPage }
             LaunchedEffect(state.player.isPlaying, state.expanded, state.player.videoSize, state.app.tuning.soundOnly, full) { updatePip(full) }
             LaunchedEffect(state.expanded) { if (!state.expanded) setFullscreen(false) }
+            LaunchedEffect(state.player.hasEnded) { if (state.player.hasEnded && full && state.app.settings.isOn(Switch.ExitFullscreenAtEnd)) setFullscreen(false) }
             LaunchedEffect(state.player.isPlaying) {
                 // Asked for when it becomes useful: something plays that could be controlled from outside.
                 if (state.player.isPlaying && !mayNotify() && state.app.settings.firstAskForNotifications()) askToNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
             val glass by state.app.settings.switches.collectAsStateWithLifecycle()
-            CapyTheme(glass.getValue(Switch.Glass)) { AppRoot(state, full, pip, ::setFullscreen) }
+            // The splash only greets a fresh start from the launcher, not a return to something playing.
+            var splash by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(fresh) }
+            CapyTheme(glass.getValue(Switch.Glass), glass.getValue(Switch.PureBlack)) {
+                AppRoot(state, full, pip, ::setFullscreen)
+                if (splash) app.capytube.ui.Splash { splash = false }
+            }
         }
     }
 

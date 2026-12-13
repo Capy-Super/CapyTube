@@ -21,8 +21,8 @@
 aplicacións rexistradas</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Non foi concedido un permiso necesario para o correcto funcionamento dos servizos de microG.</item>
-        <item quantity="other">Non foron concedidos os permisos necesarios para o correcto funcionamento dos servizos de microG.</item>
+        <item quantity="one">Non foi concedido un permiso necesario para o correcto funcionamento dos servizos de Capycro-G.</item>
+        <item quantity="other">Non foron concedidos os permisos necesarios para o correcto funcionamento dos servizos de Capycro-G.</item>
     </plurals>
     <plurals name="cond_perm_action">
         <item quantity="one">Solicitar permiso pendente</item>

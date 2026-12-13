@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">פעיל ברקע</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> פועל ברקע.</string>
-    <string name="foreground_service_notification_big_text">החרג את <xliff:g example="microG Services">%1$s</xliff:g> מאופטימיזציית הסוללה או שנה את הגדרות ההתראות כדי להסתיר את ההתראה הזו.</string>
+    <string name="foreground_service_notification_big_text">החרג את <xliff:g example="Capycro-G">%1$s</xliff:g> מאופטימיזציית הסוללה או שנה את הגדרות ההתראות כדי להסתיר את ההתראה הזו.</string>
     <string name="foreground_action_battery_optimization">מיטוב הסוללה</string>
     <string name="foreground_action_notification_settings">הגדרות</string>
     <string name="menu_advanced">מתקדם</string>

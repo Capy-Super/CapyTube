@@ -56,7 +56,7 @@
     <string name="exposure_confirm_start_summary">お使いのスマートフォンは、近くにある他のスマートフォンと安全にIDを収集・共有するためにBluetoothを使用する必要があります。\n\n<xliff:g example="Corona-Warn">%1$s</xliff:g>は、陽性判定を報告した人物に接触した可能性がある場合に通知します。\n\n接触に関連する日付、接触時間、信号強度がアプリと共有されます。</string>
     <string name="exposure_confirm_keys_title"><xliff:g example="Corona-Warn">%1$s</xliff:g> とIDを共有しますか?</string>
     <string name="exposure_confirm_keys_summary">過去14日間のあなたのIDは、あなたが近くにおり感染の可能性があったことを周囲に通知するために使用されます。\n\nあなたの身元や検査結果は他の人と共有されることはありません。</string>
-    <string name="exposure_confirm_permission_description"><xliff:g example="microG Services">%1$s</xliff:g> に追加の権限が必要です。</string>
+    <string name="exposure_confirm_permission_description"><xliff:g example="Capycro-G">%1$s</xliff:g> に追加の権限が必要です。</string>
     <string name="exposure_confirm_permission_button">付与</string>
     <string name="exposure_confirm_location_description">位置情報へのアクセスが必要です。</string>
 </resources>

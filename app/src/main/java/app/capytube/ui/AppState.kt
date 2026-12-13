@@ -30,6 +30,7 @@ import app.capytube.data.innertube.InnerTube
 import app.capytube.data.local.ChannelPrefs
 import app.capytube.data.local.Followed
 import app.capytube.data.local.Saved
+import app.capytube.data.local.Choice
 import app.capytube.data.local.Switch
 import app.capytube.data.thumbnailOf
 import app.capytube.player.PlaybackService
@@ -85,6 +86,13 @@ class Paged<T>(
 
     fun refresh() = fetch(reset = true)
 
+    /** Loads anew from nothing, as YouTube does: the skeleton shows until the fresh items are in. */
+    fun reload() {
+        items = emptyList()
+        hasMore = true
+        fetch(reset = true)
+    }
+
     fun retry() = fetch(reset = items.isEmpty())
 
     private fun fetch(reset: Boolean) {
@@ -99,7 +107,10 @@ class Paged<T>(
                     next = page.next
                     hasMore = page.next != null
                 }
-                .onFailure { error = it }
+                .onFailure {
+                    Log.w("CapyTube", "A list did not load", it)
+                    error = it
+                }
             loading = false
         }
     }
@@ -111,7 +122,7 @@ sealed class Screen(parent: CoroutineScope) {
     val id = UUID.randomUUID().toString()
     fun close() = scope.cancel()
 
-    class Home(app: App, parent: CoroutineScope) : Screen(parent) {
+    class Home(private val app: App, parent: CoroutineScope) : Screen(parent) {
         val feed = Paged<FeedItem>(scope, FeedItem::key) { page ->
             // An account that is out of reach must not leave the page emptier than none at all.
             val signedIn = app.account.auth() != null && app.account.problem == null
@@ -120,12 +131,15 @@ sealed class Screen(parent: CoroutineScope) {
             result
         }
 
-        init {
-            scope.launch {
-                feed.seed(app.homeCache.read())
-                if (feed.items.isEmpty() || !app.homeCache.isFresh()) feed.refresh()
-            }
+        /** The account's own playlists, shown on Home and in the library without searching. */
+        val playlists = Paged<FeedItem>(scope, FeedItem::key) { app.youtube.feed(InnerTube.PLAYLISTS, it) }
+
+        fun reload() {
+            feed.reload()
+            if (app.account.state != Account.State.SignedOut) playlists.reload()
         }
+
+        init { reload() }
     }
 
     class Shorts(app: App, parent: CoroutineScope) : Screen(parent) {
@@ -225,6 +239,7 @@ sealed class Screen(parent: CoroutineScope) {
 
     class Library(parent: CoroutineScope) : Screen(parent)
     class Settings(parent: CoroutineScope) : Screen(parent)
+    class CapySettings(parent: CoroutineScope) : Screen(parent)
     class Blocked(parent: CoroutineScope) : Screen(parent)
     class WebSignIn(parent: CoroutineScope) : Screen(parent)
 }
@@ -339,6 +354,14 @@ class AppState(application: Application) : AndroidViewModel(application) {
     var watching by mutableStateOf<Watching?>(null); private set
     var expanded by mutableStateOf(false)
 
+    /** The signed-in account's name and picture, once YouTube has said them. */
+    var profile by mutableStateOf<app.capytube.data.innertube.Profile?>(null); private set
+
+    private fun loadProfile() {
+        if (app.account.state == Account.State.SignedOut) { profile = null; return }
+        viewModelScope.launch { attempt { app.innerTube.profile() }.onSuccess { profile = it } }
+    }
+
     /** The video whose menu is open. */
     var menu by mutableStateOf<VideoItem?>(null)
 
@@ -362,6 +385,16 @@ class AppState(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch { cutOff = app.wasCutOff() }
+        loadProfile()
+        // The page the app opens at, unless something else was opened first.
+        viewModelScope.launch {
+            val start = app.settings.read(Choice.StartPage)
+            if (stack.size == 1 && watching == null) when (start) {
+                1 -> openShorts()
+                2 -> openFollowing()
+                3 -> openLibrary()
+            }
+        }
         // The screen was thrown away while the sound went on: pick up what is playing.
         if (PlaybackService.running) viewModelScope.launch {
             val item = attempt { player.connect() }.getOrNull()?.currentMediaItem ?: return@launch
@@ -385,7 +418,11 @@ class AppState(application: Application) : AndroidViewModel(application) {
         if (!same(stack.last())) stack += make()
     }
 
-    fun openHome() = openTab({ error("Home is always at the bottom") }) { it is Screen.Home }
+    /** Home again when already there loads it anew, as the logo on it does. */
+    fun openHome() {
+        if (stack.size == 1 && !expanded) (stack.first() as Screen.Home).reload()
+        openTab({ error("Home is always at the bottom") }) { it is Screen.Home }
+    }
     fun openShorts() = openTab({ stopWatching(); Screen.Shorts(app, viewModelScope) }) { it is Screen.Shorts }
     fun openFollowing() = openTab({ Screen.Following(app, viewModelScope) }) { it is Screen.Following }
     fun openSearch() = open(Screen.Search(app, viewModelScope))
@@ -393,6 +430,7 @@ class AppState(application: Application) : AndroidViewModel(application) {
 
     fun openSettings() = open(Screen.Settings(viewModelScope))
     fun openBlocked() = open(Screen.Blocked(viewModelScope))
+    fun openCapySettings() = open(Screen.CapySettings(viewModelScope))
     fun openWebSignIn() = open(Screen.WebSignIn(viewModelScope))
     fun openMine(list: String, title: Int) = openMine(list, app.getString(title))
     fun openMine(list: String, title: String) = open(Screen.Mine(viewModelScope, list, title))
@@ -432,7 +470,8 @@ class AppState(application: Application) : AndroidViewModel(application) {
             val resume = saved?.positionMs?.takeIf { it < saved.durationSec * 950 } ?: 0
             val prefs = prefsOf(video.channelUrl)
             // A second tap may have come in while we were reading.
-            if (watching?.video?.id == video.id) player.play(video.id, startMs ?: resume, prefs?.speed ?: 1f, prefs?.height?.takeIf { it > 0 } ?: app.settings.quality.first(), next)
+            val speed = prefs?.speed ?: (app.settings.read(Choice.Speed) / 100f)
+            if (watching?.video?.id == video.id) player.play(video.id, startMs ?: resume, speed, prefs?.height?.takeIf { it > 0 } ?: app.settings.quality.first(), next)
         }
     }
 
@@ -443,7 +482,13 @@ class AppState(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             // Subtitles are known only once the page has loaded.
             androidx.compose.runtime.snapshotFlow { now.info }.first { it != null }
-            prefsOf(now.video.channelUrl)?.captions?.let(now::showCaptions)
+            val kept = prefsOf(now.video.channelUrl)?.captions
+            if (kept != null) now.showCaptions(kept)
+            else if (app.settings.isOn(Switch.CaptionsAlways)) {
+                // Subtitles in the phone's language if there are some, otherwise the first ones.
+                val mine = Locale.getDefault().language
+                (now.tracks.firstOrNull { !it.automatic && it.language.startsWith(mine) } ?: now.tracks.firstOrNull { it.language.startsWith(mine) } ?: now.tracks.firstOrNull())?.let(now::showCaptions)
+            }
         }
     }
 
@@ -585,8 +630,9 @@ class AppState(application: Application) : AndroidViewModel(application) {
     /** After signing in or out the personal pages are no longer right. */
     fun onAccountChanged() {
         synced = false
+        loadProfile()
         if (app.account.state is Account.State.Web) viewModelScope.launch { attempt { app.innerTube.accountName() }.getOrNull()?.let { app.account.named(it) } }
-        (stack.first() as Screen.Home).feed.refresh()
+        (stack.first() as Screen.Home).reload()
         onVisible()
     }
 }

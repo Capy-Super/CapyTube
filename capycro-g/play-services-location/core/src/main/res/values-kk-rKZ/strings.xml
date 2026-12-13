@@ -26,12 +26,12 @@
     <string name="pref_location_app_force_coarse_title">Дәлдігі төмен орналасуды мәжбүрлеу</string>
     <string name="pref_location_app_force_coarse_summary">Рұқсат деңгейін ескермей, бұл қолданбаға әрқашан дәлдігі төмен орналасу мәліметтерін қайтару.</string>
     <string name="prefcat_app_last_location">Соңғы хабарланған орналасу</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Жақсырақ тәжірибе үшін microG-нің орналасу қызметін қолданатын құрылғы орналасуын қосыңыз</string>
-    <string name="location_settings_dialog_message_title_to_continue">Жалғастыру үшін microG-нің орналасу қызметін қолданатын құрылғы орналасуын қосыңыз</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Жақсырақ тәжірибе үшін Capycro-G-нің орналасу қызметін қолданатын құрылғы орналасуын қосыңыз</string>
+    <string name="location_settings_dialog_message_title_to_continue">Жалғастыру үшін Capycro-G-нің орналасу қызметін қолданатын құрылғы орналасуын қосыңыз</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Құрылғыңызға келесілер қажет болады:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">GPS, Wi‑Fi, ұялы желілерді және сенсорларды қолдану</string>
-    <string name="location_settings_dialog_message_grant_permissions">microG қызметіне орналасу рұқсаттарын беріңіз</string>
-    <string name="location_settings_dialog_message_gls_consent">microG орналасу қызметін қолданыңыз; бұл қызметтің бөлігі ретінде microG орналасу дәлдігі мен орналасуға негізделген қызметтерді жақсарту үшін мерзімді түрде орналасу деректерін жинап, бұл деректерді анонимді түрде қолдануы мүмкін.</string>
+    <string name="location_settings_dialog_message_grant_permissions">Capycro-G қызметіне орналасу рұқсаттарын беріңіз</string>
+    <string name="location_settings_dialog_message_gls_consent">Capycro-G орналасу қызметін қолданыңыз; бұл қызметтің бөлігі ретінде Capycro-G орналасу дәлдігі мен орналасуға негізделген қызметтерді жақсарту үшін мерзімді түрде орналасу деректерін жинап, бұл деректерді анонимді түрде қолдануы мүмкін.</string>
     <string name="location_settings_dialog_message_details_end_paragraph">Толығырақ білу үшін орналасу баптауларына өтіңіз.</string>
     <string name="location_settings_dialog_btn_cancel">Жоқ, рахмет</string>
     <string name="location_settings_dialog_btn_sure">ОК</string>
