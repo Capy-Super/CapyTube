@@ -125,6 +125,30 @@ document.querySelectorAll('.ring').forEach((ring) => {
   }
 })
 
+/* The drawn player: its clock follows the 24 s loop of the seek wave, and its subtitles change. */
+const clock = document.querySelector('[data-clock]')
+const caption = document.querySelector('[data-captions]')
+const LINES = {
+  vi: ['phiên bản yên tĩnh', 'không quảng cáo', 'không đoạn tài trợ', 'chỉ còn video bạn thích'],
+  en: ['the quiet way', 'no ads', 'no sponsor segments', 'just the videos you like'],
+}
+const started = Date.now()
+const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+let line = 0
+setInterval(() => {
+  const loop = ((Date.now() - started) / 1000) % 24
+  if (clock) clock.textContent = `${fmt(Math.floor(10 + (loop / 24) * 208))} / 3:48`
+}, 250)
+setInterval(() => {
+  if (!caption || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  caption.classList.add('swap')
+  setTimeout(() => {
+    line = (line + 1) % 4
+    caption.textContent = LINES[document.documentElement.lang === 'en' ? 'en' : 'vi'][line]
+    caption.classList.remove('swap')
+  }, 350)
+}, 3200)
+
 /* Rise in as they come into view. */
 const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (!e.isIntersecting) return

@@ -357,3 +357,21 @@ details p { color: var(--muted); padding-bottom: 20px; }
 .phone-record .ring span::before { width: 2px; }
 .phone-label { display: flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; background: rgb(0 0 0 / 0.35); font-size: 11px; }
 .phone-label svg { fill: none; stroke: var(--tangerine); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The drawn video plays: light rising, hills drifting, the seek wave growing (one 24 s loop,
+   matched by the clock in app.js). The window itself stays still. */
+.sun { animation: sun 12s ease-in-out infinite alternate; }
+@keyframes sun { from { transform: translateY(14%); box-shadow: 0 0 40px 12px rgb(255 236 200 / 0.45); } to { transform: translateY(-8%); box-shadow: 0 0 80px 30px rgb(255 236 200 / 0.75); } }
+.art { animation: sky 12s ease-in-out infinite alternate; }
+@keyframes sky { to { filter: saturate(1.15) brightness(1.06); } }
+.h1 { animation: drift 16s ease-in-out infinite alternate; }
+.h2 { animation: drift 11s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translateX(6%); } }
+.track { position: relative; overflow: visible; }
+.played { position: absolute; left: 0; top: -3px; height: 8px; width: 4%; animation: play 24s linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='%23f2b27a' stroke-width='1.8'/%3E%3C/svg%3E") repeat-x left center / 16px 8px; }
+.played::after { content: ""; position: absolute; right: -4px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--tangerine); box-shadow: 0 0 0 3px rgb(242 178 122 / 0.3); }
+@keyframes play { from { width: 4%; } to { width: 96%; } }
+.ctl-row i.pause { width: 8px; height: 9px; border-radius: 0; background: linear-gradient(90deg, #fff 0 35%, transparent 35% 65%, #fff 65%); }
+.caption { transition: opacity 0.35s; }
+.caption.swap { opacity: 0; }
