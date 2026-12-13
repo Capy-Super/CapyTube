@@ -62,6 +62,15 @@ class InnerTube(private val http: OkHttpClient, private val account: Account) {
         call("browse", signedIn = true, required = browseId in PERSONAL) { if (continuation != null) put("continuation", continuation) else put("browseId", browseId) },
     )
 
+    /** A Mix around [videoId], from the window starting at [index]. Asked as a stranger: every kind of Mix answers that way. */
+    suspend fun mix(playlistId: String, videoId: String, index: Int): FeedPage = FeedParser.mix(
+        call("next", Client.WEB) {
+            put("playlistId", playlistId)
+            put("videoId", videoId)
+            if (index > 0) put("playlistIndex", index)
+        },
+    )
+
     /** Every channel the account is subscribed to. */
     suspend fun subscriptions(): List<Followed> {
         val found = LinkedHashMap<String, Followed>()

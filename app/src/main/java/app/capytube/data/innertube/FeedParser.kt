@@ -103,7 +103,7 @@ object FeedParser {
                 )
             }
             "LOCKUP_CONTENT_TYPE_PLAYLIST" -> PlaylistItem(
-                playlistUrl(id), title, rows.firstOrNull()?.firstOrNull(), picture.findAll("sources").firstOrNull()[0]["url"].text,
+                playlistUrl(id, v.findAll("watchEndpoint").firstNotNullOfOrNull { it["videoId"].text }), title, rows.firstOrNull()?.firstOrNull(), picture.findAll("sources").firstOrNull()[0]["url"].text,
             )
             else -> null
         }
@@ -138,7 +138,7 @@ object FeedParser {
         val id = v["playlistId"].text ?: return null
         val count = (v["videoCountText"].label ?: v["videoCountShortText"].label ?: v["videoCount"].text)?.filter(Char::isDigit)?.toLongOrNull()
         return PlaylistItem(
-            playlistUrl(id), v["title"].label ?: return null, v["shortBylineText"].label,
+            playlistUrl(id, v.findAll("watchEndpoint").firstNotNullOfOrNull { it["videoId"].text }), v["title"].label ?: return null, v["shortBylineText"].label,
             v.findAll("thumbnails").firstOrNull().list.lastOrNull()["url"].text, count ?: -1,
         )
     }
@@ -174,7 +174,27 @@ object FeedParser {
     )
 
     private fun channelUrl(id: String) = "https://www.youtube.com/channel/$id"
-    fun playlistUrl(id: String) = "https://www.youtube.com/playlist?list=$id"
+    /** A Mix keeps the video it was made around: YouTube hands out a Mix only next to a video. */
+    fun playlistUrl(id: String, seed: String? = null) =
+        if (isMix(id) && seed != null) "https://www.youtube.com/watch?v=$seed&list=$id" else "https://www.youtube.com/playlist?list=$id"
+
+    /** "RD…" lists are Mixes YouTube makes up and has no page for; "RDCLAK…" are albums, real playlists. */
+    fun isMix(id: String) = id.startsWith("RD") && !id.startsWith("RDCLAK")
+
+    /** The video a Mix id was made from, for the kinds that carry it: RD, RDMM and RDAMVM followed by the video. */
+    fun mixSeed(id: String): String? = listOf("RDAMVM", "RDMM", "RD").firstOrNull(id::startsWith)
+        ?.let { id.removePrefix(it) }?.takeIf { it.length == 11 }
+
+    /**
+     * The list beside the player while a Mix plays. It has no end: the next window starts at the
+     * last video, written as "videoId:index" in the continuation.
+     */
+    fun mix(root: JsonObject): FeedPage {
+        val panels = root["contents"]["twoColumnWatchNextResults"]["playlist"]["playlist"]["contents"].list.mapNotNull { it["playlistPanelVideoRenderer"] }
+        val last = panels.lastOrNull()
+        val at = last?.get("navigationEndpoint")?.get("watchEndpoint")?.get("index")?.text
+        return FeedPage(panels.mapNotNull(::video).distinctBy { it.key }, last?.get("videoId")?.text?.let { id -> at?.let { "$id:$it" } })
+    }
 
     /** "1:31:18" to 5478, and 0 for anything that is not a time. */
     fun seconds(clock: String): Long {

@@ -356,3 +356,15 @@ fun Modifier.ambience(): Modifier {
         drop(0.75f, 0.92f, 0.90f, Color(0xFFCFD9DE), strength * .60f)
     }
 }
+
+@Composable
+fun IconAction(
+    icon: ImageVector, label: String, modifier: Modifier = Modifier,
+    size: Dp = 26.dp, tint: Color = LocalContentColor.current, onClick: () -> Unit,
+) {
+    Box(modifier.size(46.dp).pressable(scale = 0.85f, onClick = onClick), Alignment.Center) { Icon(icon, label, Modifier.size(size), tint) }
+}
+
+@Composable
+fun LargeTitle(text: String) =
+    Text(text, Modifier.padding(20.dp, 14.dp, 20.dp, 12.dp), style = MaterialTheme.typography.headlineLarge)

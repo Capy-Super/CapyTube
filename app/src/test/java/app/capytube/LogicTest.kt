@@ -6,7 +6,6 @@ import app.capytube.data.Captions
 import app.capytube.data.Community
 import app.capytube.data.FeedFilter
 import app.capytube.data.Line
-import app.capytube.data.Updater
 import app.capytube.data.VideoItem
 import app.capytube.data.auth.WebSession
 import app.capytube.data.innertube.FeedParser
@@ -46,6 +45,24 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 class LogicTest {
     private fun json(text: String) = Json.parseToJsonElement(text) as JsonObject
+
+    @Test fun `a mix keeps its video and pages from its last one`() {
+        assertEquals("https://www.youtube.com/watch?v=abcdefghijk&list=RDEMxyz", FeedParser.playlistUrl("RDEMxyz", "abcdefghijk"))
+        assertEquals("https://www.youtube.com/playlist?list=RDCLAK5uy_a", FeedParser.playlistUrl("RDCLAK5uy_a", "abcdefghijk"))
+        assertEquals("https://www.youtube.com/playlist?list=PLx", FeedParser.playlistUrl("PLx", "abcdefghijk"))
+        assertEquals("dQw4w9WgXcQ", FeedParser.mixSeed("RDdQw4w9WgXcQ"))
+        assertEquals("dQw4w9WgXcQ", FeedParser.mixSeed("RDMMdQw4w9WgXcQ"))
+        assertEquals("dQw4w9WgXcQ", FeedParser.mixSeed("RDAMVMdQw4w9WgXcQ"))
+        assertEquals(null, FeedParser.mixSeed("RDEMhBnkBDJrxr8m_oEPwVM3XQ"))
+
+        fun panel(id: String, at: Int) = """{"playlistPanelVideoRenderer":{"videoId":"$id","title":{"simpleText":"T $id"},"lengthText":{"simpleText":"3:34"},"navigationEndpoint":{"watchEndpoint":{"videoId":"$id","index":$at}}}}"""
+        val page = FeedParser.mix(json("""{"contents":{"twoColumnWatchNextResults":{"playlist":{"playlist":{"contents":[${panel("aaaaaaaaaaa", 0)},${panel("bbbbbbbbbbb", 1)}]}}}}}"""))
+        assertEquals(listOf("aaaaaaaaaaa", "bbbbbbbbbbb"), page.items.map { (it as VideoItem).id })
+        assertEquals("bbbbbbbbbbb:1", page.continuation)
+
+        val lockup = json("""{"contents":[{"lockupViewModel":{"contentId":"RDEMxyz","contentType":"LOCKUP_CONTENT_TYPE_PLAYLIST","metadata":{"lockupMetadataViewModel":{"title":{"content":"Danh sách kết hợp"}}},"rendererContext":{"commandContext":{"onTap":{"innertubeCommand":{"watchEndpoint":{"videoId":"abcdefghijk","playlistId":"RDEMxyz"}}}}}}}]}""")
+        assertEquals("https://www.youtube.com/watch?v=abcdefghijk&list=RDEMxyz", (FeedParser.parse(lockup).items.single() as app.capytube.data.PlaylistItem).url)
+    }
 
     @Test fun `an answer meant for a stranger is noticed`() {
         assertTrue(InnerTube.asStranger(json("""{"responseContext":{"mainAppWebResponseContext":{"loggedOut":true}}}""")))
@@ -257,12 +274,6 @@ class LogicTest {
         assertEquals("Hello", Captions.pair(lines, listOf(Line(0, 1900, "Hello")))[0].translation)
     }
 
-    @Test fun `versions compare by number`() {
-        assertTrue(Updater.isNewer("0.10.0", "0.9.3"))
-        assertTrue(Updater.isNewer("1.0", "0.9.9"))
-        assertFalse(Updater.isNewer("0.2.0", "0.2.0"))
-        assertFalse(Updater.isNewer("0.2.0-beta", "0.2.0"))
-    }
 
     @Test fun `small readers`() {
         assertEquals("EgthcXotS0UtYnBLUSoCCABQBw%3D%3D", InnerTube.commentParams("aqz-KE-bpKQ"))

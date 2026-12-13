@@ -58,9 +58,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.capytube.BuildConfig
 import app.capytube.Notice
 import app.capytube.R
-import app.capytube.data.Updater
 import app.capytube.data.attempt
 import app.capytube.data.auth.Account
+import app.capytube.data.auth.CapyManager
 import app.capytube.data.auth.MicroG
 import app.capytube.data.innertube.HttpError
 import app.capytube.data.innertube.InnerTube
@@ -189,9 +189,11 @@ fun SettingsScreen(state: AppState, padding: PaddingValues) {
                     Segmented(listOf(stringResource(R.string.theme_auto), stringResource(R.string.theme_light), stringResource(R.string.theme_dark)), modes.indexOf(night).coerceAtLeast(0), { scope.launch { app.settings.setNight(modes[it]) } })
                 }
                 RowDivider(0.dp)
+                LanguagePicker(stringResource(R.string.language), stringResource(R.string.language_auto))
+                RowDivider(0.dp)
                 Toggle(Switch.Glass, Icons.Drop, R.string.glass, R.string.glass_about)
                 RowDivider()
-                UpdateRow(state)
+                ManagerRow()
                 RowDivider()
                 SettingRow(Icons.Code, stringResource(R.string.source_code), Modifier.pressable(scale = 0.98f) { uri.openUri("https://github.com/${BuildConfig.REPOSITORY}") }, "GPL-3.0") { Arrow() }
             }
@@ -222,33 +224,16 @@ private fun AccountGroup(state: AppState) {
         val name = result.data?.getStringExtra(AccountManager.KEY_ACCOUNT_NAME) ?: return@rememberLauncherForActivityResult
         scope.launch { if (account.signInWithMicroG(name)) state.onAccountChanged() }
     }
-    var trust by rememberSaveable { mutableStateOf(false) }
-    if (trust) AlertDialog(
-        onDismissRequest = { trust = false }, shape = GroupShape, containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        text = { Text(stringResource(R.string.microg_unofficial_ask), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface) },
-        confirmButton = { TextButton({ trust = false; account.microG.trusted = true; choose.launch(account.microG.chooseAccount()) }) { Text(stringResource(R.string.microg_use)) } },
-        dismissButton = { TextButton({ trust = false; uri.openUri(MicroG.DOWNLOAD) }) { Text(stringResource(R.string.microg_get)) } },
-    )
     Column {
         Group {
             when (val who = account.state) {
                 Account.State.SignedOut -> {
-                    val install = remember { account.microG.install() }
-                    val detail = when (install) {
-                        MicroG.Install.Ready -> R.string.microg_ready
-                        MicroG.Install.Missing -> R.string.microg_missing
-                        MicroG.Install.Unofficial -> R.string.microg_unofficial
-                    }
+                    val context = LocalContext.current
+                    val ready = remember { account.microG.install() == MicroG.Install.Ready }
                     SettingRow(
                         Icons.Person, stringResource(R.string.sign_in_microg),
-                        Modifier.pressable(scale = 0.98f) {
-                            when (install) {
-                                MicroG.Install.Ready -> choose.launch(account.microG.chooseAccount())
-                                MicroG.Install.Unofficial -> trust = true
-                                MicroG.Install.Missing -> uri.openUri(MicroG.DOWNLOAD)
-                            }
-                        },
-                        stringResource(detail),
+                        Modifier.pressable(scale = 0.98f) { if (ready) choose.launch(account.microG.chooseAccount()) else CapyManager.open(context) },
+                        stringResource(if (ready) R.string.microg_ready else R.string.microg_missing),
                     ) { Arrow() }
                     RowDivider()
                     SettingRow(
@@ -385,38 +370,15 @@ private fun BackupGroup(state: AppState, onClear: () -> Unit) {
     }
 }
 
+/** Updates come from Capy Manager, which also installs Capycro-G. */
 @Composable
-private fun UpdateRow(state: AppState) {
-    val scope = rememberCoroutineScope()
-    val updater = state.app.updater
-    val now = updater.state
-    val detail = when (now) {
-        Updater.State.Idle -> stringResource(R.string.version, BuildConfig.VERSION_NAME)
-        Updater.State.Checking -> stringResource(R.string.update_checking)
-        Updater.State.UpToDate -> stringResource(R.string.update_none, BuildConfig.VERSION_NAME)
-        is Updater.State.Available -> stringResource(R.string.update_available, now.release.version)
-        is Updater.State.Downloading -> stringResource(R.string.downloading, (now.progress * 100).toInt())
-        is Updater.State.Failed -> stringResource(R.string.update_failed)
-    }
+private fun ManagerRow() {
+    val context = LocalContext.current
+    val installed = remember { CapyManager.installed(context) }
     SettingRow(
-        Icons.Refresh, stringResource(R.string.update),
-        Modifier.pressable(scale = 0.98f) { state.viewScope.launch { if (now is Updater.State.Available) updater.install(now.release) else updater.check(quiet = false) } },
-        detail,
+        Icons.Refresh, stringResource(R.string.update), Modifier.pressable(scale = 0.98f) { CapyManager.open(context) },
+        stringResource(if (installed) R.string.update_in_manager else R.string.update_get_manager, BuildConfig.VERSION_NAME),
     ) { Arrow() }
-}
-
-/** Shown on the home page when GitHub has a newer version. */
-@Composable
-fun UpdateCard(state: AppState) {
-    val updater = state.app.updater
-    val scope = rememberCoroutineScope()
-    when (val now = updater.state) {
-        is Updater.State.Available -> HintCard(Icons.Refresh, stringResource(R.string.update_available, now.release.version), { scope.launch { updater.later(now.release) } }) {
-            PillButton(stringResource(R.string.update_install), filled = true) { state.viewScope.launch { updater.install(now.release) } }
-        }
-        is Updater.State.Downloading -> HintCard(Icons.Download, stringResource(R.string.downloading, (now.progress * 100).toInt()), {}) {}
-        else -> Unit
-    }
 }
 
 /** Channels and words that stay out of every list. */

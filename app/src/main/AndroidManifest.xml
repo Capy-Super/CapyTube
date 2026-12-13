@@ -9,12 +9,11 @@
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
-    <!-- MicroG RE, for signing in. Optional. -->
+    <!-- Capycro-G for signing in, and Capy Manager for updates. Both optional. -->
     <queries>
-        <package android:name="app.revanced.android.gms" />
+        <package android:name="app.capytube.android.gms" />
+        <package android:name="app.capytube.manager" />
     </queries>
 
     <application
@@ -24,6 +23,7 @@
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.CapyTube">
 
@@ -57,17 +57,13 @@
             </intent-filter>
         </activity>
 
-        <!-- microG gives account tokens to the YouTube app only, and lets open-source clients ask in its name this way. -->
+        <!-- Google gives account tokens to the YouTube app only; Capycro-G lets open-source clients ask in its name this way. -->
         <meta-data
-            android:name="app.revanced.android.gms.SPOOFED_PACKAGE_NAME"
+            android:name="app.capytube.android.gms.SPOOFED_PACKAGE_NAME"
             android:value="com.google.android.youtube" />
         <meta-data
-            android:name="app.revanced.android.gms.SPOOFED_PACKAGE_SIGNATURE"
+            android:name="app.capytube.android.gms.SPOOFED_PACKAGE_SIGNATURE"
             android:value="24bb24c05e47e0aefa68a58a766179d9b613a600" />
-
-        <receiver
-            android:name=".data.InstallReceiver"
-            android:exported="false" />
 
         <service
             android:name=".player.Downloads"

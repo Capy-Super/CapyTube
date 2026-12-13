@@ -113,8 +113,6 @@ class Settings(private val context: Context, scope: CoroutineScope) {
     suspend fun accountMuted() = data.first()[ACCOUNT_MUTED] ?: false
     suspend fun setAccountMuted(on: Boolean) = write(ACCOUNT_MUTED, on)
 
-    suspend fun skippedUpdate(): String? = data.first()[SKIPPED_UPDATE]
-    suspend fun skipUpdate(version: String) = write(SKIPPED_UPDATE, version)
 
     suspend fun batteryHintShown() = data.first()[BATTERY_HINT] ?: 0L
     suspend fun setBatteryHintShown(at: Long) = write(BATTERY_HINT, at)
@@ -137,7 +135,6 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         val TOKEN = stringPreferencesKey("token")
         val TOKEN_UNTIL = longPreferencesKey("token_until")
         val ACCOUNT_MUTED = booleanPreferencesKey("account_muted")
-        val SKIPPED_UPDATE = stringPreferencesKey("skipped_update")
         val BATTERY_HINT = longPreferencesKey("battery_hint")
     }
 }

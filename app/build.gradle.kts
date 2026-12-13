@@ -6,7 +6,7 @@ plugins {
 }
 
 // GitHub Actions passes the version of the tag and the signing key. A build at home has neither.
-val version = providers.environmentVariable("VERSION").orNull ?: "0.3.3"
+val version = providers.environmentVariable("VERSION").orNull ?: "0.4.0"
 val keystore = providers.environmentVariable("KEYSTORE_FILE").orNull
 
 android {
@@ -59,6 +59,7 @@ android {
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
 dependencies {
+    implementation(project(":common"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)

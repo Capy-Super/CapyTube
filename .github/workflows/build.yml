@@ -3,7 +3,8 @@ name: Build
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    # "v1.2.3" releases CapyTube, "manager-v1.2.3" releases Capy Manager.
+    tags: ["v*", "manager-v*"]
   pull_request:
 
 permissions:
@@ -25,32 +26,43 @@ jobs:
       - name: Test
         run: ./gradlew testDebugUnitTest lintDebug
 
-      - name: Build the app
+      - name: Build the apps
         env:
           REF: ${{ github.ref }}
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           case "$REF" in
-            refs/tags/v*)
-              export VERSION="${REF#refs/tags/v}"
+            refs/tags/manager-v*) export VERSION="${REF#refs/tags/manager-v}"; TASKS=":manager:assembleRelease" ;;
+            refs/tags/v*) export VERSION="${REF#refs/tags/v}"; TASKS=":app:assembleRelease" ;;
+            *) TASKS=":app:assembleRelease :manager:assembleRelease" ;;
+          esac
+          case "$REF" in
+            refs/tags/*)
               export KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
               printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE" ;;
           esac
-          ./gradlew assembleRelease
-          mv app/build/outputs/apk/release/app-release.apk CapyTube.apk
+          ./gradlew $TASKS
+          mkdir -p dist
+          [ -f app/build/outputs/apk/release/app-release.apk ] && mv app/build/outputs/apk/release/app-release.apk dist/CapyTube.apk
+          [ -f manager/build/outputs/apk/release/manager-release.apk ] && mv manager/build/outputs/apk/release/manager-release.apk dist/CapyManager.apk
+          ls dist
 
       - uses: actions/upload-artifact@v5
         with:
-          name: CapyTube
-          path: CapyTube.apk
+          name: apps
+          path: dist/*.apk
 
+      # CapyTube 0.3.x updates itself from the release GitHub marks as latest, so that stays CapyTube's.
       - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
           NOTES="docs/releases/$TAG.md"
           if [ -f "$NOTES" ]; then set -- --notes-file "$NOTES"; else set -- --generate-notes; fi
-          gh release create "$TAG" CapyTube.apk --title "CapyTube ${TAG#v}" --verify-tag "$@"
+          case "$TAG" in
+            manager-v*) gh release create "$TAG" dist/CapyManager.apk --title "Capy Manager ${TAG#manager-v}" --latest=false --verify-tag "$@" ;;
+            *) gh release create "$TAG" dist/CapyTube.apk --title "CapyTube ${TAG#v}" --latest --verify-tag "$@" ;;
+          esac

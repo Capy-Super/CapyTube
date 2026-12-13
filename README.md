@@ -2,9 +2,19 @@
 
 An ad-free, lightweight YouTube client for Android with a liquid glass interface. It is a native app written from scratch in Kotlin and Jetpack Compose, not a patched YouTube APK.
 
-**[Download the latest release](https://github.com/CodeForFee/CapyTube/releases/latest)** (Android 13 or later, arm64). The app checks for new versions and can update itself.
+**[Download the latest release](https://github.com/CodeForFee/CapyTube/releases/latest)** (Android 13 or later, arm64), or install **Capy Manager** and let it install and update everything.
 
 The interface is currently available in Vietnamese only.
+
+## The Capy apps
+
+| App | What it does | Releases |
+|---|---|---|
+| CapyTube | The YouTube client | tags `v*` in this repository |
+| Capy Manager | Installs, updates and removes the three apps with its own installer screen. Checks once a day | tags `manager-v*` in this repository |
+| [Capycro-G](https://github.com/CodeForFee/Capycro-G) | Our build of microG, for signing in to CapyTube with a Google account | its own repository |
+
+All three are signed with the same key. Capy Manager installs only files signed with it, and CapyTube talks only to a Capycro-G signed with it. The first install of each app shows Android's confirmation once; later updates install without a tap.
 
 ## Features
 
@@ -36,7 +46,7 @@ The interface is currently available in Vietnamese only.
 
 ## Signing in
 
-You do not need an account to watch. If you want one, you can sign in through [MicroG RE](https://github.com/MorpheApp/MicroG-RE) or Google's own sign-in page. CapyTube only contacts microG while the app is on screen, so **microG does not need permission to run in the background**.
+You do not need an account to watch. If you want one, you can sign in through [Capycro-G](https://github.com/CodeForFee/Capycro-G) (install it from Capy Manager) or Google's own sign-in page. CapyTube only contacts Capycro-G while the app is on screen, so **Capycro-G does not need permission to run in the background**.
 
 Once signed in, recommendations, subscriptions, playlists, Watch later, likes and history come from your account. Settings has a check that shows which of these work.
 
@@ -58,12 +68,14 @@ CapyTube has no server of its own and does no tracking. It connects to:
 | SponsorBlock and DeArrow | When enabled | The first 4 characters of a hash of the video ID |
 | Return YouTube Dislike | When enabled | The video ID |
 | Google Translate | When translated subtitles are on | The subtitle text |
-| GitHub | When checking for updates | Nothing about you or what you watch |
+| GitHub | When Capy Manager checks for updates | Nothing about you or what you watch |
 | Your TV | While casting | The title and cover of the video; the video itself passes through your phone |
 
 ## Building from source
 
 You need JDK 21 and Android SDK 37.
+
+Modules: `app` (CapyTube), `manager` (Capy Manager) and `common` (the theme and glass they share).
 
 ```sh
 ./gradlew assembleDebug
@@ -73,7 +85,7 @@ You need JDK 21 and Android SDK 37.
 CAPY_LIVE=1 ./gradlew testDebugUnitTest --tests '*LiveYouTubeTest*'
 ```
 
-GitHub Actions builds and publishes a release whenever a `v*` tag is pushed.
+GitHub Actions publishes CapyTube when a `v*` tag is pushed and Capy Manager when a `manager-v*` tag is pushed.
 
 ## Licence
 

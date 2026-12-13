@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">Capy Manager</string>
+    <string name="tagline">Cài đặt và cập nhật các app Capy</string>
+    <string name="about_tube">Xem YouTube không quảng cáo, giao diện kính</string>
+    <string name="about_cro">Đăng nhập tài khoản Google cho CapyTube</string>
+    <string name="about_manager">Ứng dụng này</string>
+
+    <string name="install">Cài</string>
+    <string name="update">Cập nhật</string>
+    <string name="open">Mở</string>
+    <string name="latest">Mới nhất</string>
+    <string name="retry">Thử lại</string>
+    <string name="uninstall">Gỡ cài đặt</string>
+    <string name="release_page">Trang phát hành</string>
+    <string name="refresh">Kiểm tra lại</string>
+
+    <string name="state_checking">Đang kiểm tra…</string>
+    <string name="state_not_installed">Chưa cài · bản %s</string>
+    <string name="state_not_installed_none">Chưa cài · chưa có bản phát hành</string>
+    <string name="state_up_to_date">Đã cài %s · mới nhất</string>
+    <string name="state_update">Đã cài %1$s · có bản %2$s</string>
+    <string name="state_installed_only">Đã cài %s</string>
+    <string name="state_offline">Không kết nối được GitHub</string>
+    <string name="step_verifying">Đang kiểm tra tệp…</string>
+    <string name="step_installing">Đang cài…</string>
+    <string name="step_waiting">Chờ bạn xác nhận</string>
+    <string name="failed">Không xong: %s</string>
+    <string name="failed_signer">tệp không do nhóm Capy ký</string>
+    <string name="failed_damaged">tệp tải về bị hỏng</string>
+    <string name="failed_package">tệp không phải app này</string>
+    <string name="released">Phát hành %1$s · %2$s</string>
+    <string name="no_notes">Không có ghi chú.</string>
+
+    <string name="unknown_sources">Hãy cho Capy Manager quyền cài ứng dụng. Android chỉ hỏi lần đầu, sau đó các bản cập nhật tự cài.</string>
+    <string name="allow">Cho phép</string>
+    <string name="daily">Tự kiểm tra mỗi ngày</string>
+    <string name="daily_about">Báo khi có bản mới</string>
+    <string name="source_code">Mã nguồn</string>
+    <string name="language">Ngôn ngữ</string>
+    <string name="language_auto">Tự động</string>
+    <string name="first_confirm">Lần cài đầu tiên Android luôn hỏi xác nhận một lần.</string>
+
+    <string name="sheet_install">Cài %s</string>
+    <string name="sheet_update">Cập nhật %s</string>
+    <string name="sheet_done">%s đã sẵn sàng</string>
+    <string name="sheet_failed">Chưa cài được %s</string>
+    <string name="sheet_version">Bản %s</string>
+    <string name="sheet_from_to">%1$s → %2$s</string>
+    <string name="stage_download">Tải về</string>
+    <string name="stage_verify">Kiểm tra tệp và chữ ký</string>
+    <string name="stage_install">Cài vào máy</string>
+    <string name="stage_size">%1$.1f / %2$.1f MB</string>
+    <string name="sheet_confirm">Lần cài đầu tiên Android hỏi xác nhận một lần. Các bản cập nhật sau cài ngay tại đây, không cần bấm gì.</string>
+    <string name="hide">Ẩn</string>
+    <string name="done">Xong</string>
+    <string name="close">Đóng</string>
+
+    <string name="channel_updates">Bản cập nhật</string>
+    <string name="notify_title">Có bản mới</string>
+    <string name="notify_text">%s</string>
+</resources>

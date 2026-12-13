@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For themed icons: the parcel's outline and its arrow. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M32,31h44a5,5 0 0 1 5,5v5a5,5 0 0 1 -5,5h-44a5,5 0 0 1 -5,-5v-5a5,5 0 0 1 5,-5zM31,46v28a6,6 0 0 0 6,6h34a6,6 0 0 0 6,-6v-28M54,52v16M46.5,61l7.5,7.5 7.5,-7.5" />
+</vector>

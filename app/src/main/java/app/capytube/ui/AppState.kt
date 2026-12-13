@@ -25,6 +25,7 @@ import app.capytube.data.auth.Account
 import app.capytube.data.extractor.PageOf
 import app.capytube.data.extractor.best
 import app.capytube.data.extractor.toFeed
+import app.capytube.data.innertube.FeedParser
 import app.capytube.data.innertube.InnerTube
 import app.capytube.data.local.ChannelPrefs
 import app.capytube.data.local.Followed
@@ -205,11 +206,17 @@ sealed class Screen(parent: CoroutineScope) {
     /** A list that comes from YouTube: a playlist, or one of the account's own feeds. */
     class Playlist(app: App, parent: CoroutineScope, val title: String, url: String?, browseId: String?) : Screen(parent) {
         val videos = Paged<FeedItem>(scope, FeedItem::key) { page ->
+            url?.let { app.youtube.mix(it, page) }?.let { return@Paged it }
             val id = browseId ?: url?.substringAfter("list=", "")?.substringBefore('&')
-            val own = browseId != null || (id != null && app.account.state != Account.State.SignedOut && !id.startsWith("UU"))
-            // Private playlists open only with the account; public ones work either way.
+            val own = browseId != null || (id != null && app.account.state != Account.State.SignedOut && !id.startsWith("UU") && !FeedParser.isMix(id))
+            // Private playlists open only with the account; public ones work either way. An empty
+            // first page from the account is how YouTube says "not one of yours".
             if (browseId == null && !own) app.youtube.playlist(url!!, page)
-            else attempt { app.youtube.feed(browseId ?: "VL$id", page) }.getOrElse { if (url != null) app.youtube.playlist(url, page) else throw it }
+            else {
+                val answer = attempt { app.youtube.feed(browseId ?: "VL$id", page) }
+                if (url == null) answer.getOrThrow()
+                else answer.getOrNull()?.takeIf { it.items.isNotEmpty() || page != null } ?: app.youtube.playlist(url, page)
+            }
         }.also { it.refresh() }
     }
 
@@ -354,7 +361,6 @@ class AppState(application: Application) : AndroidViewModel(application) {
     var fill by mutableStateOf(false)
 
     init {
-        viewModelScope.launch { app.updater.check(quiet = true) }
         viewModelScope.launch { cutOff = app.wasCutOff() }
         // The screen was thrown away while the sound went on: pick up what is playing.
         if (PlaybackService.running) viewModelScope.launch {

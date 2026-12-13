@@ -67,10 +67,6 @@ import org.schabi.newpipe.extractor.channel.ChannelInfo
 import org.schabi.newpipe.extractor.channel.tabs.ChannelTabs
 
 @Composable
-fun LargeTitle(text: String) =
-    Text(text, Modifier.padding(20.dp, 14.dp, 20.dp, 12.dp), style = MaterialTheme.typography.headlineLarge)
-
-@Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier) =
     Text(text, modifier.padding(20.dp, 22.dp, 20.dp, 10.dp), style = MaterialTheme.typography.headlineSmall)
 
@@ -82,7 +78,6 @@ fun HomeScreen(screen: Screen.Home, state: AppState, padding: PaddingValues) {
             item(key = "title") { Brand() }
             item(key = "hints") {
                 Column {
-                    UpdateCard(state)
                     AccountProblem(state)
                     if (state.cutOff) HintCard(Icons.Headphones, stringResource(R.string.cut_off), { state.cutOff = false }) {
                         PillButton(stringResource(R.string.open_settings), filled = true) { state.cutOff = false; openAppSettings(context, context.packageName) }

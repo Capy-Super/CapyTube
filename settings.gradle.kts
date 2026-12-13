@@ -11,4 +11,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "CapyTube"
-include(":app")
+include(":app", ":common", ":manager")

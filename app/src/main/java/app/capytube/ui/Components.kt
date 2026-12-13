@@ -62,14 +62,6 @@ fun clockTime(ms: Long): String {
     return if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60) else "%d:%02d".format(s / 60, s % 60)
 }
 
-@Composable
-fun IconAction(
-    icon: ImageVector, label: String, modifier: Modifier = Modifier,
-    size: Dp = 26.dp, tint: Color = LocalContentColor.current, onClick: () -> Unit,
-) {
-    Box(modifier.size(46.dp).pressable(scale = 0.85f, onClick = onClick), Alignment.Center) { Icon(icon, label, Modifier.size(size), tint) }
-}
-
 /** Feed rows. [FeedItem] is sealed, so nothing but videos, channels and playlists can be drawn. */
 fun LazyListScope.feed(feed: List<FeedItem>, state: AppState, compact: Boolean = false) {
     items(feed, key = { it.key }, contentType = { it::class }) { item ->

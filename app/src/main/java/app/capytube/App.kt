@@ -9,7 +9,6 @@ import app.capytube.data.AdBlock
 import app.capytube.data.Captions
 import app.capytube.data.Community
 import app.capytube.data.SponsorBlock
-import app.capytube.data.Updater
 import app.capytube.data.attempt
 import app.capytube.data.auth.Account
 import app.capytube.data.extractor.OkHttpDownloader
@@ -97,7 +96,6 @@ class App : Application(), SingletonImageLoader.Factory {
     val sponsorBlock by lazy { SponsorBlock(http) }
     val community by lazy { Community(http) }
     val captions by lazy { Captions(http) }
-    val updater by lazy { Updater(this, http, settings) }
     val backup by lazy { Backup(dao, settings) }
 
     val notices = MutableSharedFlow<Notice>(extraBufferCapacity = 4)

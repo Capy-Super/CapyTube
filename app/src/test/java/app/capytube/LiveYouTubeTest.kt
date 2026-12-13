@@ -1,6 +1,13 @@
 package app.capytube
 
 import app.capytube.data.extractor.OkHttpDownloader
+import app.capytube.data.innertube.Client
+import app.capytube.data.innertube.FeedPage
+import app.capytube.data.innertube.FeedParser
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.junit.Assert.assertEquals
@@ -31,6 +38,23 @@ class LiveYouTubeTest {
         http.newCall(Request.Builder().url(s.content).header("Range", "bytes=0-99999").build()).execute().use {
             it.body.bytes(); it.code
         }
+
+    /** A Mix has no page of its own; it comes as the list beside the player, one window at a time. */
+    @Test fun mixesHaveVideos() {
+        fun window(video: String, index: Int): FeedPage {
+            val body = """{"context":{"client":{"clientName":"WEB","clientVersion":"${Client.WEB.version}","hl":"vi","gl":"VN"}},"playlistId":"RDdQw4w9WgXcQ","videoId":"$video","playlistIndex":$index}"""
+            val request = Request.Builder().url("https://www.youtube.com/youtubei/v1/next?prettyPrint=false").header("User-Agent", Client.WEB.userAgent)
+                .post(body.toRequestBody("application/json".toMediaType())).build()
+            return http.newCall(request).execute().use { FeedParser.mix(Json.parseToJsonElement(it.body.string()) as JsonObject) }
+        }
+        val first = window("dQw4w9WgXcQ", 0)
+        println("LIVE mix ${first.items.size} next=${first.continuation}")
+        assertTrue(first.items.size > 10)
+        val (video, index) = first.continuation!!.split(':')
+        val second = window(video, index.toInt())
+        println("LIVE mix page 2: ${second.items.size} next=${second.continuation}")
+        assertTrue(second.items.any { it !in first.items })
+    }
 
     @Test fun streamsAreServed() {
         for (id in listOf("jNQXAC9IVRw", "aqz-KE-bpKQ", "dQw4w9WgXcQ")) {

@@ -9,7 +9,7 @@ import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.IBinder
-import androidx.core.content.edit
+import androidx.core.net.toUri
 import app.capytube.data.attempt
 import com.google.android.auth.IAuthManagerService
 import kotlinx.coroutines.CompletableDeferred
@@ -19,12 +19,12 @@ import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Asks MicroG RE for an account token. It is only ever called while CapyTube is on screen and a
+ * Asks Capycro-G, our own build of microG, for an account token. It is only ever called while CapyTube is on screen and a
  * new token is needed, about once an hour. Nothing here needs microG to run in the background,
  * so nothing here asks for battery or autostart permission.
  */
 class MicroG(private val context: Context) {
-    enum class Install { Missing, Unofficial, Ready }
+    enum class Install { Missing, Ready }
 
     sealed interface Answer {
         data class Token(val value: String) : Answer
@@ -35,24 +35,18 @@ class MicroG(private val context: Context) {
         data class Refused(val reason: String) : Answer
     }
 
-    /** The user said that the microG on this phone, signed by someone else, is theirs. */
-    var trusted: Boolean
-        get() = context.getSharedPreferences("microg", Context.MODE_PRIVATE).getBoolean("trusted", false)
-        set(value) = context.getSharedPreferences("microg", Context.MODE_PRIVATE).edit { putBoolean("trusted", value) }
-
-    fun install(): Install {
-        val packages = context.packageManager
-        if (attempt { packages.getPackageInfo(PACKAGE, 0) }.isFailure) return Install.Missing
-        // Another app could take this package name and collect the account, so check who signed it.
-        val official = packages.hasSigningCertificate(PACKAGE, CERTIFICATE, PackageManager.CERT_INPUT_SHA256)
-        return if (official || trusted) Install.Ready else Install.Unofficial
-    }
+    /**
+     * Another app could take the package name and collect the account, so it counts only when it
+     * is signed with the same key as CapyTube.
+     */
+    fun install(): Install =
+        if (context.packageManager.checkSignatures(context.packageName, PACKAGE) == PackageManager.SIGNATURE_MATCH) Install.Ready else Install.Missing
 
     /** Android's own account list. It may add a new account, which opens microG's sign-in. */
     fun chooseAccount(): Intent = AccountManager.newChooseAccountIntent(null, null, arrayOf(ACCOUNT_TYPE), null, null, null, null)
 
     suspend fun token(accountName: String): Answer {
-        if (install() != Install.Ready) return Answer.Refused("microG is not installed")
+        if (install() != Install.Ready) return Answer.Refused("Capycro-G is not installed")
         request(accountName)?.let { return it }
         // Some phones refuse to start another app's service. Opening a screen of that app is
         // allowed while we are in front, and this one is invisible and closes by itself.
@@ -116,10 +110,21 @@ class MicroG(private val context: Context) {
     }
 
     companion object {
-        const val PACKAGE = "app.revanced.android.gms"
-        const val DOWNLOAD = "https://github.com/MorpheApp/MicroG-RE/releases/latest"
-        private const val ACCOUNT_TYPE = "app.revanced"
+        const val PACKAGE = "app.capytube.android.gms"
+        private const val ACCOUNT_TYPE = "app.capytube"
         private const val SCOPE = "oauth2:https://www.googleapis.com/auth/youtube"
-        private val CERTIFICATE = "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7".chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+    }
+}
+
+/** Capy Manager installs and updates CapyTube and Capycro-G. Opens it, or its download page when it is not installed. */
+object CapyManager {
+    const val PACKAGE = "app.capytube.manager"
+    private const val DOWNLOAD = "https://github.com/CodeForFee/CapyTube/releases?q=manager&expanded=true"
+
+    fun installed(context: Context) = context.packageManager.getLaunchIntentForPackage(PACKAGE) != null
+
+    fun open(context: Context) {
+        val intent = context.packageManager.getLaunchIntentForPackage(PACKAGE) ?: Intent(Intent.ACTION_VIEW, DOWNLOAD.toUri())
+        attempt { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 }

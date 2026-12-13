@@ -5,6 +5,7 @@ import app.capytube.data.FeedItem
 import app.capytube.data.PlaylistItem
 import app.capytube.data.VideoItem
 import app.capytube.data.attempt
+import app.capytube.data.innertube.FeedParser
 import app.capytube.data.innertube.InnerTube
 import app.capytube.data.interleave
 import app.capytube.data.thumbnailOf
@@ -17,6 +18,8 @@ import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.schabi.newpipe.extractor.Image
 import org.schabi.newpipe.extractor.InfoItem
 import org.schabi.newpipe.extractor.Page
@@ -71,6 +74,15 @@ class YouTubeRepository(private val tube: InnerTube) {
         } else {
             PlaylistInfo.getMoreItems(YouTube, url, page).let { PageOf(it.items.toFeed(), it.nextPage) }
         }
+    }
+
+    /** Null when [url] is no Mix this way can open; NewPipe is the way then. */
+    suspend fun mix(url: String, page: Page?): PageOf<FeedItem>? {
+        val list = url.toHttpUrlOrNull()?.queryParameter("list")?.takeIf(FeedParser::isMix) ?: return null
+        val from = page?.id?.substringBefore(':') ?: url.toHttpUrl().queryParameter("v") ?: FeedParser.mixSeed(list) ?: return null
+        val found = tube.mix(list, from, page?.id?.substringAfter(':')?.toIntOrNull() ?: 0)
+        // The same window again means the Mix has nothing more to give.
+        return PageOf(found.items, found.continuation?.takeIf { it.substringBefore(':') != from }?.let(::next))
     }
 
     suspend fun comments(videoId: String, page: Page?): PageOf<CommentsInfoItem> = io {

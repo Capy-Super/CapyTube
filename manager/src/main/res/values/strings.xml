@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">Capy Manager</string>
+    <string name="tagline">Install and update the Capy apps</string>
+    <string name="about_tube">YouTube without ads, in a glass interface</string>
+    <string name="about_cro">Signs CapyTube in to a Google account</string>
+    <string name="about_manager">This app</string>
+
+    <string name="install">Install</string>
+    <string name="update">Update</string>
+    <string name="open">Open</string>
+    <string name="latest">Up to date</string>
+    <string name="retry">Try again</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="release_page">Release page</string>
+    <string name="refresh">Check again</string>
+
+    <string name="state_checking">Checking…</string>
+    <string name="state_not_installed">Not installed · version %s</string>
+    <string name="state_not_installed_none">Not installed · no release yet</string>
+    <string name="state_up_to_date">%s installed · up to date</string>
+    <string name="state_update">%1$s installed · %2$s available</string>
+    <string name="state_installed_only">%s installed</string>
+    <string name="state_offline">Could not reach GitHub</string>
+    <string name="step_verifying">Checking the file…</string>
+    <string name="step_installing">Installing…</string>
+    <string name="step_waiting">Waiting for you to confirm</string>
+    <string name="failed">Not done: %s</string>
+    <string name="failed_signer">the file is not signed by the Capy team</string>
+    <string name="failed_damaged">the download is damaged</string>
+    <string name="failed_package">the file is not this app</string>
+    <string name="released">Released %1$s · %2$s</string>
+    <string name="no_notes">No notes.</string>
+
+    <string name="unknown_sources">Allow Capy Manager to install apps. Android asks only the first time; after that updates install by themselves.</string>
+    <string name="allow">Allow</string>
+    <string name="daily">Check every day</string>
+    <string name="daily_about">Tells you when there is a new version</string>
+    <string name="source_code">Source code</string>
+    <string name="first_confirm">Android always asks to confirm the first install once.</string>
+    <string name="language">Language</string>
+    <string name="language_auto">Auto</string>
+
+    <string name="sheet_install">Install %s</string>
+    <string name="sheet_update">Update %s</string>
+    <string name="sheet_done">%s is ready</string>
+    <string name="sheet_failed">%s was not installed</string>
+    <string name="sheet_version">Version %s</string>
+    <string name="sheet_from_to">%1$s → %2$s</string>
+    <string name="stage_download">Download</string>
+    <string name="stage_verify">Check the file and signature</string>
+    <string name="stage_install">Install on the phone</string>
+    <string name="stage_size">%1$.1f / %2$.1f MB</string>
+    <string name="sheet_confirm">Android asks to confirm the first install once. Later updates install right here without a tap.</string>
+    <string name="hide">Hide</string>
+    <string name="done">Done</string>
+    <string name="close">Close</string>
+
+    <string name="channel_updates">Updates</string>
+    <string name="notify_title">New version available</string>
+    <string name="notify_text">%s</string>
+</resources>
