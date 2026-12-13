@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2017 microG Project Team
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="gcm_registered_apps_counter">
+        <item quantity="zero"><xliff:g example="123">%1$d</xliff:g> تطبيق مسجل</item>
+        <item quantity="one"><xliff:g example="1">%1$d</xliff:g> تطبيق مسجل</item>
+        <item quantity="two"><xliff:g example="123">%1$d</xliff:g> تطبيق مسجل</item>
+        <item quantity="few"><xliff:g example="123">%1$d</xliff:g> تطبيق مسجل</item>
+        <item quantity="many"><xliff:g example="123">%1$d</xliff:g> تطبيقات مسجلة</item>
+        <item quantity="other"><xliff:g example="123">%1$d</xliff:g> تطبيق مسجل</item>
+    </plurals>
+    <plurals name="cond_perm_summary">
+        <item quantity="zero">لم يتم منح الإذن المطلوب للسماح بعمليّة عمل microG بشكل صحيح.</item>
+        <item quantity="one">لم يتم منح الإذن المطلوب للسماح بعمليّة عمل microG بشكل صحيح.</item>
+        <item quantity="two">لم يتم منح الإذن المطلوب للسماح لعمليّتَي microG بالعمل بشكل صحيح.</item>
+        <item quantity="few">لم يتم منح الإذن المطلوب للسماح بعمليّات عمل microG بشكل صحيح.</item>
+        <item quantity="many">لم يتم منح الإذن المطلوب للسماح بعمليّات عمل microG بشكل صحيح.</item>
+        <item quantity="other">لم يتم منح الإذن المطلوب للسماح بعمليّات عمل microG بشكل صحيح.</item>
+    </plurals>
+    <plurals name="cond_perm_action">
+        <item quantity="zero">مطلوب إذن مفقود</item>
+        <item quantity="one">مطلوب إذن مفقود</item>
+        <item quantity="two">مطلوب أُذنان مفقودان</item>
+        <item quantity="few">مطلوب أُذونات مفقودة</item>
+        <item quantity="many">مطلوب أُذونات مفقودة</item>
+        <item quantity="other">مطلوب أُذونات مفقودة</item>
+    </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="zero">متبقي %d ثانية</item>
+        <item quantity="one">%d ثانية متبقية</item>
+        <item quantity="two">%d ثانية متبقية</item>
+        <item quantity="few">متبقي %d ثوانٍ</item>
+        <item quantity="many">متبقي %d ثانية</item>
+        <item quantity="other">متبقي %d ثانية</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="zero">متبقٍ %d دقيقة</item>
+        <item quantity="one">%d دقيقة متبقية</item>
+        <item quantity="two">%d دقيقة متبقية</item>
+        <item quantity="few">متبقٍ %d دقائق</item>
+        <item quantity="many">متبقٍ %d دقيقة</item>
+        <item quantity="other">متبقٍ %d دقيقة</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="zero">%s مستخدمًا</item>
+        <item quantity="one">%s مستخدم</item>
+        <item quantity="two">%s مستخدم</item>
+        <item quantity="few">%s مستخدمًا</item>
+        <item quantity="many">%s مستخدمًا</item>
+        <item quantity="other">%s مستخدمًا</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="zero">+%s اعتماد</item>
+        <item quantity="one">+%s اعتماد</item>
+        <item quantity="two">+%s اعتماد</item>
+        <item quantity="few">+%s اعتماد</item>
+        <item quantity="many">+%s اعتماد</item>
+        <item quantity="other">+%s اعتماد</item>
+    </plurals>
+</resources>

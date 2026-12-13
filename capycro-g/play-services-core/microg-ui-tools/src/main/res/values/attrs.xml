@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme attributes resolved at runtime from the app theme (Material 3). -->
+    <attr name="colorErrorContainer" />
+    <attr name="colorPrimaryContainer" />
+    <!-- Settings page and card colors, set by the app theme per light/dark mode (also
+         declared in play-services-base-core). -->
+    <attr name="colorSettingsPage" format="color" />
+    <attr name="colorSettingsCard" format="color" />
+</resources>
