@@ -18,7 +18,8 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const desktop = path.resolve(here, '..')
 const repo = path.resolve(desktop, '../../..')
 const publish = process.argv.includes('--publish')
-const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', cwd: desktop, shell: process.platform === 'win32', ...opts })
+// pnpm is a .cmd on Windows and needs a shell; gh does not, and a shell would split arguments with spaces.
+const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', cwd: desktop, shell: cmd === 'pnpm' && process.platform === 'win32', ...opts })
 
 const { version } = JSON.parse(readFileSync(path.join(desktop, 'src-tauri/tauri.conf.json'), 'utf8'))
 const tag = `desktop-v${version}`
@@ -53,7 +54,7 @@ console.log(`Built ${path.join(out, name)} and latest.json for ${version}`)
 if (publish) {
   const gh = (...args) => run('gh', args, { cwd: repo })
   gh('release', 'create', tag, path.join(out, name), '--title', `CapyTube Desktop ${version}`, '--notes-file', notesFile, '--latest=false')
-  const feed = (() => { try { execFileSync('gh', ['release', 'view', 'desktop-latest'], { cwd: repo, stdio: 'ignore', shell: true }); return true } catch { return false } })()
+  const feed = (() => { try { execFileSync('gh', ['release', 'view', 'desktop-latest'], { cwd: repo, stdio: 'ignore' }); return true } catch { return false } })()
   if (!feed) gh('release', 'create', 'desktop-latest', '--prerelease', '--latest=false', '--title', 'CapyTube Desktop update feed', '--notes', 'latest.json for CapyTube Desktop’s in-app updates. Download the app from the newest "CapyTube Desktop" release.')
   gh('release', 'upload', 'desktop-latest', path.join(out, 'latest.json'), path.join(out, 'CapyTube-Desktop-setup.exe'), '--clobber')
   console.log(`Published ${tag}; installed apps will offer it.`)
