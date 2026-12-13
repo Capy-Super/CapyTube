@@ -8,13 +8,13 @@ The interface is currently available in Vietnamese only.
 
 ## The Capy apps
 
-| App | What it does | Releases |
+| App | What it does | Source |
 |---|---|---|
-| CapyTube | The YouTube client | tags `v*` in this repository |
-| Capy Manager | Installs, updates and removes the three apps with its own installer screen. Checks once a day | tags `manager-v*` in this repository |
-| [Capycro-G](https://github.com/CodeForFee/Capycro-G) | Our build of microG, for signing in to CapyTube with a Google account | its own repository |
+| CapyTube | The YouTube client | `app/` |
+| Capy Manager | Installs, updates and removes the three apps with its own installer screen. Checks once a day | `manager/` |
+| Capycro-G | Our build of microG, for signing in to CapyTube with a Google account | [`capycro-g/`](capycro-g), from MicroG RE |
 
-All three are signed with the same key. Capy Manager installs only files signed with it, and CapyTube talks only to a Capycro-G signed with it. The first install of each app shows Android's confirmation once; later updates install without a tap.
+Every release carries all three, named after app and version (`CapyTube-0.4.0.apk`, `CapyManager-1.0.0.apk`, `Capycro-G-7.6.1.1.apk`). All three are signed with the same key. Capy Manager installs only files signed with it, and CapyTube talks only to a Capycro-G signed with it. The first install of each app shows Android's confirmation once; later updates install without a tap.
 
 ## Features
 
@@ -46,7 +46,7 @@ All three are signed with the same key. Capy Manager installs only files signed 
 
 ## Signing in
 
-You do not need an account to watch. If you want one, you can sign in through [Capycro-G](https://github.com/CodeForFee/Capycro-G) (install it from Capy Manager) or Google's own sign-in page. CapyTube only contacts Capycro-G while the app is on screen, so **Capycro-G does not need permission to run in the background**.
+You do not need an account to watch. If you want one, you can sign in through [Capycro-G](capycro-g) (install it from Capy Manager) or Google's own sign-in page. CapyTube only contacts Capycro-G while the app is on screen, so **Capycro-G does not need permission to run in the background**.
 
 Once signed in, recommendations, subscriptions, playlists, Watch later, likes and history come from your account. Settings has a check that shows which of these work.
 
@@ -75,7 +75,7 @@ CapyTube has no server of its own and does no tracking. It connects to:
 
 You need JDK 21 and Android SDK 37.
 
-Modules: `app` (CapyTube), `manager` (Capy Manager) and `common` (the theme and glass they share).
+Modules: `app` (CapyTube), `manager` (Capy Manager) and `common` (the theme and glass they share). Capycro-G in `capycro-g/` is a Gradle build of its own; see its README.
 
 ```sh
 ./gradlew assembleDebug
@@ -85,10 +85,10 @@ Modules: `app` (CapyTube), `manager` (Capy Manager) and `common` (the theme and 
 CAPY_LIVE=1 ./gradlew testDebugUnitTest --tests '*LiveYouTubeTest*'
 ```
 
-GitHub Actions publishes CapyTube when a `v*` tag is pushed and Capy Manager when a `manager-v*` tag is pushed.
+GitHub Actions builds all three when a `v*` tag is pushed and publishes them in one release.
 
 ## Licence
 
-CapyTube is released under the [GPL-3.0](LICENSE). Third-party components are listed in [NOTICE](NOTICE).
+CapyTube and Capy Manager are released under the [GPL-3.0](LICENSE). Capycro-G keeps microG's [Apache-2.0](capycro-g/LICENSE) licence. Third-party components are listed in [NOTICE](NOTICE) and [capycro-g/NOTICE](capycro-g/NOTICE).
 
 CapyTube is not affiliated with YouTube or Google.

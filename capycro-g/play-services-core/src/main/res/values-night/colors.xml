@@ -3,10 +3,10 @@
 
     <!-- MicroG-RE material colors (dark) -->
 
-    <color name="md_theme_primary">#ADC7FF</color>
-    <color name="md_theme_onPrimary">#0F2F60</color>
-    <color name="md_theme_primaryContainer">#2A4678</color>
-    <color name="md_theme_onPrimaryContainer">#D8E2FF</color>
+    <color name="md_theme_primary">#E3A876</color>
+    <color name="md_theme_onPrimary">#2A1708</color>
+    <color name="md_theme_primaryContainer">#43321F</color>
+    <color name="md_theme_onPrimaryContainer">#F4D5B8</color>
     <color name="md_theme_secondary">#BFC6DC</color>
     <color name="md_theme_onSecondary">#283041</color>
     <color name="md_theme_secondaryContainer">#3F4759</color>

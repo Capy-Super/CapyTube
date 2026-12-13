@@ -18,8 +18,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.serialization.json.Json
@@ -34,15 +32,21 @@ import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
 
-/** The apps Capy Manager looks after. CapyTube and Manager share a repository; Manager's tags start with "manager-v". */
+/**
+ * The apps Capy Manager looks after. Every CapyTube release carries all three, each file named
+ * after its app and version, such as "CapyManager-1.0.0.apk".
+ */
 enum class Capy(
-    val packageName: String, val title: String, val repo: String, val prefix: String, val about: Int, val logo: Int, val back: Int = R.drawable.logo_background,
+    val packageName: String, val title: String, val file: String, val about: Int, val logo: Int, val back: Int = R.drawable.logo_background,
 ) {
-    Tube("app.capytube", "CapyTube", "CodeForFee/CapyTube", "v", R.string.about_tube, R.drawable.logo_tube),
-    Cro("app.capytube.android.gms", "Capycro-G", "CodeForFee/Capycro-G", "v", R.string.about_cro, R.drawable.logo_cro, R.drawable.logo_cro_background),
-    Manager(BuildConfig.APPLICATION_ID, "Capy Manager", "CodeForFee/CapyTube", "manager-v", R.string.about_manager, R.drawable.logo_manager);
+    Tube("app.capytube", "CapyTube", "CapyTube", R.string.about_tube, R.drawable.logo_tube),
+    Cro("app.capytube.android.gms", "Capycro-G", "Capycro-G", R.string.about_cro, R.drawable.logo_cro, R.drawable.logo_cro_background),
+    Manager(BuildConfig.APPLICATION_ID, "Capy Manager", "CapyManager", R.string.about_manager, R.drawable.logo_manager);
 
-    val releases get() = "https://github.com/$repo/releases"
+    companion object {
+        const val REPOSITORY = "CodeForFee/CapyTube"
+        const val RELEASES = "https://github.com/$REPOSITORY/releases/latest"
+    }
 }
 
 class Release(val version: String, val notes: String, val url: String, val size: Long, val sha256: String?, val date: String)
@@ -115,18 +119,18 @@ class Manager(private val context: Context) {
         }
     }
 
-    /** Each repository once, though two apps live in one. */
+    /** One request: the newest release holds all three apps. */
     suspend fun fetchAll(): Map<Capy, Release?> {
-        val lists = Capy.entries.map { it.repo }.distinct().map { repo -> scope.async { repo to fetch(repo) } }.awaitAll().toMap()
-        return Capy.entries.associateWith { pick(lists.getValue(it.repo), it.prefix) }
+        val release = fetch()
+        return Capy.entries.associateWith { pick(release, it.file) }
     }
 
-    private suspend fun fetch(repo: String): JsonElement = runInterruptible(Dispatchers.IO) {
-        val request = Request.Builder().url("https://api.github.com/repos/$repo/releases?per_page=30")
+    private suspend fun fetch(): JsonElement = runInterruptible(Dispatchers.IO) {
+        val request = Request.Builder().url("https://api.github.com/repos/${Capy.REPOSITORY}/releases/latest")
             .header("Accept", "application/vnd.github+json").build()
         http.newCall(request).execute().use { response ->
-            // A repository without releases yet answers 404.
-            if (response.code == 404) return@use JsonArray(emptyList())
+            // Before the first release GitHub answers 404.
+            if (response.code == 404) return@use JsonObject(emptyMap())
             if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
             Json.parseToJsonElement(response.body.string())
         }
@@ -261,21 +265,21 @@ class Manager(private val context: Context) {
             return false
         }
 
-        /** The newest finished release whose tag is [prefix] and a number, with its APK. */
-        fun pick(releases: JsonElement, prefix: String): Release? {
-            val release = (releases as? JsonArray).orEmpty().firstOrNull { r ->
-                val tag = r["tag_name"].text.orEmpty()
-                r["draft"].text != "true" && r["prerelease"].text != "true" && tag.startsWith(prefix) && tag.getOrNull(prefix.length)?.isDigit() == true
-            } ?: return null
-            val apk = (release["assets"] as? JsonArray).orEmpty().firstOrNull { it["name"].text?.endsWith(".apk") == true }
-            return Release(
-                version = release["tag_name"].text!!.removePrefix(prefix),
-                notes = release["body"].text.orEmpty().trim(),
-                url = apk?.get("browser_download_url").text.orEmpty(),
-                size = apk?.get("size").text?.toLongOrNull() ?: 0,
-                sha256 = apk?.get("digest").text?.removePrefix("sha256:"),
-                date = release["published_at"].text.orEmpty().take(10),
-            )
+        /** The file "[file]-1.2.3.apk" in [release], its version taken from the name. */
+        fun pick(release: JsonElement, file: String): Release? {
+            val name = Regex("${Regex.escape(file)}-(\\d[0-9.]*)\\.apk")
+            for (asset in (release["assets"] as? JsonArray).orEmpty()) {
+                val version = name.matchEntire(asset["name"].text.orEmpty())?.groupValues?.get(1) ?: continue
+                return Release(
+                    version = version,
+                    notes = release["body"].text.orEmpty().trim(),
+                    url = asset["browser_download_url"].text.orEmpty(),
+                    size = asset["size"].text?.toLongOrNull() ?: 0,
+                    sha256 = asset["digest"].text?.removePrefix("sha256:"),
+                    date = release["published_at"].text.orEmpty().take(10),
+                )
+            }
+            return null
         }
 
         private operator fun JsonElement?.get(key: String): JsonElement? = (this as? JsonObject)?.get(key)

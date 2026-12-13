@@ -5,7 +5,7 @@
 
 buildscript {
     ext.applicationNamespace = "com.google.android.gms"
-    ext.basePackageName = "app.revanced"
+    ext.basePackageName = "app.capytube"
 
     ext.cronetVersion = '102.5005.125'
     ext.wearableVersion = '0.1.1'
@@ -105,8 +105,10 @@ if (!ignoreGit) {
 }
 
 // RE specific version name and code
-def ourGmsVersionCode = 255070337
-def ourGmsVersionName = "7.6.1"
+// Capycro-G: the upstream version and our own build number after it, so every build of ours updates the last.
+def capyBuild = 1
+def ourGmsVersionCode = 255070337 + capyBuild
+def ourGmsVersionName = "7.6.1.$capyBuild"
 def ourVendingVersionCode = ourGmsVersionCode
 def ourVendingVersionName = ourGmsVersionName
 

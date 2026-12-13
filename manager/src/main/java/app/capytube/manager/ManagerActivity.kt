@@ -370,7 +370,7 @@ private fun Details(app: Capy, manager: Manager, have: String?, release: Release
         }
         if (have == null && release != null) Text(stringResource(R.string.first_confirm), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         Row(Modifier.padding(top = 2.dp), Arrangement.spacedBy(8.dp)) {
-            PillButton(stringResource(R.string.release_page), icon = Icons.Globe) { uri.openUri(app.releases) }
+            PillButton(stringResource(R.string.release_page), icon = Icons.Globe) { uri.openUri(Capy.RELEASES) }
             if (have != null && app != Capy.Manager) PillButton(stringResource(R.string.uninstall), icon = Icons.Delete) { manager.uninstall(app) }
         }
     }

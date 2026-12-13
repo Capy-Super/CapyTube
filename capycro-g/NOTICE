@@ -1,0 +1,15 @@
+Capycro-G
+Copyright 2026 the Capy team
+
+This product is a modified version of MicroG RE (https://github.com/MorpheApp/MicroG-RE),
+itself a modified version of microG GmsCore (https://github.com/microg/GmsCore),
+Copyright 2013 microG Project Team, licensed under the Apache License, Version 2.0.
+
+Changes made for Capycro-G:
+- build.gradle: base package name app.capytube; version 7.6.1 followed by a build number
+- play-services-core/build.gradle: release signing with the Capy key when it is provided
+- play-services-core/src/main/AndroidManifest.xml: the spoofed signature key follows the package name
+- play-services-core/src/main/res: app name Capycro-G, new launcher icon, tangerine accent colour,
+  backup and credential resources renamed to the new package
+- .github: removed; Capycro-G is built by the CapyTube repository's workflow
+- README.md, NOTICE: new; the original README is README.upstream.md

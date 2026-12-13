@@ -4,7 +4,7 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="gms_app_name" translatable="false">MicroG RE</string>
+    <string name="gms_app_name" translatable="false">Capycro-G</string>
     <string name="dialog_title_remove_account">Remove account</string>
     <string name="dialog_message_remove_account">"Are you sure you want to remove this account?
 

@@ -3,8 +3,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Same as CapyTube: GitHub Actions passes the version of a "manager-v" tag and the signing key.
-val version = providers.environmentVariable("VERSION").orNull ?: "1.0.0"
+// Raised by hand when Manager changes; every CapyTube release ships the current one.
+val version = "1.0.0"
 val keystore = providers.environmentVariable("KEYSTORE_FILE").orNull
 
 android {

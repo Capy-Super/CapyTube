@@ -213,8 +213,23 @@ android {
         disable 'FlowOperatorInvokedInComposition', 'CoroutineCreationDuringComposition', 'StateFlowValueCalledInComposition'
     }
 
+    // Capycro-G: signed with the same key as CapyTube and Capy Manager, which check for it.
+    // GitHub Actions passes the key; a build at home without it is signed for testing only.
+    def capyKeystore = System.getenv("KEYSTORE_FILE")
+    signingConfigs {
+        if (capyKeystore != null) {
+            capy {
+                storeFile file(capyKeystore)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias "capytube"
+                keyPassword System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig capyKeystore != null ? signingConfigs.capy : signingConfigs.debug
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
