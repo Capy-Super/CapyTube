@@ -91,12 +91,12 @@ section { margin-top: clamp(80px, 9vw, 120px); }
 .hero {
   margin-top: clamp(40px, 7vw, 88px);
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: clamp(32px, 5vw, 72px);
   align-items: center;
 }
-.hero h1 { font-size: clamp(40px, 4.7vw, 72px); line-height: 0.98; margin: 16px 0 22px; font-weight: 800; }
-.hero h1 em { font-style: normal; color: var(--accent); white-space: nowrap; }
+.hero h1 { text-wrap: balance; font-size: clamp(40px, 4.6vw, 70px); line-height: 0.98; margin: 16px 0 22px; font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--accent); }
 .lede { font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); max-width: 520px; }
 .fine { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
@@ -118,19 +118,15 @@ section { margin-top: clamp(80px, 9vw, 120px); }
 .btn.recommended { outline: 3px solid color-mix(in srgb, var(--tangerine) 70%, transparent); outline-offset: 3px; }
 
 /* The app, drawn: a tilted desktop window and a phone in front of it. */
-.stage { position: relative; perspective: 1600px; min-height: 460px; }
+.stage { position: relative; padding: 0 6% 9% 0; }
 .window {
   position: relative;
   border-radius: 18px;
   background: var(--bg);
   border: 1px solid rgb(74 58 44 / 0.14);
-  box-shadow: var(--shadow), 0 60px 120px -40px rgb(191 113 53 / 0.35);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 30px 70px -20px rgb(74 52 30 / 0.28), 0 8px 20px rgb(74 52 30 / 0.08);
   overflow: hidden;
-  transform: rotateY(-9deg) rotateX(4deg);
-  transform-origin: left center;
-  animation: float 9s ease-in-out infinite;
 }
-@keyframes float { 50% { transform: rotateY(-7deg) rotateX(3deg) translateY(-8px); } }
 .win-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 0.6); }
 .win-brand { display: flex; align-items: center; gap: 7px; font: 700 13px var(--display); }
 .win-search { flex: 1; max-width: 300px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font-size: 11px; color: var(--muted); }
@@ -172,10 +168,9 @@ section { margin-top: clamp(80px, 9vw, 120px); }
 .txt i.s { width: 60%; background: var(--fill); }
 
 .phone {
-  position: absolute; right: -3%; bottom: -14%; width: 26%; aspect-ratio: 9 / 19; border-radius: 30px; padding: 7px;
-  background: #1b1917; box-shadow: var(--shadow), 0 30px 60px -20px rgb(0 0 0 / 0.5); animation: float2 9s ease-in-out infinite;
+  position: absolute; right: 0; bottom: 0; width: 23%; aspect-ratio: 9 / 19; border-radius: 28px; padding: 6px;
+  background: #1b1917; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06) inset, 0 24px 50px -12px rgb(0 0 0 / 0.45);
 }
-@keyframes float2 { 50% { transform: translateY(10px); } }
 .phone-screen {
   height: 100%; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
   background: radial-gradient(80% 60% at 50% 30%, #4a3226, #171310); color: #fff; font-size: 12px; font-weight: 600;
