@@ -110,6 +110,10 @@ jobs:
         run: |
           NOTES="docs/releases/$TAG.md"
           if [ -f "$NOTES" ]; then set -- --notes-file "$NOTES"; else set -- --generate-notes; fi
-          # CapyTube first: CapyTube 0.3.x updates itself from the first APK of the latest release.
-          gh release create "$TAG" dist/CapyTube-*.apk dist/CapyManager-*.apk dist/Capycro-G-*.apk \
+          # CapyTube 0.3.x updates itself from the first APK of the latest release, and GitHub lists
+          # files by name, so a copy of CapyTube named to come first goes along. Manager ignores it.
+          TUBE=$(ls dist/CapyTube-*.apk)
+          cp "$TUBE" "dist/0-$(basename "$TUBE")"
+          gh release create "$TAG" "dist/0-$(basename "$TUBE")#CapyTube ${TAG#v} (for updating from CapyTube 0.3)" \
+            "$TUBE" dist/CapyManager-*.apk dist/Capycro-G-*.apk \
             --title "CapyTube ${TAG#v}" --latest --verify-tag "$@"
