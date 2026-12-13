@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ SPDX-FileCopyrightText: 2020, microG Project Team
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <PreferenceCategory
+        android:key="prefcat_exposure_rpi_histogram"
+        android:layout="@layout/preference_material_category"
+        app:iconSpaceReserved="false"
+        tools:title="@string/prefcat_exposure_rpis_histogram_title">
+        <org.microg.gms.nearby.exposurenotification.ui.DotChartPreference
+            android:key="pref_exposure_rpi_histogram"
+            android:selectable="false"
+            tools:layout="@layout/preference_dot_chart" />
+    </PreferenceCategory>
+    <PreferenceCategory android:layout="@layout/preference_material_category_spacer">
+        <Preference
+            android:key="pref_exposure_export_database"
+            android:layout="@layout/preference_material_top"
+            android:summary="@string/pref_exposure_rpi_export_summary"
+            android:title="@string/pref_exposure_rpi_export_title"
+            app:iconSpaceReserved="false" />
+        <Preference
+            android:key="pref_exposure_rpi_delete_all"
+            android:layout="@layout/preference_material_bottom"
+            android:summary="@string/pref_exposure_rpi_delete_all_summary"
+            android:title="@string/pref_exposure_rpi_delete_all_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+    <Preference
+        android:icon="@drawable/ic_information"
+        android:layout="@layout/preference_material_information"
+        android:selectable="false"
+        android:title="@string/pref_exposure_rpis_details_summary" />
+</PreferenceScreen>

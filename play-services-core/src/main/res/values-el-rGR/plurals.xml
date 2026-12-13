@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2017 microG Project Team
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="gcm_registered_apps_counter">
+        <item quantity="one"><xliff:g example="1">%1$d</xliff:g> εγγεγραμμένη εφαρμγή</item>
+        <item quantity="other"><xliff:g example="123">%1$d</xliff:g> εγγεγραμμένες εφαρμγές</item>
+    </plurals>
+    <plurals name="cond_perm_summary">
+        <item quantity="one">Δεν έχει παραχωρηθεί μια άδεια που απαιτείται για την σωστή λειτουργία των υπηρεσιών microG.</item>
+        <item quantity="other">Δεν έχουν παραχωρηθεί οι άδειες που απαιτούνται για τη σωστή λειτουργία των υπηρεσιών microG.</item>
+    </plurals>
+    <plurals name="cond_perm_action">
+        <item quantity="one">Αίτηση για έλλειψη άδειας</item>
+        <item quantity="other">Αίτηση για έλλειψη αδειών</item>
+    </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">Απομένει %d δευτερόλεπτο</item>
+        <item quantity="other">Απομένουν %d δευτερόλεπτα</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">Απομένει %d λεπτό</item>
+        <item quantity="other">Απομένουν %d λεπτά</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s χρήστης</item>
+        <item quantity="other">%s χρήστες</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commits</item>
+    </plurals>
+</resources>

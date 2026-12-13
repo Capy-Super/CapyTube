@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2017 microG Project Team
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="gcm_registered_apps_counter">
+        <item quantity="one"><xliff:g example="1">%1$d</xliff:g> नोंदणीकृत ॲप</item>
+        <item quantity="other"><xliff:g example="123">%1$d</xliff:g> नोंदणीकृत ॲप्स</item>
+    </plurals>
+    <plurals name="cond_perm_summary">
+        <item quantity="one">microG Services च्या योग्य कार्यासाठी आवश्यक असलेली एक परवानगी मंजूर केलेली नाही.</item>
+        <item quantity="other">microG Services च्या योग्य कार्यासाठी आवश्यक असलेल्या परवानग्या मंजूर केलेल्या नाहीत.</item>
+    </plurals>
+    <plurals name="cond_perm_action">
+        <item quantity="one">गहाळ परवानगीची विनंती करा</item>
+        <item quantity="other">गहाळ परवानग्यांची विनंती करा</item>
+    </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d सेकंद शिल्लक</item>
+        <item quantity="other">%d सेकंद शिल्लक</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d मिनिट शिल्लक</item>
+        <item quantity="other">%d मिनिटे शिल्लक</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s वापरकर्ता</item>
+        <item quantity="other">%s वापरकर्ते</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s कमिट</item>
+        <item quantity="other">+%s कमिट्स</item>
+    </plurals>
+</resources>
