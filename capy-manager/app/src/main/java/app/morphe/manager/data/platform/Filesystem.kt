@@ -29,7 +29,7 @@ import app.morphe.manager.util.purgeDirectoryAsync
 import app.morphe.manager.util.totalBytes
 import java.io.File
 
-private const val TAG = "Morphe Filesystem"
+private const val TAG = "Capy Manager Filesystem"
 
 class Filesystem(
     private val app: Application,

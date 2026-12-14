@@ -88,7 +88,7 @@
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
     <string name="home_apk_availability_newer_original">இந்த சாதனத்தில் உள்ள அசல் %1$s பதிப்பு %2$s ஆகும், இது பேட்ச்கள் ஆதரவை விடப் புதியது</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
-    <string name="home_app_info_install_unverified">இது Morphe பேட்ச் செய்த பில்ட் என்பதை உறுதிப்படுத்த முடியவில்லை. அதன் செயல்பாடுகளை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும் அல்லது சேமிக்கப்பட்ட APK-வை மீண்டும் நிறுவவும்</string>
+    <string name="home_app_info_install_unverified">இது Capy Manager பேட்ச் செய்த பில்ட் என்பதை உறுதிப்படுத்த முடியவில்லை. அதன் செயல்பாடுகளை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும் அல்லது சேமிக்கப்பட்ட APK-வை மீண்டும் நிறுவவும்</string>
     <!-- Home Screen - Dialog 2: Download Instructions -->
     <string name="home_download_instructions_step2_apkcube">இணையப் பக்கத்தை கீழே நகர்த்தி, பதிப்பு &lt;b&gt;%s&lt;/b&gt;-ஐத் தேர்ந்தெடுத்து அழுத்தவும்</string>
     <string name="home_download_instructions_step2_github">வெளியீடு &lt;b&gt;%s&lt;/b&gt;-ன் &lt;b&gt;Assets&lt;/b&gt; பிரிவில், &lt;b&gt;.apk&lt;/b&gt; என முடியும் கோப்பை அழுத்தவும்</string>
@@ -151,14 +151,14 @@
     <string name="home_app_info_patch_update_available_description">இந்த பதிப்பிற்கு புதிய பேட்ச்கள் வந்துள்ளன. சமீபத்திய திருத்தங்களைப் பெற மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="home_app_info_app_update_available_description">பேட்ச் ஆதாரங்கள் இந்த செயலியின் புதிய பதிப்பை ஆதரிக்கின்றன. அதற்கு மாற மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="home_app_info_app_deleted_description">இந்த செயலி இனி இந்த சாதனத்தில் இல்லை. அதை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும்</string>
-    <string name="home_app_info_not_patched_description">Morphe பேட்ச் செய்த பதிப்பிற்கு பதிலாக பேட்ச்கள் இல்லாத ஒரு பதிப்பு வந்துள்ளது. அவற்றை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும்</string>
+    <string name="home_app_info_not_patched_description">Capy Manager பேட்ச் செய்த பதிப்பிற்கு பதிலாக பேட்ச்கள் இல்லாத ஒரு பதிப்பு வந்துள்ளது. அவற்றை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="app_links_disable_all_in_progress">இணைப்புகளை முடக்குகிறது…</string>
     <string name="app_links_disable_success">செயலி இணைப்புகள் முடக்கப்பட்டது</string>
     <string name="app_links_disable_failed">செயலி இணைப்புகளை முடக்க முடியவில்லை</string>
     <string name="app_links_change_failed">ஆப் இணைப்புகளை மாற்ற முடியவில்லை</string>
     <string name="app_links_allow_shizuku">Shizuku அணுகலை அனுமதிக்கவும்</string>
-    <string name="app_links_shizuku_permission_hint">இந்த இணைப்புகளை உங்களுக்காக இயக்க Shizuku-வை பயன்படுத்த Morphe-ஐ அனுமதிக்கவும்</string>
-    <string name="app_links_shizuku_not_running_hint">இந்த இணைப்புகளை உங்களுக்காக இயக்க Morphe-க்கு அனுமதி வழங்க Shizuku-வைத் தொடங்கவும்</string>
+    <string name="app_links_shizuku_permission_hint">இந்த இணைப்புகளை உங்களுக்காக இயக்க Shizuku-வை பயன்படுத்த Capy Manager-ஐ அனுமதிக்கவும்</string>
+    <string name="app_links_shizuku_not_running_hint">இந்த இணைப்புகளை உங்களுக்காக இயக்க Capy Manager-க்கு அனுமதி வழங்க Shizuku-வைத் தொடங்கவும்</string>
     <!-- Home Screen - Root Mode -->
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s ஆனது %2$s என அமைக்கப்பட்டிருக்கும் போது கேட்கப்பட்டது. பேட்ச் செய்த பிறகு பேட்ச் பயன்முறையை மாற்ற முடியாது</string>
@@ -202,7 +202,7 @@
     <!-- Expert patcher Screen -->
     <!-- Patcher Screen - Other hidden strings -->
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">பேட்ச் செய்த வேலை முடிவதற்கு முன்பே Morphe மூடப்பட்டது. மீண்டும் முயற்சிக்கவும்</string>
+    <string name="patcher_interrupted_message">பேட்ச் செய்த வேலை முடிவதற்கு முன்பே Capy Manager மூடப்பட்டது. மீண்டும் முயற்சிக்கவும்</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">பேட்சர் முடிவடைவதற்கு முன்பே செயலிழந்தது. இது மீண்டும் நடந்தால், %1$s-ஐ ஆஃப் செய்து லாக் உடன் பிரச்சனையைப் புகாரளிக்கவும்</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -238,9 +238,9 @@
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">தானியங்கி புதுப்பிப்புகள்</string>
-    <string name="settings_auto_updates_description">Morphe திறக்கும்போது புதுப்பிப்புகளைப் பற்றி என்ன செய்கிறது. pull to refresh எப்போதும் சரிபார்க்கும்</string>
+    <string name="settings_auto_updates_description">Capy Manager திறக்கும்போது புதுப்பிப்புகளைப் பற்றி என்ன செய்கிறது. pull to refresh எப்போதும் சரிபார்க்கும்</string>
     <string name="settings_auto_updates_download">தானாகவே பதிவிறக்கவும்</string>
-    <string name="settings_auto_updates_download_description">Morphe திறக்கும்போது புதுப்பிப்புகளைச் சரிபார்த்து, எந்தவொரு நெட்வொர்க்கிலும் பேட்ச் புதுப்பிப்புகளைப் பதிவிறக்கும்</string>
+    <string name="settings_auto_updates_download_description">Capy Manager திறக்கும்போது புதுப்பிப்புகளைச் சரிபார்த்து, எந்தவொரு நெட்வொர்க்கிலும் பேட்ச் புதுப்பிப்புகளைப் பதிவிறக்கும்</string>
     <string name="settings_auto_updates_wifi_only">Wi-Fi-இல் மட்டும் பதிவிறக்கவும்</string>
     <string name="settings_auto_updates_wifi_only_description">மொபைல் டேட்டாவில், எது கிடைக்கக்கூடியதோ அதை மட்டுமே சரிபார்த்து காண்பிக்கும்</string>
     <string name="settings_auto_updates_check_only">சரிபார் மட்டுமே</string>
@@ -249,7 +249,7 @@
     <string name="settings_auto_updates_off_description">நீங்கள் புதுப்பிக்க இழுக்கும்போது மட்டுமே சரிபார்க்கும்</string>
     <!-- Notification content -->
     <string name="notification_channel_patching_results">பேட்ச் செய்யும் முடிவுகள்</string>
-    <string name="notification_channel_patching_results_description">Morphe பின்னணியில் இருக்கும்போது, பேட்ச் செய்தல் முடிந்தாலோ அல்லது நிறுவல் உங்களுக்காகக் காத்திருக்கும்போதோ</string>
+    <string name="notification_channel_patching_results_description">Capy Manager பின்னணியில் இருக்கும்போது, பேட்ச் செய்தல் முடிந்தாலோ அல்லது நிறுவல் உங்களுக்காகக் காத்திருக்கும்போதோ</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_strip_unused_libs_description">பேட்ச் செய்யப்பட்ட ஆப்ஸ் மற்றும் சேமிக்கப்பட்ட அசல்களில் இருந்து பயன்படுத்தப்படாத நேட்டிவ் லைப்ரரிகள் மற்றும் APK ஸ்ப்ளிட்களை நீக்குகிறது</string>
     <!-- Settings - Advanced Tab - Access Token Settings -->
@@ -267,7 +267,7 @@
     <string name="settings_advanced_access_token_rejected">இந்த டோக்கனை %s நிராகரித்துவிட்டது. இது காலாவதியாகியிருக்கலாம் அல்லது ரத்து செய்யப்பட்டிருக்கலாம்</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">இந்த டோக்கனைச் சரிபார்க்க %s ஐத் தொடர்பு கொள்ள முடியவில்லை</string>
-    <string name="settings_advanced_access_token_export_include_supporting">ஏற்றுமதி செய்யப்பட்ட Morphe அமைப்புகளில் உங்கள் டோக்கன்களைச் சேர்க்கிறது</string>
+    <string name="settings_advanced_access_token_export_include_supporting">ஏற்றுமதி செய்யப்பட்ட Capy Manager அமைப்புகளில் உங்கள் டோக்கன்களைச் சேர்க்கிறது</string>
     <string name="settings_advanced_access_token_export_warning">உங்கள் டோக்கன்களைப் பகிர வேண்டாம். அமைப்புகள் ஏற்றுமதியில் அவற்றைச் சேர்த்தால், அந்த கோப்பில் அவை உள்ளதால் அதை ரகசியமாக வைத்திருக்கவும்</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
@@ -295,25 +295,25 @@
     <!-- Settings - System Tab - Performance Section -->
     <!-- Settings - System Tab - Notifications Section -->
     <!-- Settings - System Tab - Import and Export Section -->
-    <string name="settings_system_export_manager_settings_title">Morphe அமைப்புகளை ஏற்றுமதி செய்க</string>
+    <string name="settings_system_export_manager_settings_title">Capy Manager அமைப்புகளை ஏற்றுமதி செய்க</string>
     <string name="settings_system_export_manager_settings_description">நீங்கள் தேர்ந்தெடுக்கும் அமைப்புகளை ஒரு கோப்பில் சேமிக்கிறது</string>
     <string name="settings_system_import_manager_settings_file_description">காப்புப்பிரதி கோப்பிலிருந்து அமைப்புகளை மீட்டமைக்கிறது</string>
     <string name="settings_system_auto_backup">தானியங்கி காப்புப்பிரதி</string>
     <string name="settings_system_auto_backup_switch">தானாகவே காப்புப்பிரதி எடுங்கள்</string>
     <string name="settings_system_auto_backup_now">இப்பொழுதே காப்புப்பிரதி எடுங்கள்</string>
     <string name="settings_system_auto_backup_saved">காப்புப்பிரதி சேமிக்கப்பட்டது</string>
-    <string name="settings_system_auto_backup_interval_description">அடுத்த காப்புப்பிரதியை எடுப்பதற்கு முன் Morphe குறைந்தபட்சம் இந்த நேரம் வரை காத்திருக்கும்</string>
-    <string name="settings_system_auto_backup_description">உங்கள் Morphe அமைப்புகளை நீங்கள் தேர்ந்தெடுக்கும் கோப்புறையில் சேமிக்கிறது</string>
+    <string name="settings_system_auto_backup_interval_description">அடுத்த காப்புப்பிரதியை எடுப்பதற்கு முன் Capy Manager குறைந்தபட்சம் இந்த நேரம் வரை காத்திருக்கும்</string>
+    <string name="settings_system_auto_backup_description">உங்கள் Capy Manager அமைப்புகளை நீங்கள் தேர்ந்தெடுக்கும் கோப்புறையில் சேமிக்கிறது</string>
     <string name="settings_system_auto_backup_last">கடைசி காப்புப்பிரதி: %s</string>
     <string name="settings_system_auto_backup_folder">கோப்புறை</string>
-    <string name="settings_system_auto_backup_folder_name">Morphe காப்புப்பிரதிகள்</string>
+    <string name="settings_system_auto_backup_folder_name">Capy Manager காப்புப்பிரதிகள்</string>
     <string name="settings_system_auto_backup_folder_failed">இந்தக் கோப்புறையைப் பயன்படுத்த முடியவில்லை: %s</string>
     <string name="settings_system_auto_backup_interval">காப்புப்பிரதி அதிர்வெண்</string>
     <string name="settings_system_auto_backup_signing_key">கையெழுத்திடும் விசையை உள்ளடக்கு</string>
     <string name="settings_system_auto_backup_signing_key_description">மாற்றப்பட்ட செயலிகளை கையெழுத்திடும் விசையை அமைப்புகளுடன் சேமிக்கிறது</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">கையெழுத்திடும் விசையை காப்புப்பிரதி எடுக்கவா?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">இந்தக் கோப்பைப் பெறுபவர் எவரunque உங்கள் மாற்றப்பட்ட செயலிகளின் மீது நிறுவப்படும் புதுப்பிப்புகளை கையெழுத்திட முடியும். கோப்புறையை ரகசியமாக வைத்திருங்கள் மற்றும் உங்கள் சொந்த சாதனங்களுடன் மட்டுமே பகிர்ந்து கொள்ளுங்கள்</string>
-    <string name="settings_system_auto_backup_footer">ஏதேனும் மாற்றங்களைச் செய்த பிறகு நீங்கள் Morphe-லிருந்து வெளியேறும்போது ஒரு நகல் சேமிக்கப்படுகிறது. சமீபத்திய %s பராமரிக்கப்படும்</string>
+    <string name="settings_system_auto_backup_footer">ஏதேனும் மாற்றங்களைச் செய்த பிறகு நீங்கள் Capy Manager-லிருந்து வெளியேறும்போது ஒரு நகல் சேமிக்கப்படுகிறது. சமீபத்திய %s பராமரிக்கப்படும்</string>
     <string name="settings_system_auto_backup_failed">கடைசி காப்புப்பிரதியைச் சேமிக்க முடியவில்லை. கோப்புறையை மீண்டும் தேர்வு செய்யவும்</string>
     <!-- Settings - System Tab - Files & Storage Section -->
     <string name="settings_system_apks_deleted_all">APK-க்கள் நீக்கப்பட்டன</string>

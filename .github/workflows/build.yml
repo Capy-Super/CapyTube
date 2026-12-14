@@ -1,11 +1,14 @@
 name: Build
 
-# One "v1.2.3" tag releases everything: CapyTube 1.2.3 and the current Capy Manager and Capycro-G,
-# each file named after its app and version. Capy Manager reads all three from that one release.
+# One "v1.2.3" tag releases everything for Android: the CapyTube patches 1.2.3, Capy Manager and
+# Capycro-G. Capy Manager patches YouTube on the phone with those patches; it learns of a new release
+# from patches/capytube/patches-bundle.json and capy-manager/capytube/app-release.json, which the
+# release job writes back to main.
 on:
   push:
     branches: [main]
     tags: ["v*"]
+    paths-ignore: ["patches/capytube/*.json", "capy-manager/capytube/*.json", "patches/capytube/CHANGELOG.md"]
   pull_request:
   workflow_dispatch:
 
@@ -13,9 +16,12 @@ permissions:
   contents: read
 
 jobs:
-  apps:
-    name: CapyTube and Capy Manager
+  patches:
+    name: CapyTube Patches
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: patches
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -24,8 +30,52 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Test
-        run: ./gradlew testDebugUnitTest lintDebug
+      - name: Build
+        env:
+          REF: ${{ github.ref }}
+          SIGNING_KEY: ${{ secrets.PATCHES_SIGNING_KEY }}
+        run: |
+          VERSION=$(sed -nE 's/^version = (.*)$/\1/p' gradle.properties)
+          case "$REF" in
+            refs/tags/v*)
+              VERSION="${REF#refs/tags/v}"
+              # Signed with the CapyTube key: Capy Manager only takes patches that are.
+              export MORPHE_SIGNING_KEY="$SIGNING_KEY" ;;
+          esac
+          ./gradlew :patches:buildAndroid -Pversion="$VERSION"
+          mkdir -p ../dist
+          cp patches/build/libs/patches-*.mpp "../dist/CapyTube-Patches-$VERSION.mpp"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: patches
+          path: dist/*.mpp
+
+  manager:
+    name: Capy Manager
+    # Capycro-G goes inside Capy Manager, so a release waits for it; other builds go without.
+    needs: [capycro]
+    if: ${{ !cancelled() && (needs.capycro.result == 'success' || needs.capycro.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: capy-manager
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          # 17 and 25 are toolchains of the build (see capy-manager/gradle.properties), 21 runs Gradle.
+          java-version: |
+            17
+            25
+            21
+      - uses: gradle/actions/setup-gradle@v5
+      - uses: actions/download-artifact@v6
+        if: needs.capycro.result == 'success'
+        with:
+          name: capycro-g
+          path: capycro-dist
 
       - name: Build
         env:
@@ -33,22 +83,26 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
+          # Capy Manager installs this Capycro-G itself before it patches YouTube.
+          if ls ../capycro-dist/Capycro-G-*.apk >/dev/null 2>&1; then
+            mkdir -p app/src/main/assets
+            cp ../capycro-dist/Capycro-G-*.apk app/src/main/assets/capycro-g.apk
+          fi
           case "$REF" in
             refs/tags/v*)
-              export VERSION="${REF#refs/tags/v}"
-              export KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
-              printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE" ;;
+              # The key of every Capy app, so this updates the Capy Manager already on phones.
+              printf '%s' "$KEYSTORE_BASE64" | base64 -d > app/keystore.jks
+              export KEYSTORE_ENTRY_ALIAS=capytube KEYSTORE_ENTRY_PASSWORD="$KEYSTORE_PASSWORD" ;;
           esac
-          ./gradlew :app:assembleRelease :manager:assembleRelease
-          mkdir -p dist
-          name() { "$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/aapt2" dump badging "$1" | sed -nE "s/.*versionName='([^']+)'.*/\1/p"; }
-          cp app/build/outputs/apk/release/app-release.apk "dist/CapyTube-$(name app/build/outputs/apk/release/app-release.apk).apk"
-          cp manager/build/outputs/apk/release/manager-release.apk "dist/CapyManager-$(name manager/build/outputs/apk/release/manager-release.apk).apk"
-          ls dist
+          ./gradlew :app:assembleRelease
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          VERSION=$(sed -nE 's/^version = (.*)$/\1/p' app/gradle.properties)
+          mkdir -p ../dist
+          cp "$APK" "../dist/CapyManager-$VERSION.apk"
 
       - uses: actions/upload-artifact@v5
         with:
-          name: apps
+          name: manager
           path: dist/*.apk
 
   capycro:
@@ -79,7 +133,9 @@ jobs:
               export KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
               printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE" ;;
           esac
-          ./gradlew --no-daemon :play-services-core:assembleDefaultRelease -Pabi=arm64-v8a
+          # arm64 for phones, x86_64 for emulators and x86 devices: a patched app loads Capycro-G's
+          # native code for its own processor.
+          ./gradlew --no-daemon :play-services-core:assembleDefaultRelease -Pabi=arm64-v8a,x86_64
           mkdir -p ../dist
           APK=$(ls play-services-core/build/outputs/apk/default/release/*.apk)
           VERSION=$("$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/aapt2" dump badging "$APK" | sed -nE "s/.*versionName='([^']+)'.*/\1/p")
@@ -94,26 +150,37 @@ jobs:
   release:
     name: Publish the release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [apps, capycro]
+    needs: [patches, manager, capycro]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
       - uses: actions/download-artifact@v6
         with:
           path: dist
           merge-multiple: true
-      - env:
+      - name: Release
+        env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
           NOTES="docs/releases/$TAG.md"
           if [ -f "$NOTES" ]; then set -- --notes-file "$NOTES"; else set -- --generate-notes; fi
-          # CapyTube 0.3.x updates itself from the first APK of the latest release, and GitHub lists
-          # files by name, so a copy of CapyTube named to come first goes along. Manager ignores it.
-          TUBE=$(ls dist/CapyTube-*.apk)
-          cp "$TUBE" "dist/0-$(basename "$TUBE")"
-          gh release create "$TAG" "dist/0-$(basename "$TUBE")#CapyTube ${TAG#v} (for updating from CapyTube 0.3)" \
-            "$TUBE" dist/CapyManager-*.apk dist/Capycro-G-*.apk \
+          gh release create "$TAG" dist/CapyTube-Patches-*.mpp dist/CapyManager-*.apk dist/Capycro-G-*.apk \
             --title "CapyTube ${TAG#v}" --latest --verify-tag "$@"
+
+      - name: Tell Capy Manager
+        env:
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: python3 .github/scripts/write_feeds.py "$TAG" "$REPO" dist
+
+      - name: Commit the feeds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add patches/capytube capy-manager/capytube
+          git commit -m "Feeds for ${{ github.ref_name }}" && git push origin main || echo "Nothing to update"

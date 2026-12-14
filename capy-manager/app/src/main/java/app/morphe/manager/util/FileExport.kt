@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 
-private const val TAG = "Morphe FileExport"
+private const val TAG = "Capy Manager FileExport"
 
 /**
  * Copies a file the app keeps, such as a patched APK, to a location the user picked through the

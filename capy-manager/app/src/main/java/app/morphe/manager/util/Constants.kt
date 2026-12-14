@@ -11,10 +11,10 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 
 /** Log tag of the manager, which a file with logs of its own extends as "Morphe <area>". */
-const val LOG_TAG = "Morphe Manager"
+const val LOG_TAG = "Capy Manager"
 
 /** Log tag of a patching run, apart from the rest of the manager. */
-const val PATCHER_LOG_TAG = "Morphe Patcher"
+const val PATCHER_LOG_TAG = "Capy Manager Patcher"
 
 /** Stands in for the version of an APK that does not declare one, which is still patchable. */
 const val UNSPECIFIED_VERSION = "unspecified"
@@ -32,27 +32,27 @@ const val REMOTE_URL_PLACEHOLDER = "$GITHUB_HOST/owner/repo"
 
 // Branches a source follows for the stable and prerelease channels
 const val BRANCH_STABLE = "main"
-const val BRANCH_DEV = "dev"
+const val BRANCH_DEV = "main"
 
 /** Bundle file a repository-only link resolves to. */
-const val DEFAULT_BUNDLE_FILE = "patches-bundle.json"
+const val DEFAULT_BUNDLE_FILE = "patches/capytube/patches-bundle.json"
 
 // Morphe on GitHub
 
-const val MORPHE_GITHUB_ORG = "MorpheApp"
+const val MORPHE_GITHUB_ORG = "CodeForFee"
 const val MORPHE_GITHUB_URL = "https://$GITHUB_HOST/$MORPHE_GITHUB_ORG"
-const val MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/morphe-manager"
-const val SOURCE_REPO_URL = "$MORPHE_GITHUB_URL/morphe-patches"
+const val MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/CapyTube"
+const val SOURCE_REPO_URL = "$MORPHE_GITHUB_URL/CapyTube"
 
-const val SOURCE_NAME = "Morphe Patches"
+const val SOURCE_NAME = "CapyTube Patches"
 
 /** Key the releases of [SOURCE_REPO_URL] are signed with, see PatchBundleSignature. */
-const val SOURCE_SIGNING_KEY = "g8Ys9leTu2yeixojeR35HrNkK6eOSLpA6nNIizRutqI="
+const val SOURCE_SIGNING_KEY = "yHaaohALc593CABC3hmPUywwrjl/GyTom4eLfuD+wSM="
 
-private const val MANAGER_RAW_URL = "https://$GITHUB_RAW_HOST/$MORPHE_GITHUB_ORG/morphe-manager/refs/heads"
+private const val MANAGER_RAW_URL = "https://$GITHUB_RAW_HOST/$MORPHE_GITHUB_ORG/CapyTube/refs/heads"
 
 /** Raw GitHub URL for the stable manager release JSON (main branch). */
-const val MANAGER_RELEASE_JSON_URL = "$MANAGER_RAW_URL/main/app-release.json"
+const val MANAGER_RELEASE_JSON_URL = "$MANAGER_RAW_URL/main/capy-manager/capytube/app-release.json"
 
 /** Raw GitHub URL for the pre-release manager release JSON (dev branch). */
 const val MANAGER_PRERELEASE_JSON_URL = "$MANAGER_RAW_URL/dev/app-release.json"
@@ -72,8 +72,8 @@ const val USE_PATCHES_DIRECT_JSON = true
 // Morphe website and API
 
 const val MORPHE_WEBSITE_HOST = "morphe.software"
-const val MORPHE_WEBSITE_URL = "https://$MORPHE_WEBSITE_HOST"
-const val MORPHE_API_URL = "https://api.$MORPHE_WEBSITE_HOST"
+const val MORPHE_WEBSITE_URL = "https://github.com/CodeForFee/CapyTube"
+const val MORPHE_API_URL = "https://capytube.invalid"
 const val COMMUNITY_PATCHES_URL = "https://morphe-patches.software"
 
 /**
@@ -86,7 +86,7 @@ fun communityPatchesUrl(search: String = ""): String {
 }
 
 /** Sent on every request to [MORPHE_API_URL]. */
-const val MORPHE_USER_AGENT = "Morphe-Manager/${BuildConfig.VERSION_CODE}"
+const val MORPHE_USER_AGENT = "Capy-Manager/${BuildConfig.VERSION_CODE}"
 
 /**
  * Redirects /<package name> to the Play Store icon of the app, for apps with no icon on the

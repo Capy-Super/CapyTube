@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.withContext
 import java.io.File
 
-private const val TAG = "Morphe InstalledAppRepository"
+private const val TAG = "Capy Manager InstalledAppRepository"
 
 /** How long a patched APK no record claims yet is left alone, in case its save is still running. */
 private const val UNCLAIMED_GRACE_MS = 60 * 60 * 1000L

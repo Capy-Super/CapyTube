@@ -1032,7 +1032,7 @@ class InstallViewModel(
     private fun String?.isPermissionRejection() = this?.contains("DUPLICATE_PERMISSION", ignoreCase = true) == true
 
     companion object {
-        private const val TAG = "Morphe Install"
+        private const val TAG = "Capy Manager Install"
 
         // How the system names the app holding the permission or group an install redeclares
         private val OWNED_BY = Regex("""already owned by ([\w.]+)""")

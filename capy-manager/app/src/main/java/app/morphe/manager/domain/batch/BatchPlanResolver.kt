@@ -56,7 +56,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.io.File
 
-private const val TAG = "Morphe BatchPlanResolver"
+private const val TAG = "Capy Manager BatchPlanResolver"
 
 /**
  * The installs on the device a run for [targetId] rebuilds. A build that was only saved says nothing

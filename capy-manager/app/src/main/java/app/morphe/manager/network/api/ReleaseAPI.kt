@@ -381,10 +381,10 @@ class ReleaseAPI(
 
         val candidate = if (USE_MANAGER_DIRECT_JSON) {
             getManagerFromJson(branch).fallbackTo {
-                Log.w(LOG_TAG, "Manager JSON unavailable, falling back to Morphe API")
+                Log.w(LOG_TAG, "Manager JSON unavailable, falling back to Capy Manager API")
                 getManagerFromApi(branch)
             }.fallbackTo {
-                Log.w(LOG_TAG, "Manager JSON unavailable through Morphe API, falling back to GitHub API")
+                Log.w(LOG_TAG, "Manager JSON unavailable through Capy Manager API, falling back to GitHub API")
                 getManagerFromGitHub()
             }
         } else {
@@ -453,7 +453,7 @@ class ReleaseAPI(
     suspend fun getPatchesUpdate(usePrerelease: Boolean): APIResponse<ReleaseAsset> {
         return if (USE_PATCHES_DIRECT_JSON) {
             getPatchesFromJson(usePrerelease).fallbackTo {
-                Log.w(LOG_TAG, "Patches JSON unavailable, falling back to Morphe API")
+                Log.w(LOG_TAG, "Patches JSON unavailable, falling back to Capy Manager API")
                 getPatchesFromApi(usePrerelease)
             }
         } else {
@@ -494,12 +494,12 @@ class ReleaseAPI(
     /** Fetches and parses the manager's CHANGELOG.md from the appropriate branch. */
     suspend fun fetchManagerChangelog(forDevBranch: Boolean = isDevBuild): List<ChangelogEntry> {
         val branch = if (forDevBranch) BRANCH_DEV else BRANCH_STABLE
-        return fetchChangelogFromRepo(managerConfig, branch, CHANGELOG_FILE)
+        return fetchChangelogFromRepo(managerConfig, branch, "capy-manager/capytube/CHANGELOG.md")
     }
 
     /** Fetches and parses CHANGELOG.md from the first-party patches repository. */
     suspend fun fetchPatchesChangelog(branch: String = BRANCH_STABLE, stopAfterFirstStable: Boolean = false): List<ChangelogEntry> =
-        fetchChangelogFromRepo(patchesConfig, branch, stopAfterFirstStable = stopAfterFirstStable)
+        fetchChangelogFromRepo(patchesConfig, branch, "patches/capytube/CHANGELOG.md", stopAfterFirstStable = stopAfterFirstStable)
 
     /**
      * Fetches and parses CHANGELOG.md from an arbitrary raw URL.

@@ -35,7 +35,7 @@
     <string name="android_11_bug_dialog_title">Android 11 galli</string>
     <string name="android_11_bug_dialog_description">Veita þarf heimild til að setja upp öpp fyrirfram til að forðast villu í Android 11 kerfinu sem hefur neikvæð áhrif á notendaupplifunina</string>
     <string name="deep_link_add_source_title">Bæta við uppsprettu</string>
-    <string name="deep_link_add_source_message">Viltu bæta þessari uppsprettu breytistillinga við Morphe?</string>
+    <string name="deep_link_add_source_message">Viltu bæta þessari uppsprettu breytistillinga við Capy Manager?</string>
     <string name="deep_link_add_source_warning">Bættu aðeins við heimildir sem þú treystir</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Aðeins þetta forrit er bætt við. Þú getur bætt öðrum forritum við úr appalistu uppsprettunnar</string>
@@ -48,15 +48,15 @@
     <string name="mpp_import_unreadable">Ekki hægt að lesa þessa skrá</string>
     <string name="incoming_file_not_patch_source">Þessi skrá er ekki uppfæringarskrá</string>
     <!-- Home Screen - Update Notifications -->
-    <string name="home_update_available">Morphe uppfærsla í boði</string>
+    <string name="home_update_available">Capy Manager uppfærsla í boði</string>
     <string name="home_update_available_subtitle">Ný útgáfa tilbúin til að setja upp</string>
     <string name="home_blocked_source_title">Lokuð uppspretta breytistillinga fannst</string>
     <string name="home_blocked_source_subtitle">Ýttu til að skoða og fjarlægja</string>
     <string name="home_metadata_errors_title">Sumar uppsprettur breytistillinga eru ekki tiltækar</string>
     <string name="home_metadata_errors_subtitle">Ýttu til að skoða uppsprettur</string>
-    <string name="home_outdated_manager_title">Morphe er úrelt</string>
+    <string name="home_outdated_manager_title">Capy Manager er úrelt</string>
     <string name="home_outdated_manager_subtitle">Sumar uppsprettur þurfa nýrri útgáfu</string>
-    <string name="home_held_back_title">Uppspretta plástra olli því að Morphe hrundi</string>
+    <string name="home_held_back_title">Uppspretta plástra olli því að Capy Manager hrundi</string>
     <string name="home_held_back_subtitle">Því var sleppt svo appið gæti ræst. Snertu til að skoða</string>
     <string name="home_source_updates_title">Uppfærsleir á púðum tiltækar</string>
     <string name="home_source_updates_subtitle">Snertu til að hlaða þeim niður</string>
@@ -216,10 +216,10 @@
     <string name="sources_management_metadata_unavailable_hint">Ekki er hægt að nálgast skrána með lýsigögnum. Breyting með uppsetta pakkanum virkar enn, en sjálfvirk uppfærsla er óvirk fyrir þessa uppsprettu</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Ekki tókst að sækja breytistillingapakkann. Vefslóð uppsprettunnar gæti verið röng eða skráin er ekki til</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Ekki tókst að sækja plástrasafnið. Vefslóð uppsprettunnar gæti verið röng eða skráin er ekki til. Ýttu til að breyta henni</string>
-    <string name="sources_management_outdated_manager_badge">Uppfæra Morphe</string>
-    <string name="sources_management_outdated_manager_hint">Þessi uppspretta er smíðuð fyrir plástrara %1$s, en Morphe %2$s inniheldur plástrara %3$s. Uppfærðu Morphe til að nota hana</string>
+    <string name="sources_management_outdated_manager_badge">Uppfæra Capy Manager</string>
+    <string name="sources_management_outdated_manager_hint">Þessi uppspretta er smíðuð fyrir plástrara %1$s, en Capy Manager %2$s inniheldur plástrara %3$s. Uppfærðu Capy Manager til að nota hana</string>
     <string name="sources_management_held_back_badge">Hrundi</string>
-    <string name="sources_management_held_back_hint">Þessi uppspretta olli því að Morphe hrundi við hleðslu, og er henni því sleppt. Uppfærðu hana eða flyttu hana aftur inn til að reyna aftur</string>
+    <string name="sources_management_held_back_hint">Þessi uppspretta olli því að Capy Manager hrundi við hleðslu, og er henni því sleppt. Uppfærðu hana eða flyttu hana aftur inn til að reyna aftur</string>
     <string name="sources_management_signed_by">Undirritað af</string>
     <string name="sources_management_signing_key_changed_badge">Lykill breytt</string>
     <string name="sources_management_signing_key_changed_hint">Nýjasta útgáfan er ekki undirrituð með lykilnum sem þessi uppspretta notaði áður, svo hún var ekki sett upp. Ýttu til að skoða hana</string>
@@ -252,7 +252,7 @@
     <string name="sources_dialog_choose_apps_description">Veldu hvaða öpp þessarar uppsprettu þú vilt halda eftir að hún hefur hlaðist</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
     <string name="sources_dialog_community_notice_title">Plástrauppsprettur frá þriðja aðila</string>
-    <string name="sources_dialog_community_notice_message">"Samfélagsuppsprettur eru gerðar og viðhaldið af eigin höfundum. Morphe yfirfer ekki eða staðfestir plástra frá þriðja aðila og ber ekki ábyrgð á efni þeirra eða því sem þeir gera á tækinu þínu"</string>
+    <string name="sources_dialog_community_notice_message">"Samfélagsuppsprettur eru gerðar og viðhaldið af eigin höfundum. Capy Manager yfirfer ekki eða staðfestir plástra frá þriðja aðila og ber ekki ábyrgð á efni þeirra eða því sem þeir gera á tækinu þínu"</string>
     <string name="sources_update_success">Uppfærsla vel heppnað</string>
     <string name="sources_update_unavailable">Engin uppfærsla tiltæk</string>
     <string name="sources_download_fail">Ekki tókst að sækja heimildir: %s</string>
@@ -285,16 +285,16 @@
     <string name="home_apk_helper_untrusted">Hjálparforrit er uppsett en ekki treyst enn, þess vegna er það ekki í boði hér</string>
     <string name="home_apk_helper_untrusted_action">Yfirfara hjálpforrit</string>
     <string name="home_apk_helper_title">Niðurhal með hjálparforriti</string>
-    <string name="home_apk_helper_description">Morphe mun biðja hjálparforritið hér að neðan um að sækja upprunalega APK og skila skránni</string>
+    <string name="home_apk_helper_description">Capy Manager mun biðja hjálparforritið hér að neðan um að sækja upprunalega APK og skila skránni</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_apk_helper_continue">Opna hjálparforritið</string>
-    <string name="home_apk_helper_warning">Halda áfram aðeins ef þú treystir þessu hjálparforriti. Morphe athugar pakkann, útgáfuna og undirskriftina á því sem það fær áður en það er plástrað</string>
-    <string name="home_apk_helper_warning_unverified">Halda áfram aðeins ef þú treystir þessu hjálparforriti. Morphe getur ekki staðfest undirskrift þessa APK, svo breytt skrá myndi ekki greinast</string>
+    <string name="home_apk_helper_warning">Halda áfram aðeins ef þú treystir þessu hjálparforriti. Capy Manager athugar pakkann, útgáfuna og undirskriftina á því sem það fær áður en það er plástrað</string>
+    <string name="home_apk_helper_warning_unverified">Halda áfram aðeins ef þú treystir þessu hjálparforriti. Capy Manager getur ekki staðfest undirskrift þessa APK, svo breytt skrá myndi ekki greinast</string>
     <string name="home_apk_helper_no_result">Hjálparforritið skilaði ekki APK</string>
     <string name="home_apk_helper_no_access">Hjálparforritið veitti ekki aðgang að APK sem það skilaði</string>
     <string name="home_apk_helper_no_package">Hjálparforritið tilgreindi ekki hvaða uppsett forrit ætti að nota</string>
     <string name="home_apk_helper_wrong_package">Hjálparforritið skilaði öðru forriti en því sem verið er að plástra</string>
-    <string name="home_apk_helper_installed_unavailable">Morphe gat ekki notað uppsetta forritið</string>
+    <string name="home_apk_helper_installed_unavailable">Capy Manager gat ekki notað uppsetta forritið</string>
     <string name="home_apk_helper_installed_incompatible">Ekki er hægt að plástra uppsettu útgáfuna</string>
     <string name="home_apk_use_saved_copy">Notaðu vistað afrit</string>
     <string name="home_apk_use_installed_app">Notaðu uppsett app</string>
@@ -302,7 +302,7 @@
     <string name="home_apk_use_installed_unverified">Ekki tókst að staðfesta undirritun uppsetta appsins, svo það gæti þegar verið plástrað</string>
     <string name="home_unverified">Óstaðfest</string>
     <string name="home_install_verification_pending">Athuga uppsetningu…</string>
-    <string name="home_app_info_install_unverified">Morphe getur ekki staðfest að þetta sé smíðin sem það plástraði. Plástraðu hana aftur eða settu upp vistuðu APK aftur til að endurheimta aðgerðirnar</string>
+    <string name="home_app_info_install_unverified">Capy Manager getur ekki staðfest að þetta sé smíðin sem það plástraði. Plástraðu hana aftur eða settu upp vistuðu APK aftur til að endurheimta aðgerðirnar</string>
     <string name="home_app_info_no_saved_apk">Engin vistuð APK. Til að breyta þarf að velja APK-skrána aftur</string>
     <string name="home_version_requires_android">Krefst Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Ekki stutt á þessu tæki</string>
@@ -316,7 +316,7 @@
     <string name="home_download_instructions_step2_generic">Flettu niður vefsíðuna og ýttu á niðurhalshnappinn hennar</string>
     <string name="home_download_instructions_step2_variant">Flettu niður vefsíðuna og ýttu á niðurhalshnappinn á efsta &lt;b&gt;APK-afbrigðinu&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_search">Opnaðu leitarniðurstöðu af vefsíðu sem þú treystir</string>
-    <string name="home_download_instructions_step2_search_note">Morphe getur ekki ábyrgst þessar vefsíður. Slepptu þeim sem bjóða upp á eigin app-verslun í stað APK-skráar</string>
+    <string name="home_download_instructions_step2_search_note">Capy Manager getur ekki ábyrgst þessar vefsíður. Slepptu þeim sem bjóða upp á eigin app-verslun í stað APK-skráar</string>
     <string name="home_download_instructions_step3_search">Á þeirri vefsíðu skaltu sækja APK af útgáfunni &lt;b&gt;%s&lt;/b&gt;, ekki þeirri nýjustu</string>
     <string name="home_download_instructions_step3_search_any">Á þeirri vefsíðu skaltu sækja APK af appinu. Hægt er að plástra &lt;b&gt;hvaða útgáfu sem er&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_github">Undir &lt;b&gt;Assets&lt;/b&gt; í útgáfu &lt;b&gt;%s&lt;/b&gt;, smelltu á skrána sem endar á &lt;b&gt;.apk&lt;/b&gt;</string>
@@ -327,11 +327,11 @@
     <string name="home_download_instructions_download_button_toast_3">Æfingin skapar meistarann og þú ert á góðri leið 💪</string>
     <string name="home_download_instructions_download_button_toast_4">Enn ekki hér… enn ekki hér… 🙈</string>
     <string name="home_download_instructions_download_button_toast_5">Í lagi, ég virði einbeitinguna 🫡</string>
-    <string name="home_download_instructions_download_button_toast_6">Þú ert nú opinber prófari hnappanna frá Morphe 🏅</string>
+    <string name="home_download_instructions_download_button_toast_6">Þú ert nú opinber prófari hnappanna frá Capy Manager 🏅</string>
     <string name="home_download_instructions_step3">Bíddu þar til niðurhali er lokið, og &lt;b&gt;ekki setja upp&lt;/b&gt; APK skrána</string>
     <string name="home_download_instructions_step3_mount">Bíddu þar til niðurhali er lokið, og síðan &lt;b&gt;settu upp APK skrána&lt;/b&gt;</string>
-    <string name="home_download_instructions_step4">Eftir að niðurhalinu lýkur skaltu fara aftur í Morphe</string>
-    <string name="home_download_instructions_step4_mount">Eftir að upprunalega APK-skráin hefur verið sett upp skaltu fara aftur í Morphe</string>
+    <string name="home_download_instructions_step4">Eftir að niðurhalinu lýkur skaltu fara aftur í Capy Manager</string>
+    <string name="home_download_instructions_step4_mount">Eftir að upprunalega APK-skráin hefur verið sett upp skaltu fara aftur í Capy Manager</string>
     <string name="home_download_instructions_continue_to">Halda áfram til %s</string>
     <string name="home_download_instructions_destination">niðurhalssíðan</string>
     <string name="home_download_instructions_copy_link">Afrita tengil</string>
@@ -467,12 +467,12 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <string name="adaptive_icon_themed">Þematákn</string>
     <string name="adaptive_icon_background_color">Bakgrunnslit</string>
     <string name="adaptive_icon_reset_transform">Endurstilla stöðu og mál</string>
-    <string name="adaptive_icon_no_transparency_warning">Þessi mynd hefur enga gagnsæja pixla, svo þema- og tilkynningatáknin halda Morphe-lógóinu</string>
+    <string name="adaptive_icon_no_transparency_warning">Þessi mynd hefur enga gagnsæja pixla, svo þema- og tilkynningatáknin halda Capy Manager-lógóinu</string>
     <string name="adaptive_icon_created_success">Adaptive tákn búið til með árangri</string>
     <string name="adaptive_icon_creation_failed">Ekki tókst að búa til adaptive tákn</string>
     <string name="adaptive_icon_guide">Leiðbeiningar um gerð tákns</string>
     <string name="adaptive_icon_guide_png_title">Notaðu PNG með gagnsæjum bakgrunni</string>
-    <string name="adaptive_icon_guide_png_body">Lógó á gagnsæjum bakgrunni virkar best, með bakgrunnslitnum sem er valinn hér fyrir neðan. Mynd án gagnsæis fyllir allt táknið í staðinn, og þema- og tilkynningatáknin halda þá Morphe-lógóinu.</string>
+    <string name="adaptive_icon_guide_png_body">Lógó á gagnsæjum bakgrunni virkar best, með bakgrunnslitnum sem er valinn hér fyrir neðan. Mynd án gagnsæis fyllir allt táknið í staðinn, og þema- og tilkynningatáknin halda þá Capy Manager-lógóinu.</string>
     <string name="adaptive_icon_guide_safe_zones_title">Örugg svæði</string>
     <string name="adaptive_icon_guide_safe_zones_body">Útlínan sýnir táknform heimaskjásins þíns, og allt utan hennar er klippt burt. Aðrir heimaskjáir nota aðrar lögun, svo hafðu mikilvæg smáatriði inni í strikaða hringnum sem hver lögun sýnir.</string>
     <string name="adaptive_icon_guide_notification_title">Tilkynningatákn</string>
@@ -584,7 +584,7 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <string name="home_app_info_version_restore">Uppsett %1$s, plástrað %2$s</string>
     <string name="home_app_info_app_deleted_warning">Appið var fjarlægt</string>
     <string name="home_app_info_app_deleted_description">Forritið er ekki lengur á þessu tæki. Patchaðu það aftur til að fá það tilbaka</string>
-    <string name="home_app_info_not_patched_description">Útgáfa án patcha kom í stað þeirrar sem Morphe patchaði. Patchaðu hana aftur til að fá þau tilbaka</string>
+    <string name="home_app_info_not_patched_description">Útgáfa án patcha kom í stað þeirrar sem Capy Manager patchaði. Patchaðu hana aftur til að fá þau tilbaka</string>
     <string name="home_app_info_mount_replaced_description">Önnur útgáfa kom í stað tengda forritsins, svo plástrinn á ekki lengur við. Endurheimt setur plástruðu útgáfuna aftur</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play uppfærði tengda forritið, svo plástrinn á ekki lengur við. Endurheimt setur plástruðu útgáfuna aftur. Slökktu á sjálfvirkri uppfærslu á því í Google Play til að það haldist plástrað</string>
     <string name="app_links_title">Studdir veftenglar</string>
@@ -603,8 +603,8 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <string name="app_links_all_verified">Allir studdir tenglar eru stilltir til að opnast í þessu appi</string>
     <string name="app_links_fix">Laga tengla</string>
     <string name="app_links_allow_shizuku">Leyfa Shizuku aðgangi</string>
-    <string name="app_links_shizuku_permission_hint">Leyfðu Morphe að nota Shizuku til að virkja þessar tengla fyrir þig</string>
-    <string name="app_links_shizuku_not_running_hint">Ræstu Shizuku svo Morphe geti virkað þessar tengla fyrir þig</string>
+    <string name="app_links_shizuku_permission_hint">Leyfðu Capy Manager að nota Shizuku til að virkja þessar tengla fyrir þig</string>
+    <string name="app_links_shizuku_not_running_hint">Ræstu Shizuku svo Capy Manager geti virkað þessar tengla fyrir þig</string>
     <string name="configure">Stilla</string>
     <string name="patcher_rename_title">Þetta mun setja upp klón</string>
     <string name="patcher_rename_description">Plástrarnir smíðuðu þetta app undir eigin pakkaheiti, svo uppsetning bætir við klóni við hlið &lt;b&gt;%s&lt;/b&gt; í stað þess að uppfæra það</string>
@@ -618,7 +618,7 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <string name="root_pre_patch_installer_description">Tækið þitt hefur root-aðgang. Veldu hvort þetta app eigi að plástra fyrir root-tengingu eða venjulega uppsetningu</string>
     <string name="root_pre_patch_installer_mount_title">Root-tengingarstilling</string>
     <string name="root_pre_patch_installer_mount_description">Plástrar fyrir root-tengingu og tengir síðan APK yfir samsvarandi upprunalega appið. Engin GmsCore þörf</string>
-    <string name="root_mount_module_unmount_warning">Ef KernelSU hefur kveikt á \"Afmontera einingar sjálfgefið\", opnaðu KernelSU &gt; Superuser &gt; appið sem þú festir &gt; Profile &gt; Custom og slökktu á \"Afmontera einingar\". Annars gæti plástrað APK ekki tekið gildi, jafnvel þótt Morphe sýni það sem fest</string>
+    <string name="root_mount_module_unmount_warning">Ef KernelSU hefur kveikt á \"Afmontera einingar sjálfgefið\", opnaðu KernelSU &gt; Superuser &gt; appið sem þú festir &gt; Profile &gt; Custom og slökktu á \"Afmontera einingar\". Annars gæti plástrað APK ekki tekið gildi, jafnvel þótt Capy Manager sýni það sem fest</string>
     <string name="root_pre_patch_installer_standard_title">Venjuleg uppsetning</string>
     <string name="root_pre_patch_installer_standard_description">Plástrað sem venjulegt APK með GmsCore stuðningi. Uppsetningarstillingin þín er notuð eftir plástrun</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
@@ -689,7 +689,7 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Smíðuð fyrir %s, svo hún gæti ekki rásað hér. Vistaðu hana til að uppsetja á það tæki</string>
     <string name="patcher_installed_conflict_title">Nauðsynlegt að fjarlægja</string>
-    <string name="patcher_installed_conflict_body">"Morphe undirritar breytt öpp með sínu eigin vottorði, sem er frábrugðið upprunalega vottorðinu. Android krefst þess að eldri útgáfan sé fjarlægð áður en hægt er að setja upp breytta appið.
+    <string name="patcher_installed_conflict_body">"Capy Manager undirritar breytt öpp með sínu eigin vottorði, sem er frábrugðið upprunalega vottorðinu. Android krefst þess að eldri útgáfan sé fjarlægð áður en hægt er að setja upp breytta appið.
 
 Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="patcher_install_error_title">Uppsetningarvilla</string>
@@ -699,8 +699,8 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="patcher_patches_excluded_for_installer">Ekki í boði fyrir þessa uppsetningaraðferð og útilokuð: %s</string>
     <string name="patcher_storage_permission_dialog_title">Ekki er hægt að fá aðgang að geymsluslóð</string>
     <string name="patcher_incompatible_patcher_title">Uppfærsla nauðsynleg</string>
-    <string name="patcher_incompatible_patcher_description">Uppsprettan &lt;b&gt;%1$s&lt;/b&gt; krefst plástrara &lt;b&gt;%2$s&lt;/b&gt; eða nýrri. Uppfærðu Morphe til að nota hana</string>
-    <string name="patcher_storage_permission_description_api30">Ein eða fleiri stillingar breytistillinga vísa á slóðir sem Morphe getur ekki lesið. Veittu geymsluheimild og ýttu á hnappinn, þá hefst breytingin sjálfkrafa</string>
+    <string name="patcher_incompatible_patcher_description">Uppsprettan &lt;b&gt;%1$s&lt;/b&gt; krefst plástrara &lt;b&gt;%2$s&lt;/b&gt; eða nýrri. Uppfærðu Capy Manager til að nota hana</string>
+    <string name="patcher_storage_permission_description_api30">Ein eða fleiri stillingar breytistillinga vísa á slóðir sem Capy Manager getur ekki lesið. Veittu geymsluheimild og ýttu á hnappinn, þá hefst breytingin sjálfkrafa</string>
     <string name="patcher_storage_permission_description_legacy">Ein eða fleiri stillingar breytistillinga vísa á slóðir sem ekki er hægt að nálgast. Uppfærðu slóðirnar í valkostum breytistillinga og reyndu aftur</string>
     <string name="patcher_storage_permission_grant">Veittu geymsluheimild</string>
     <string name="patcher_storage_permission_denied_warning">Heimild til geymslu var hafnað. Veittu heimildina til að nota þessa slóð eða færðu skrárnar í einkamöppu appsins</string>
@@ -736,7 +736,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="patcher_task_writing_apk">Ritar APK-skrá</string>
     <!-- Battery optimization pre-flight dialog -->
     <string name="battery_optimization_dialog_title">Vörn fyrir breytingar í bakgrunni</string>
-    <string name="battery_optimization_dialog_description">Sum tæki gætu stöðvað breytingarferlið þegar appið er lágmarkað. Leyfðu Morphe að keyra án takmarkana á rafhlöðunotkun til að tryggja að breytingin ljúki</string>
+    <string name="battery_optimization_dialog_description">Sum tæki gætu stöðvað breytingarferlið þegar appið er lágmarkað. Leyfðu Capy Manager að keyra án takmarkana á rafhlöðunotkun til að tryggja að breytingin ljúki</string>
     <string name="battery_optimization_not_now">Ekki núna</string>
     <!-- Patcher Screen - Patcher Worker -->
     <string name="patcher_notification_title">Breytistilling í gangi…</string>
@@ -782,7 +782,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="plugin_activity_dialog_body">Krefst samskipta við notanda til að halda áfram með þessa viðbót</string>
     <string name="patcher_process_killed_message">Kerfið stöðvaði plástrarann áður en hann lauk, yfirleitt til að losa minni. Lokaðu öðrum öppum og reyndu aftur</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe var lokað áður en plöstrun lýktist. Reyndu aftur</string>
+    <string name="patcher_interrupted_message">Capy Manager var lokað áður en plöstrun lýktist. Reyndu aftur</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Plástrarinn hrundi áður en hann lauk. Ef þetta gerist aftur skaltu slökkva á %1$s og tilkynna vandamálið með loggnum</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -792,8 +792,8 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="install_ignore_signature">Setja upp samt</string>
     <string name="install_ignore_signature_description">Geymir gögn forritsins, en virkar aðeins ef root-eining slekkur á staðfestingu undirritana í Android</string>
     <string name="uninstall_app_fail">Ekki tókst að fjarlægja appið: %s</string>
-    <string name="uninstall_app_unverified">Látið vera: Morphe gat ekki staðfest að uppsetta appið sé smíðin sem það plástraði</string>
-    <string name="launch_app_unverified">Morphe gat ekki staðfest að uppsetta appið sé smíðin sem það plástraði</string>
+    <string name="uninstall_app_unverified">Látið vera: Capy Manager gat ekki staðfest að uppsetta appið sé smíðin sem það plástraði</string>
+    <string name="launch_app_unverified">Capy Manager gat ekki staðfest að uppsetta appið sé smíðin sem það plástraði</string>
     <string name="uninstall_timeout">Fjarlæging tók of langan tíma</string>
     <string name="save_apk_success">APK skrá vistuð</string>
     <string name="saved_app_export_failed">Ekki tókst að flytja breytt app</string>
@@ -887,7 +887,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App tungumál</string>
     <string name="settings_appearance_app_language_current">Núverandi tungumál</string>
-    <string name="settings_appearance_translate">Hjálpaðu við þýðingu Morphe</string>
+    <string name="settings_appearance_translate">Hjálpaðu við þýðingu Capy Manager</string>
     <string name="settings_appearance_translations_info_title">Þýðingar fyrir sum tungumál gætu vantað eða verið ófullkomnar</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Stærð viðmóts</string>
@@ -919,7 +919,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Notar eigin lit hvers apps eða uppsprettu hér, sjálfkrafa dökkvaður til að passa</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">App tákn</string>
-    <string name="settings_appearance_app_icon_selector_description">Hvernig Morphe lítur út á heimaskjánum þínum og í appaskúffunni</string>
+    <string name="settings_appearance_app_icon_selector_description">Hvernig Capy Manager lítur út á heimaskjánum þínum og í appaskúffunni</string>
     <string name="settings_appearance_app_icon_default">Sjálfgefið</string>
     <string name="settings_appearance_app_icon_light_2">Himinn</string>
     <string name="settings_appearance_app_icon_light_3">Sólsetur</string>
@@ -943,23 +943,23 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="settings_appearance_app_icon_mark_black">Svartur</string>
     <string name="settings_appearance_app_icon_change_dialog_title">Breyta tákni?</string>
     <!-- %s is the name of the icon picked -->
-    <string name="settings_appearance_app_icon_change_restarts">Morphe endurræsir til að skipta yfir í &lt;b&gt;%s&lt;/b&gt;</string>
+    <string name="settings_appearance_app_icon_change_restarts">Capy Manager endurræsir til að skipta yfir í &lt;b&gt;%s&lt;/b&gt;</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="settings_appearance_app_icon_change_dialog_confirm">Breyta tákni</string>
     <!-- Settings - Advanced Tab - Updates Section -->
     <string name="settings_advanced_updates_manager_prereleases">Forútgáfuuppfærslur</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
-    <string name="settings_advanced_updates_manager_prereleases_description">Snemma aðgangur að nýjum Morphe-útgáfum</string>
+    <string name="settings_advanced_updates_manager_prereleases_description">Snemma aðgangur að nýjum Capy Manager-útgáfum</string>
     <string name="settings_advanced_updates_prerelease_warning_title">Virkja forútgáfuuppfærslur?</string>
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
-    <string name="settings_advanced_updates_prerelease_warning_message">"Forútgáfur Morphe eru enn í þróun og geta verið óstöðugar.
+    <string name="settings_advanced_updates_prerelease_warning_message">"Forútgáfur Capy Manager eru enn í þróun og geta verið óstöðugar.
 
 Plástrar verða ekki fyrir áhrifum: virkjaðu forútgáfuplástra fyrir hverja uppsprettu í lista yfir uppsprettur."</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Sjálfvirk uppfærslur</string>
-    <string name="settings_auto_updates_description">Hvað Morphe gerir varðandi uppfærslur þegar það opnast. Dragið til að endurnýja athugar alltaf</string>
+    <string name="settings_auto_updates_description">Hvað Capy Manager gerir varðandi uppfærslur þegar það opnast. Dragið til að endurnýja athugar alltaf</string>
     <string name="settings_auto_updates_download">Hlaða niður sjálfkrafa</string>
-    <string name="settings_auto_updates_download_description">Athugar uppfærslur þegar Morphe opnast og hlaður plástruppfærslum niður á öllum netum</string>
+    <string name="settings_auto_updates_download_description">Athugar uppfærslur þegar Capy Manager opnast og hlaður plástruppfærslum niður á öllum netum</string>
     <string name="settings_auto_updates_wifi_only">Hlaða niður að sameiginlegu Wi-Fi</string>
     <string name="settings_auto_updates_wifi_only_description">Á farsímagögnum er aðeins athugað og sýnt hvað er í boði</string>
     <string name="settings_auto_updates_check_only">Aðeins athuga</string>
@@ -980,27 +980,27 @@ Plástrar verða ekki fyrir áhrifum: virkjaðu forútgáfuplástra fyrir hverja
     <string name="settings_advanced_external_batch_patch">Leyfa ytri kveikjur</string>
     <string name="settings_advanced_external_batch_patch_description">Leyfir sjálfvirkniforritum að ræsa hópplástrun</string>
     <string name="external_batch_patch_title">Hefja hópplástrun?</string>
-    <string name="external_batch_patch_description">%s vill að Morphe plástri og setji upp öpp</string>
+    <string name="external_batch_patch_description">%s vill að Capy Manager plástri og setji upp öpp</string>
     <string name="external_batch_patch_trust_caller">Alltaf leyfa þessu appi</string>
     <string name="external_batch_patch_unknown_caller">Óþekkt app</string>
     <!-- Notification content -->
     <string name="notification_bundle_update_title">Nýjar breytistillingar í boði</string>
     <string name="notification_update_text">Útgáfa %s er tilbúin til niðurhals</string>
-    <string name="notification_bundle_update_text_unversioned">Smelltu til að opna Morphe og uppfæra</string>
+    <string name="notification_bundle_update_text_unversioned">Smelltu til að opna Capy Manager og uppfæra</string>
     <string name="notification_permission_dialog_title">Leyfa tilkynningar</string>
-    <string name="notification_permission_dialog_description">Morphe þarf tilkynningaleyfi til að láta þig vita þegar uppfærslur eru í boði í bakgrunni</string>
+    <string name="notification_permission_dialog_description">Capy Manager þarf tilkynningaleyfi til að láta þig vita þegar uppfærslur eru í boði í bakgrunni</string>
     <string name="notification_post_patch_dialog_title">Viltu fá tilkynningu þegar uppfærslur eru í boði?</string>
-    <string name="notification_channel_manager_updates">Morphe-uppfærslur</string>
-    <string name="notification_channel_manager_updates_description">Tilkynningar um nýjar Morphe-útgáfur</string>
+    <string name="notification_channel_manager_updates">Capy Manager-uppfærslur</string>
+    <string name="notification_channel_manager_updates_description">Tilkynningar um nýjar Capy Manager-útgáfur</string>
     <string name="notification_channel_patch_updates">Plástursuppfærslur</string>
     <string name="notification_channel_patch_updates_description">Tilkynningar um nýjar plástursútgáfur</string>
-    <string name="notification_channel_patcher_description">Birt meðan Morphe breytir appi í bakgrunni</string>
+    <string name="notification_channel_patcher_description">Birt meðan Capy Manager breytir appi í bakgrunni</string>
     <string name="notification_channel_patching_results">Niðurstöður plástrunar</string>
-    <string name="notification_channel_patching_results_description">Þegar plástrun lýkur eða uppsetning bíður eftir þér á meðan Morphe er í bakgrunni</string>
+    <string name="notification_channel_patching_results_description">Þegar plástrun lýkur eða uppsetning bíður eftir þér á meðan Capy Manager er í bakgrunni</string>
     <string name="notification_channel_mounted_apps">Tengd forrit</string>
     <string name="notification_channel_mounted_apps_description">Þegar önnur útgáfa kom í stað tengds forrits og plástur þess á ekki lengur við</string>
     <string name="notification_mount_replaced_title">%1$s er ekki lengur plástrað</string>
-    <string name="notification_mount_replaced_text">v%1$s kom í stað hins plástraða v%2$s. Opnaðu Morphe til að endurheimta það</string>
+    <string name="notification_mount_replaced_text">v%1$s kom í stað hins plástraða v%2$s. Opnaðu Capy Manager til að endurheimta það</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">Sérstakur háttur</string>
     <string name="settings_advanced_expert_mode_description">Opnar háþróaðar plástrunarstillingar og valkosti plástra</string>
@@ -1027,7 +1027,7 @@ Plástrar verða ekki fyrir áhrifum: virkjaðu forútgáfuplástra fyrir hverja
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">Gat ekki náð í %s til að athuga þetta tákn</string>
     <string name="settings_advanced_github_pat_export_include_label">Hafa með í útflutningi stillinga</string>
-    <string name="settings_advanced_access_token_export_include_supporting">Bætir táknum þínum við útfluttar Morphe-stillingar</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Bætir táknum þínum við útfluttar Capy Manager-stillingar</string>
     <string name="settings_advanced_access_token_export_warning">Ekki deila táknum þínum. Ef þú hefur þau með í útflutningi stillinga skaltu geyma skrána á öruggum stað, því hún inniheldur þau</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Valkostir breytistillinga</string>
@@ -1121,7 +1121,7 @@ Stærð myndanna verður að vera sem hér segir:
     <string name="installer_status_not_supported">Ekki stutt fyrir þessa aðgerð</string>
     <string name="installer_status_shizuku_not_installed">Settu upp Shizuku eða Sui til að nota þennan valkost</string>
     <string name="installer_status_shizuku_not_running">Ræstu Shizuku eða Sui og reyndu aftur</string>
-    <string name="installer_status_shizuku_permission">Veittu Morphe heimild í Shizuku-appinu</string>
+    <string name="installer_status_shizuku_permission">Veittu Capy Manager heimild í Shizuku-appinu</string>
     <string name="installer_mount_warning_install">Plástrunarhamur er stilltur á root-tengingu. Þetta vistaða app var ekki sett upp með tengingu</string>
     <string name="mount_version_mismatch_message">Upprunaleg útgáfa appsins (%2$s) passar ekki við breytta útgáfu appsins (%1$s). Settu upp samsvarandi upprunalega útgáfu og reyndu aftur</string>
     <string name="mount_stock_restore_failed_message">Android hafnaði vistaðri upprunalegri APK. Settu upp samsvarandi upprunalega útgáfu, prófaðu síðan Tengja aftur</string>
@@ -1167,7 +1167,7 @@ Stærð myndanna verður að vera sem hér segir:
     <string name="settings_ignore_install_target_rules">Hunsa kröfur uppsetningarmarkmiðs</string>
     <string name="settings_ignore_install_target_rules_description">Leyfir að slökkva á plástrum sem uppsetningarmarkmiðið krefst og kveikja á þeim sem það útilokar. Plástraða appið gæti ekki virkað</string>
     <string name="settings_auto_uninstall_warning_title">Viltu virkja sjálfvirka fjarlægingu?</string>
-    <string name="settings_auto_uninstall_warning_message">Ef Android tilkynnir um undirritunarárekstur við sjálfvirka uppsetningu í gegnum Shizuku, mun Morphe fjarlægja núverandi app áður en breytta APK-skráin er sett upp</string>
+    <string name="settings_auto_uninstall_warning_message">Ef Android tilkynnir um undirritunarárekstur við sjálfvirka uppsetningu í gegnum Shizuku, mun Capy Manager fjarlægja núverandi app áður en breytta APK-skráin er sett upp</string>
     <string name="settings_auto_uninstall_warning_risk">Þetta getur eytt gögnum appsins. Ef breytta APK-skráin setur sig ekki upp eftir að appið hefur verið fjarlægt, gæti fyrra appið þegar verið horfið</string>
     <string name="installer_shizuku_status_action">Athugaðu Shizuku stöðu</string>
     <string name="installer_shizuku_status_title">Shizuku staða</string>
@@ -1185,7 +1185,7 @@ Stærð myndanna verður að vera sem hér segir:
     <string name="installer_shizuku_install_fail_with_details">"Uppsetning með Shizuku mistókst: %1$s
 
 Nánari upplýsingar: %2$s"</string>
-    <string name="installer_shizuku_error_permission">Heimild í Shizuku vantar. Veittu Morphe heimild og reyndu aftur</string>
+    <string name="installer_shizuku_error_permission">Heimild í Shizuku vantar. Veittu Capy Manager heimild og reyndu aftur</string>
     <string name="installer_shizuku_error_timeout">Shizuku skilaði ekki niðurstöðu uppsetningar. Gakktu úr skugga um að það sé enn í gangi og reyndu aftur</string>
     <string name="installer_shizuku_error_downgrade">Android hafnaði þessu því það myndi færa uppsetta appið yfir á eldri útgáfu</string>
     <string name="installer_shizuku_error_signature">Android hafnaði þessu því uppsetta appið er undirritað með öðru undirritunarvottorði</string>
@@ -1196,13 +1196,13 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_battery_optimization_description">Heldur breytingarferlinu gangandi þegar appið er lágmarkað</string>
     <string name="settings_system_process_runtime">Keyrsla plástrara</string>
     <string name="settings_system_jvm_runtime_enable">Nota innbyggða VM</string>
-    <string name="settings_system_jvm_runtime_description">Plástrar í eigin Java VM Morphe, sem getur notað meira minni. Slökktu til að nota keyrsluumhverfi Android</string>
+    <string name="settings_system_jvm_runtime_description">Plástrar í eigin Java VM Capy Manager, sem getur notað meira minni. Slökktu til að nota keyrsluumhverfi Android</string>
     <string name="settings_system_jvm_runtime_unavailable">Þarf ARM- eða 64 bita x86 tæki</string>
     <string name="settings_system_patcher_completion_sound">Hljóð við lok</string>
     <string name="settings_system_patcher_completion_sound_description">Spilar ákveðinn tón fyrir árangur eða bilun þegar plástrun lýkur</string>
     <!-- Settings - System Tab - Notifications Section -->
     <string name="settings_system_notifications">Tilkynningar</string>
-    <string name="settings_system_notifications_description">Hvernig Morphe heldur þér upplýstum</string>
+    <string name="settings_system_notifications_description">Hvernig Capy Manager heldur þér upplýstum</string>
     <string name="settings_system_notifications_success_sound">Árangurshljóð</string>
     <string name="settings_system_notifications_error_sound">Hljóð við bilun</string>
     <string name="settings_system_notifications_sound_default">Sjálfgefið</string>
@@ -1214,8 +1214,8 @@ Nánari upplýsingar: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Undirritunarlykill</string>
     <string name="settings_system_signing_key_description">Tekur öryggisafrit af eða endurheimtir lykilinn sem undirritar plástruð öpp</string>
-    <string name="settings_system_signing_key_dialog_description">Sérhvert forrit sem Morphe plástrar er undirritað með þessum lykli. Geymdu afrit: án þess geta plástruð forrit aðeins verið uppfærð eftir að þau eru fjarlægð.</string>
-    <string name="settings_system_signing_key_missing">Morphe býr til einn þegar þú plástrar í fyrsta sinn</string>
+    <string name="settings_system_signing_key_dialog_description">Sérhvert forrit sem Capy Manager plástrar er undirritað með þessum lykli. Geymdu afrit: án þess geta plástruð forrit aðeins verið uppfærð eftir að þau eru fjarlægð.</string>
+    <string name="settings_system_signing_key_missing">Capy Manager býr til einn þegar þú plástrar í fyrsta sinn</string>
     <string name="settings_system_signing_key_created">Búið til %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 fingrafar</string>
     <string name="settings_system_backup_appearance_description">Þema, litir og tungumál</string>
@@ -1237,31 +1237,31 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Ekki tókst að flytja út lykilgeymslu</string>
     <string name="settings_system_show_password_field">Sýna lykilorð</string>
     <string name="settings_system_hide_password_field">Fela lykilorð</string>
-    <string name="settings_system_morphe_settings">Morphe stillingar</string>
-    <string name="settings_system_import_manager_settings_description">Tekur öryggisafrit og endurheimtir Morphe-stillingar</string>
-    <string name="settings_system_export_manager_settings_title">Flytja út Morphe-stillingar</string>
+    <string name="settings_system_morphe_settings">Capy Manager stillingar</string>
+    <string name="settings_system_import_manager_settings_description">Tekur öryggisafrit og endurheimtir Capy Manager-stillingar</string>
+    <string name="settings_system_export_manager_settings_title">Flytja út Capy Manager-stillingar</string>
     <string name="settings_system_export_manager_settings_description">Vista stillingum sem þú velur í skrá</string>
     <string name="settings_system_import_manager_settings_file_description">Endurtekur stillingar úr öryggiskopy</string>
     <string name="settings_system_auto_backup">Sjálfvirk öryggiskopy</string>
     <string name="settings_system_auto_backup_switch">Gera öryggiskopy sjálfkrafa</string>
     <string name="settings_system_auto_backup_now">Gera öryggiskopy núna</string>
     <string name="settings_system_auto_backup_saved">Öryggiskopy vistuð</string>
-    <string name="settings_system_auto_backup_interval_description">Morphe bíður að minnsta kosti þessa tíma eftir afritun áður en næsta er gerð</string>
-    <string name="settings_system_auto_backup_description">Vistar Morphe stillingum þínum í möppu sem þú velur</string>
+    <string name="settings_system_auto_backup_interval_description">Capy Manager bíður að minnsta kosti þessa tíma eftir afritun áður en næsta er gerð</string>
+    <string name="settings_system_auto_backup_description">Vistar Capy Manager stillingum þínum í möppu sem þú velur</string>
     <string name="settings_system_auto_backup_last">Síðasta öryggiskopy: %s</string>
     <string name="settings_system_auto_backup_folder">Möppu</string>
-    <string name="settings_system_auto_backup_folder_name">Morphe öryggiskopy</string>
+    <string name="settings_system_auto_backup_folder_name">Capy Manager öryggiskopy</string>
     <string name="settings_system_auto_backup_folder_failed">Gat ekki notað þessa möppu: %s</string>
     <string name="settings_system_auto_backup_interval">Tíðni öryggisafritunar</string>
     <string name="settings_system_auto_backup_signing_key">Fela meðundaðlykil</string>
     <string name="settings_system_auto_backup_signing_key_description">Geymir lykilinn sem undirritaðar forrit nota ásamt stillingunum</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Öryggisafrita meðundaðlykil?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">Sá sem fær þessa skrá getur undirritað uppfærslur sem uppsetningar yfir þínar breyttu forrit. Haltu möppunni einkastróngri og deilðu henni aðeins með þínum eigin tækjum</string>
-    <string name="settings_system_auto_backup_footer">Afrit er vistað þegar þú yfirgefir Morphe eftir að hafa breytt einhverju. Nýjastu %s eru geymd</string>
+    <string name="settings_system_auto_backup_footer">Afrit er vistað þegar þú yfirgefir Capy Manager eftir að hafa breytt einhverju. Nýjastu %s eru geymd</string>
     <string name="settings_system_auto_backup_failed">Gat ekki vistað síðasta öryggisafritið. Veldu möppuna aftur</string>
-    <string name="settings_system_import_manager_settings_fail">Ekki tókst að flytja inn Morphe stillingar: %s</string>
-    <string name="settings_system_import_manager_settings_success">Morphe stillingar fluttar inn</string>
-    <string name="settings_system_import_manager_settings_mode_title">Flytja inn Morphe-stillingar</string>
+    <string name="settings_system_import_manager_settings_fail">Ekki tókst að flytja inn Capy Manager stillingar: %s</string>
+    <string name="settings_system_import_manager_settings_success">Capy Manager stillingar fluttar inn</string>
+    <string name="settings_system_import_manager_settings_mode_title">Flytja inn Capy Manager-stillingar</string>
     <string name="settings_system_import_manager_settings_mode_description">Veldu hvernig innfluttar stillingar og uppsprettur eiga að vera notaðar</string>
     <string name="settings_system_import_selections_mode_title">Flytja inn val á breytistillingum</string>
     <string name="settings_system_import_selections_mode_description">Veldu hvernig innflutt val og valkostir breytistillinga eiga að vera notaðir</string>
@@ -1269,8 +1269,8 @@ Nánari upplýsingar: %2$s"</string>
     <string name="import_mode_replace_description">Passa nákvæmlega við afritið. Hlutir sem vantar í afritið verða fjarlægðir</string>
     <string name="import_mode_merge_title">Sameina við núverandi</string>
     <string name="import_mode_merge_description">Bæta við hlutum sem vantar úr afritinu. Núverandi hlutir haldast óbreyttir</string>
-    <string name="settings_system_export_manager_settings_fail">Ekki tókst að flytja út Morphe stillingar: %s</string>
-    <string name="settings_system_export_manager_settings_success">Morphe stillingar fluttar út</string>
+    <string name="settings_system_export_manager_settings_fail">Ekki tókst að flytja út Capy Manager stillingar: %s</string>
+    <string name="settings_system_export_manager_settings_success">Capy Manager stillingar fluttar út</string>
     <string name="settings_system_export_debug_logs">Flytja út villuleitarlogga</string>
     <string name="settings_system_export_debug_logs_description">Geyma kerfislogg fyrir vandamálaleit</string>
     <string name="settings_system_export_debug_logs_export_read_failed">Ekki tókst að lesa loggana (hætti með kóða %s)</string>
@@ -1311,7 +1311,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_storage_clear_anyway">Hreinsa þrátt fyrir allt</string>
     <string name="settings_system_storage_nothing_to_clear">Ekkert til að hreinsa</string>
     <string name="settings_system_storage_open_app_info_title">Opna geymslu Android-appsins</string>
-    <string name="settings_system_storage_open_app_info_description">Stjórnaðu eða hreinsaðu öll Morphe-gögn í gegnum kerfisstillingar</string>
+    <string name="settings_system_storage_open_app_info_description">Stjórnaðu eða hreinsaðu öll Capy Manager-gögn í gegnum kerfisstillingar</string>
     <string name="settings_system_save_original_apks_title">Geymtu upprunalega APK-skrár</string>
     <string name="settings_system_save_original_apks_description">Notaðu upprunalegu APK-skrána aftur við endurbreytingar án þess að velja skrána á ný</string>
     <string name="settings_system_save_patched_apks_title">Geymtu breyttu APK-skrár</string>
@@ -1365,13 +1365,13 @@ Nánari upplýsingar: %2$s"</string>
     <string name="copy_selection_available_format">%1$s af %2$s í boði</string>
     <!-- Settings - System Tab - Custom file picker -->
     <string name="settings_system_custom_file_picker">Sérsniðinn skráavalsgluggi</string>
-    <string name="settings_system_custom_file_picker_description">Notar innbyggðan skráavalsglugga Morphe í stað kerfisins</string>
+    <string name="settings_system_custom_file_picker_description">Notar innbyggðan skráavalsglugga Capy Manager í stað kerfisins</string>
     <!-- Settings - System Tab - APK download helper -->
     <string name="settings_system_apk_download_helper">APK niðurhalshjálparforrit</string>
     <string name="settings_system_apk_download_helper_trusted_count">Treyst: %1$d af %2$d</string>
     <string name="settings_system_apk_download_helper_dialog_description">Hjálparforrit geta sótt upprunalegar APK-skrár fyrir þig. Aðeins þau sem þú treystir hér eru boðin í niðurhalsleiðbeiningunum.</string>
     <string name="settings_system_apk_download_helper_trust_title">Treysta þessu hjálparforriti?</string>
-    <string name="settings_system_apk_download_helper_warning">APK-skráin kemur frá hjálparforritinu, svo treystu aðeins forritum sem þú þekkir. Morphe athugar samt pakkann, útgáfuna og undirskrift hverrar skráar áður en plástrun fer fram.</string>
+    <string name="settings_system_apk_download_helper_warning">APK-skráin kemur frá hjálparforritinu, svo treystu aðeins forritum sem þú þekkir. Capy Manager athugar samt pakkann, útgáfuna og undirskrift hverrar skráar áður en plástrun fer fram.</string>
     <string name="settings_system_apk_download_helper_installed_by">Sett upp af %s</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">Óþekktur uppsetningaraðili</string>
     <string name="settings_system_apk_download_helper_open_directly">Opna hjálparforrit strax</string>
@@ -1429,7 +1429,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="people_more">Og %s fleiri</string>
     <string name="people_unavailable">Gat ekki hlaðið listanum</string>
     <string name="opensource_licenses">Leyfi opins hugbúnaðar</string>
-    <string name="opensource_licenses_description">Bókasafnin sem Morphe er byggt á</string>
+    <string name="opensource_licenses_description">Bókasafnin sem Capy Manager er byggt á</string>
     <string name="opensource_licenses_search">Leita í bókasöfnum og leyfum</string>
     <!-- Easter egg offered after seven taps on the version in the About dialog -->
     <string name="easter_egg_pill_title">Val</string>
@@ -1454,12 +1454,12 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_section_patcher">Plástrari</string>
     <string name="settings_section_updates">Uppfærslur</string>
     <string name="settings_section_patching">Plástrun</string>
-    <string name="settings_section_appearance_summary">Hvernig Morphe lítur út</string>
+    <string name="settings_section_appearance_summary">Hvernig Capy Manager lítur út</string>
     <string name="settings_section_patch_options_summary">Með hverju einföld stilling plástrar öpp</string>
     <string name="settings_section_general">Almennt</string>
     <string name="settings_section_patcher_summary">Hvernig öpp eru plástruð á þessu tæki</string>
     <string name="settings_section_help_info">Aðstoð &amp; upplýsingar</string>
-    <string name="settings_section_about_summary">Meira um Morphe og að fá aðstoð</string>
+    <string name="settings_section_about_summary">Meira um Capy Manager og að fá aðstoð</string>
     <string name="settings_section_local_files">Skrár</string>
     <string name="settings_section_backup">Öryggisafrit</string>
     <string name="settings_section_import_export">Flytja inn og út</string>
@@ -1623,7 +1623,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="update_completed">Uppfærsla uppsett</string>
     <string name="install_update_manager_failed">Ekki tókst að setja upp uppfærslu</string>
     <string name="installing_manager_update">Set upp uppfærslu…</string>
-    <string name="installing_manager_update_hint">Morphe mun loka sér til að ljúka uppfærslunni</string>
+    <string name="installing_manager_update_hint">Capy Manager mun loka sér til að ljúka uppfærslunni</string>
     <string name="downloading_manager_update">Sæki uppfærslu…</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <string name="manager_update_progress_downloaded">%1$s MB niðurhalað</string>
@@ -1644,7 +1644,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="onboarding_signing_key_desc">Taktu öryggisafrit af lyklinum sem undirritar plástruðu öppin. Án hans er aðeins hægt að uppfæra þau eftir að þau hafa verið fjarlægð</string>
     <string name="onboarding_swipe_title">Strokbendingar</string>
     <string name="onboarding_swipe_desc">Strjúktu til hægri á appspjaldi til að skoða tiltækar breytistillingar. Strjúktu til vinstri til að fela spjaldið af heimaskjánum</string>
-    <string name="onboarding_settings_desc">Sérsníddu Morphe: útlit, háþróaða valkosti og kerfisverkfæri</string>
+    <string name="onboarding_settings_desc">Sérsníddu Capy Manager: útlit, háþróaða valkosti og kerfisverkfæri</string>
     <string name="onboarding_sources_patches_desc">Ýttu til að skoða allar breytistillingar sem eru tiltækar frá þessari uppsprettu</string>
     <string name="onboarding_sources_version_desc">Ýttu á útgáfuna til að skoða alla breytingaskrána fyrir þessa uppsprettu</string>
     <string name="onboarding_sources_apps_desc">Ýttu til að sjá hvaða öpp þessi uppspretta plástrar og veldu hvaða þeirra hún býður plástra fyrir</string>
@@ -1656,7 +1656,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="onboarding_system_file_picker_desc">Kveiktu á þessu til að nota innbyggða skráavafrann í stað kerfisvalsins þegar APK-skrár eða lykilgeymslur eru valdar</string>
     <!-- Tour prompt dialog shown after first successful patch install -->
     <string name="tour_prompt_title">Stutt kynnisferð um eiginleika</string>
-    <string name="tour_prompt_desc">Viltu stutta kynnisferð um helstu eiginleika Morphe?</string>
+    <string name="tour_prompt_desc">Viltu stutta kynnisferð um helstu eiginleika Capy Manager?</string>
     <!-- Label of a footer button beside "Skip". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="tour_prompt_confirm">Sýndu mér leiðina</string>
     <string name="onboarding_restart_title">Kynnisferð um eiginleika</string>

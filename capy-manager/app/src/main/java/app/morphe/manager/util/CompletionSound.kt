@@ -19,7 +19,7 @@ import app.morphe.manager.ManagerApplication
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.PreferencesManager
 
-private const val TAG = "Morphe CompletionSound"
+private const val TAG = "Capy Manager CompletionSound"
 
 /** How long a tone may play before it is stopped, for a long track picked as one. */
 private const val MAX_PLAY_MS = 60_000L

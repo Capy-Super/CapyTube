@@ -25,7 +25,7 @@ import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
-private const val TAG = "Morphe OriginalApkRepository"
+private const val TAG = "Capy Manager OriginalApkRepository"
 
 // Marks a copy that is still being written, so an interrupted save is never mistaken for an archive
 internal const val STAGING_SUFFIX = ".part"

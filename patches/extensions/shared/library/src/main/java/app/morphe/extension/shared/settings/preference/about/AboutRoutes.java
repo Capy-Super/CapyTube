@@ -45,8 +45,8 @@ class AboutRoutes {
     private static final String GITHUB_URL = "https://raw.githubusercontent.com";
     private static final Route.CompiledRoute GITHUB_ROUTE_PATCHES = new Route(Route.Method.GET,
             (Utils.isPreReleasePatches()
-                    ? "/CodeForFee/CapyTube/refs/heads/main/patches/patches-bundle.json"
-                    : "/CodeForFee/CapyTube/refs/heads/main/patches/patches-bundle.json")
+                    ? "/CodeForFee/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json"
+                    : "/CodeForFee/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json")
     ).compile();
 
     @Nullable

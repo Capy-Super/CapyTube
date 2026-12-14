@@ -54,7 +54,7 @@ class KeystoreManager(fs: Filesystem, private val prefs: PreferencesManager) {
         /** Default alias and password for the keystore. */
         const val DEFAULT = "Morphe"
 
-        private const val TAG = "Morphe Keystore"
+        private const val TAG = "Capy Manager Keystore"
     }
 
     private val keystorePath = fs.keystoreFile

@@ -71,7 +71,9 @@ fun HomeDialogs(
 
     // APK selection processing overlay - blocks interaction while APK is loaded/validated in background
     Overlay(visible = flow.processingApkSelection) {
-        PulsingLogoWithCaption(caption = stringResource(R.string.processing_apk))
+        val autoStatus = flow.autoDownloadStatus
+        if (autoStatus != null) app.capytube.manager.CapyRing(flow.autoDownloadProgress, autoStatus)
+        else PulsingLogoWithCaption(caption = stringResource(R.string.processing_apk))
     }
 
     // Kept outside the dialogs so the picker state survives the download dialog's exit animation

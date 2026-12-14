@@ -200,7 +200,10 @@ internal fun SectionsLayout(
             itemSpacing = windowSize.itemSpacing,
             onboardingState = onboardingState,
             showFadeOverlay = !isLandscape(),
-            header = greeting,
+            header = {
+                app.capytube.manager.CapyTubeCard(apps.visible + apps.hidden, appActions.onAppClick, appActions.onUpdateApp)
+                greeting?.invoke()
+            },
             alertsHeight = alertsHeight
         )
     }

@@ -16,7 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-private const val TAG = "Morphe ApkInstaller"
+private const val TAG = "Capy Manager ApkInstaller"
 
 /**
  * Installs an APK through the installer an [InstallPlan] names. Patched apps, the batch queue and

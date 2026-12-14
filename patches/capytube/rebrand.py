@@ -75,9 +75,9 @@ CODE = [
      "            if (true) return NO_CONNECTION_STATIC_LINKS; // CapyTube's links are fixed.\n"
      "            if (hasFetchedLinks()) return fetchedLinks;\n"),
     (ABOUT + "AboutRoutes.java", '"/MorpheApp/morphe-patches/refs/heads/dev/patches-bundle.json"',
-     '"/CodeForFee/CapyTube/refs/heads/main/patches/patches-bundle.json"'),
+     '"/CodeForFee/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json"'),
     (ABOUT + "AboutRoutes.java", '"/MorpheApp/morphe-patches/refs/heads/main/patches-bundle.json"',
-     '"/CodeForFee/CapyTube/refs/heads/main/patches/patches-bundle.json"'),
+     '"/CodeForFee/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json"'),
     (ABOUT + "LicensesDialog.java", 'new License("Morphe", List.of(', 'new License("CapyTube", List.of('),
 
     # Capy Manager patches the app and keeps it up to date, so it is the one app to open.
@@ -141,6 +141,8 @@ KEEP_STRINGS: set[str] = set()
 
 TEXT_SUBS = [
     ("morphe.software/translate", "github.com/CodeForFee/CapyTube"),
+    # The patched app is called CapyTube by default, not "YouTube CapyTube".
+    ("YouTube Morphe", "CapyTube"), ("YouTube CapyTube", "CapyTube"),
     ("Morphe", "CapyTube"),
     # The sign-in app is Capycro-G.
     ("MicroG-RE", "Capycro-G"), ("MicroG RE", "Capycro-G"), ("MicroG", "Capycro-G"), ("microG", "Capycro-G"),

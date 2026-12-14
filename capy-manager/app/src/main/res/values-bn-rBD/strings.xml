@@ -35,7 +35,7 @@
     <string name="android_11_bug_dialog_title">অ্যান্ড্রয়েড ১১ বাগ</string>
     <string name="android_11_bug_dialog_description">অ্যান্ড্রয়েড ১১ সিস্টেমের একটি বাগ এড়াতে অ্যাপ ইনস্টলেশনের অনুমতি আগে থেকে দিতে হবে। এটি ব্যবহারকারীর অভিজ্ঞতাকে নেতিবাচকভাবে প্রভাবিত করতে পারে</string>
     <string name="deep_link_add_source_title">সোর্স যোগ করুন</string>
-    <string name="deep_link_add_source_message">আপনি কি এই প্যাচ সোর্স Morphe-এ যোগ করতে চান?</string>
+    <string name="deep_link_add_source_message">আপনি কি এই প্যাচ সোর্স Capy Manager-এ যোগ করতে চান?</string>
     <string name="deep_link_add_source_warning">আপনি শুধুমাত্র যে উৎসগুলির উপর বিশ্বাস করেন সেগুলিই যোগ করুন</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">শুধুমাত্র এই অ্যাপটি যোগ করা হয়েছে। আপনি সোর্সের অ্যাপ তালিকা থেকে অন্যান্য অ্যাপ যোগ করতে পারেন</string>
@@ -48,15 +48,15 @@
     <string name="mpp_import_unreadable">এই ফাইলটি পড়া যাচ্ছে না</string>
     <string name="incoming_file_not_patch_source">এই ফাইলটি প্যাচ সোর্স নয়</string>
     <!-- Home Screen - Update Notifications -->
-    <string name="home_update_available">Morphe আপডেট উপলব্ধ</string>
+    <string name="home_update_available">Capy Manager আপডেট উপলব্ধ</string>
     <string name="home_update_available_subtitle">নতুন সংস্করণ ইনস্টল করতে প্রস্তুত</string>
     <string name="home_blocked_source_title">ব্লক করা প্যাচ সোর্স সনাক্ত করা হয়েছে</string>
     <string name="home_blocked_source_subtitle">পর্যালোচনা ও সরানোর জন্য আলতো চাপুন</string>
     <string name="home_metadata_errors_title">কিছু প্যাচ সোর্স অনুপলব্ধ</string>
     <string name="home_metadata_errors_subtitle">সোর্সগুলি পর্যালোচনা করার জন্য আলতো চাপুন</string>
-    <string name="home_outdated_manager_title">Morphe পুরানো হয়ে গেছে</string>
+    <string name="home_outdated_manager_title">Capy Manager পুরানো হয়ে গেছে</string>
     <string name="home_outdated_manager_subtitle">কিছু প্যাচ উৎসের একটি নতুন সংস্করণ প্রয়োজন</string>
-    <string name="home_held_back_title">একটি প্যাচ সোর্স Morphe-কে ক্র্যাশ করেছে</string>
+    <string name="home_held_back_title">একটি প্যাচ সোর্স Capy Manager-কে ক্র্যাশ করেছে</string>
     <string name="home_held_back_subtitle">অ্যাপটি চালু করার জন্য এটি এড়িয়ে যাওয়া হয়েছে। পর্যালোচনা করতে ট্যাপ করুন</string>
     <string name="home_source_updates_title">প্যাচ আপডেট পাওয়া গেছে</string>
     <string name="home_source_updates_subtitle">ডাউনলোড করতে ট্যাপ করুন</string>
@@ -216,10 +216,10 @@
     <string name="sources_management_metadata_unavailable_hint">রিমোট মেটাডেটা ফাইলটি পাওয়া যাচ্ছে না। ইনস্টল করা বান্ডেলের সাথে প্যাচিং এখনও কাজ করে, তবে এই উৎসের জন্য স্বয়ংক্রিয় আপডেট নিষ্ক্রিয় করা হয়েছে</string>
     <string name="sources_management_metadata_unavailable_hint_missing">প্যাচ বান্ডেল ডাউনলোড করা যায়নি। উৎস URL ভুল হতে পারে অথবা ফাইলটি বিদ্যমান নেই</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">প্যাচ বান্ডিলটি ডাউনলোড করা যায়নি। সোর্স URL-টি ভুল হতে পারে অথবা ফাইলটি বিদ্যমান নেই। এটি পরিবর্তন করতে ট্যাপ করুন</string>
-    <string name="sources_management_outdated_manager_badge">Morphe আপডেট করুন</string>
-    <string name="sources_management_outdated_manager_hint">এই উৎসটি প্যাচার %1$s এর জন্য তৈরি করা হয়েছে, কিন্তু Morphe %2$s এ প্যাচার %3$s অন্তর্ভুক্ত রয়েছে। এটি ব্যবহার করার জন্য Morphe আপডেট করুন</string>
+    <string name="sources_management_outdated_manager_badge">Capy Manager আপডেট করুন</string>
+    <string name="sources_management_outdated_manager_hint">এই উৎসটি প্যাচার %1$s এর জন্য তৈরি করা হয়েছে, কিন্তু Capy Manager %2$s এ প্যাচার %3$s অন্তর্ভুক্ত রয়েছে। এটি ব্যবহার করার জন্য Capy Manager আপডেট করুন</string>
     <string name="sources_management_held_back_badge">ক্র্যাশ হয়েছে</string>
-    <string name="sources_management_held_back_hint">এই সোর্সটি লোড হওয়ার সময় Morphe-কে ক্র্যাশ করেছে, তাই এটি বাদ দেওয়া হচ্ছে। আবার চেষ্টা করতে এটি আপডেট করুন বা পুনরায় ইম্পোর্ট করুন</string>
+    <string name="sources_management_held_back_hint">এই সোর্সটি লোড হওয়ার সময় Capy Manager-কে ক্র্যাশ করেছে, তাই এটি বাদ দেওয়া হচ্ছে। আবার চেষ্টা করতে এটি আপডেট করুন বা পুনরায় ইম্পোর্ট করুন</string>
     <string name="sources_management_signed_by">স্বাক্ষরিত হয়েছে</string>
     <string name="sources_management_signing_key_changed_badge">কী পরিবর্তিত হয়েছে</string>
     <string name="sources_management_signing_key_changed_hint">সর্বশেষ রিলিজটি এই সোর্স আগে যে কী ব্যবহার করেছিল তা দ্বারা স্বাক্ষরিত নয়, তাই এটি ইনস্টল করা হয়নি। এটি পর্যালোচনা করতে ট্যাপ করুন</string>
@@ -252,7 +252,7 @@
     <string name="sources_dialog_choose_apps_description">সোর্স লোড হয়ে গেলে তার কোন অ্যাপগুলো রাখতে চান তা বেছে নিন।</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
     <string name="sources_dialog_community_notice_title">তৃতীয় পক্ষের প্যাচ উৎস</string>
-    <string name="sources_dialog_community_notice_message">"কমিউনিটি প্যাচ সোর্সগুলো তাদের নিজস্ব লেখকদের দ্বারা তৈরি এবং রক্ষণাবেক্ষণ করা হয়। Morphe তৃতীয় পক্ষের প্যাচগুলো পর্যালোচনা বা যাচাই করে না, এবং তাদের বিষয়বস্তু বা আপনার ডিভাইসে তারা যা করে তার জন্য দায়ী নয়"</string>
+    <string name="sources_dialog_community_notice_message">"কমিউনিটি প্যাচ সোর্সগুলো তাদের নিজস্ব লেখকদের দ্বারা তৈরি এবং রক্ষণাবেক্ষণ করা হয়। Capy Manager তৃতীয় পক্ষের প্যাচগুলো পর্যালোচনা বা যাচাই করে না, এবং তাদের বিষয়বস্তু বা আপনার ডিভাইসে তারা যা করে তার জন্য দায়ী নয়"</string>
     <string name="sources_update_success">আপডেট সফল হয়েছে</string>
     <string name="sources_update_unavailable">আপডেট উপলব্ধ নেই</string>
     <string name="sources_download_fail">সোর্স ডাউনলোড করতে ব্যর্থ হয়েছে: %s</string>
@@ -285,16 +285,16 @@
     <string name="home_apk_helper_untrusted">একটি সহায়ক অ্যাপ ইনস্টল করা হয়েছে কিন্তু এখনও বিশ্বস্ত নয়, তাই এটি এখানে দেখানো হচ্ছে না</string>
     <string name="home_apk_helper_untrusted_action">সহায়ক অ্যাপ পর্যালোচনা করুন</string>
     <string name="home_apk_helper_title">একটি সহায়ক অ্যাপ দিয়ে ডাউনলোড করুন</string>
-    <string name="home_apk_helper_description">Morphe নিচের সহায়ক অ্যাপটিকে মূল APK ডাউনলোড করতে এবং ফাইলটি ফেরত দিতে বলবে</string>
+    <string name="home_apk_helper_description">Capy Manager নিচের সহায়ক অ্যাপটিকে মূল APK ডাউনলোড করতে এবং ফাইলটি ফেরত দিতে বলবে</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_apk_helper_continue">সাহায্যকারী খুলুন</string>
-    <string name="home_apk_helper_warning">আপনি যদি এই সহায়ক অ্যাপটিকে বিশ্বাস করেন তবেই চালিয়ে যান। Morphe প্যাচিং করার আগে এটি যা গ্রহণ করে তার প্যাকেজ, সংস্করণ এবং স্বাক্ষর পরীক্ষা করে</string>
-    <string name="home_apk_helper_warning_unverified">আপনি যদি এই সহায়ক অ্যাপটিকে বিশ্বাস করেন তবেই চালিয়ে যান। Morphe এই APK-এর স্বাক্ষর যাচাই করতে পারবে না, তাই একটি পরিবর্তিত ফাইল সনাক্ত করা যাবে না</string>
+    <string name="home_apk_helper_warning">আপনি যদি এই সহায়ক অ্যাপটিকে বিশ্বাস করেন তবেই চালিয়ে যান। Capy Manager প্যাচিং করার আগে এটি যা গ্রহণ করে তার প্যাকেজ, সংস্করণ এবং স্বাক্ষর পরীক্ষা করে</string>
+    <string name="home_apk_helper_warning_unverified">আপনি যদি এই সহায়ক অ্যাপটিকে বিশ্বাস করেন তবেই চালিয়ে যান। Capy Manager এই APK-এর স্বাক্ষর যাচাই করতে পারবে না, তাই একটি পরিবর্তিত ফাইল সনাক্ত করা যাবে না</string>
     <string name="home_apk_helper_no_result">সহায়ক অ্যাপটি একটি APK ফেরত দেয়নি</string>
     <string name="home_apk_helper_no_access">সহায়ক অ্যাপটি ফেরত দেওয়া APK-এ অ্যাক্সেস দেওয়ার অনুমতি দেয়নি</string>
     <string name="home_apk_helper_no_package">সাহায্যকারী অ্যাপটি জানায়নি কোন ইনস্টল করা অ্যাপ ব্যবহার করতে হবে</string>
     <string name="home_apk_helper_wrong_package">সাহায্যকারী অ্যাপটি প্যাচ করা অ্যাপের চেয়ে ভিন্ন একটি অ্যাপ ফিরিয়ে দিয়েছে</string>
-    <string name="home_apk_helper_installed_unavailable">Morphe ইনস্টল করা অ্যাপটি ব্যবহার করতে পারেনি</string>
+    <string name="home_apk_helper_installed_unavailable">Capy Manager ইনস্টল করা অ্যাপটি ব্যবহার করতে পারেনি</string>
     <string name="home_apk_helper_installed_incompatible">ইনস্টল করা সংস্করণটি প্যাচ করা যায় না</string>
     <string name="home_apk_use_saved_copy">সেভ করে রাখা কপিটি ব্যবহার করুন</string>
     <string name="home_apk_use_installed_app">ইনস্টল করা অ্যাপটি ব্যবহার করুন</string>
@@ -302,7 +302,7 @@
     <string name="home_apk_use_installed_unverified">ইনস্টল করা অ্যাপের স্বাক্ষর যাচাই করা যায়নি, তাই এটি ইতোমধ্যেই প্যাচ করা থাকতে পারে</string>
     <string name="home_unverified">অপ্রমাণিত</string>
     <string name="home_install_verification_pending">ইনস্টলেশন পরীক্ষা করা হচ্ছে…</string>
-    <string name="home_app_info_install_unverified">Morphe নিশ্চিত করতে পারছে না যে এটি সেই বিল্ড যা প্যাচ করা হয়েছিল। এর অ্যাকশনগুলো ফিরিয়ে আনতে এটি আবার প্যাচ করুন অথবা সেভ করা APK-টি পুনরায় ইনস্টল করুন</string>
+    <string name="home_app_info_install_unverified">Capy Manager নিশ্চিত করতে পারছে না যে এটি সেই বিল্ড যা প্যাচ করা হয়েছিল। এর অ্যাকশনগুলো ফিরিয়ে আনতে এটি আবার প্যাচ করুন অথবা সেভ করা APK-টি পুনরায় ইনস্টল করুন</string>
     <string name="home_app_info_no_saved_apk">কোনো সংরক্ষিত APK নেই। প্যাচিংয়ের জন্য আবার APK ফাইল নির্বাচন করতে হবে</string>
     <string name="home_version_requires_android">Android %s+ প্রয়োজন</string>
     <string name="home_apk_no_compatible_versions_title">এই ডিভাইসে সমর্থিত নয়</string>
@@ -316,7 +316,7 @@
     <string name="home_download_instructions_step2_generic">ওয়েবপেজে নিচে স্ক্রল করুন এবং এর ডাউনলোড বাটনটি চাপুন</string>
     <string name="home_download_instructions_step2_variant">ওয়েবপেজে নিচে স্ক্রল করুন এবং উপরের &lt;b&gt;APK ভ্যারিয়েন্টের&lt;/b&gt; ডাউনলোড বাটনটি চাপুন</string>
     <string name="home_download_instructions_step2_search">আপনি বিশ্বাস করেন এমন একটি ওয়েবসাইট থেকে একটি অনুসন্ধান ফলাফল খুলুন</string>
-    <string name="home_download_instructions_step2_search_note">Morphe এই ওয়েবসাইটগুলোর ব্যাপারে নিশ্চয়তা দিতে পারে না। যেগুলো APK ফাইলের পরিবর্তে নিজস্ব অ্যাপ স্টোর অফার করে, সেগুলো এড়িয়ে যান।</string>
+    <string name="home_download_instructions_step2_search_note">Capy Manager এই ওয়েবসাইটগুলোর ব্যাপারে নিশ্চয়তা দিতে পারে না। যেগুলো APK ফাইলের পরিবর্তে নিজস্ব অ্যাপ স্টোর অফার করে, সেগুলো এড়িয়ে যান।</string>
     <string name="home_download_instructions_step3_search">সেই ওয়েবসাইটে, &lt;b&gt;%s&lt;/b&gt; সংস্করণের APK ডাউনলোড করুন, সবচেয়ে নতুনটি নয়।</string>
     <string name="home_download_instructions_step3_search_any">সেই ওয়েবসাইটে, অ্যাপটির APK ডাউনলোড করুন। &lt;b&gt;যেকোনো সংস্করণ&lt;/b&gt; প্যাচ করা যেতে পারে।</string>
     <string name="home_download_instructions_step2_github">রিলিজ &lt;b&gt;%s&lt;/b&gt;-এর &lt;b&gt;Assets&lt;/b&gt;-এর অধীনে, &lt;b&gt;.apk&lt;/b&gt; দিয়ে শেষ হওয়া ফাইলটিতে প্রেস করুন</string>
@@ -327,11 +327,11 @@
     <string name="home_download_instructions_download_button_toast_3">অনুশীলনের মাধ্যমেই নিখুঁত হওয়া যায় এবং আপনি সঠিক পথেই এগোচ্ছেন 💪</string>
     <string name="home_download_instructions_download_button_toast_4">এখনো এখানে নেই… এখনো এখানে নেই… 🙈</string>
     <string name="home_download_instructions_download_button_toast_5">ঠিক আছে, আমি আপনার নিষ্ঠা সম্মান করি 🫡</string>
-    <string name="home_download_instructions_download_button_toast_6">আপনি এখন একজন অফিসিয়াল Morphe বোতাম পরীক্ষক 🏅</string>
+    <string name="home_download_instructions_download_button_toast_6">আপনি এখন একজন অফিসিয়াল Capy Manager বোতাম পরীক্ষক 🏅</string>
     <string name="home_download_instructions_step3">ডাউনলোড শেষ হওয়ার অপেক্ষা করুন, এবং &lt;b&gt;APK ইনস্টল করবেন না&lt;/b&gt;</string>
     <string name="home_download_instructions_step3_mount">ডাউনলোড শেষ হওয়ার অপেক্ষা করুন, তারপর &lt;b&gt;APK ইনস্টল করুন&lt;/b&gt;</string>
-    <string name="home_download_instructions_step4">পরবর্তীতে ডাউনলোড শেষ হলে, Morphe-তে ফিরে যান</string>
-    <string name="home_download_instructions_step4_mount">মূল APK ইনস্টল করার পর Morphe-এ ফিরে আসুন</string>
+    <string name="home_download_instructions_step4">পরবর্তীতে ডাউনলোড শেষ হলে, Capy Manager-তে ফিরে যান</string>
+    <string name="home_download_instructions_step4_mount">মূল APK ইনস্টল করার পর Capy Manager-এ ফিরে আসুন</string>
     <string name="home_download_instructions_continue_to">%s-এ এগিয়ে যান</string>
     <string name="home_download_instructions_destination">ডাউনলোড পেজ</string>
     <string name="home_download_instructions_copy_link">লিংক কপি করুন</string>
@@ -468,12 +468,12 @@
     <string name="adaptive_icon_themed">থিমযুক্ত</string>
     <string name="adaptive_icon_background_color">ব্যাকগ্রাউন্ড রং</string>
     <string name="adaptive_icon_reset_transform">পজিশন এবং স্কেল রিসেট করুন</string>
-    <string name="adaptive_icon_no_transparency_warning">এই ছবিতে কোনো স্বচ্ছ পিক্সেল নেই, তাই থিমযুক্ত এবং বিজ্ঞপ্তি আইকনে Morphe লোগোই থাকে</string>
+    <string name="adaptive_icon_no_transparency_warning">এই ছবিতে কোনো স্বচ্ছ পিক্সেল নেই, তাই থিমযুক্ত এবং বিজ্ঞপ্তি আইকনে Capy Manager লোগোই থাকে</string>
     <string name="adaptive_icon_created_success">অ্যাডাপ্টিভ আইকন সফলভাবে তৈরি হয়েছে</string>
     <string name="adaptive_icon_creation_failed">অ্যাডাপ্টিভ আইকন তৈরি করতে ব্যর্থ হয়েছে</string>
     <string name="adaptive_icon_guide">আইকন তৈরি করার নির্দেশিকা</string>
     <string name="adaptive_icon_guide_png_title">স্বচ্ছ পটভূমি সহ একটি PNG ব্যবহার করুন</string>
-    <string name="adaptive_icon_guide_png_body">নিচে বেছে নেওয়া ব্যাকগ্রাউন্ডের রঙসহ স্বচ্ছ ব্যাকগ্রাউন্ডে থাকা লোগো সবচেয়ে ভালো কাজ করে। স্বচ্ছতা ছাড়া একটি ছবি পুরো আইকনটি ভরাট করে এবং তখন থিমযুক্ত ও বিজ্ঞপ্তি আইকনে Morphe লোগোই থাকে।</string>
+    <string name="adaptive_icon_guide_png_body">নিচে বেছে নেওয়া ব্যাকগ্রাউন্ডের রঙসহ স্বচ্ছ ব্যাকগ্রাউন্ডে থাকা লোগো সবচেয়ে ভালো কাজ করে। স্বচ্ছতা ছাড়া একটি ছবি পুরো আইকনটি ভরাট করে এবং তখন থিমযুক্ত ও বিজ্ঞপ্তি আইকনে Capy Manager লোগোই থাকে।</string>
     <string name="adaptive_icon_guide_safe_zones_title">নিরাপদ অঞ্চল</string>
     <string name="adaptive_icon_guide_safe_zones_body">রূপরেখাটি আপনার লঞ্চারের আইকনের আকৃতি দেখায় এবং এর বাইরের সবকিছু কেটে যায়। অন্যান্য লঞ্চার অন্য আকৃতি ব্যবহার করে, তাই গুরুত্বপূর্ণ বিবরণ ড্যাশযুক্ত বৃত্তের ভিতরে রাখুন, যা প্রতিটি আকৃতিতে দেখা যায়।</string>
     <string name="adaptive_icon_guide_notification_title">নোটিফিকেশন আইকন</string>
@@ -585,7 +585,7 @@
     <string name="home_app_info_version_restore">ইনস্টল হয়েছে %1$s, প্যাচ করা হয়েছে %2$s</string>
     <string name="home_app_info_app_deleted_warning">অ্যাপটি আনইনস্টল করা হয়েছে</string>
     <string name="home_app_info_app_deleted_description">অ্যাপটি আর এই ডিভাইসে নেই। এটি ফিরিয়ে আনতে আবার প্যাচ করুন</string>
-    <string name="home_app_info_not_patched_description">প্যাচবিহীন একটি ভার্সন Morphe দ্বারা প্যাচ করা ভার্সনটিকে প্রতিস্থাপন করেছে। সেগুলি ফিরিয়ে আনতে পুনরায় প্যাচ করুন</string>
+    <string name="home_app_info_not_patched_description">প্যাচবিহীন একটি ভার্সন Capy Manager দ্বারা প্যাচ করা ভার্সনটিকে প্রতিস্থাপন করেছে। সেগুলি ফিরিয়ে আনতে পুনরায় প্যাচ করুন</string>
     <string name="home_app_info_mount_replaced_description">অন্য একটি সংস্করণ মাউন্ট করা অ্যাপটি প্রতিস্থাপন করেছে, তাই প্যাচটি আর প্রযোজ্য নয়। পুনরুদ্ধার করলে প্যাচ করা সংস্করণটি ফিরে আসে</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play মাউন্ট করা অ্যাপটি আপডেট করেছে, তাই প্যাচটি আর প্রযোজ্য নয়। পুনরুদ্ধার করলে প্যাচ করা সংস্করণটি ফিরে আসে। এটি প্যাচ করা রাখতে Google Play-তে এর স্বয়ংক্রিয় আপডেট বন্ধ করুন</string>
     <string name="app_links_title">সমর্থিত ওয়েব লিঙ্ক</string>
@@ -604,8 +604,8 @@
     <string name="app_links_all_verified">সকল সমর্থিত লিংক এই অ্যাপে খোলার জন্য কনফিগার করা হয়েছে</string>
     <string name="app_links_fix">লিংক ঠিক করুন</string>
     <string name="app_links_allow_shizuku">Shizuku-এর অ্যাক্সেসের অনুমতি দিন</string>
-    <string name="app_links_shizuku_permission_hint">আপনার জন্য এই লিঙ্কগুলো চালু করতে Morphe-কে Shizuku ব্যবহার করার অনুমতি দিন</string>
-    <string name="app_links_shizuku_not_running_hint">আপনার জন্য এই লিঙ্কগুলো চালু করতে Morphe-কে অনুমতি দিতে Shizuku শুরু করুন</string>
+    <string name="app_links_shizuku_permission_hint">আপনার জন্য এই লিঙ্কগুলো চালু করতে Capy Manager-কে Shizuku ব্যবহার করার অনুমতি দিন</string>
+    <string name="app_links_shizuku_not_running_hint">আপনার জন্য এই লিঙ্কগুলো চালু করতে Capy Manager-কে অনুমতি দিতে Shizuku শুরু করুন</string>
     <string name="configure">কনফিগার করুন</string>
     <string name="patcher_rename_title">এটি একটি ক্লোন ইনস্টল করবে</string>
     <string name="patcher_rename_description">প্যাচগুলো এই অ্যাপটি তাদের নিজস্ব প্যাকেজ নামে তৈরি করেছে, তাই এটি ইনস্টল করলে &lt;b&gt;%s&lt;/b&gt;-এর পাশাপাশি একটি ক্লোন যুক্ত হবে, এটি আপডেট করার পরিবর্তে।</string>
@@ -619,7 +619,7 @@
     <string name="root_pre_patch_installer_description">আপনার ডিভাইসে রুট অ্যাক্সেস আছে। এই অ্যাপটি রুট মাউন্ট এর জন্য নাকি স্ট্যান্ডার্ড ইনস্টলের জন্য প্যাচ করা উচিত তা নির্বাচন করুন</string>
     <string name="root_pre_patch_installer_mount_title">রুট মাউন্ট মোড</string>
     <string name="root_pre_patch_installer_mount_description">রুটের জন্য প্যাচগুলি, তারপর স্টক অ্যাপের উপরে APK মাউন্ট করে। GmsCore প্রয়োজন নেই</string>
-    <string name="root_mount_module_unmount_warning">যদি KernelSU-তে \"ডিফল্টভাবে মডিউল আনমাউন্ট করুন\" চালু থাকে, তবে KernelSU &gt; সুপারইউজার &gt; আপনার মাউন্ট করা অ্যাপ &gt; প্রোফাইল &gt; কাস্টম-এ গিয়ে \"মডিউল আনমাউন্ট করুন\" বন্ধ করুন। অন্যথায়, মাউন্ট করা প্যাচড APK কার্যকর নাও হতে পারে, এমনকি Morphe এটিকে মাউন্ট করা দেখালেও</string>
+    <string name="root_mount_module_unmount_warning">যদি KernelSU-তে \"ডিফল্টভাবে মডিউল আনমাউন্ট করুন\" চালু থাকে, তবে KernelSU &gt; সুপারইউজার &gt; আপনার মাউন্ট করা অ্যাপ &gt; প্রোফাইল &gt; কাস্টম-এ গিয়ে \"মডিউল আনমাউন্ট করুন\" বন্ধ করুন। অন্যথায়, মাউন্ট করা প্যাচড APK কার্যকর নাও হতে পারে, এমনকি Capy Manager এটিকে মাউন্ট করা দেখালেও</string>
     <string name="root_pre_patch_installer_standard_title">স্ট্যান্ডার্ড ইনস্টল মোড</string>
     <string name="root_pre_patch_installer_standard_description">GmsCore সমর্থন সহ একটি সাধারণ APK হিসাবে প্যাচ। প্যাচিং করার পরে আপনার ইনস্টলার সেটিংস ব্যবহার করা হয়</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
@@ -690,7 +690,7 @@
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s-এর জন্য তৈরি, তাই এটি এখানে শুরু নাও হতে পারে। ওই ডিভাইসে ইনস্টল করতে এটি সেভ করুন</string>
     <string name="patcher_installed_conflict_title">আনইনস্টল করা প্রয়োজন</string>
-    <string name="patcher_installed_conflict_body">"Morphe তার নিজস্ব সার্টিফিকেট দিয়ে প্যাচ করা অ্যাপগুলিতে স্বাক্ষর করে, যা মূলটির থেকে আলাদা। প্যাচ করা অ্যাপ ইনস্টল করার আগে, বিদ্যমান সংস্করণটি সরিয়ে ফেলতে Android-এর প্রয়োজন।
+    <string name="patcher_installed_conflict_body">"Capy Manager তার নিজস্ব সার্টিফিকেট দিয়ে প্যাচ করা অ্যাপগুলিতে স্বাক্ষর করে, যা মূলটির থেকে আলাদা। প্যাচ করা অ্যাপ ইনস্টল করার আগে, বিদ্যমান সংস্করণটি সরিয়ে ফেলতে Android-এর প্রয়োজন।
 
 আনইনস্টল করলে সমস্ত অ্যাপের ডেটা স্থায়ীভাবে মুছে যাবে"</string>
     <string name="patcher_install_error_title">ইনস্টলেশন ত্রুটি</string>
@@ -700,8 +700,8 @@
     <string name="patcher_patches_excluded_for_installer">এটি এই ইনস্টল পদ্ধতি এবং বাদ দেওয়ার জন্য পাওয়া যাচ্ছে না: %s</string>
     <string name="patcher_storage_permission_dialog_title">স্টোরেজ পাথে অ্যাক্সেস করা যাচ্ছে না</string>
     <string name="patcher_incompatible_patcher_title">আপডেট প্রয়োজন</string>
-    <string name="patcher_incompatible_patcher_description">উৎস &lt;b&gt;%1$s&lt;/b&gt;-এর জন্য প্যাচার &lt;b&gt;%2$s&lt;/b&gt; বা তার চেয়ে নতুন সংস্করণ প্রয়োজন। এটি ব্যবহার করতে Morphe আপডেট করুন</string>
-    <string name="patcher_storage_permission_description_api30">একটি বা একাধিক প্যাচ অপশন এমন পথে নির্দেশ করে যা Morphe পড়তে পারে না। স্টোরেজ অ্যাক্সেস দিন এবং বোতামটি টিপুন, তাহলে প্যাচিং স্বয়ংক্রিয়ভাবে শুরু হবে।</string>
+    <string name="patcher_incompatible_patcher_description">উৎস &lt;b&gt;%1$s&lt;/b&gt;-এর জন্য প্যাচার &lt;b&gt;%2$s&lt;/b&gt; বা তার চেয়ে নতুন সংস্করণ প্রয়োজন। এটি ব্যবহার করতে Capy Manager আপডেট করুন</string>
+    <string name="patcher_storage_permission_description_api30">একটি বা একাধিক প্যাচ অপশন এমন পথে নির্দেশ করে যা Capy Manager পড়তে পারে না। স্টোরেজ অ্যাক্সেস দিন এবং বোতামটি টিপুন, তাহলে প্যাচিং স্বয়ংক্রিয়ভাবে শুরু হবে।</string>
     <string name="patcher_storage_permission_description_legacy">এক বা একাধিক প্যাচ বিকল্প এমন পথের দিকে নির্দেশ করে যেখানে অ্যাক্সেস করা যায় না। প্যাচ বিকল্পগুলিতে পথ আপডেট করুন এবং আবার চেষ্টা করুন</string>
     <string name="patcher_storage_permission_grant">স্টোরেজ অনুমতি দিন</string>
     <string name="patcher_storage_permission_denied_warning">স্টোরেজ অনুমতি প্রত্যাখ্যাত হয়েছে। এই পথ ব্যবহার করতে অনুমতি দিন অথবা ফাইলগুলি অ্যাপের প্রাইভেট ডিরেক্টরিতে সরান।</string>
@@ -737,7 +737,7 @@
     <string name="patcher_task_writing_apk">APK ফাইল লেখা হচ্ছে</string>
     <!-- Battery optimization pre-flight dialog -->
     <string name="battery_optimization_dialog_title">ব্যাকগ্রাউন্ড প্যাচিং সুরক্ষা</string>
-    <string name="battery_optimization_dialog_description">কিছু ডিভাইস অ্যাপটি মিনিমাইজ করা হলে প্যাচার বন্ধ করতে পারে। প্যাচিং নির্ভরযোগ্যভাবে সম্পন্ন করার জন্য Morphe-কে ব্যাটারি সীমাবদ্ধতা ছাড়াই চলতে দেওয়ার অনুমতি দিন</string>
+    <string name="battery_optimization_dialog_description">কিছু ডিভাইস অ্যাপটি মিনিমাইজ করা হলে প্যাচার বন্ধ করতে পারে। প্যাচিং নির্ভরযোগ্যভাবে সম্পন্ন করার জন্য Capy Manager-কে ব্যাটারি সীমাবদ্ধতা ছাড়াই চলতে দেওয়ার অনুমতি দিন</string>
     <string name="battery_optimization_not_now">এখন নয়</string>
     <!-- Patcher Screen - Patcher Worker -->
     <string name="patcher_notification_title">প্যাচিং চলছে…</string>
@@ -783,7 +783,7 @@
     <string name="plugin_activity_dialog_body">এই প্লাগইন চালিয়ে যেতে ব্যবহারকারীর ইন্টারঅ্যাকশন প্রয়োজন</string>
     <string name="patcher_process_killed_message">সিস্টেমটি প্যাচারকে সম্পন্ন করার আগেই বন্ধ করে দিয়েছে, সাধারণত মেমোরি খালি করতে। অন্য অ্যাপগুলো বন্ধ করুন এবং আবার চেষ্টা করুন</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">প্যাচিং শেষ হওয়ার আগেই Morphe বন্ধ হয়ে গিয়েছিল। আবার চেষ্টা করুন</string>
+    <string name="patcher_interrupted_message">প্যাচিং শেষ হওয়ার আগেই Capy Manager বন্ধ হয়ে গিয়েছিল। আবার চেষ্টা করুন</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">প্যাচার শেষ হওয়ার আগেই ক্র্যাশ করেছে। যদি এটি আবার ঘটে, তবে %1$s বন্ধ করুন এবং লগ সহ সমস্যাটি রিপোর্ট করুন</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -793,8 +793,8 @@
     <string name="install_ignore_signature">তবুও ইনস্টল করুন</string>
     <string name="install_ignore_signature_description">অ্যাপ ডেটা সংরক্ষণ করে, তবে এটি কেবল তখনই কাজ করে যদি একটি রুট মডিউল অ্যান্ড্রয়েডের স্বাক্ষর যাচাইকরণ নিষ্ক্রিয় করে</string>
     <string name="uninstall_app_fail">অ্যাপ আনইনস্টল করতে ব্যর্থ: %s</string>
-    <string name="uninstall_app_unverified">জায়গায় রেখে দেওয়া হয়েছে: Morphe নিশ্চিত করতে পারেনি যে ইনস্টল করা অ্যাপটি এর প্যাচ করা বিল্ড</string>
-    <string name="launch_app_unverified">Morphe নিশ্চিত করতে পারেনি যে ইনস্টল করা অ্যাপটি এর প্যাচ করা বিল্ড।</string>
+    <string name="uninstall_app_unverified">জায়গায় রেখে দেওয়া হয়েছে: Capy Manager নিশ্চিত করতে পারেনি যে ইনস্টল করা অ্যাপটি এর প্যাচ করা বিল্ড</string>
+    <string name="launch_app_unverified">Capy Manager নিশ্চিত করতে পারেনি যে ইনস্টল করা অ্যাপটি এর প্যাচ করা বিল্ড।</string>
     <string name="uninstall_timeout">আনইনস্টল করার সময়সীমা উত্তীর্ণ হয়েছে</string>
     <string name="save_apk_success">APK সেভ করা হয়েছে</string>
     <string name="saved_app_export_failed">প্যাচ করা অ্যাপ এক্সপোর্ট করতে ব্যর্থ</string>
@@ -888,7 +888,7 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">অ্যাপ্লিকেশনের ভাষা</string>
     <string name="settings_appearance_app_language_current">বর্তমান ভাষা</string>
-    <string name="settings_appearance_translate">Morphe অনুবাদ করতে সাহায্য করুন</string>
+    <string name="settings_appearance_translate">Capy Manager অনুবাদ করতে সাহায্য করুন</string>
     <string name="settings_appearance_translations_info_title">কিছু ভাষার অনুবাদ অনুপস্থিত বা অসম্পূর্ণ হতে পারে</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">ইন্টারফেস স্কেল</string>
@@ -920,7 +920,7 @@
     <string name="settings_appearance_app_card_colors_bundle_description">এখানে প্রতিটি অ্যাপ বা সোর্সের নিজস্ব রঙ ব্যবহার করুন, যা স্বয়ংক্রিয়ভাবে মানানসই শেডে পরিবর্তিত হবে</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">অ্যাপ আইকন</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe আপনার হোম স্ক্রিনে এবং অ্যাপ ড্রয়ারে কেমন দেখায়</string>
+    <string name="settings_appearance_app_icon_selector_description">Capy Manager আপনার হোম স্ক্রিনে এবং অ্যাপ ড্রয়ারে কেমন দেখায়</string>
     <string name="settings_appearance_app_icon_default">ডিফল্ট</string>
     <string name="settings_appearance_app_icon_light_2">স্কাই</string>
     <string name="settings_appearance_app_icon_light_3">সানসেট</string>
@@ -944,23 +944,23 @@
     <string name="settings_appearance_app_icon_mark_black">কালো</string>
     <string name="settings_appearance_app_icon_change_dialog_title">অ্যাপ আইকন পরিবর্তন করবেন?</string>
     <!-- %s is the name of the icon picked -->
-    <string name="settings_appearance_app_icon_change_restarts">&lt;b&gt;%s&lt;/b&gt;-এ পরিবর্তন করতে Morphe রিস্টার্ট হবে</string>
+    <string name="settings_appearance_app_icon_change_restarts">&lt;b&gt;%s&lt;/b&gt;-এ পরিবর্তন করতে Capy Manager রিস্টার্ট হবে</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="settings_appearance_app_icon_change_dialog_confirm">আইকন পরিবর্তন করুন</string>
     <!-- Settings - Advanced Tab - Updates Section -->
     <string name="settings_advanced_updates_manager_prereleases">প্রি-রিলিজ আপডেট</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
-    <string name="settings_advanced_updates_manager_prereleases_description">নতুন Morphe সংস্করণগুলোতে প্রাথমিক অ্যাক্সেস</string>
+    <string name="settings_advanced_updates_manager_prereleases_description">নতুন Capy Manager সংস্করণগুলোতে প্রাথমিক অ্যাক্সেস</string>
     <string name="settings_advanced_updates_prerelease_warning_title">প্রি-রিলিজ আপডেট সক্রিয় করবেন?</string>
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
-    <string name="settings_advanced_updates_prerelease_warning_message">"Morphe-এর প্রি-রিলিজ সংস্করণগুলো এখনও উন্নয়নাধীন এবং অস্থির হতে পারে।
+    <string name="settings_advanced_updates_prerelease_warning_message">"Capy Manager-এর প্রি-রিলিজ সংস্করণগুলো এখনও উন্নয়নাধীন এবং অস্থির হতে পারে।
 
 প্যাচগুলো প্রভাবিত হয় না: প্যাচ উৎস তালিকায় প্রতিটি উৎসের জন্য প্রি-রিলিজ প্যাচ সক্রিয় করুন।"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">স্বয়ংক্রিয় আপডেট</string>
-    <string name="settings_auto_updates_description">Morphe খোলার সময় আপডেটের ক্ষেত্রে কী করবে। পুল টু রিফ্রেশ সব সময় পরীক্ষা করে</string>
+    <string name="settings_auto_updates_description">Capy Manager খোলার সময় আপডেটের ক্ষেত্রে কী করবে। পুল টু রিফ্রেশ সব সময় পরীক্ষা করে</string>
     <string name="settings_auto_updates_download">স্বয়ংক্রিয়ভাবে ডাউনলোড করুন</string>
-    <string name="settings_auto_updates_download_description">Morphe খোলার সময় আপডেটের জন্য চেক করে এবং যেকোনো নেটওয়ার্কের মাধ্যমে প্যাচ আপডেট ডাউনলোড করে</string>
+    <string name="settings_auto_updates_download_description">Capy Manager খোলার সময় আপডেটের জন্য চেক করে এবং যেকোনো নেটওয়ার্কের মাধ্যমে প্যাচ আপডেট ডাউনলোড করে</string>
     <string name="settings_auto_updates_wifi_only">শুধুমাত্র ওয়াই-ফাই-এ ডাউনলোড করুন</string>
     <string name="settings_auto_updates_wifi_only_description">মোবাইল ডেটাতে, শুধুমাত্র কী উপলব্ধ তা চেক করে এবং দেখায়</string>
     <string name="settings_auto_updates_check_only">শুধুমাত্র চেক করুন</string>
@@ -981,27 +981,27 @@
     <string name="settings_advanced_external_batch_patch">বাহ্যিক ট্রিগার করার অনুমতি দিন</string>
     <string name="settings_advanced_external_batch_patch_description">অটোমেশন অ্যাপগুলোকে ব্যাচ প্যাচিং শুরু করতে দেয়</string>
     <string name="external_batch_patch_title">ব্যাচ প্যাচিং শুরু করবেন?</string>
-    <string name="external_batch_patch_description">%s Morphe কে অ্যাপগুলি প্যাচ এবং ইনস্টল করতে চায়</string>
+    <string name="external_batch_patch_description">%s Capy Manager কে অ্যাপগুলি প্যাচ এবং ইনস্টল করতে চায়</string>
     <string name="external_batch_patch_trust_caller">সর্বদা এই অ্যাপটিকে অনুমতি দিন</string>
     <string name="external_batch_patch_unknown_caller">একটি অজানা অ্যাপ</string>
     <!-- Notification content -->
     <string name="notification_bundle_update_title">নতুন প্যাচ পাওয়া গেছে</string>
     <string name="notification_update_text">সংস্করণ %s ডাউনলোড করার জন্য প্রস্তুত</string>
-    <string name="notification_bundle_update_text_unversioned">Morphe খুলে আপডেট করতে ট্যাপ করুন</string>
+    <string name="notification_bundle_update_text_unversioned">Capy Manager খুলে আপডেট করতে ট্যাপ করুন</string>
     <string name="notification_permission_dialog_title">নোটিফিকেশন অনুমতি দিন</string>
-    <string name="notification_permission_dialog_description">ব্যাকগ্রাউন্ডে আপডেট উপলব্ধ হলে আপনাকে জানাতে Morphe-এর বিজ্ঞপ্তির অনুমতি প্রয়োজন</string>
+    <string name="notification_permission_dialog_description">ব্যাকগ্রাউন্ডে আপডেট উপলব্ধ হলে আপনাকে জানাতে Capy Manager-এর বিজ্ঞপ্তির অনুমতি প্রয়োজন</string>
     <string name="notification_post_patch_dialog_title">আপডেট উপলব্ধ হলে আপনি কি বিজ্ঞপ্তি পেতে চান?</string>
-    <string name="notification_channel_manager_updates">Morphe আপডেট</string>
-    <string name="notification_channel_manager_updates_description">নতুন Morphe রিলিজ সম্পর্কে বিজ্ঞপ্তি</string>
+    <string name="notification_channel_manager_updates">Capy Manager আপডেট</string>
+    <string name="notification_channel_manager_updates_description">নতুন Capy Manager রিলিজ সম্পর্কে বিজ্ঞপ্তি</string>
     <string name="notification_channel_patch_updates">প্যাচ আপডেট</string>
     <string name="notification_channel_patch_updates_description">নতুন প্যাচ রিলিজ সম্পর্কে বিজ্ঞপ্তি</string>
-    <string name="notification_channel_patcher_description">Morphe ব্যাকগ্রাউন্ডে কোনো অ্যাপ প্যাচ করার সময় দেখানো হয়</string>
+    <string name="notification_channel_patcher_description">Capy Manager ব্যাকগ্রাউন্ডে কোনো অ্যাপ প্যাচ করার সময় দেখানো হয়</string>
     <string name="notification_channel_patching_results">প্যাচিং ফলাফল</string>
-    <string name="notification_channel_patching_results_description">যখন প্যাচিং শেষ হয় বা Morphe ব্যাকগ্রাউন্ডে থাকা অবস্থায় কোনো ইনস্টলেশন আপনার জন্য অপেক্ষা করে</string>
+    <string name="notification_channel_patching_results_description">যখন প্যাচিং শেষ হয় বা Capy Manager ব্যাকগ্রাউন্ডে থাকা অবস্থায় কোনো ইনস্টলেশন আপনার জন্য অপেক্ষা করে</string>
     <string name="notification_channel_mounted_apps">মাউন্ট করা অ্যাপগুলো</string>
     <string name="notification_channel_mounted_apps_description">যখন অন্য কোনো সংস্করণ একটি মাউন্ট করা অ্যাপকে প্রতিস্থাপন করেছে এবং এর প্যাচটি আর প্রযোজ্য নয়</string>
     <string name="notification_mount_replaced_title">%1$s আর প্যাচ করা নেই</string>
-    <string name="notification_mount_replaced_text">v%1$s প্যাচ করা v%2$s-কে প্রতিস্থাপন করেছে। এটি পুনরুদ্ধার করতে Morphe খুলুন</string>
+    <string name="notification_mount_replaced_text">v%1$s প্যাচ করা v%2$s-কে প্রতিস্থাপন করেছে। এটি পুনরুদ্ধার করতে Capy Manager খুলুন</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">এক্সপার্ট মোড</string>
     <string name="settings_advanced_expert_mode_description">উন্নত প্যাচিং সেটিংস এবং প্যাচ বিকল্পগুলি আনলক করে</string>
@@ -1028,7 +1028,7 @@
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">এই টোকেনটি যাচাই করার জন্য %s-এর সাথে যোগাযোগ করা সম্ভব হয়নি</string>
     <string name="settings_advanced_github_pat_export_include_label">সেটিংস এক্সপোর্টে অন্তর্ভুক্ত করুন</string>
-    <string name="settings_advanced_access_token_export_include_supporting">রপ্তানি করা Morphe সেটিংসে আপনার টোকেনগুলো যোগ করে</string>
+    <string name="settings_advanced_access_token_export_include_supporting">রপ্তানি করা Capy Manager সেটিংসে আপনার টোকেনগুলো যোগ করে</string>
     <string name="settings_advanced_access_token_export_warning">আপনার টোকেনগুলো শেয়ার করবেন না। আপনি যদি সেটিংসে এক্সপোর্টে এগুলো অন্তর্ভুক্ত করেন, তবে ফাইলটি গোপন রাখুন কারণ এতে টোকেনগুলো থাকে</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">প্যাচ বিকল্পগুলি</string>
@@ -1122,7 +1122,7 @@ morphe_header_custom_dark.png
     <string name="installer_status_not_supported">এই ক্রিয়ার জন্য সমর্থিত নয়</string>
     <string name="installer_status_shizuku_not_installed">এই বিকল্প ব্যবহার করতে Shizuku বা Sui ইনস্টল করুন</string>
     <string name="installer_status_shizuku_not_running">Shizuku বা Sui শুরু করুন এবং আবার চেষ্টা করুন</string>
-    <string name="installer_status_shizuku_permission">Morphe-কে Shizuku অ্যাপ থেকে অনুমতি দিন</string>
+    <string name="installer_status_shizuku_permission">Capy Manager-কে Shizuku অ্যাপ থেকে অনুমতি দিন</string>
     <string name="installer_mount_warning_install">প্যাচ মোড root mount-এ সেট করা আছে। এই সেভ করা অ্যাপটি mount ব্যবহার করে ইনস্টল করা হয়নি</string>
     <string name="mount_version_mismatch_message">স্টক অ্যাপের ভার্সন (%2$s) প্যাচ করা অ্যাপের ভার্সনের (%1$s) সাথে মেলে না। মিলে যাওয়া স্টক ভার্সনটি মাউন্ট করুন, তারপর আবার চেষ্টা করুন</string>
     <string name="mount_stock_restore_failed_message">অ্যান্ড্রয়েড সংরক্ষিত মূল APK প্রত্যাখ্যান করেছে। মিলে যাওয়া স্টক সংস্করণ ইনস্টল করুন, তারপর আবার মাউন্ট করার চেষ্টা করুন।</string>
@@ -1168,7 +1168,7 @@ morphe_header_custom_dark.png
     <string name="settings_ignore_install_target_rules">ইনস্টল টার্গেটের শর্তাবলী উপেক্ষা করুন</string>
     <string name="settings_ignore_install_target_rules_description">ইনস্টল টার্গেটের প্রয়োজনীয় প্যাচগুলো বন্ধ করতে এবং এটি যা বাতিল করে সেগুলো চালু করার অনুমতি দেয়। প্যাচ করা অ্যাপটি কাজ নাও করতে পারে</string>
     <string name="settings_auto_uninstall_warning_title">স্বয়ংক্রিয়ভাবে আনইনস্টল করা কি সক্রিয় করবেন?</string>
-    <string name="settings_auto_uninstall_warning_message">Shizuku স্বয়ংক্রিয় ইনস্টলের সময় যদি Android স্বাক্ষরের সংঘাত রিপোর্ট করে, তাহলে Morphe প্যাচ করা APK ইনস্টল করার আগে বিদ্যমান অ্যাপটি আনইনস্টল করবে।</string>
+    <string name="settings_auto_uninstall_warning_message">Shizuku স্বয়ংক্রিয় ইনস্টলের সময় যদি Android স্বাক্ষরের সংঘাত রিপোর্ট করে, তাহলে Capy Manager প্যাচ করা APK ইনস্টল করার আগে বিদ্যমান অ্যাপটি আনইনস্টল করবে।</string>
     <string name="settings_auto_uninstall_warning_risk">এটি অ্যাপের ডেটা মুছে ফেলতে পারে। যদি আনইনস্টল করার পরে প্যাচ করা APK ইনস্টল করতে ব্যর্থ হয়, তাহলে আগের অ্যাপটি সম্ভবত ইতিমধ্যে চলে গেছে।</string>
     <string name="installer_shizuku_status_action">Shizuku স্ট্যাটাস পরীক্ষা করুন</string>
     <string name="installer_shizuku_status_title">Shizuku স্ট্যাটাস</string>
@@ -1186,7 +1186,7 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_install_fail_with_details">"Shizuku ইনস্টল ব্যর্থ হয়েছে: %1$s
 
 বিস্তারিত: %2$s"</string>
-    <string name="installer_shizuku_error_permission">Shizuku অনুমতি অনুপস্থিত। Morphe-কে অনুমতি দিন এবং পুনরায় চেষ্টা করুন।</string>
+    <string name="installer_shizuku_error_permission">Shizuku অনুমতি অনুপস্থিত। Capy Manager-কে অনুমতি দিন এবং পুনরায় চেষ্টা করুন।</string>
     <string name="installer_shizuku_error_timeout">Shizuku কোনো ইনস্টল ফলাফল প্রদান করেনি। নিশ্চিত করুন এটি এখনও চলছে এবং পুনরায় চেষ্টা করুন।</string>
     <string name="installer_shizuku_error_downgrade">Android এটি ব্লক করেছে কারণ এটি ইনস্টল করা অ্যাপটিকে ডাউনগ্রেড করবে।</string>
     <string name="installer_shizuku_error_signature">Android এটি ব্লক করেছে কারণ ইনস্টল করা অ্যাপটির একটি ভিন্ন স্বাক্ষর রয়েছে।</string>
@@ -1197,13 +1197,13 @@ morphe_header_custom_dark.png
     <string name="settings_system_battery_optimization_description">অ্যাপটি মিনিমাইজ করা হলে প্যাচার চালু রাখে।</string>
     <string name="settings_system_process_runtime">প্যাচার রানটাইম</string>
     <string name="settings_system_jvm_runtime_enable">এমবেডেড VM ব্যবহার করুন</string>
-    <string name="settings_system_jvm_runtime_description">Morphe-এর নিজস্ব Java VM-এ প্যাচ করুন, যা আরও বেশি মেমরি ব্যবহার করতে পারে। অ্যান্ড্রয়েডের রানটাইম ব্যবহার করতে এটি বন্ধ করুন</string>
+    <string name="settings_system_jvm_runtime_description">Capy Manager-এর নিজস্ব Java VM-এ প্যাচ করুন, যা আরও বেশি মেমরি ব্যবহার করতে পারে। অ্যান্ড্রয়েডের রানটাইম ব্যবহার করতে এটি বন্ধ করুন</string>
     <string name="settings_system_jvm_runtime_unavailable">ARM অথবা ৬৪-বিট x86 ডিভাইস প্রয়োজন</string>
     <string name="settings_system_patcher_completion_sound">সম্পূর্ণ হওয়ার শব্দ</string>
     <string name="settings_system_patcher_completion_sound_description">প্যাচিং শেষ হলে সাফল্য বা ব্যর্থতার জন্য একটি স্বতন্ত্র সুর বাজায়</string>
     <!-- Settings - System Tab - Notifications Section -->
     <string name="settings_system_notifications">বিজ্ঞপ্তি</string>
-    <string name="settings_system_notifications_description">Morphe আপনাকে কীভাবে অবহিত রাখে</string>
+    <string name="settings_system_notifications_description">Capy Manager আপনাকে কীভাবে অবহিত রাখে</string>
     <string name="settings_system_notifications_success_sound">সাফল্যের শব্দ</string>
     <string name="settings_system_notifications_error_sound">ব্যর্থতার শব্দ</string>
     <string name="settings_system_notifications_sound_default">ডিফল্ট</string>
@@ -1215,8 +1215,8 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">স্বাক্ষর কী</string>
     <string name="settings_system_signing_key_description">প্যাচ করা অ্যাপগুলিকে সাইন করা কী ব্যাকআপ বা রিস্টোর করে</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe প্যাচ করা প্রতিটি অ্যাপ এই কী দিয়ে স্বাক্ষরিত হয়। একটি কপি রাখুন: এটি ছাড়া, প্যাচ করা অ্যাপগুলো কেবল আনইনস্টল করার পরে আপডেট করা যাবে।</string>
-    <string name="settings_system_signing_key_missing">Morphe আপনার প্রথম প্যাচ করার সময় একটি তৈরি করে দেয়</string>
+    <string name="settings_system_signing_key_dialog_description">Capy Manager প্যাচ করা প্রতিটি অ্যাপ এই কী দিয়ে স্বাক্ষরিত হয়। একটি কপি রাখুন: এটি ছাড়া, প্যাচ করা অ্যাপগুলো কেবল আনইনস্টল করার পরে আপডেট করা যাবে।</string>
+    <string name="settings_system_signing_key_missing">Capy Manager আপনার প্রথম প্যাচ করার সময় একটি তৈরি করে দেয়</string>
     <string name="settings_system_signing_key_created">তৈরি হয়েছে %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 ফিঙ্গারপ্রিন্ট</string>
     <string name="settings_system_backup_appearance_description">থিম, রঙ এবং ভাষা</string>
@@ -1238,31 +1238,31 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">কীস্টোর এক্সপোর্ট করা যায়নি</string>
     <string name="settings_system_show_password_field">পাসওয়ার্ড দেখান</string>
     <string name="settings_system_hide_password_field">পাসওয়ার্ড লুকান</string>
-    <string name="settings_system_morphe_settings">Morphe সেটিংস</string>
-    <string name="settings_system_import_manager_settings_description">আপনার Morphe সেটিংসের ব্যাকআপ এবং পুনরুদ্ধার করে।</string>
-    <string name="settings_system_export_manager_settings_title">Morphe সেটিংস রপ্তানি করুন</string>
+    <string name="settings_system_morphe_settings">Capy Manager সেটিংস</string>
+    <string name="settings_system_import_manager_settings_description">আপনার Capy Manager সেটিংসের ব্যাকআপ এবং পুনরুদ্ধার করে।</string>
+    <string name="settings_system_export_manager_settings_title">Capy Manager সেটিংস রপ্তানি করুন</string>
     <string name="settings_system_export_manager_settings_description">আপনার বাছাই করা সেটিংসগুলি একটি ফাইলে সংরক্ষণ করে</string>
     <string name="settings_system_import_manager_settings_file_description">একটি ব্যাকআপ ফাইল থেকে সেটিংস পুনরুদ্ধার করে</string>
     <string name="settings_system_auto_backup">স্বয়ংক্রিয় ব্যাকআপ</string>
     <string name="settings_system_auto_backup_switch">স্বয়ংক্রিয়ভাবে ব্যাকআপ নিন</string>
     <string name="settings_system_auto_backup_now">এখনই ব্যাকআপ নিন</string>
     <string name="settings_system_auto_backup_saved">ব্যাকআপ সংরক্ষণ করা হয়েছে</string>
-    <string name="settings_system_auto_backup_interval_description">একটি কপি করার পর পরবর্তী কপি করার আগে Morphe অন্তত এই সময়ের জন্য অপেক্ষা করে</string>
-    <string name="settings_system_auto_backup_description">আপনার Morphe সেটিংসগুলি আপনার বাছাই করা একটি ফোল্ডারে সংরক্ষণ করে</string>
+    <string name="settings_system_auto_backup_interval_description">একটি কপি করার পর পরবর্তী কপি করার আগে Capy Manager অন্তত এই সময়ের জন্য অপেক্ষা করে</string>
+    <string name="settings_system_auto_backup_description">আপনার Capy Manager সেটিংসগুলি আপনার বাছাই করা একটি ফোল্ডারে সংরক্ষণ করে</string>
     <string name="settings_system_auto_backup_last">শেষ ব্যাকআপ: %s</string>
     <string name="settings_system_auto_backup_folder">ফোল্ডার</string>
-    <string name="settings_system_auto_backup_folder_name">Morphe ব্যাকআপস</string>
+    <string name="settings_system_auto_backup_folder_name">Capy Manager ব্যাকআপস</string>
     <string name="settings_system_auto_backup_folder_failed">এই ফোল্ডারটি ব্যবহার করা সম্ভব হয়নি: %s</string>
     <string name="settings_system_auto_backup_interval">ব্যাকআপের ব্যবধান</string>
     <string name="settings_system_auto_backup_signing_key">সাইনিং কী অন্তর্ভুক্ত করুন</string>
     <string name="settings_system_auto_backup_signing_key_description">সেটিংসের পাশে প্যাচ করা অ্যাপগুলিকে সাইন করার কী-টি সংরক্ষণ করে</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">সাইনিং কী ব্যাকআপ করবেন?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">যে কেউ এই ফাইলটি পাবে তারা আপনার প্যাচ করা অ্যাপগুলোর উপর আপডেট সাইন করতে পারবে। ফোল্ডারটি ব্যক্তিগত রাখুন এবং শুধুমাত্র আপনার নিজস্ব ডিভাইসের সাথে শেয়ার করুন</string>
-    <string name="settings_system_auto_backup_footer">কোনো কিছু পরিবর্তন করার পর আপনি যখন Morphe থেকে বের হয়ে যান তখন একটি কপি সংরক্ষিত হয়। সর্বশেষ %s রাখা হয়</string>
+    <string name="settings_system_auto_backup_footer">কোনো কিছু পরিবর্তন করার পর আপনি যখন Capy Manager থেকে বের হয়ে যান তখন একটি কপি সংরক্ষিত হয়। সর্বশেষ %s রাখা হয়</string>
     <string name="settings_system_auto_backup_failed">শেষ ব্যাকআপটি সেভ করা যায়নি। পুনরায় ফোল্ডারটি নির্বাচন করুন</string>
-    <string name="settings_system_import_manager_settings_fail">Morphe সেটিংস আমদানি করতে ব্যর্থ হয়েছে: %s</string>
-    <string name="settings_system_import_manager_settings_success">Morphe সেটিংস আমদানি করা হয়েছে</string>
-    <string name="settings_system_import_manager_settings_mode_title">Morphe সেটিংস আমদানি</string>
+    <string name="settings_system_import_manager_settings_fail">Capy Manager সেটিংস আমদানি করতে ব্যর্থ হয়েছে: %s</string>
+    <string name="settings_system_import_manager_settings_success">Capy Manager সেটিংস আমদানি করা হয়েছে</string>
+    <string name="settings_system_import_manager_settings_mode_title">Capy Manager সেটিংস আমদানি</string>
     <string name="settings_system_import_manager_settings_mode_description">আমদানি করা সেটিংস এবং উৎসগুলি কীভাবে প্রয়োগ করা উচিত তা নির্বাচন করুন</string>
     <string name="settings_system_import_selections_mode_title">প্যাচ নির্বাচন আমদানি করুন</string>
     <string name="settings_system_import_selections_mode_description">আমদানি করা নির্বাচন এবং প্যাচ অপশনগুলো কীভাবে প্রয়োগ করা হবে তা নির্বাচন করুন</string>
@@ -1270,8 +1270,8 @@ morphe_header_custom_dark.png
     <string name="import_mode_replace_description">ব্যাকআপের সাথে হুবহু মিলবে। ব্যাকআপ থেকে অনুপস্থিত আইটেমগুলি সরানো হবে</string>
     <string name="import_mode_merge_title">বিদ্যমানের সাথে মার্জ করুন</string>
     <string name="import_mode_merge_description">ব্যাকআপ থেকে অনুপস্থিত আইটেমগুলি যোগ করুন। বিদ্যমান আইটেমগুলি অপরিবর্তিত থাকবে</string>
-    <string name="settings_system_export_manager_settings_fail">Morphe সেটিংস রপ্তানি করতে ব্যর্থ হয়েছে: %s</string>
-    <string name="settings_system_export_manager_settings_success">Morphe সেটিংস রপ্তানি করা হয়েছে</string>
+    <string name="settings_system_export_manager_settings_fail">Capy Manager সেটিংস রপ্তানি করতে ব্যর্থ হয়েছে: %s</string>
+    <string name="settings_system_export_manager_settings_success">Capy Manager সেটিংস রপ্তানি করা হয়েছে</string>
     <string name="settings_system_export_debug_logs">ডিবাগ লগ এক্সপোর্ট করুন</string>
     <string name="settings_system_export_debug_logs_description">সমস্যা সমাধানের জন্য সিস্টেম লগ সংরক্ষণ করে।</string>
     <string name="settings_system_export_debug_logs_export_read_failed">লগ পড়তে ব্যর্থ হয়েছে (প্রস্থান কোড %s)</string>
@@ -1312,7 +1312,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_clear_anyway">যাইহোক পরিষ্কার করুন</string>
     <string name="settings_system_storage_nothing_to_clear">পরিষ্কার করার জন্য কিছু নেই</string>
     <string name="settings_system_storage_open_app_info_title">Android অ্যাপ স্টোরেজ খুলুন</string>
-    <string name="settings_system_storage_open_app_info_description">সিস্টেম সেটিংসের মাধ্যমে সমস্ত Morphe ডেটা পরিচালনা বা পরিষ্কার করুন</string>
+    <string name="settings_system_storage_open_app_info_description">সিস্টেম সেটিংসের মাধ্যমে সমস্ত Capy Manager ডেটা পরিচালনা বা পরিষ্কার করুন</string>
     <string name="settings_system_save_original_apks_title">মূল APK সমূহ</string>
     <string name="settings_system_save_original_apks_description">পুনরায় প্যাচ করার সময় মূল APK ব্যবহার করুন, যাতে ফাইলটি আবার নির্বাচন করতে না হয়</string>
     <string name="settings_system_save_patched_apks_title">প্যাচ করা APK সমূহ রাখুন</string>
@@ -1366,13 +1366,13 @@ morphe_header_custom_dark.png
     <string name="copy_selection_available_format">%2$s এর মধ্যে %1$s টি উপলব্ধ</string>
     <!-- Settings - System Tab - Custom file picker -->
     <string name="settings_system_custom_file_picker">কাস্টম ফাইল পিকার</string>
-    <string name="settings_system_custom_file_picker_description">সিস্টেমের ফাইল পিকারের পরিবর্তে Morphe-এর বিল্ট-ইন ফাইল পিকার ব্যবহার করে</string>
+    <string name="settings_system_custom_file_picker_description">সিস্টেমের ফাইল পিকারের পরিবর্তে Capy Manager-এর বিল্ট-ইন ফাইল পিকার ব্যবহার করে</string>
     <!-- Settings - System Tab - APK download helper -->
     <string name="settings_system_apk_download_helper">APK ডাউনলোড সহায়ক</string>
     <string name="settings_system_apk_download_helper_trusted_count">বিশ্বস্ত: %2$d-এর মধ্যে %1$d</string>
     <string name="settings_system_apk_download_helper_dialog_description">সহায়ক অ্যাপগুলো আপনার জন্য মূল APK ডাউনলোড করতে পারে। ডাউনলোডের নির্দেশাবলীতে কেবলমাত্র এখানে যাদের আপনি বিশ্বাস করেন সেগুলোই দেওয়া হয়।</string>
     <string name="settings_system_apk_download_helper_trust_title">এই হেল্পারকে বিশ্বাস করবেন?</string>
-    <string name="settings_system_apk_download_helper_warning">APK সহায়ক অ্যাপ থেকে আসে, তাই শুধুমাত্র আপনার জানা অ্যাপগুলোকেই বিশ্বাস করুন। Morphe এখনও প্যাচ করার আগে প্রতিটি ফাইলের প্যাকেজ, সংস্করণ এবং স্বাক্ষর যাচাই করে।</string>
+    <string name="settings_system_apk_download_helper_warning">APK সহায়ক অ্যাপ থেকে আসে, তাই শুধুমাত্র আপনার জানা অ্যাপগুলোকেই বিশ্বাস করুন। Capy Manager এখনও প্যাচ করার আগে প্রতিটি ফাইলের প্যাকেজ, সংস্করণ এবং স্বাক্ষর যাচাই করে।</string>
     <string name="settings_system_apk_download_helper_installed_by">%s দ্বারা ইনস্টল করা হয়েছে</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">ইনস্টলার অজানা</string>
     <string name="settings_system_apk_download_helper_open_directly">তৎক্ষণাৎ হেল্পার ওপেন করুন</string>
@@ -1430,7 +1430,7 @@ morphe_header_custom_dark.png
     <string name="people_more">এবং আরও %s জন</string>
     <string name="people_unavailable">তালিকাটি লোড করা যায়নি</string>
     <string name="opensource_licenses">ওপেন-সোর্স লাইসেন্স</string>
-    <string name="opensource_licenses_description">যে লাইব্রেরিগুলোর উপর Morphe তৈরি হয়েছে</string>
+    <string name="opensource_licenses_description">যে লাইব্রেরিগুলোর উপর Capy Manager তৈরি হয়েছে</string>
     <string name="opensource_licenses_search">লাইব্রেরি এবং লাইসেন্স অনুসন্ধান করুন</string>
     <!-- Easter egg offered after seven taps on the version in the About dialog -->
     <string name="easter_egg_pill_title">একটি পছন্দ</string>
@@ -1455,12 +1455,12 @@ morphe_header_custom_dark.png
     <string name="settings_section_patcher">প্যাচার</string>
     <string name="settings_section_updates">আপডেটসমূহ</string>
     <string name="settings_section_patching">প্যাচিং</string>
-    <string name="settings_section_appearance_summary">Morphe কেমন দেখায়</string>
+    <string name="settings_section_appearance_summary">Capy Manager কেমন দেখায়</string>
     <string name="settings_section_patch_options_summary">যা সাধারণ মোড অ্যাপগুলিকে প্যাচ করে</string>
     <string name="settings_section_general">সাধারণ</string>
     <string name="settings_section_patcher_summary">এই ডিভাইসে অ্যাপগুলি কীভাবে প্যাচ করা হয়</string>
     <string name="settings_section_help_info">সাহায্য &amp; তথ্য</string>
-    <string name="settings_section_about_summary">Morphe এবং সাহায্য পাওয়ার সম্পর্কে আরও জানুন</string>
+    <string name="settings_section_about_summary">Capy Manager এবং সাহায্য পাওয়ার সম্পর্কে আরও জানুন</string>
     <string name="settings_section_local_files">ফাইল</string>
     <string name="settings_section_backup">ব্যাকআপ</string>
     <string name="settings_section_import_export">ইমপোর্ট এবং এক্সপোর্ট</string>
@@ -1624,7 +1624,7 @@ morphe_header_custom_dark.png
     <string name="update_completed">আপডেট ইনস্টল করা হয়েছে</string>
     <string name="install_update_manager_failed">আপডেট ইনস্টল করতে ব্যর্থ</string>
     <string name="installing_manager_update">আপডেট ইনস্টল করা হচ্ছে…</string>
-    <string name="installing_manager_update_hint">আপডেট শেষ করতে Morphe বন্ধ হয়ে যাবে</string>
+    <string name="installing_manager_update_hint">আপডেট শেষ করতে Capy Manager বন্ধ হয়ে যাবে</string>
     <string name="downloading_manager_update">আপডেট ডাউনলোড হচ্ছে…</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <string name="manager_update_progress_downloaded">%1$s MB ডাউনলোড হয়েছে</string>
@@ -1645,7 +1645,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">আপনার প্যাচ করা অ্যাপগুলিকে সাইন করা কীটির ব্যাকআপ নিন। এটি ছাড়া, সেগুলো আনইনস্টল না করে আপডেট করা যাবে না</string>
     <string name="onboarding_swipe_title">সোয়াইপ অঙ্গভঙ্গি</string>
     <string name="onboarding_swipe_desc">অ্যাপ কার্ডে সোয়াইপ করে এর উপলব্ধ প্যাচগুলি দেখুন। কার্ডটি হোম স্ক্রীন থেকে লুকানোর জন্য বাম দিকে সোয়াইপ করুন</string>
-    <string name="onboarding_settings_desc">Morphe কাস্টমাইজ করুন: চেহারা, উন্নত বিকল্প এবং সিস্টেম সরঞ্জাম</string>
+    <string name="onboarding_settings_desc">Capy Manager কাস্টমাইজ করুন: চেহারা, উন্নত বিকল্প এবং সিস্টেম সরঞ্জাম</string>
     <string name="onboarding_sources_patches_desc">এই উৎস থেকে উপলব্ধ সমস্ত প্যাচ দেখতে আলতো চাপুন</string>
     <string name="onboarding_sources_version_desc">এই উৎসের জন্য সম্পূর্ণ চেঞ্জলগ দেখতে সংস্করণে আলতো চাপুন</string>
     <string name="onboarding_sources_apps_desc">এই উৎস কোন অ্যাপগুলোতে প্যাচ ব্যবহার করে তা দেখতে ট্যাপ করুন এবং কোনগুলোর জন্য এটি প্যাচ অফার করে তা বেছে নিন</string>
@@ -1657,7 +1657,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_system_file_picker_desc">APK বা কিস্টোর নির্বাচন করার সময় সিস্টেম পিকারের পরিবর্তে বিল্ট-ইন ফাইল ব্রাউজার ব্যবহার করতে এটি সক্ষম করুন</string>
     <!-- Tour prompt dialog shown after first successful patch install -->
     <string name="tour_prompt_title">দ্রুত বৈশিষ্ট্য ভ্রমণ</string>
-    <string name="tour_prompt_desc">আপনি কি Morphe-এর মূল বৈশিষ্ট্যগুলির একটি দ্রুত ভ্রমণ চান?</string>
+    <string name="tour_prompt_desc">আপনি কি Capy Manager-এর মূল বৈশিষ্ট্যগুলির একটি দ্রুত ভ্রমণ চান?</string>
     <!-- Label of a footer button beside "Skip". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="tour_prompt_confirm">আমাকে দেখান</string>
     <string name="onboarding_restart_title">বৈশিষ্ট্য ভ্রমণ</string>

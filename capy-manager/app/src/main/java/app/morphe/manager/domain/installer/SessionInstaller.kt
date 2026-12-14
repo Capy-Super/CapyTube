@@ -43,7 +43,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.time.Duration.Companion.seconds
 
-private const val TAG = "Morphe SessionInstaller"
+private const val TAG = "Capy Manager SessionInstaller"
 private const val ACTION_INSTALL_STATUS = "app.morphe.manager.INSTALL_STATUS"
 private const val ACTION_UNINSTALL_STATUS = "app.morphe.manager.UNINSTALL_STATUS"
 private const val EXTRA_SESSION_ID = "session_id"

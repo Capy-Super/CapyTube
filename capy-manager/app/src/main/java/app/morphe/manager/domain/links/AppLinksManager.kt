@@ -214,7 +214,7 @@ class AppLinksManager(
     }
 
     private companion object {
-        const val TAG = "Morphe AppLinksManager"
+        const val TAG = "Capy Manager AppLinksManager"
 
         /** What `pm set-app-links-user-selection` takes for every domain the app declares. */
         const val ALL_DOMAINS = "all"

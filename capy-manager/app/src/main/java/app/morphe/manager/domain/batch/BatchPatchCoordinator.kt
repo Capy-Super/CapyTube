@@ -45,7 +45,7 @@ import java.io.File
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
-private const val TAG = "Morphe BatchPatcher"
+private const val TAG = "Capy Manager BatchPatcher"
 
 /**
  * Drives a batch patch run: one app at a time, no user interaction between items.

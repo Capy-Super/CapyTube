@@ -141,7 +141,7 @@ class PreferencesManager(
     // System tab
     val installerPrimary = stringPreference("installer_primary", InstallerPreferenceTokens.INTERNAL)
     val rootPatchMode = enumPreference("root_patch_mode", RootPatchMode.ASK)
-    val afterPatching = enumPreference("after_patching", AfterPatching.MANUAL)
+    val afterPatching = enumPreference("after_patching", AfterPatching.INSTALL)
     /** Guards the one-shot migration of the install settings into [rootPatchMode] and [afterPatching]. */
     private val installModesMigrated = booleanPreference("install_modes_migrated_v1", false)
     val noMountOnly = booleanPreference("nomount_only", false)

@@ -54,9 +54,9 @@
     <string name="home_blocked_source_subtitle">Ketuk untuk menyemak dan mengalih keluar</string>
     <string name="home_metadata_errors_title">Sesetengah sumber tampalan tidak tersedia</string>
     <string name="home_metadata_errors_subtitle">Ketuk untuk menyemak sumber</string>
-    <string name="home_outdated_manager_title">Morphe sudah lapuk</string>
+    <string name="home_outdated_manager_title">Capy Manager sudah lapuk</string>
     <string name="home_outdated_manager_subtitle">Sesetengah sumber tampalan memerlukan versi lebih baharu</string>
-    <string name="home_held_back_title">Sumber tampalan meranapkan Morphe</string>
+    <string name="home_held_back_title">Sumber tampalan meranapkan Capy Manager</string>
     <string name="home_held_back_subtitle">Ia dilangkau supaya aplikasi boleh dimulakan. Ketuk untuk menyemak</string>
     <string name="home_source_updates_title">Kemas kini tampalan tersedia</string>
     <string name="home_source_updates_subtitle">Ketik untuk memuat turunnya</string>
@@ -216,10 +216,10 @@
     <string name="sources_management_metadata_unavailable_hint">Fail metadata jauh tidak tersedia. Menampal dengan berkas terpasang masih berfungsi, tetapi kemas kini automatik dilumpuhkan untuk sumber ini</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Berkas tampalan tidak dapat dimuat turun. URL sumber mungkin salah atau fail itu tidak ada</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Fail tampalan tidak dapat dimuat turun. URL sumber mungkin salah atau fail itu tidak wujud. Ketik untuk mengubahnya</string>
-    <string name="sources_management_outdated_manager_badge">Kemas kini Morphe</string>
-    <string name="sources_management_outdated_manager_hint">Sumber ini dibina untuk patcher %1$s, tetapi Morphe %2$s termasuk patcher %3$s. Kemas kini Morphe untuk menggunakannya</string>
+    <string name="sources_management_outdated_manager_badge">Kemas kini Capy Manager</string>
+    <string name="sources_management_outdated_manager_hint">Sumber ini dibina untuk patcher %1$s, tetapi Capy Manager %2$s termasuk patcher %3$s. Kemas kini Capy Manager untuk menggunakannya</string>
     <string name="sources_management_held_back_badge">Ranap</string>
-    <string name="sources_management_held_back_hint">Sumber ini meranapkan Morphe semasa dimuatkan, jadi ia dilangkau. Kemas kini atau import semula untuk mencuba lagi</string>
+    <string name="sources_management_held_back_hint">Sumber ini meranapkan Capy Manager semasa dimuatkan, jadi ia dilangkau. Kemas kini atau import semula untuk mencuba lagi</string>
     <string name="sources_management_signed_by">Ditandatangani oleh</string>
     <string name="sources_management_signing_key_changed_badge">Kunci berubah</string>
     <string name="sources_management_signing_key_changed_hint">Keluaran terbaru tidak ditandatangani oleh kunci yang digunakan oleh sumber ini sebelum ini, jadi ia tidak dipasang. Ketik untuk menyemaknya</string>
@@ -252,7 +252,7 @@
     <string name="sources_dialog_choose_apps_description">Pilih aplikasi yang mana untuk disimpan sebaik sahaja sumber dimuatkan</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
     <string name="sources_dialog_community_notice_title">Sumber tampalan pihak ketiga</string>
-    <string name="sources_dialog_community_notice_message">"Sumber tampalan komuniti dibuat dan diselenggara oleh pengarang mereka sendiri. Morphe tidak menyemak atau mengesahkan tampalan pihak ketiga, dan tidak bertanggungjawab atas kandungannya atau apa yang dilakukannya pada peranti anda"</string>
+    <string name="sources_dialog_community_notice_message">"Sumber tampalan komuniti dibuat dan diselenggara oleh pengarang mereka sendiri. Capy Manager tidak menyemak atau mengesahkan tampalan pihak ketiga, dan tidak bertanggungjawab atas kandungannya atau apa yang dilakukannya pada peranti anda"</string>
     <string name="sources_update_success">Kemas kini berjaya</string>
     <string name="sources_update_unavailable">Tiada kemas kini tersedia</string>
     <string name="sources_download_fail">Gagal untuk memuat turun sumber: %s</string>
@@ -285,16 +285,16 @@
     <string name="home_apk_helper_untrusted">Apl pembantu telah dipasang tetapi belum dipercayai, jadi ia tidak ditawarkan di sini</string>
     <string name="home_apk_helper_untrusted_action">Semak pembantu</string>
     <string name="home_apk_helper_title">Muat turun dengan aplikasi pembantu</string>
-    <string name="home_apk_helper_description">Morphe akan meminta aplikasi pembantu di bawah memuat turun APK asal dan memulangkan fail itu</string>
+    <string name="home_apk_helper_description">Capy Manager akan meminta aplikasi pembantu di bawah memuat turun APK asal dan memulangkan fail itu</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_apk_helper_continue">Buka pembantu</string>
-    <string name="home_apk_helper_warning">Teruskan hanya jika anda mempercayai aplikasi pembantu ini. Morphe menyemak pakej, versi dan tandatangan apa sahaja yang diterima sebelum menampal</string>
-    <string name="home_apk_helper_warning_unverified">Teruskan hanya jika anda mempercayai aplikasi pembantu ini. Morphe tidak dapat mengesahkan tandatangan APK ini, jadi fail yang diubah suai tidak akan dikesan</string>
+    <string name="home_apk_helper_warning">Teruskan hanya jika anda mempercayai aplikasi pembantu ini. Capy Manager menyemak pakej, versi dan tandatangan apa sahaja yang diterima sebelum menampal</string>
+    <string name="home_apk_helper_warning_unverified">Teruskan hanya jika anda mempercayai aplikasi pembantu ini. Capy Manager tidak dapat mengesahkan tandatangan APK ini, jadi fail yang diubah suai tidak akan dikesan</string>
     <string name="home_apk_helper_no_result">Aplikasi pembantu tidak mengembalikan APK</string>
     <string name="home_apk_helper_no_access">Aplikasi pembantu tidak memberikan akses kepada APK yang dikembalikannya</string>
     <string name="home_apk_helper_no_package">Aplikasi pembantu tidak menyatakan aplikasi dipasang mana yang hendak digunakan</string>
     <string name="home_apk_helper_wrong_package">Aplikasi pembantu mengembalikan aplikasi yang berbeza daripada aplikasi yang sedang ditampal</string>
-    <string name="home_apk_helper_installed_unavailable">Morphe tidak dapat menggunakan aplikasi yang dipasang</string>
+    <string name="home_apk_helper_installed_unavailable">Capy Manager tidak dapat menggunakan aplikasi yang dipasang</string>
     <string name="home_apk_helper_installed_incompatible">Versi yang dipasang tidak boleh ditampal</string>
     <string name="home_apk_use_saved_copy">Gunakan salinan tersimpan</string>
     <string name="home_apk_use_installed_app">Gunakan aplikasi terpasang</string>
@@ -302,7 +302,7 @@
     <string name="home_apk_use_installed_unverified">Tidak dapat mengesahkan tandatangan aplikasi yang dipasang, jadi ia mungkin sudah ditampal</string>
     <string name="home_unverified">Tidak disahkan</string>
     <string name="home_install_verification_pending">Menyemak pemasangan…</string>
-    <string name="home_app_info_install_unverified">Morphe tidak dapat mengesahkan bahawa ini adalah binaan yang telah ditampal. Tampal semula atau pasang semula APK yang disimpan untuk mengembalikan tindakannya</string>
+    <string name="home_app_info_install_unverified">Capy Manager tidak dapat mengesahkan bahawa ini adalah binaan yang telah ditampal. Tampal semula atau pasang semula APK yang disimpan untuk mengembalikan tindakannya</string>
     <string name="home_app_info_no_saved_apk">Tiada APK tersimpan. Tampalan akan memerlukan fail APK yang dipilih semula</string>
     <string name="home_version_requires_android">Memerlukan Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Tidak disokong pada peranti ini</string>
@@ -316,7 +316,7 @@
     <string name="home_download_instructions_step2_generic">Tatal ke bawah halaman web dan tekan butang muat turunnya</string>
     <string name="home_download_instructions_step2_variant">Tatal ke bawah halaman web dan tekan butang muat turun bagi &lt;b&gt;varian APK&lt;/b&gt; teratas</string>
     <string name="home_download_instructions_step2_search">Buka hasil carian daripada laman web yang anda percayai</string>
-    <string name="home_download_instructions_step2_search_note">Morphe tidak boleh menjamin laman web ini. Langkau laman yang menawarkan kedai aplikasi sendiri dan bukannya fail APK</string>
+    <string name="home_download_instructions_step2_search_note">Capy Manager tidak boleh menjamin laman web ini. Langkau laman yang menawarkan kedai aplikasi sendiri dan bukannya fail APK</string>
     <string name="home_download_instructions_step3_search">Pada laman web itu, muat turun APK versi &lt;b&gt;%s&lt;/b&gt;, bukan yang terbaharu</string>
     <string name="home_download_instructions_step3_search_any">Pada laman web itu, muat turun APK aplikasi. &lt;b&gt;Mana-mana versi&lt;/b&gt; boleh ditampal</string>
     <string name="home_download_instructions_step2_github">Di bawah &lt;b&gt;Assets&lt;/b&gt; bagi versi &lt;b&gt;%s&lt;/b&gt;, tekan fail yang berakhir dengan &lt;b&gt;.apk&lt;/b&gt;</string>
@@ -327,11 +327,11 @@
     <string name="home_download_instructions_download_button_toast_3">Alah bisa tegal biasa dan anda semakin hampir 💪</string>
     <string name="home_download_instructions_download_button_toast_4">Belum lagi… belum lagi… 🙈</string>
     <string name="home_download_instructions_download_button_toast_5">Okey, saya menghormati dedikasi ini 🫡</string>
-    <string name="home_download_instructions_download_button_toast_6">Anda kini penguji butang Morphe yang rasmi 🏅</string>
+    <string name="home_download_instructions_download_button_toast_6">Anda kini penguji butang Capy Manager yang rasmi 🏅</string>
     <string name="home_download_instructions_step3">Tunggu untuk muat turun selesai, dan &lt;b&gt;jangan muat turun&lt;/b&gt; APK itu</string>
     <string name="home_download_instructions_step3_mount">Tunggu untuk mhat turun selesai, kemudian &lt;b&gt;instal APK itu&lt;/b&gt;</string>
-    <string name="home_download_instructions_step4">Selepas muat turun selesai, pulang ke Morphe</string>
-    <string name="home_download_instructions_step4_mount">Selepas pasang APK asal, pulang ke Morphe</string>
+    <string name="home_download_instructions_step4">Selepas muat turun selesai, pulang ke Capy Manager</string>
+    <string name="home_download_instructions_step4_mount">Selepas pasang APK asal, pulang ke Capy Manager</string>
     <string name="home_download_instructions_continue_to">Teruskan ke %s</string>
     <string name="home_download_instructions_destination">halaman muat turun</string>
     <string name="home_download_instructions_copy_link">Salin pautan</string>
@@ -469,12 +469,12 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="adaptive_icon_themed">Bertema</string>
     <string name="adaptive_icon_background_color">Warna latar belakang</string>
     <string name="adaptive_icon_reset_transform">Balik ke kedudukan dan skala asal</string>
-    <string name="adaptive_icon_no_transparency_warning">Imej ini tidak mempunyai piksel lut sinar, jadi ikon bertema dan pemberitahuan mengekalkan logo Morphe</string>
+    <string name="adaptive_icon_no_transparency_warning">Imej ini tidak mempunyai piksel lut sinar, jadi ikon bertema dan pemberitahuan mengekalkan logo Capy Manager</string>
     <string name="adaptive_icon_created_success">Ikon adaptif telah dicipta dengan jayanya</string>
     <string name="adaptive_icon_creation_failed">Gagal untuk mencipta ikon adaptif</string>
     <string name="adaptive_icon_guide">Panduan penciptaan ikon</string>
     <string name="adaptive_icon_guide_png_title">Gunakan PNG dengan latar belakang lut sinar</string>
-    <string name="adaptive_icon_guide_png_body">Logo pada latar belakang lut sinar adalah yang terbaik, dengan warna latar belakang dipilih di bawah. Gambar tanpa ketelusan akan memenuhi keseluruhan ikon, dan ikon bertema serta pemberitahuan kemudiannya akan mengekalkan logo Morphe.</string>
+    <string name="adaptive_icon_guide_png_body">Logo pada latar belakang lut sinar adalah yang terbaik, dengan warna latar belakang dipilih di bawah. Gambar tanpa ketelusan akan memenuhi keseluruhan ikon, dan ikon bertema serta pemberitahuan kemudiannya akan mengekalkan logo Capy Manager.</string>
     <string name="adaptive_icon_guide_safe_zones_title">Zon selamat</string>
     <string name="adaptive_icon_guide_safe_zones_body">Garis luar menunjukkan bentuk ikon pelancar anda, dan semua yang berada di luarnya akan dipotong. Pelancar lain menggunakan bentuk lain, jadi pastikan butiran penting berada di dalam bulatan putus-putus, yang dipaparkan oleh setiap bentuk.</string>
     <string name="adaptive_icon_guide_notification_title">Ikon pemberitahuan</string>
@@ -586,7 +586,7 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="home_app_info_version_restore">Dipasang %1$s, ditampal %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikasi telah dinyahpasangkan</string>
     <string name="home_app_info_app_deleted_description">Aplikasi tidak lagi berada pada peranti ini. Tampal semula untuk mengembalikannya</string>
-    <string name="home_app_info_not_patched_description">Versi tanpa tampalan telah menggantikan versi yang ditampal oleh Morphe. Tampal semula untuk mengembalikannya</string>
+    <string name="home_app_info_not_patched_description">Versi tanpa tampalan telah menggantikan versi yang ditampal oleh Capy Manager. Tampal semula untuk mengembalikannya</string>
     <string name="home_app_info_mount_replaced_description">Versi lain telah menggantikan aplikasi yang dipasang, jadi tampalan tidak lagi terpakai. Pulihkan akan mengembalikan versi yang ditampal</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Matikan kemas kini automatik untuk aplikasi tersebut di Google Play untuk mengekalkannya ditampal</string>
     <string name="app_links_title">Pautan web disokong</string>
@@ -605,8 +605,8 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="app_links_all_verified">Semua pautan disokong dikonfigurasikan untuk dibuka dalam aplikasi ini</string>
     <string name="app_links_fix">Baiki pautan</string>
     <string name="app_links_allow_shizuku">Benarkan akses Shizuku</string>
-    <string name="app_links_shizuku_permission_hint">Benarkan Morphe menggunakan Shizuku untuk mengaktifkan pautan ini untuk anda</string>
-    <string name="app_links_shizuku_not_running_hint">Mulakan Shizuku untuk membiarkan Morphe mengaktifkan pautan ini untuk anda</string>
+    <string name="app_links_shizuku_permission_hint">Benarkan Capy Manager menggunakan Shizuku untuk mengaktifkan pautan ini untuk anda</string>
+    <string name="app_links_shizuku_not_running_hint">Mulakan Shizuku untuk membiarkan Capy Manager mengaktifkan pautan ini untuk anda</string>
     <string name="configure">Konfigurasi</string>
     <string name="patcher_rename_title">Ini akan memasang klon</string>
     <string name="patcher_rename_description">Tampalan membina aplikasi ini di bawah nama pakej sendiri, jadi memasangnya menambah klon di samping &lt;b&gt;%s&lt;/b&gt; dan bukannya mengemas kininya</string>
@@ -620,7 +620,7 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="root_pre_patch_installer_description">Peranti anda mempunyai akses root. Pilih sama ada aplikasi ini perlu ditampal untuk lekap root atau pemasangan standard</string>
     <string name="root_pre_patch_installer_mount_title">Mod lekap root</string>
     <string name="root_pre_patch_installer_mount_description">Tampal untuk lekap root, kemudian lekapkan APK di atas aplikasi stok yang sepadan. GmsCore tidak diperlukan</string>
-    <string name="root_mount_module_unmount_warning">Jika KernelSU mempunyai \"Unmount modules by default\" dihidupkan, buka KernelSU &gt; Superuser &gt; aplikasi yang anda mount &gt; Profile &gt; Custom dan matikan \"Unmount modules\". Jika tidak, APK yang dipatch dan dimount mungkin tidak berkesan, walaupun Morphe menunjukkan ia telah dimount</string>
+    <string name="root_mount_module_unmount_warning">Jika KernelSU mempunyai \"Unmount modules by default\" dihidupkan, buka KernelSU &gt; Superuser &gt; aplikasi yang anda mount &gt; Profile &gt; Custom dan matikan \"Unmount modules\". Jika tidak, APK yang dipatch dan dimount mungkin tidak berkesan, walaupun Capy Manager menunjukkan ia telah dimount</string>
     <string name="root_pre_patch_installer_standard_title">Mod pemasangan standard</string>
     <string name="root_pre_patch_installer_standard_description">Tampal sebagai APK biasa dengan sokongan GmsCore. Tetapan pemasang anda digunakan selepas tampalan</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
@@ -691,7 +691,7 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Dibina untuk %s, jadi ia mungkin tidak dapat dimulakan di sini. Simpan untuk dipasang pada peranti tersebut</string>
     <string name="patcher_installed_conflict_title">Nyahpasang diperlukan</string>
-    <string name="patcher_installed_conflict_body">"Morphe menandatangani aplikasi bertampal dengan sijilnya sendiri, yang berbeza daripada yang asal. Android memerlukan versi sedia ada dialih keluar sebelum aplikasi bertampal boleh dipasang.
+    <string name="patcher_installed_conflict_body">"Capy Manager menandatangani aplikasi bertampal dengan sijilnya sendiri, yang berbeza daripada yang asal. Android memerlukan versi sedia ada dialih keluar sebelum aplikasi bertampal boleh dipasang.
 
 Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="patcher_install_error_title">Ralat pemasangan</string>
@@ -701,8 +701,8 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="patcher_patches_excluded_for_installer">Tidak tersedia untuk kaedah pemasangan ini dan dikecualikan: %s</string>
     <string name="patcher_storage_permission_dialog_title">Laluan storan tidak dapat diakses</string>
     <string name="patcher_incompatible_patcher_title">Kemas kini diperlukan</string>
-    <string name="patcher_incompatible_patcher_description">Sumber &lt;b&gt;%1$s&lt;/b&gt; memerlukan patcher &lt;b&gt;%2$s&lt;/b&gt; atau lebih baharu. Kemas kini Morphe untuk menggunakannya</string>
-    <string name="patcher_storage_permission_description_api30">Satu atau lebih pilihan tampalan menuju ke laluan yang Morphe tidak dapat baca. Benarkan akses storan dan tekan butang kemudian tampalan akan mula secara automatik</string>
+    <string name="patcher_incompatible_patcher_description">Sumber &lt;b&gt;%1$s&lt;/b&gt; memerlukan patcher &lt;b&gt;%2$s&lt;/b&gt; atau lebih baharu. Kemas kini Capy Manager untuk menggunakannya</string>
+    <string name="patcher_storage_permission_description_api30">Satu atau lebih pilihan tampalan menuju ke laluan yang Capy Manager tidak dapat baca. Benarkan akses storan dan tekan butang kemudian tampalan akan mula secara automatik</string>
     <string name="patcher_storage_permission_description_legacy">Satu atau lebih pilihan tampalan menuju ke laluan yang tidak dapat diakses. Kemas kini laluan pada pilihan tampalan dan cuba semula</string>
     <string name="patcher_storage_permission_grant">Berikan akses storan</string>
     <string name="patcher_storage_permission_denied_warning">Akses storan ditolak. Berikan akses untuk gunakan laluan ini atau pindahkan fail-fail ke direktori peribadi aplikasi</string>
@@ -738,7 +738,7 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="patcher_task_writing_apk">Menulis fail APK</string>
     <!-- Battery optimization pre-flight dialog -->
     <string name="battery_optimization_dialog_title">Perlindungan tampalan latar belakang</string>
-    <string name="battery_optimization_dialog_description">Sesetengah peranti mungkin menghentikan penampal apabila aplikasi diminimumkan. Benarkan Morphe berjalan tanpa keterbatasan bateri untuk memastikan tampalan selesai dengan teliti</string>
+    <string name="battery_optimization_dialog_description">Sesetengah peranti mungkin menghentikan penampal apabila aplikasi diminimumkan. Benarkan Capy Manager berjalan tanpa keterbatasan bateri untuk memastikan tampalan selesai dengan teliti</string>
     <string name="battery_optimization_not_now">Bukan sekarang</string>
     <!-- Patcher Screen - Patcher Worker -->
     <string name="patcher_notification_title">Tampalan sedang berjalan… </string>
@@ -784,7 +784,7 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="plugin_activity_dialog_body">Interaksi pengguna diperlukan untuk meneruskan dengan pemalam ini</string>
     <string name="patcher_process_killed_message">Sistem menghentikan patcher sebelum ia selesai, biasanya untuk mengosongkan memori. Tutup aplikasi lain dan cuba lagi</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe telah ditutup sebelum penampalan selesai. Cuba lagi</string>
+    <string name="patcher_interrupted_message">Capy Manager telah ditutup sebelum penampalan selesai. Cuba lagi</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Penampal terhenti secara tiba-tiba sebelum selesai. Jika ini berlaku lagi, matikan %1$s dan laporkan isu tersebut bersama log</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -794,8 +794,8 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="install_ignore_signature">Pasang juga</string>
     <string name="install_ignore_signature_description">Mengekalkan data aplikasi, tetapi hanya berfungsi jika modul root melumpuhkan pengesahan tandatangan Android</string>
     <string name="uninstall_app_fail">Gagal menyahpasang aplikasi: %s</string>
-    <string name="uninstall_app_unverified">Dibiarkan di tempat: Morphe tidak dapat mengesahkan bahawa aplikasi yang dipasang ialah binaan yang ditampal</string>
-    <string name="launch_app_unverified">Morphe tidak dapat mengesahkan bahawa aplikasi yang dipasang ialah binaan yang ditampal</string>
+    <string name="uninstall_app_unverified">Dibiarkan di tempat: Capy Manager tidak dapat mengesahkan bahawa aplikasi yang dipasang ialah binaan yang ditampal</string>
+    <string name="launch_app_unverified">Capy Manager tidak dapat mengesahkan bahawa aplikasi yang dipasang ialah binaan yang ditampal</string>
     <string name="uninstall_timeout">Nyahpasang tamat masa</string>
     <string name="save_apk_success">APK tersimpan</string>
     <string name="saved_app_export_failed">Gagal untuk membawa keluar aplikasi yang tertampal</string>
@@ -889,7 +889,7 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Bahasa aplikasi</string>
     <string name="settings_appearance_app_language_current">Bahasa semasa</string>
-    <string name="settings_appearance_translate">Bantu terjemah Morphe</string>
+    <string name="settings_appearance_translate">Bantu terjemah Capy Manager</string>
     <string name="settings_appearance_translations_info_title">Terjemahan untuk sesetengah bahasa mungkin kurang atau tidak lengkap</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Skala antara muka</string>
@@ -921,7 +921,7 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Gunakan warna asal setiap apl atau sumber di sini, dilaraskan secara automatik agar sesuai</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Ikon aplikasi</string>
-    <string name="settings_appearance_app_icon_selector_description">Rupa Morphe pada skrin utama anda dan dalam laci aplikasi</string>
+    <string name="settings_appearance_app_icon_selector_description">Rupa Capy Manager pada skrin utama anda dan dalam laci aplikasi</string>
     <string name="settings_appearance_app_icon_default">Lalai</string>
     <string name="settings_appearance_app_icon_light_2">Langit</string>
     <string name="settings_appearance_app_icon_light_3">Senja</string>
@@ -945,23 +945,23 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_app_icon_mark_black">Hitam</string>
     <string name="settings_appearance_app_icon_change_dialog_title">Tukar ikon aplikasi?</string>
     <!-- %s is the name of the icon picked -->
-    <string name="settings_appearance_app_icon_change_restarts">Morphe akan dimulakan semula untuk bertukar kepada &lt;b&gt;%s&lt;/b&gt;</string>
+    <string name="settings_appearance_app_icon_change_restarts">Capy Manager akan dimulakan semula untuk bertukar kepada &lt;b&gt;%s&lt;/b&gt;</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="settings_appearance_app_icon_change_dialog_confirm">Tukar ikon</string>
     <!-- Settings - Advanced Tab - Updates Section -->
     <string name="settings_advanced_updates_manager_prereleases">Kemas kini prakeluaran</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
-    <string name="settings_advanced_updates_manager_prereleases_description">Akses awal kepada versi Morphe baharu</string>
+    <string name="settings_advanced_updates_manager_prereleases_description">Akses awal kepada versi Capy Manager baharu</string>
     <string name="settings_advanced_updates_prerelease_warning_title">Aktifkan kemas kini prakeluaran?</string>
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
-    <string name="settings_advanced_updates_prerelease_warning_message">"Versi prakeluaran Morphe masih dalam pembangunan dan mungkin tidak stabil.
+    <string name="settings_advanced_updates_prerelease_warning_message">"Versi prakeluaran Capy Manager masih dalam pembangunan dan mungkin tidak stabil.
 
 Tampalan tidak terjejas: aktifkan tampalan prakeluaran untuk setiap sumber dalam senarai sumber tampalan"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Kemas kini automatik</string>
-    <string name="settings_auto_updates_description">Apa yang Morphe lakukan tentang kemas kini apabila ia dibuka. Tarik untuk menyegarkan sentiasa menyemak</string>
+    <string name="settings_auto_updates_description">Apa yang Capy Manager lakukan tentang kemas kini apabila ia dibuka. Tarik untuk menyegarkan sentiasa menyemak</string>
     <string name="settings_auto_updates_download">Muat turun secara automatik</string>
-    <string name="settings_auto_updates_download_description">Menyemak kemas kini apabila Morphe dibuka dan memuat turun kemas kini tampalan pada mana-mana rangkaian</string>
+    <string name="settings_auto_updates_download_description">Menyemak kemas kini apabila Capy Manager dibuka dan memuat turun kemas kini tampalan pada mana-mana rangkaian</string>
     <string name="settings_auto_updates_wifi_only">Muat turun melalui Wi-Fi sahaja</string>
     <string name="settings_auto_updates_wifi_only_description">Pada data mudah alih, hanya menyemak dan menunjukkan apa yang tersedia</string>
     <string name="settings_auto_updates_check_only">Semak sahaja</string>
@@ -982,27 +982,27 @@ Tampalan tidak terjejas: aktifkan tampalan prakeluaran untuk setiap sumber dalam
     <string name="settings_advanced_external_batch_patch">Benarkan pencetus luaran</string>
     <string name="settings_advanced_external_batch_patch_description">Benarkan aplikasi automasi memulakan penambalan kelompok</string>
     <string name="external_batch_patch_title">Mula tampalan kelompok?</string>
-    <string name="external_batch_patch_description">%s mahu Morphe menampal dan memasang aplikasi</string>
+    <string name="external_batch_patch_description">%s mahu Capy Manager menampal dan memasang aplikasi</string>
     <string name="external_batch_patch_trust_caller">Sentiasa benarkan aplikasi ini</string>
     <string name="external_batch_patch_unknown_caller">Aplikasi tidak diketahui</string>
     <!-- Notification content -->
     <string name="notification_bundle_update_title">Tampalan baharu tersedia</string>
     <string name="notification_update_text">Versi %s sedia untuk dimuat turun</string>
-    <string name="notification_bundle_update_text_unversioned">Tekan untuk buka Morphe dan kemas kini</string>
+    <string name="notification_bundle_update_text_unversioned">Tekan untuk buka Capy Manager dan kemas kini</string>
     <string name="notification_permission_dialog_title">Benarkan notifikasi</string>
-    <string name="notification_permission_dialog_description">Morphe memerlukan kebenaran notifikasi untuk memberitahu anda apabila kemas kini tersedia di latar belakang</string>
+    <string name="notification_permission_dialog_description">Capy Manager memerlukan kebenaran notifikasi untuk memberitahu anda apabila kemas kini tersedia di latar belakang</string>
     <string name="notification_post_patch_dialog_title">Sudikah anda untuk menerima notifikasi apabila kemas kini tersedia? </string>
-    <string name="notification_channel_manager_updates">Kemas kini Morphe</string>
-    <string name="notification_channel_manager_updates_description">Pemberitahuan tentang keluaran Morphe baharu</string>
+    <string name="notification_channel_manager_updates">Kemas kini Capy Manager</string>
+    <string name="notification_channel_manager_updates_description">Pemberitahuan tentang keluaran Capy Manager baharu</string>
     <string name="notification_channel_patch_updates">Kemas kini tampalan</string>
     <string name="notification_channel_patch_updates_description">Pemberitahuan tentang keluaran tampalan baharu</string>
-    <string name="notification_channel_patcher_description">Ditunjukkan semasa Morphe menampal aplikasi di latar belakang</string>
+    <string name="notification_channel_patcher_description">Ditunjukkan semasa Capy Manager menampal aplikasi di latar belakang</string>
     <string name="notification_channel_patching_results">Hasil tampalan</string>
-    <string name="notification_channel_patching_results_description">Apabila tampalan berakhir atau pemasangan menunggu anda semasa Morphe berada di latar belakang</string>
+    <string name="notification_channel_patching_results_description">Apabila tampalan berakhir atau pemasangan menunggu anda semasa Capy Manager berada di latar belakang</string>
     <string name="notification_channel_mounted_apps">Aplikasi yang dipasang</string>
     <string name="notification_channel_mounted_apps_description">Apabila versi lain menggantikan aplikasi yang dipasang dan tampalannya tidak lagi terpakai</string>
     <string name="notification_mount_replaced_title">%1$s tidak lagi ditampal</string>
-    <string name="notification_mount_replaced_text">v%1$s menggantikan v%2$s yang ditampal. Buka Morphe untuk memulihkannya</string>
+    <string name="notification_mount_replaced_text">v%1$s menggantikan v%2$s yang ditampal. Buka Capy Manager untuk memulihkannya</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">Mod mahir</string>
     <string name="settings_advanced_expert_mode_description">Membuka kunci tetapan penambalan lanjutan dan pilihan penambalan</string>
@@ -1029,7 +1029,7 @@ Tampalan tidak terjejas: aktifkan tampalan prakeluaran untuk setiap sumber dalam
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">Tidak dapat menghubungi %s untuk menyemak token ini</string>
     <string name="settings_advanced_github_pat_export_include_label">Sertakan dalam eksport tetapan</string>
-    <string name="settings_advanced_access_token_export_include_supporting">Menambah token anda ke tetapan Morphe yang dieksport</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Menambah token anda ke tetapan Capy Manager yang dieksport</string>
     <string name="settings_advanced_access_token_export_warning">Jangan kongsi token anda. Jika anda menyertakannya dalam eksport tetapan, pastikan fail tersebut dirahsiakan kerana ia mengandungi token tersebut</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Pilihan tampalan</string>
@@ -1123,7 +1123,7 @@ Dimensi gambar mestilah seperti berikut:
     <string name="installer_status_not_supported">Tidak disokong untuk tindakan ini</string>
     <string name="installer_status_shizuku_not_installed">Pasang Shizuku atau Sui untuk menggunakan pilihan ini</string>
     <string name="installer_status_shizuku_not_running">Mula Shizuku atau Sui dan cuba lagi</string>
-    <string name="installer_status_shizuku_permission">Berikan kebenaran kepada Morphe daripada aplikasi Shizuku</string>
+    <string name="installer_status_shizuku_permission">Berikan kebenaran kepada Capy Manager daripada aplikasi Shizuku</string>
     <string name="installer_mount_warning_install">Mod tampalan ditetapkan kepada mount root. Aplikasi yang disimpan ini tidak dipasang menggunakan mount</string>
     <string name="mount_version_mismatch_message">Versi aplikasi Stok (%2$s) tidak serasi dengan versi aplikasi yang dipatch (%1$s). Pasang versi Stok yang serasi, kemudian cuba lagi</string>
     <string name="mount_stock_restore_failed_message">Android menolak APK asal yang disimpan. Pasang versi stok yang sepadan, kemudian cuba Lekap semula</string>
@@ -1169,7 +1169,7 @@ Dimensi gambar mestilah seperti berikut:
     <string name="settings_ignore_install_target_rules">Abaikan keperluan sasaran pemasangan</string>
     <string name="settings_ignore_install_target_rules_description">Membenarkan mematikan tampalan yang diperlukan oleh sasaran pemasangan dan menghidupkan tampalan yang diketepikannya. Aplikasi yang ditampal mungkin tidak berfungsi</string>
     <string name="settings_auto_uninstall_warning_title">Aktifkan nyahpasang automatik?</string>
-    <string name="settings_auto_uninstall_warning_message">Jika Android melaporkan konflik tandatangan semasa pemasangan automatik Shizuku, Morphe akan menyahpasang aplikasi sedia ada sebelum memasang APK bertampal</string>
+    <string name="settings_auto_uninstall_warning_message">Jika Android melaporkan konflik tandatangan semasa pemasangan automatik Shizuku, Capy Manager akan menyahpasang aplikasi sedia ada sebelum memasang APK bertampal</string>
     <string name="settings_auto_uninstall_warning_risk">Ini boleh mengalih keluar data aplikasi. Jika APK bertampal gagal dipasang selepas nyahpasang, aplikasi sebelumnya mungkin sudah tiada</string>
     <string name="installer_shizuku_status_action">Semak status Shizuku</string>
     <string name="installer_shizuku_status_title">Status Shizuku</string>
@@ -1187,7 +1187,7 @@ Dimensi gambar mestilah seperti berikut:
     <string name="installer_shizuku_install_fail_with_details">"Pemasangan Shizuku gagal: %1$s
 
 Butiran: %2$s"</string>
-    <string name="installer_shizuku_error_permission">Kebenaran Shizuku tiada. Berikan kebenaran kepada Morphe dan cuba lagi</string>
+    <string name="installer_shizuku_error_permission">Kebenaran Shizuku tiada. Berikan kebenaran kepada Capy Manager dan cuba lagi</string>
     <string name="installer_shizuku_error_timeout">Shizuku tidak mengembalikan hasil pemasangan. Pastikan ia masih berjalan dan cuba lagi</string>
     <string name="installer_shizuku_error_downgrade">Android menyekat ini kerana ia akan menurunkan taraf aplikasi yang dipasang</string>
     <string name="installer_shizuku_error_signature">Android menyekat ini kerana aplikasi yang dipasang mempunyai tandatangan berbeza</string>
@@ -1198,13 +1198,13 @@ Butiran: %2$s"</string>
     <string name="settings_system_battery_optimization_description">Memastikan patcher terus berjalan apabila aplikasi diminimumkan</string>
     <string name="settings_system_process_runtime">Runtime penampal</string>
     <string name="settings_system_jvm_runtime_enable">Gunakan VM terbenam</string>
-    <string name="settings_system_jvm_runtime_description">Tampalan dalam Java VM Morphe sendiri, yang boleh menggunakan lebih banyak memori. Matikan untuk menggunakan runtime Android</string>
+    <string name="settings_system_jvm_runtime_description">Tampalan dalam Java VM Capy Manager sendiri, yang boleh menggunakan lebih banyak memori. Matikan untuk menggunakan runtime Android</string>
     <string name="settings_system_jvm_runtime_unavailable">Memerlukan peranti ARM atau x86 64-bit</string>
     <string name="settings_system_patcher_completion_sound">Bunyi selesai</string>
     <string name="settings_system_patcher_completion_sound_description">Memainkan nada berbeza untuk kejayaan atau kegagalan apabila tampalan selesai</string>
     <!-- Settings - System Tab - Notifications Section -->
     <string name="settings_system_notifications">Pemberitahuan</string>
-    <string name="settings_system_notifications_description">Bagaimana Morphe memastikan anda sentiasa mendapat maklumat</string>
+    <string name="settings_system_notifications_description">Bagaimana Capy Manager memastikan anda sentiasa mendapat maklumat</string>
     <string name="settings_system_notifications_success_sound">Bunyi berjaya</string>
     <string name="settings_system_notifications_error_sound">Bunyi gagal</string>
     <string name="settings_system_notifications_sound_default">Lalai</string>
@@ -1216,8 +1216,8 @@ Butiran: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Kunci penandatanganan</string>
     <string name="settings_system_signing_key_description">Sandarkan atau pulihkan kunci yang menandatangani aplikasi yang ditambal</string>
-    <string name="settings_system_signing_key_dialog_description">Setiap aplikasi yang ditampal Morphe ditandatangani dengan kunci ini. Simpan salinan: tanpanya, aplikasi bertampal hanya boleh dikemas kini selepas menyahpasangnya</string>
-    <string name="settings_system_signing_key_missing">Morphe mencipta satu dengan tampalan pertama anda</string>
+    <string name="settings_system_signing_key_dialog_description">Setiap aplikasi yang ditampal Capy Manager ditandatangani dengan kunci ini. Simpan salinan: tanpanya, aplikasi bertampal hanya boleh dikemas kini selepas menyahpasangnya</string>
+    <string name="settings_system_signing_key_missing">Capy Manager mencipta satu dengan tampalan pertama anda</string>
     <string name="settings_system_signing_key_created">Dicipta %s</string>
     <string name="settings_system_signing_key_fingerprint">Cap jari SHA-256</string>
     <string name="settings_system_backup_appearance_description">Tema, warna dan bahasa</string>
@@ -1239,31 +1239,31 @@ Butiran: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Gagal mengeksport stor kunci</string>
     <string name="settings_system_show_password_field">Tunjukkan kata laluan</string>
     <string name="settings_system_hide_password_field">Sembunyikan kata laluan</string>
-    <string name="settings_system_morphe_settings">Tetapan Morphe</string>
-    <string name="settings_system_import_manager_settings_description">Menyandarkan dan memulihkan tetapan Morphe anda</string>
-    <string name="settings_system_export_manager_settings_title">Eksport tetapan Morphe</string>
+    <string name="settings_system_morphe_settings">Tetapan Capy Manager</string>
+    <string name="settings_system_import_manager_settings_description">Menyandarkan dan memulihkan tetapan Capy Manager anda</string>
+    <string name="settings_system_export_manager_settings_title">Eksport tetapan Capy Manager</string>
     <string name="settings_system_export_manager_settings_description">Menyimpan tetapan yang anda pilih ke dalam fail</string>
     <string name="settings_system_import_manager_settings_file_description">Memulihkan tetapan daripada fail sandaran</string>
     <string name="settings_system_auto_backup">Sandaran automatik</string>
     <string name="settings_system_auto_backup_switch">Sandar secara automatik</string>
     <string name="settings_system_auto_backup_now">Sandar sekarang</string>
     <string name="settings_system_auto_backup_saved">Sandaran disimpan</string>
-    <string name="settings_system_auto_backup_interval_description">Morphe menunggu sekurang-kurangnya selama ini selepas salinan dibuat sebelum membuat salinan seterusnya</string>
-    <string name="settings_system_auto_backup_description">Menyimpan tetapan Morphe anda ke dalam folder yang anda pilih</string>
+    <string name="settings_system_auto_backup_interval_description">Capy Manager menunggu sekurang-kurangnya selama ini selepas salinan dibuat sebelum membuat salinan seterusnya</string>
+    <string name="settings_system_auto_backup_description">Menyimpan tetapan Capy Manager anda ke dalam folder yang anda pilih</string>
     <string name="settings_system_auto_backup_last">Sandaran terakhir: %s</string>
     <string name="settings_system_auto_backup_folder">Folder</string>
-    <string name="settings_system_auto_backup_folder_name">Sandaran Morphe</string>
+    <string name="settings_system_auto_backup_folder_name">Sandaran Capy Manager</string>
     <string name="settings_system_auto_backup_folder_failed">Tidak dapat menggunakan folder ini: %s</string>
     <string name="settings_system_auto_backup_interval">Kekerapan sandaran</string>
     <string name="settings_system_auto_backup_signing_key">Sertakan kunci menandatangani</string>
     <string name="settings_system_auto_backup_signing_key_description">Menyimpan kunci yang menandatangani aplikasi yang ditampal di sebelah tetapan</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Sandarkan kunci menandatangani?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">Sesiapa yang mendapat fail ini boleh menandatangani kemas kini yang dipasang ke atas aplikasi yang anda tampal. Pastikan folder kekal peribadi dan kongsi hanya dengan peranti anda sendiri</string>
-    <string name="settings_system_auto_backup_footer">Salinan disimpan apabila anda meninggalkan Morphe selepas menukar sesuatu. %s terbaharu dikekalkan</string>
+    <string name="settings_system_auto_backup_footer">Salinan disimpan apabila anda meninggalkan Capy Manager selepas menukar sesuatu. %s terbaharu dikekalkan</string>
     <string name="settings_system_auto_backup_failed">Sandaran terakhir tidak dapat disimpan. Pilih folder sekali lagi</string>
-    <string name="settings_system_import_manager_settings_fail">Gagal mengimport tetapan Morphe: %s</string>
-    <string name="settings_system_import_manager_settings_success">Tetapan Morphe telah diimport</string>
-    <string name="settings_system_import_manager_settings_mode_title">Import tetapan Morphe</string>
+    <string name="settings_system_import_manager_settings_fail">Gagal mengimport tetapan Capy Manager: %s</string>
+    <string name="settings_system_import_manager_settings_success">Tetapan Capy Manager telah diimport</string>
+    <string name="settings_system_import_manager_settings_mode_title">Import tetapan Capy Manager</string>
     <string name="settings_system_import_manager_settings_mode_description">Pilih cara tetapan dan sumber yang diimport harus digunakan</string>
     <string name="settings_system_import_selections_mode_title">Import pilihan tampalan</string>
     <string name="settings_system_import_selections_mode_description">Pilih cara pilihan dan pilihan tampalan yang diimport harus digunakan</string>
@@ -1271,8 +1271,8 @@ Butiran: %2$s"</string>
     <string name="import_mode_replace_description">Padankan sandaran dengan tepat. Item yang tiada dalam sandaran akan dialih keluar</string>
     <string name="import_mode_merge_title">Gabung dengan sedia ada</string>
     <string name="import_mode_merge_description">Tambah item yang tiada daripada sandaran. Item sedia ada dikekalkan tanpa perubahan</string>
-    <string name="settings_system_export_manager_settings_fail">Gagal mengeksport tetapan Morphe: %s</string>
-    <string name="settings_system_export_manager_settings_success">Tetapan Morphe telah dieksport</string>
+    <string name="settings_system_export_manager_settings_fail">Gagal mengeksport tetapan Capy Manager: %s</string>
+    <string name="settings_system_export_manager_settings_success">Tetapan Capy Manager telah dieksport</string>
     <string name="settings_system_export_debug_logs">Eksport log nyahpepijat</string>
     <string name="settings_system_export_debug_logs_description">Menyimpan log sistem untuk penyelesaian masalah</string>
     <string name="settings_system_export_debug_logs_export_read_failed">Gagal membaca log (kod keluar %s)</string>
@@ -1313,7 +1313,7 @@ Butiran: %2$s"</string>
     <string name="settings_system_storage_clear_anyway">Bersihkan juga</string>
     <string name="settings_system_storage_nothing_to_clear">Tiada apa untuk dibersihkan</string>
     <string name="settings_system_storage_open_app_info_title">Buka storan aplikasi Android</string>
-    <string name="settings_system_storage_open_app_info_description">Urus atau kosongkan semua data Morphe melalui tetapan sistem</string>
+    <string name="settings_system_storage_open_app_info_description">Urus atau kosongkan semua data Capy Manager melalui tetapan sistem</string>
     <string name="settings_system_save_original_apks_title">Simpan APK asal</string>
     <string name="settings_system_save_original_apks_description">Gunakan semula APK asal semasa menampal semula, tanpa perlu memilih fail sekali lagi</string>
     <string name="settings_system_save_patched_apks_title">Simpan APK bertampal</string>
@@ -1367,13 +1367,13 @@ Butiran: %2$s"</string>
     <string name="copy_selection_available_format">%1$s daripada %2$s tersedia</string>
     <!-- Settings - System Tab - Custom file picker -->
     <string name="settings_system_custom_file_picker">Pemilih fail tersuai</string>
-    <string name="settings_system_custom_file_picker_description">Gunakan pemilih fail terbina dalam Morphe dan bukannya pemilih sistem</string>
+    <string name="settings_system_custom_file_picker_description">Gunakan pemilih fail terbina dalam Capy Manager dan bukannya pemilih sistem</string>
     <!-- Settings - System Tab - APK download helper -->
     <string name="settings_system_apk_download_helper">Pembantu muat turun APK</string>
     <string name="settings_system_apk_download_helper_trusted_count">Dipercayai: %1$d daripada %2$d</string>
     <string name="settings_system_apk_download_helper_dialog_description">Aplikasi pembantu boleh memuat turun APK asal untuk anda. Hanya yang anda percayai di sini ditawarkan dalam arahan muat turun</string>
     <string name="settings_system_apk_download_helper_trust_title">Percayai pembantu ini?</string>
-    <string name="settings_system_apk_download_helper_warning">APK datang daripada aplikasi pembantu, jadi hanya percayai aplikasi yang anda kenali. Morphe tetap menyemak pakej, versi dan tandatangan setiap fail sebelum menampal</string>
+    <string name="settings_system_apk_download_helper_warning">APK datang daripada aplikasi pembantu, jadi hanya percayai aplikasi yang anda kenali. Capy Manager tetap menyemak pakej, versi dan tandatangan setiap fail sebelum menampal</string>
     <string name="settings_system_apk_download_helper_installed_by">Dipasang oleh %s</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">Pemasang tidak diketahui</string>
     <string name="settings_system_apk_download_helper_open_directly">Buka pembantu dengan segera</string>
@@ -1431,7 +1431,7 @@ Butiran: %2$s"</string>
     <string name="people_more">Dan %s lagi</string>
     <string name="people_unavailable">Gagal memuatkan senarai</string>
     <string name="opensource_licenses">Lesen sumber terbuka</string>
-    <string name="opensource_licenses_description">Pustaka yang membina Morphe</string>
+    <string name="opensource_licenses_description">Pustaka yang membina Capy Manager</string>
     <string name="opensource_licenses_search">Cari pustaka dan lesen</string>
     <!-- Easter egg offered after seven taps on the version in the About dialog -->
     <string name="easter_egg_pill_title">Satu pilihan</string>
@@ -1456,12 +1456,12 @@ Butiran: %2$s"</string>
     <string name="settings_section_patcher">Penampal</string>
     <string name="settings_section_updates">Kemas kini</string>
     <string name="settings_section_patching">Menampal</string>
-    <string name="settings_section_appearance_summary">Rupa Morphe</string>
+    <string name="settings_section_appearance_summary">Rupa Capy Manager</string>
     <string name="settings_section_patch_options_summary">Mod mudah menampal aplikasi dengan apa</string>
     <string name="settings_section_general">Umum</string>
     <string name="settings_section_patcher_summary">Cara aplikasi ditampal pada peranti ini</string>
     <string name="settings_section_help_info">Bantuan &amp; info</string>
-    <string name="settings_section_about_summary">Ketahui lebih lanjut tentang Morphe dan dapatkan bantuan</string>
+    <string name="settings_section_about_summary">Ketahui lebih lanjut tentang Capy Manager dan dapatkan bantuan</string>
     <string name="settings_section_local_files">Fail</string>
     <string name="settings_section_backup">Sandaran</string>
     <string name="settings_section_import_export">Import dan eksport</string>
@@ -1625,7 +1625,7 @@ Butiran: %2$s"</string>
     <string name="update_completed">Kemas kini dipasang</string>
     <string name="install_update_manager_failed">Gagal memasang kemas kini</string>
     <string name="installing_manager_update">Memasang kemas kini…</string>
-    <string name="installing_manager_update_hint">Morphe akan ditutup untuk menyelesaikan kemas kini</string>
+    <string name="installing_manager_update_hint">Capy Manager akan ditutup untuk menyelesaikan kemas kini</string>
     <string name="downloading_manager_update">Memuat turun kemas kini…</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <string name="manager_update_progress_downloaded">%1$s MB dimuat turun</string>
@@ -1646,7 +1646,7 @@ Butiran: %2$s"</string>
     <string name="onboarding_signing_key_desc">Sandarkan kunci yang menandatangani aplikasi yang dipatch anda. Tanpanya, aplikasi tersebut hanya boleh dikemas kini selepas dinyahpasang</string>
     <string name="onboarding_swipe_title">Gerak isyarat leret</string>
     <string name="onboarding_swipe_desc">Leret ke kanan pada kad aplikasi untuk melihat tampalan yang tersedia. Leret ke kiri untuk menyembunyikan kad daripada skrin utama</string>
-    <string name="onboarding_settings_desc">Sesuaikan Morphe: penampilan, pilihan lanjutan dan alat sistem</string>
+    <string name="onboarding_settings_desc">Sesuaikan Capy Manager: penampilan, pilihan lanjutan dan alat sistem</string>
     <string name="onboarding_sources_patches_desc">Ketuk untuk melihat semua tampalan yang tersedia daripada sumber ini</string>
     <string name="onboarding_sources_version_desc">Ketuk versi untuk melihat log perubahan penuh untuk sumber ini</string>
     <string name="onboarding_sources_apps_desc">Ketik untuk melihat aplikasi yang dipatch oleh sumber ini dan pilih yang mana satu ia menawarkan patch</string>
@@ -1658,7 +1658,7 @@ Butiran: %2$s"</string>
     <string name="onboarding_system_file_picker_desc">Aktifkan untuk menggunakan penyemak imbas fail terbina dalam dan bukannya pemilih sistem apabila memilih APK atau stor kunci</string>
     <!-- Tour prompt dialog shown after first successful patch install -->
     <string name="tour_prompt_title">Lawatan ciri pantas</string>
-    <string name="tour_prompt_desc">Mahukan lawatan pantas tentang ciri utama Morphe?</string>
+    <string name="tour_prompt_desc">Mahukan lawatan pantas tentang ciri utama Capy Manager?</string>
     <!-- Label of a footer button beside "Skip". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="tour_prompt_confirm">Tunjukkan saya</string>
     <string name="onboarding_restart_title">Lawatan ciri</string>

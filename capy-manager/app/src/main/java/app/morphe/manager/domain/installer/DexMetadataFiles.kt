@@ -11,7 +11,7 @@ import android.util.Log
 import app.morphe.patcher.profile.DexMetadata
 import java.io.File
 
-private const val TAG = "Morphe DexMetadata"
+private const val TAG = "Capy Manager DexMetadata"
 
 /** The name of the APK in an install session. */
 internal const val BASE_APK_NAME = "base.apk"

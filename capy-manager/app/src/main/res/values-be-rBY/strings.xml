@@ -35,7 +35,7 @@
     <string name="android_11_bug_dialog_title">Памылка Android 11</string>
     <string name="android_11_bug_dialog_description">Дазвол на ўсталёўку праграмы неабходна даць загадзя, каб пазбегнуць памылкі ў сістэме Android 11, якая негатыўна паўплывае на карыстальніцкі досвед</string>
     <string name="deep_link_add_source_title">Дадаць крыніцу</string>
-    <string name="deep_link_add_source_message">Вы хочаце дадаць гэтую крыніцу патча ў Morphe?</string>
+    <string name="deep_link_add_source_message">Вы хочаце дадаць гэтую крыніцу патча ў Capy Manager?</string>
     <string name="deep_link_add_source_warning">Дадавайце толькі надзейныя крыніцы</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Толькі гэтая праграма была дададзена. Вы можаце дадаць іншыя праграмы са спіса праграм крыніцы</string>
@@ -48,15 +48,15 @@
     <string name="mpp_import_unreadable">Гэты файл немагчыма прачытаць</string>
     <string name="incoming_file_not_patch_source">Гэты файл не з\'яўляецца крыніцам патча</string>
     <!-- Home Screen - Update Notifications -->
-    <string name="home_update_available">Даступна абнаўленне Morphe</string>
+    <string name="home_update_available">Даступна абнаўленне Capy Manager</string>
     <string name="home_update_available_subtitle">Новая версія гатовая да ўстаноўкі</string>
     <string name="home_blocked_source_title">Выяўлена заблакаваная крыніца патча</string>
     <string name="home_blocked_source_subtitle">Націсніце, каб прагледзець і выдаліць</string>
     <string name="home_metadata_errors_title">Некаторыя крыніцы патчаў недаступныя</string>
     <string name="home_metadata_errors_subtitle">Націсніце, каб прагледзець крыніцы</string>
-    <string name="home_outdated_manager_title">Morphe састарэў</string>
+    <string name="home_outdated_manager_title">Capy Manager састарэў</string>
     <string name="home_outdated_manager_subtitle">Некаторым крыніцам патчаў патрэбна больш новая версія</string>
-    <string name="home_held_back_title">Крыніца патча выклікала збой Morphe</string>
+    <string name="home_held_back_title">Крыніца патча выклікала збой Capy Manager</string>
     <string name="home_held_back_subtitle">Яна была прапушчана, каб праграма магла запусціцца. Націсніце, каб праверыць</string>
     <string name="home_source_updates_title">Даступныя абнаўленні патчаў</string>
     <string name="home_source_updates_subtitle">Націсніце, каб спампаваць іх</string>
@@ -216,10 +216,10 @@
     <string name="sources_management_metadata_unavailable_hint">Знешні файл метаданых недаступны. Патчынг з усталяваным пакетам яшчэ працуе, але аўтаматычныя абнаўленні для гэтай крыніцы адключаны</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Не ўдалося спампаваць пакет патчаў. Магчыма, URL-адрас крыніцы няправільны або файл не існуе</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Не ўдалося спампаваць пакет патчаў. Магчыма, URL крыніцы няправільны або файл не існуе. Націсніце, каб змяніць яго</string>
-    <string name="sources_management_outdated_manager_badge">Абнавіць Morphe</string>
-    <string name="sources_management_outdated_manager_hint">Гэтая крыніца створана для патчара %1$s, але Morphe %2$s уключае патчар %3$s. Абнавіце Morphe, каб выкарыстоўваць яе</string>
+    <string name="sources_management_outdated_manager_badge">Абнавіць Capy Manager</string>
+    <string name="sources_management_outdated_manager_hint">Гэтая крыніца створана для патчара %1$s, але Capy Manager %2$s уключае патчар %3$s. Абнавіце Capy Manager, каб выкарыстоўваць яе</string>
     <string name="sources_management_held_back_badge">Збой</string>
-    <string name="sources_management_held_back_hint">Гэтая крыніца выклікала збой Morphe падчас загрузкі, таму яна прапушчана. Абнавіце яе або імпартуйце зноў, каб паспрабаваць яшчэ раз</string>
+    <string name="sources_management_held_back_hint">Гэтая крыніца выклікала збой Capy Manager падчас загрузкі, таму яна прапушчана. Абнавіце яе або імпартуйце зноў, каб паспрабаваць яшчэ раз</string>
     <string name="sources_management_signed_by">Падпісана</string>
     <string name="sources_management_signing_key_changed_badge">Ключ зменены</string>
     <string name="sources_management_signing_key_changed_hint">Апошні рэліз не падпісаны ключом, які гэтая крыніца выкарыстоўвала раней, таму ён не быў усталяваны. Націсніце, каб праверыць яго</string>
@@ -252,7 +252,7 @@
     <string name="sources_dialog_choose_apps_description">Выберыце, якія з яе праграм пакінуць, як толькі крыніца будзе загружана</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
     <string name="sources_dialog_community_notice_title">Староннія крыніцы патчаў</string>
-    <string name="sources_dialog_community_notice_message">"Крыніцы патчаў супольнасці ствараюцца і падтрымліваюцца іх аўтарамі. Morphe не правярае, ці пацвярджае знешнія патчы і не нясе адказнасці за іх змест або за тое, што яны робяць на вашай прыладзе"</string>
+    <string name="sources_dialog_community_notice_message">"Крыніцы патчаў супольнасці ствараюцца і падтрымліваюцца іх аўтарамі. Capy Manager не правярае, ці пацвярджае знешнія патчы і не нясе адказнасці за іх змест або за тое, што яны робяць на вашай прыладзе"</string>
     <string name="sources_update_success">Паспяхова абноўлена</string>
     <string name="sources_update_unavailable">Абнаўленняў няма</string>
     <string name="sources_download_fail">Не ўдалася спампоўка крыніц: %s</string>
@@ -285,17 +285,17 @@
     <string name="home_apk_helper_untrusted">Дапаможная праграма ўсталявана, але яшчэ не атрымала даверу, таму яна не прапануецца тут</string>
     <string name="home_apk_helper_untrusted_action">Перагледзець дапаможнікі</string>
     <string name="home_apk_helper_title">Спампаваць з дапаможнай праграмай</string>
-    <string name="home_apk_helper_description">Morphe папросіць дапаможную праграму ніжэй спампаваць арыгінальны APK і вярнуць файл</string>
+    <string name="home_apk_helper_description">Capy Manager папросіць дапаможную праграму ніжэй спампаваць арыгінальны APK і вярнуць файл</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_apk_helper_continue">Адкрыць дапаможнік</string>
-    <string name="home_apk_helper_warning">Працягвайце толькі ў тым выпадку, калі вы давяраеце гэтай дапаможнай праграме. Morphe правярае пакет, версію і подпіс атрыманых даных перад патчынгам</string>
+    <string name="home_apk_helper_warning">Працягвайце толькі ў тым выпадку, калі вы давяраеце гэтай дапаможнай праграме. Capy Manager правярае пакет, версію і подпіс атрыманых даных перад патчынгам</string>
     <string name="home_apk_helper_warning_unverified">
-Працягвайце толькі тады, калі вы давяраеце гэтай дапаможнай прагpаме. Morphe не можа праверыць подпіс гэтага APK, таму прапатчаны файл не будзе выяўлены</string>
+Працягвайце толькі тады, калі вы давяраеце гэтай дапаможнай прагpаме. Capy Manager не можа праверыць подпіс гэтага APK, таму прапатчаны файл не будзе выяўлены</string>
     <string name="home_apk_helper_no_result">Дапаможная праграма не вярнула APK</string>
     <string name="home_apk_helper_no_access">Дапаможная праграма не дала доступу да APK, які яна вярнула</string>
     <string name="home_apk_helper_no_package">Дапаможная праграма не пазначыла, якую з усталяваных праграм трэба выкарыстоўваць</string>
     <string name="home_apk_helper_wrong_package">Дапаможная праграма вярнула іншую праграму, чым тую, якую патчыла</string>
-    <string name="home_apk_helper_installed_unavailable">Morphe не змог выкарыстоўваць усталяваную праграму</string>
+    <string name="home_apk_helper_installed_unavailable">Capy Manager не змог выкарыстоўваць усталяваную праграму</string>
     <string name="home_apk_helper_installed_incompatible">Усталяваную версію немагчыма прапатчыць</string>
     <string name="home_apk_use_saved_copy">Выкарыстоўваць захаваную копію</string>
     <string name="home_apk_use_installed_app">Выкарыстоўваць усталяваную праграму</string>
@@ -303,7 +303,7 @@
     <string name="home_apk_use_installed_unverified">Не ўдалося праверыць подпіс усталяванай праграмы, таму яна, магчыма, ужо прапатчана</string>
     <string name="home_unverified">Не пацверджана</string>
     <string name="home_install_verification_pending">Праверка ўсталявання…</string>
-    <string name="home_app_info_install_unverified">Morphe не можа пацвярдзіць, што гэта тая зборка, якую ён патчыў. Патчыце яе зноў або пераўсталюйце захаваны APK, каб вернуць яго функцыі</string>
+    <string name="home_app_info_install_unverified">Capy Manager не можа пацвярдзіць, што гэта тая зборка, якую ён патчыў. Патчыце яе зноў або пераўсталюйце захаваны APK, каб вернуць яго функцыі</string>
     <string name="home_app_info_no_saved_apk">APK не захаваны. Патчынг патрабуе зноў выбраць файл APK</string>
     <string name="home_version_requires_android">Патрабуецца Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Не падтрымліваецца на гэтай прыладзе</string>
@@ -317,7 +317,7 @@
     <string name="home_download_instructions_step2_generic">Пракруціце старонку ўніз і націсніце кнопку загрузкі</string>
     <string name="home_download_instructions_step2_variant">Пракруціце старонку ўніз і націсніце кнопку загрузкі верхняга &lt;b&gt;варыянта APK&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_search">Адкрыйце вынік пошуку з сайта, якому вы давяраеце</string>
-    <string name="home_download_instructions_step2_search_note">Morphe не можа ручацца за гэтыя сайты. Прапусціце тыя, што прапануюць уласную краму праграм замест APK-файла</string>
+    <string name="home_download_instructions_step2_search_note">Capy Manager не можа ручацца за гэтыя сайты. Прапусціце тыя, што прапануюць уласную краму праграм замест APK-файла</string>
     <string name="home_download_instructions_step3_search">На гэтым сайце спампуйце APK версіі &lt;b&gt;%s&lt;/b&gt;, а не самую новую</string>
     <string name="home_download_instructions_step3_search_any">На гэтым сайце спампуйце APK праграмы. Можна патчыць &lt;b&gt;любую версію&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_github">У раздзеле &lt;b&gt;Assets&lt;/b&gt; версіі &lt;b&gt;%s&lt;/b&gt; націсніце на файл, які заканчваецца на &lt;b&gt;.apk&lt;/b&gt;</string>
@@ -328,11 +328,11 @@
     <string name="home_download_instructions_download_button_toast_3">Трэніроўкі робяць сваю справу, і ў цябе атрымліваецца 💪</string>
     <string name="home_download_instructions_download_button_toast_4">Усё яшчэ не тут… усё яшчэ не тут… 🙈</string>
     <string name="home_download_instructions_download_button_toast_5">Добра, я паважаю адданасць 🫡</string>
-    <string name="home_download_instructions_download_button_toast_6">Вы цяпер афіцыйны тэстар кнопкі Morphe 🏅</string>
+    <string name="home_download_instructions_download_button_toast_6">Вы цяпер афіцыйны тэстар кнопкі Capy Manager 🏅</string>
     <string name="home_download_instructions_step3">Дачакайцеся завяршэння спампоўкі і &lt;b&gt;не ўсталёўвайце&lt;/b&gt; APK</string>
     <string name="home_download_instructions_step3_mount">Дачакайцеся завяршэння спампоўкі, затым &lt;b&gt;усталюйце APK&lt;/b&gt;</string>
-    <string name="home_download_instructions_step4">Пасля завяршэння спампоўкі вярніцеся да Morphe</string>
-    <string name="home_download_instructions_step4_mount">Пасля ўсталявання арыгінальнага APK, вярніцеся да Morphe</string>
+    <string name="home_download_instructions_step4">Пасля завяршэння спампоўкі вярніцеся да Capy Manager</string>
+    <string name="home_download_instructions_step4_mount">Пасля ўсталявання арыгінальнага APK, вярніцеся да Capy Manager</string>
     <string name="home_download_instructions_continue_to">Перайсці да %s</string>
     <string name="home_download_instructions_destination">старонка спампоўкі</string>
     <string name="home_download_instructions_copy_link">Капіяваць спасылку</string>
@@ -469,12 +469,12 @@
     <string name="adaptive_icon_themed">Тэматычная</string>
     <string name="adaptive_icon_background_color">Колер фону</string>
     <string name="adaptive_icon_reset_transform">Скінуць пазіцыю і маштаб</string>
-    <string name="adaptive_icon_no_transparency_warning">Гэта выява не мае празрыстых пікселяў, таму тэматычныя іконкі і іконкі паведамленняў застаюцца з лагатыпам Morphe</string>
+    <string name="adaptive_icon_no_transparency_warning">Гэта выява не мае празрыстых пікселяў, таму тэматычныя іконкі і іконкі паведамленняў застаюцца з лагатыпам Capy Manager</string>
     <string name="adaptive_icon_created_success">Адаптыўная іконка паспяхова створана</string>
     <string name="adaptive_icon_creation_failed">Не ўдалося стварыць адаптыўную іконку</string>
     <string name="adaptive_icon_guide">Кіраўніцтва па стварэнні іконкі</string>
     <string name="adaptive_icon_guide_png_title">Выкарыстоўвайце PNG з празрыстым фонам</string>
-    <string name="adaptive_icon_guide_png_body">Лепш за ўсё працуе лагатып на празрыстым фоне, пры гэтым колер фона выбіраецца ніжэй. Выява без празрыстасці, наадварот, запоўняе ўсю іконку, і тады тэматычныя іконкі і іконкі паведамленняў застаюцца з лагатыпам Morphe.</string>
+    <string name="adaptive_icon_guide_png_body">Лепш за ўсё працуе лагатып на празрыстым фоне, пры гэтым колер фона выбіраецца ніжэй. Выява без празрыстасці, наадварот, запоўняе ўсю іконку, і тады тэматычныя іконкі і іконкі паведамленняў застаюцца з лагатыпам Capy Manager.</string>
     <string name="adaptive_icon_guide_safe_zones_title">Бяспечныя зоны</string>
     <string name="adaptive_icon_guide_safe_zones_body">Контур паказвае форму іконкі вашага ланчэра, а ўсё, што знаходзіцца па-за ім, абрэзаецца. Іншыя ланчэры выкарыстоўваюць іншыя формы, таму трымайце важныя дэталі ўнутры пункцірнага круга, які бачны ў любой форме.</string>
     <string name="adaptive_icon_guide_notification_title">Іконка паведамлення</string>
@@ -586,7 +586,7 @@
     <string name="home_app_info_version_restore">Усталявана %1$s, патчавана %2$s</string>
     <string name="home_app_info_app_deleted_warning">Праграму было выдалена</string>
     <string name="home_app_info_app_deleted_description">Праграма больш не знаходзіцца на гэтай прыладнасці. Патчыце яе зноў, каб вернуць яе</string>
-    <string name="home_app_info_not_patched_description">Версія без патчаў замяніла тую, якую патчыў Morphe. Патчыце яе зноў, каб вернуць іх</string>
+    <string name="home_app_info_not_patched_description">Версія без патчаў замяніла тую, якую патчыў Capy Manager. Патчыце яе зноў, каб вернуць іх</string>
     <string name="home_app_info_mount_replaced_description">Іншая версія замяніла прымацаную праграму, таму патч больш не прымяняецца. «Аднавіць» верне патчаную версію</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play абнавіў прымацаную праграму, таму патч больш не прымяняецца. «Аднавіць» верне патчаную версію. Выключыце аўтаабнаўленне для яе ў Google Play, каб захаваць патч</string>
     <string name="app_links_title">Падтрыманыя вэб-спасылкі</string>
@@ -605,8 +605,8 @@
     <string name="app_links_all_verified">Усе падтрыманыя спасылкі наладжаны на адкрыццё ў гэтай праграме</string>
     <string name="app_links_fix">Выправіць спасылкі</string>
     <string name="app_links_allow_shizuku">Даць доступ Shizuku</string>
-    <string name="app_links_shizuku_permission_hint">Дазвольце Morphe выкарыстоўваць Shizuku, каб уключыць гэтыя спасылкі для вас</string>
-    <string name="app_links_shizuku_not_running_hint">Запусціце Shizuku, каб Morphe мог уключыць гэтыя спасылкі для вас</string>
+    <string name="app_links_shizuku_permission_hint">Дазвольце Capy Manager выкарыстоўваць Shizuku, каб уключыць гэтыя спасылкі для вас</string>
+    <string name="app_links_shizuku_not_running_hint">Запусціце Shizuku, каб Capy Manager мог уключыць гэтыя спасылкі для вас</string>
     <string name="configure">Наладзіць</string>
     <string name="patcher_rename_title">Гэта ўсталюе клон</string>
     <string name="patcher_rename_description">Патчы стварылі гэту праграму з уласнай назвай пакета, таму яе ўсталёўка дадае клона побач з &lt;b&gt;%s&lt;/b&gt; замест абнаўлення</string>
@@ -620,7 +620,7 @@
     <string name="root_pre_patch_installer_description">Ваша прылада мае root-доступ. Выберыце, ці трэба патчаваць гэтую праграму для root-мантавання ці для стандартнай усталёўкі</string>
     <string name="root_pre_patch_installer_mount_title">Рэжым root-мантавання</string>
     <string name="root_pre_patch_installer_mount_description">Патчыць для root-мантавання, пасля чаго мантуе APK поверх адпаведнай стандартнай праграмы. GmsCore не патрабуецца</string>
-    <string name="root_mount_module_unmount_warning">Калі ў KernelSU ўключана \"Размантаваць модулі па змаўчанні\", адкрыйце KernelSU &gt; Superuser &gt; праграму, якую вы замантавалі &gt; Profile &gt; Custom і выключыце \"Размантаваць модулі\". Інакш замантаваны патчаны APK можа не спрацаваць, нават калі Morphe паказвае яго як замантаваны</string>
+    <string name="root_mount_module_unmount_warning">Калі ў KernelSU ўключана \"Размантаваць модулі па змаўчанні\", адкрыйце KernelSU &gt; Superuser &gt; праграму, якую вы замантавалі &gt; Profile &gt; Custom і выключыце \"Размантаваць модулі\". Інакш замантаваны патчаны APK можа не спрацаваць, нават калі Capy Manager паказвае яго як замантаваны</string>
     <string name="root_pre_patch_installer_standard_title">Рэжым стандартнай усталёўкі</string>
     <string name="root_pre_patch_installer_standard_description">Патчыць як звычайны APK з падтрымкай GmsCore. Налады вашага інсталятара выкарыстоўваюцца пасля патчавання</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
@@ -691,7 +691,7 @@
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Збірана для %s, таму можа не запусціцца тут. Захавайце яго, каб усталяваць на гэтай прыладзе</string>
     <string name="patcher_installed_conflict_title">Патрабуецца выдаленне</string>
-    <string name="patcher_installed_conflict_body">"Morphe падпісвае прапатчаныя праграмы ўласным сертыфікатам, які адрозніваецца ад арыгінальнага. Android патрабуе выдалення існуючай версіі перад усталёўкай прапатчанай праграмы.
+    <string name="patcher_installed_conflict_body">"Capy Manager падпісвае прапатчаныя праграмы ўласным сертыфікатам, які адрозніваецца ад арыгінальнага. Android патрабуе выдалення існуючай версіі перад усталёўкай прапатчанай праграмы.
 
 Выдаленне назаўсёды сцярэ ўсе даныя праграмы"</string>
     <string name="patcher_install_error_title">Памылка ўсталёўкі</string>
@@ -701,8 +701,8 @@
     <string name="patcher_patches_excluded_for_installer">Недаступна для гэтага спосабу ўсталёўкі і выключана: %s</string>
     <string name="patcher_storage_permission_dialog_title">Няма доступу да шляху сховішча</string>
     <string name="patcher_incompatible_patcher_title">Патрабуецца абнаўленне</string>
-    <string name="patcher_incompatible_patcher_description">Крыніца &lt;b&gt;%1$s&lt;/b&gt; патрабуе патчера &lt;b&gt;%2$s&lt;/b&gt; або больш новай версіі. Абнавіце Morphe, каб выкарыстаць яе</string>
-    <string name="patcher_storage_permission_description_api30">Адзін або некалькі варыянтаў патчаў указваюць на шляхі, якія Morphe не можа прачытаць. Прадастаўце доступ да сховішча і націсніце кнопку, тады патчынг пачнецца аўтаматычна</string>
+    <string name="patcher_incompatible_patcher_description">Крыніца &lt;b&gt;%1$s&lt;/b&gt; патрабуе патчера &lt;b&gt;%2$s&lt;/b&gt; або больш новай версіі. Абнавіце Capy Manager, каб выкарыстаць яе</string>
+    <string name="patcher_storage_permission_description_api30">Адзін або некалькі варыянтаў патчаў указваюць на шляхі, якія Capy Manager не можа прачытаць. Прадастаўце доступ да сховішча і націсніце кнопку, тады патчынг пачнецца аўтаматычна</string>
     <string name="patcher_storage_permission_description_legacy">Адзін або некалькі варыянтаў патчаў указваюць на шляхі, да якіх няма доступу. Абнавіце шляхі ў наладах патчаў і паспрабуйце зноў</string>
     <string name="patcher_storage_permission_grant">Даць дазвол на доступ да сховішча</string>
     <string name="patcher_storage_permission_denied_warning">Даступ да сховішча быў адмаўлены. Прадастаўце дазвол на выкарыстанне гэтага шляху або перамясціце файлы ў прыватную дырэкторыю праграмы</string>
@@ -738,7 +738,7 @@
     <string name="patcher_task_writing_apk">Запіс APK-файла</string>
     <!-- Battery optimization pre-flight dialog -->
     <string name="battery_optimization_dialog_title">Ахова патчынга ў фоне</string>
-    <string name="battery_optimization_dialog_description">Некаторыя прылады могуць спыніць працу патчера, калі праграма зведзена. Дазвольце Morphe працаваць без абмежаванняў па акумулятары, каб патчынг завяршаўся надзейна</string>
+    <string name="battery_optimization_dialog_description">Некаторыя прылады могуць спыніць працу патчера, калі праграма зведзена. Дазвольце Capy Manager працаваць без абмежаванняў па акумулятары, каб патчынг завяршаўся надзейна</string>
     <string name="battery_optimization_not_now">Не цяпер</string>
     <!-- Patcher Screen - Patcher Worker -->
     <string name="patcher_notification_title">Ідзе працэс патчавання…</string>
@@ -784,7 +784,7 @@
     <string name="plugin_activity_dialog_body">Для працягу працы з гэтым плагінам патрабуецца ўзаемадзеянне карыстальніка</string>
     <string name="patcher_process_killed_message">Сістэма спыніла патчар да яго завяршэння, звычайна для вызвалення памяці. Закрыйце іншыя праграмы і паспрабуйце зноў</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe быў закрыты да завяршэння патчынга. Паспрабуйце яшчэ раз</string>
+    <string name="patcher_interrupted_message">Capy Manager быў закрыты да завяршэння патчынга. Паспрабуйце яшчэ раз</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Патчар завяршыў працу з памылкай. Калі гэта паўторыцца, выключыце %1$s і паведаміце пра праблему, прыклаўшы лог</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -794,8 +794,8 @@
     <string name="install_ignore_signature">Усё роўна ўсталяваць</string>
     <string name="install_ignore_signature_description">Захоўвае даныя праграмы, але працуе толькі ў выпадку, калі root-модуль адключае праверку подпісу Android</string>
     <string name="uninstall_app_fail">Не ўдалося выдаліць праграму: %s</string>
-    <string name="uninstall_app_unverified">Застаўлена на месцы: Morphe не змогла пацвердзіць, што ўсталяваная праграма з\'яўляецца той зборкай, якую яна патчыла</string>
-    <string name="launch_app_unverified">Morphe не змогла пацвердзіць, што ўсталяваная праграма з\'яўляецца той зборкай, якую яна патчыла</string>
+    <string name="uninstall_app_unverified">Застаўлена на месцы: Capy Manager не змогла пацвердзіць, што ўсталяваная праграма з\'яўляецца той зборкай, якую яна патчыла</string>
+    <string name="launch_app_unverified">Capy Manager не змогла пацвердзіць, што ўсталяваная праграма з\'яўляецца той зборкай, якую яна патчыла</string>
     <string name="uninstall_timeout">Час выдалення скончыўся</string>
     <string name="save_apk_success">APK захаваны</string>
     <string name="saved_app_export_failed">Не ўдалося экспартаваць патчаную праграму</string>
@@ -889,7 +889,7 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Мова праграмы</string>
     <string name="settings_appearance_app_language_current">Бягучая мова</string>
-    <string name="settings_appearance_translate">Дапамажці ў перакладзе Morphe</string>
+    <string name="settings_appearance_translate">Дапамажці ў перакладзе Capy Manager</string>
     <string name="settings_appearance_translations_info_title">Пераклады для некаторых моў могуць адсутнічаць або быць няпоўнымі</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Маштаб інтэрфейсу</string>
@@ -921,7 +921,7 @@
     <string name="settings_appearance_app_card_colors_bundle_description">Выкарыстаць тут уласны колер кожнай праграмы або крыніцы, які будзе аўтаматычна адцянёны для адпаведнасці</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Іконка праграмы</string>
-    <string name="settings_appearance_app_icon_selector_description">Як Morphe выглядае на вашым галоўным экране і ў меню праграм</string>
+    <string name="settings_appearance_app_icon_selector_description">Як Capy Manager выглядае на вашым галоўным экране і ў меню праграм</string>
     <string name="settings_appearance_app_icon_default">Звычайны</string>
     <string name="settings_appearance_app_icon_light_2">Неба</string>
     <string name="settings_appearance_app_icon_light_3">Захад сонца</string>
@@ -945,23 +945,23 @@
     <string name="settings_appearance_app_icon_mark_black">Чорны</string>
     <string name="settings_appearance_app_icon_change_dialog_title">Змяніць колер іконкі?</string>
     <!-- %s is the name of the icon picked -->
-    <string name="settings_appearance_app_icon_change_restarts">Morphe перазагрузіцца, каб пераключыцца на &lt;b&gt;%s&lt;/b&gt;</string>
+    <string name="settings_appearance_app_icon_change_restarts">Capy Manager перазагрузіцца, каб пераключыцца на &lt;b&gt;%s&lt;/b&gt;</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="settings_appearance_app_icon_change_dialog_confirm">Змяніць іконку</string>
     <!-- Settings - Advanced Tab - Updates Section -->
     <string name="settings_advanced_updates_manager_prereleases">Перадвыпускныя абнаўленні</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
-    <string name="settings_advanced_updates_manager_prereleases_description">Ранні доступ да новых версій Morphe</string>
+    <string name="settings_advanced_updates_manager_prereleases_description">Ранні доступ да новых версій Capy Manager</string>
     <string name="settings_advanced_updates_prerelease_warning_title">Уключыць перадвыпускныя абнаўленні?</string>
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
-    <string name="settings_advanced_updates_prerelease_warning_message">"Перадвыпускныя версіі Morphe ўсё яшчэ знаходзяцца ў распрацоўцы і могуць быць нестабільнымі.
+    <string name="settings_advanced_updates_prerelease_warning_message">"Перадвыпускныя версіі Capy Manager ўсё яшчэ знаходзяцца ў распрацоўцы і могуць быць нестабільнымі.
 
 Патчы не закранаюцца: уключыце перадвыпускныя патчы для кожнай крыніцы ў спісе крыніц патчаў"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Аўтаматычныя абнаўленні</string>
-    <string name="settings_auto_updates_description">Што Morphe робіць з абнаўленнямі пры запуску. «Цягніце, каб абнавіць» заўсёды працягае праверку</string>
+    <string name="settings_auto_updates_description">Што Capy Manager робіць з абнаўленнямі пры запуску. «Цягніце, каб абнавіць» заўсёды працягае праверку</string>
     <string name="settings_auto_updates_download">Спампаваць аўтаматычна</string>
-    <string name="settings_auto_updates_download_description">Праверяе наяўнасць абнаўленняў пры запуску Morphe і спампоўвае абнаўленні патчаў праз любую сетку</string>
+    <string name="settings_auto_updates_download_description">Праверяе наяўнасць абнаўленняў пры запуску Capy Manager і спампоўвае абнаўленні патчаў праз любую сетку</string>
     <string name="settings_auto_updates_wifi_only">Спампаваць толькі праз Wi-Fi</string>
     <string name="settings_auto_updates_wifi_only_description">Пры выкарыстанні мабільных даных толькі праверяе і паказвае даступнае</string>
     <string name="settings_auto_updates_check_only">Толькі праверыць</string>
@@ -982,27 +982,27 @@
     <string name="settings_advanced_external_batch_patch">Дазволіць знешнія трыгеры</string>
     <string name="settings_advanced_external_batch_patch_description">Дазваляе праграмам аўтаматызацыі запускаць пакетнае патчаванне</string>
     <string name="external_batch_patch_title">Запусціць пакетнае патчаванне?</string>
-    <string name="external_batch_patch_description">%s хоча, каб Morphe патчыў і ўсталёўваў праграмы</string>
+    <string name="external_batch_patch_description">%s хоча, каб Capy Manager патчыў і ўсталёўваў праграмы</string>
     <string name="external_batch_patch_trust_caller">Заўсёды дазваляць гэтай праграме</string>
     <string name="external_batch_patch_unknown_caller">Невядомая праграма</string>
     <!-- Notification content -->
     <string name="notification_bundle_update_title">Даступныя новыя патчы</string>
     <string name="notification_update_text">Версія %s гатовая да спампоўкі</string>
-    <string name="notification_bundle_update_text_unversioned">Націсніце, каб адкрыць Morphe і абнавіць</string>
+    <string name="notification_bundle_update_text_unversioned">Націсніце, каб адкрыць Capy Manager і абнавіць</string>
     <string name="notification_permission_dialog_title">Дазволіць апавешчэнні</string>
-    <string name="notification_permission_dialog_description">Morphe патрабуе дазволу на адпраўку паведамленняў, каб паведаміць вас, калі ў фонавым рэжыме з\'явяцца абнаўленні</string>
+    <string name="notification_permission_dialog_description">Capy Manager патрабуе дазволу на адпраўку паведамленняў, каб паведаміць вас, калі ў фонавым рэжыме з\'явяцца абнаўленні</string>
     <string name="notification_post_patch_dialog_title">Ці жадаеце вы атрымліваць апавешчэнні, калі з\'явяцца абнаўленні?</string>
-    <string name="notification_channel_manager_updates">Абнаўленні Morphe</string>
-    <string name="notification_channel_manager_updates_description">Апавяшчэнні пра новыя рэлізы Morphe</string>
+    <string name="notification_channel_manager_updates">Абнаўленні Capy Manager</string>
+    <string name="notification_channel_manager_updates_description">Апавяшчэнні пра новыя рэлізы Capy Manager</string>
     <string name="notification_channel_patch_updates">Абнаўленні патчаў</string>
     <string name="notification_channel_patch_updates_description">Апавяшчэнні пра новыя рэлізы патчаў</string>
-    <string name="notification_channel_patcher_description">Паказваецца, пакуль Morphe патчыць праграму ў фоне</string>
+    <string name="notification_channel_patcher_description">Паказваецца, пакуль Capy Manager патчыць праграму ў фоне</string>
     <string name="notification_channel_patching_results">Вынікі патчынгу</string>
-    <string name="notification_channel_patching_results_description">Калі патчынг заканчваецца або ўсталёўка чакае вас, пакуль Morphe знаходзіцца ў фоне</string>
+    <string name="notification_channel_patching_results_description">Калі патчынг заканчваецца або ўсталёўка чакае вас, пакуль Capy Manager знаходзіцца ў фоне</string>
     <string name="notification_channel_mounted_apps">Замацаваныя праграмы</string>
     <string name="notification_channel_mounted_apps_description">Калі іншая версія замяніла прымацаную праграму і яе патч больш не прымяняецца</string>
     <string name="notification_mount_replaced_title">%1$s больш не патчаваная</string>
-    <string name="notification_mount_replaced_text">v%1$s замяніла патчаную v%2$s. Адкрыйце Morphe, каб аднавіць яе</string>
+    <string name="notification_mount_replaced_text">v%1$s замяніла патчаную v%2$s. Адкрыйце Capy Manager, каб аднавіць яе</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">Рэжым эксперта</string>
     <string name="settings_advanced_expert_mode_description">Разблакіруе пашырэныя налады патчавання і опцыі патчаў</string>
@@ -1029,7 +1029,7 @@
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">Не ўдалося звязацца з %s, каб праверыць гэты токен</string>
     <string name="settings_advanced_github_pat_export_include_label">Уключыць у экспарт налад</string>
-    <string name="settings_advanced_access_token_export_include_supporting">Дадае вашы токены да экспартаваных налад Morphe</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Дадае вашы токены да экспартаваных налад Capy Manager</string>
     <string name="settings_advanced_access_token_export_warning">Не перадавайце свае токены іншым. Калі вы ўключаеце іх у экспарт налад, трымайце гэты файл у сакрэце, бо ён іх змяшчае</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Параметры патчаў</string>
@@ -1123,7 +1123,7 @@ morphe_header_custom_dark.png
     <string name="installer_status_not_supported">Не падтрымліваецца для гэтага дзеяння</string>
     <string name="installer_status_shizuku_not_installed">Усталюйце Shizuku або Sui, каб скарыстацца гэтым варыянтам</string>
     <string name="installer_status_shizuku_not_running">Запусціце Shizuku або Sui і паспрабуйце зноў</string>
-    <string name="installer_status_shizuku_permission">Даць дазвол Morphe ў праграме Shizuku</string>
+    <string name="installer_status_shizuku_permission">Даць дазвол Capy Manager ў праграме Shizuku</string>
     <string name="installer_mount_warning_install">Рэжым патчынгу ўсталяваны на root mount. Гэтая захаваная праграма была ўсталявана не праз mount</string>
     <string name="mount_version_mismatch_message">Версія стандартнай праграмы (%2$s) не супадае з версіяй патчанай праграмы (%1$s). Мантуйце адпаведную стандартную версію, а затым паспрабуйце зноў</string>
     <string name="mount_stock_restore_failed_message">Android адхіліў захаваны арыгінальны APK. Усталюйце адпаведную стандартную версію, а затым паспрабуйце мантаваць зноў</string>
@@ -1169,7 +1169,7 @@ morphe_header_custom_dark.png
     <string name="settings_ignore_install_target_rules">Ігнараваць патрабаванні да мэты ўсталёўкі</string>
     <string name="settings_ignore_install_target_rules_description">Дазваляе выключаць патчы, якія патрабуюцца для мэты ўсталёўкі, і ўключаць тыя, якія яна выключае. Патчаная праграма можа не працаваць</string>
     <string name="settings_auto_uninstall_warning_title">Уключыць аўтаматычнае выдаленне?</string>
-    <string name="settings_auto_uninstall_warning_message">Калі Android паведамляе пра канфлікт подпісаў падчас аўтаматычнай усталёўкі Shizuku, Morphe выдаліць існуючую праграму перад усталёўкай патчанага APK</string>
+    <string name="settings_auto_uninstall_warning_message">Калі Android паведамляе пра канфлікт подпісаў падчас аўтаматычнай усталёўкі Shizuku, Capy Manager выдаліць існуючую праграму перад усталёўкай патчанага APK</string>
     <string name="settings_auto_uninstall_warning_risk">Гэта можа прывесці да выдалення даных праграмы. Калі патчаны APK не ўдаецца ўсталяваць пасля выдалення, папярэдняя праграма можа быць ужо страчаная</string>
     <string name="installer_shizuku_status_action">Праверыць статус Shizuku</string>
     <string name="installer_shizuku_status_title">Статус Shizuku</string>
@@ -1187,7 +1187,7 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_install_fail_with_details">"Усталёўка Shizuku не ўдалася: %1$s
 
 Падрабязнасці: %2$s"</string>
-    <string name="installer_shizuku_error_permission">Адсутнічае дазвол Shizuku. Прадастаўце дазвол праграме Morphe і паспрабуйце зноў</string>
+    <string name="installer_shizuku_error_permission">Адсутнічае дазвол Shizuku. Прадастаўце дазвол праграме Capy Manager і паспрабуйце зноў</string>
     <string name="installer_shizuku_error_timeout">Shizuku не вернуў вынік усталёўкі. Пераканайцеся, што праграма ўсё яшчэ працуе, і паспрабуйце зноў</string>
     <string name="installer_shizuku_error_downgrade">Android заблакаваў гэта, бо гэта прывяло б да паніжэння версіі ўсталяванай праграмы</string>
     <string name="installer_shizuku_error_signature">Android заблакаваў гэта, бо ўсталяваная праграма мае іншы подпіс</string>
@@ -1198,13 +1198,13 @@ morphe_header_custom_dark.png
     <string name="settings_system_battery_optimization_description">Пакідае патчэр працуючым, калі праграма зведзена</string>
     <string name="settings_system_process_runtime">Асяроддзе выканання патчара</string>
     <string name="settings_system_jvm_runtime_enable">Выкарыстоўваць убудаваную VM</string>
-    <string name="settings_system_jvm_runtime_description">Патчы ў уласнай Java VM Morphe, якая можа выкарыстоўваць больш памяці. Выключыце, каб выкарыстоўваць runtime Android</string>
+    <string name="settings_system_jvm_runtime_description">Патчы ў уласнай Java VM Capy Manager, якая можа выкарыстоўваць больш памяці. Выключыце, каб выкарыстоўваць runtime Android</string>
     <string name="settings_system_jvm_runtime_unavailable">Патрабуецца прылада ARM або 64-бітная x86</string>
     <string name="settings_system_patcher_completion_sound">Гук завяршэння</string>
     <string name="settings_system_patcher_completion_sound_description">Прайграе асобны сігнал поспеху або памылкі пасля завяршэння патчынга</string>
     <!-- Settings - System Tab - Notifications Section -->
     <string name="settings_system_notifications">Апавяшчэнні</string>
-    <string name="settings_system_notifications_description">Як Morphe інфармуе вас</string>
+    <string name="settings_system_notifications_description">Як Capy Manager інфармуе вас</string>
     <string name="settings_system_notifications_success_sound">Сігнал поспеху</string>
     <string name="settings_system_notifications_error_sound">Сігнал памылкі</string>
     <string name="settings_system_notifications_sound_default">Звычайны</string>
@@ -1216,8 +1216,8 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Ключ падпіса</string>
     <string name="settings_system_signing_key_description">Рэзервуе або аднаўляе ключ, які падпісвае патчаныя праграмы</string>
-    <string name="settings_system_signing_key_dialog_description">Кожная праграма, якую патчыць Morphe, падпісваецца гэтым ключом. Захавайце копію: без яе патчаныя праграмы можна будзе абнавіць толькі пасля іх выдалення</string>
-    <string name="settings_system_signing_key_missing">Morphe створыць яго пры першым патчынгу</string>
+    <string name="settings_system_signing_key_dialog_description">Кожная праграма, якую патчыць Capy Manager, падпісваецца гэтым ключом. Захавайце копію: без яе патчаныя праграмы можна будзе абнавіць толькі пасля іх выдалення</string>
+    <string name="settings_system_signing_key_missing">Capy Manager створыць яго пры першым патчынгу</string>
     <string name="settings_system_signing_key_created">Створана %s</string>
     <string name="settings_system_signing_key_fingerprint">Адбітак SHA-256</string>
     <string name="settings_system_backup_appearance_description">Тэма, колеры і мова</string>
@@ -1239,31 +1239,31 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">Не ўдалося экспартаваць сховішча ключоў</string>
     <string name="settings_system_show_password_field">Паказаць пароль</string>
     <string name="settings_system_hide_password_field">Схаваць пароль</string>
-    <string name="settings_system_morphe_settings">Налады Morphe</string>
-    <string name="settings_system_import_manager_settings_description">Рэзервуе і аднаўляе вашы налады Morphe</string>
-    <string name="settings_system_export_manager_settings_title">Экспартаваць налады Morphe</string>
+    <string name="settings_system_morphe_settings">Налады Capy Manager</string>
+    <string name="settings_system_import_manager_settings_description">Рэзервуе і аднаўляе вашы налады Capy Manager</string>
+    <string name="settings_system_export_manager_settings_title">Экспартаваць налады Capy Manager</string>
     <string name="settings_system_export_manager_settings_description">Запіс выбраных налад у файл</string>
     <string name="settings_system_import_manager_settings_file_description">Аднаўленне налад з файла рэзервовай копіі</string>
     <string name="settings_system_auto_backup">Аўтаматычнае рэзервованне</string>
     <string name="settings_system_auto_backup_switch">Рэзерваваць аўтаматычна</string>
     <string name="settings_system_auto_backup_now">Рэзерваваць зараз</string>
     <string name="settings_system_auto_backup_saved">Рэзервовая копія захавана</string>
-    <string name="settings_system_auto_backup_interval_description">Morphe чакае прыкладна столькі часу пасля стварэння копіі, перш чым стварыць наступную</string>
-    <string name="settings_system_auto_backup_description">Запіс налад Morphe ў выбраную вамі папку</string>
+    <string name="settings_system_auto_backup_interval_description">Capy Manager чакае прыкладна столькі часу пасля стварэння копіі, перш чым стварыць наступную</string>
+    <string name="settings_system_auto_backup_description">Запіс налад Capy Manager ў выбраную вамі папку</string>
     <string name="settings_system_auto_backup_last">Апошні раз рэзервавана: %s</string>
     <string name="settings_system_auto_backup_folder">Папка</string>
-    <string name="settings_system_auto_backup_folder_name">Рэзэрвовыя копіі Morphe</string>
+    <string name="settings_system_auto_backup_folder_name">Рэзэрвовыя копіі Capy Manager</string>
     <string name="settings_system_auto_backup_folder_failed">Не ўдалося выкарыстаць гэтую папку: %s</string>
     <string name="settings_system_auto_backup_interval">Частата рэзервовага капіявання</string>
     <string name="settings_system_auto_backup_signing_key">Уключыць ключ падпіса</string>
     <string name="settings_system_auto_backup_signing_key_description">Захоўвае ключ, які падпісвае патчаныя праграмы, побач з наладамі</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Зрабіць рэзервовую копію ключа падпіса?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">Любы, хто атрымае гэты файл, зможа падпісваць абнаўленні, якія ўсталёўваюцца паверх вашых патчаных праграм. Трымайце папку ў сакрэце і перадавайце яе толькі на свае прылады</string>
-    <string name="settings_system_auto_backup_footer">Копія захраняецца, калі вы пакідаеце Morphe пасля змены чаго-небудзь. Захоўваюцца найноўшыя %s</string>
+    <string name="settings_system_auto_backup_footer">Копія захраняецца, калі вы пакідаеце Capy Manager пасля змены чаго-небудзь. Захоўваюцца найноўшыя %s</string>
     <string name="settings_system_auto_backup_failed">Апошнюю рэзервовую копію не ўдалося захаваць. Выберыце папку паўторна</string>
-    <string name="settings_system_import_manager_settings_fail">Не ўдалося імпартаваць налады Morphe: %s</string>
-    <string name="settings_system_import_manager_settings_success">Налады Morphe імпартаваны</string>
-    <string name="settings_system_import_manager_settings_mode_title">Імпартаваць налады Morphe</string>
+    <string name="settings_system_import_manager_settings_fail">Не ўдалося імпартаваць налады Capy Manager: %s</string>
+    <string name="settings_system_import_manager_settings_success">Налады Capy Manager імпартаваны</string>
+    <string name="settings_system_import_manager_settings_mode_title">Імпартаваць налады Capy Manager</string>
     <string name="settings_system_import_manager_settings_mode_description">Выберыце, як павінны прымяняцца імпартаваныя налады і крыніцы</string>
     <string name="settings_system_import_selections_mode_title">Імпартаваць выбары патчаў</string>
     <string name="settings_system_import_selections_mode_description">Выберыце, як павінны прымяняцца імпартаваныя выбары і опцыі патчаў</string>
@@ -1271,8 +1271,8 @@ morphe_header_custom_dark.png
     <string name="import_mode_replace_description">Дакладна адпавядаць рэзервовай копіі. Элементы, якіх няма ў рэзервовай копіі, будуць выдалены</string>
     <string name="import_mode_merge_title">Аб\'яднаць з існуючымі</string>
     <string name="import_mode_merge_description">Дадаць адсутныя элементы з рэзервовай копіі. Існуючыя элементы застаюцца без змен</string>
-    <string name="settings_system_export_manager_settings_fail">Не ўдалося экспартаваць налады Morphe: %s</string>
-    <string name="settings_system_export_manager_settings_success">Налады Morphe экспартаваны</string>
+    <string name="settings_system_export_manager_settings_fail">Не ўдалося экспартаваць налады Capy Manager: %s</string>
+    <string name="settings_system_export_manager_settings_success">Налады Capy Manager экспартаваны</string>
     <string name="settings_system_export_debug_logs">Экспартаваць лагі адладкі</string>
     <string name="settings_system_export_debug_logs_description">Захоўвае сістэмныя логі для пошуку і выпраўлення памылак</string>
     <string name="settings_system_export_debug_logs_export_read_failed">Не ўдалося прачытаць логі (код выхаду %s)</string>
@@ -1313,7 +1313,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_clear_anyway">Усё роўна ачысціць</string>
     <string name="settings_system_storage_nothing_to_clear">Няма чаго ачышчаць</string>
     <string name="settings_system_storage_open_app_info_title">Адкрыць сховішча праграмы Android</string>
-    <string name="settings_system_storage_open_app_info_description">Кіруйце данымі Morphe або ачысціце іх праз сістэмныя налады</string>
+    <string name="settings_system_storage_open_app_info_description">Кіруйце данымі Capy Manager або ачысціце іх праз сістэмныя налады</string>
     <string name="settings_system_save_original_apks_title">Захоўваць арыгінальныя APK</string>
     <string name="settings_system_save_original_apks_description">Выкарыстоўваць арыгінальны APK пры паўторным патчынгу, без паўторнага выбару файла</string>
     <string name="settings_system_save_patched_apks_title">Захоўваць патчаныя APK</string>
@@ -1367,13 +1367,13 @@ morphe_header_custom_dark.png
     <string name="copy_selection_available_format">%1$s з %2$s даступна</string>
     <!-- Settings - System Tab - Custom file picker -->
     <string name="settings_system_custom_file_picker">Уласны выбар файлаў</string>
-    <string name="settings_system_custom_file_picker_description">Выкарыстоўвае ўбудаваны выбар файлаў Morphe замест сістэмнага</string>
+    <string name="settings_system_custom_file_picker_description">Выкарыстоўвае ўбудаваны выбар файлаў Capy Manager замест сістэмнага</string>
     <!-- Settings - System Tab - APK download helper -->
     <string name="settings_system_apk_download_helper">Дапаможнік па спампоўванні APK</string>
     <string name="settings_system_apk_download_helper_trusted_count">Давярэныя: %1$d з %2$d</string>
     <string name="settings_system_apk_download_helper_dialog_description">Дапаможныя прыкладанні могуць спампаваць для вас арыгінальныя APK. У інструкцыях па спампоўванні прапаноўваюцца толькі тыя, якім вы давяраеце</string>
     <string name="settings_system_apk_download_helper_trust_title">Давяраць гэтаму памочніку?</string>
-    <string name="settings_system_apk_download_helper_warning">APK паступае з дапаможнага прыкладання, таму давярайце толькі знаёмым прыкладанням. Morphe ўсё роўна правярае пакет, версію і подпіс кожнага файла перад патчынгам</string>
+    <string name="settings_system_apk_download_helper_warning">APK паступае з дапаможнага прыкладання, таму давярайце толькі знаёмым прыкладанням. Capy Manager ўсё роўна правярае пакет, версію і подпіс кожнага файла перад патчынгам</string>
     <string name="settings_system_apk_download_helper_installed_by">Усталявана %s</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">Усталёўшчык невядомы</string>
     <string name="settings_system_apk_download_helper_open_directly">Адкрыць памочніка адразу</string>
@@ -1431,7 +1431,7 @@ morphe_header_custom_dark.png
     <string name="people_more">І яшчэ %s чалавек</string>
     <string name="people_unavailable">Не ўдалося загрузіць спіс</string>
     <string name="opensource_licenses">Ліцэнзіі адкрытага кода</string>
-    <string name="opensource_licenses_description">Бібліятэкі, на якіх пабудавана Morphe</string>
+    <string name="opensource_licenses_description">Бібліятэкі, на якіх пабудавана Capy Manager</string>
     <string name="opensource_licenses_search">Пошук бібліятэк і ліцэнзій</string>
     <!-- Easter egg offered after seven taps on the version in the About dialog -->
     <string name="easter_egg_pill_title">Выбар</string>
@@ -1456,12 +1456,12 @@ morphe_header_custom_dark.png
     <string name="settings_section_patcher">Патчар</string>
     <string name="settings_section_updates">Абнаўленні</string>
     <string name="settings_section_patching">Патчынг</string>
-    <string name="settings_section_appearance_summary">Як выглядае Morphe</string>
+    <string name="settings_section_appearance_summary">Як выглядае Capy Manager</string>
     <string name="settings_section_patch_options_summary">Чым просты рэжым патчыць праграмы</string>
     <string name="settings_section_general">Агульныя</string>
     <string name="settings_section_patcher_summary">Як праграмы патчуюцца на гэтай прыладзе</string>
     <string name="settings_section_help_info">Дапамога &amp; інфа</string>
-    <string name="settings_section_about_summary">Больш пра Morphe і атрыманне дапамогі</string>
+    <string name="settings_section_about_summary">Больш пра Capy Manager і атрыманне дапамогі</string>
     <string name="settings_section_local_files">Файлы</string>
     <string name="settings_section_backup">Рэзервовае капіраванне</string>
     <string name="settings_section_import_export">Імпарт і экспарт</string>
@@ -1625,7 +1625,7 @@ morphe_header_custom_dark.png
     <string name="update_completed">Абнаўленне ўсталявана</string>
     <string name="install_update_manager_failed">Не ўдалося ўсталяваць абнаўленне</string>
     <string name="installing_manager_update">Усталёўка абнаўлення…</string>
-    <string name="installing_manager_update_hint">Morphe закроецца для завяршэння абнаўлення</string>
+    <string name="installing_manager_update_hint">Capy Manager закроецца для завяршэння абнаўлення</string>
     <string name="downloading_manager_update">Спампоўка абнаўлення…</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <string name="manager_update_progress_downloaded">Спампавана %1$s МБ</string>
@@ -1646,7 +1646,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">Зрабіце рэзервную копію ключа, які падпісвае вашы патчаныя праграмы. Без яго іх можна будзе абнавіць толькі пасля выдалення</string>
     <string name="onboarding_swipe_title">Жэсты свайпа</string>
     <string name="onboarding_swipe_desc">Свайпайце ўправа па картцы праграмы, каб пабачыць даступныя патчы. Свайпайце ўлева, каб схаваць картку з галоўнага экрана</string>
-    <string name="onboarding_settings_desc">Наладзьце Morphe: знешні выгляд, пашыраныя параметры і сістэмныя інструменты</string>
+    <string name="onboarding_settings_desc">Наладзьце Capy Manager: знешні выгляд, пашыраныя параметры і сістэмныя інструменты</string>
     <string name="onboarding_sources_patches_desc">Націсніце, каб пабачыць усе патчы, даступныя з гэтай крыніцы</string>
     <string name="onboarding_sources_version_desc">Націсніце на версію, каб пабачыць поўны спіс змен для гэтай крыніцы</string>
     <string name="onboarding_sources_apps_desc">Націсніце, каб убачыць праграмы, якія патчыць гэтая крыніца, і выбраць, для якіх з іх прапанаваны патчы</string>
@@ -1658,7 +1658,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_system_file_picker_desc">Уключыце, каб выкарыстоўваць убудаваны праглядальнік файлаў замест сістэмнага выбіральніка пры выбары APK або сховішчаў ключоў</string>
     <!-- Tour prompt dialog shown after first successful patch install -->
     <string name="tour_prompt_title">Кароткі агляд функцый</string>
-    <string name="tour_prompt_desc">Хочаце кароткі агляд ключавых функцый Morphe?</string>
+    <string name="tour_prompt_desc">Хочаце кароткі агляд ключавых функцый Capy Manager?</string>
     <!-- Label of a footer button beside "Skip". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="tour_prompt_confirm">Паказаць</string>
     <string name="onboarding_restart_title">Агляд функцый</string>

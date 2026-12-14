@@ -10,6 +10,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import app.capytube.manager.ApkAutoDownloader
 import android.os.Build
 import android.os.StatFs
 import android.util.Log
@@ -175,6 +176,36 @@ class PatchFlow(
     /** True while a picked APK is loaded and checked in the background. */
     var processingApkSelection by mutableStateOf(false)
         private set
+
+    /** What the automatic download is doing, shown over the screen while it runs. */
+    var autoDownloadStatus by mutableStateOf<String?>(null)
+        private set
+
+    /** How far the automatic download is, null while it looks for the file. */
+    var autoDownloadProgress by mutableStateOf<Float?>(null)
+        private set
+
+    private val autoDownloader by lazy { ApkAutoDownloader(app) }
+
+    /** Downloads the APK the run asks for and hands it on; false if it could not. */
+    private suspend fun autoDownload(current: PatchFlowSession): Boolean {
+        val packageName = current.packageName ?: return false
+        val version = current.requestedVersion ?: return false
+        if (!autoDownloader.canDownload(packageName)) return false
+        processingApkSelection = true
+        val file = try {
+            autoDownloader.download(packageName, version) { text, progress -> autoDownloadStatus = text; autoDownloadProgress = progress }
+        } catch (e: Exception) {
+            Log.w(LOG_TAG, "Automatic download of $packageName $version failed", e)
+            null
+        } finally {
+            processingApkSelection = false
+            autoDownloadStatus = null
+            autoDownloadProgress = null
+        }
+        handleApkSelection(Uri.fromFile(file ?: return false))
+        return true
+    }
 
     var loadingInstalledApps by mutableStateOf(false)
         private set
@@ -411,6 +442,8 @@ class PatchFlow(
         if (shouldAutoUseSaved) {
             // Skip dialog and use saved APK directly
             handleSavedApkSelection()
+        } else if (!expertMode && autoDownload(current)) {
+            // Downloaded and handed on to the run
         } else {
             // Show dialog
             dialogs.advanceTo(HomeDialog.ApkAvailability)

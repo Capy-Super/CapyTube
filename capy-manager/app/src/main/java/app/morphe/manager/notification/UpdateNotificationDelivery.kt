@@ -14,7 +14,7 @@ import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
 import com.google.firebase.messaging.FirebaseMessaging
 
-private const val TAG = "Morphe UpdateDelivery"
+private const val TAG = "Capy Manager UpdateDelivery"
 
 /**
  * FCM topic strings used for update push notifications.
@@ -76,7 +76,7 @@ class UpdateNotificationDelivery(
             patchesPrereleases = DEFAULT_SOURCE_UID.toString() in prefs.bundlePrereleasesEnabled.get()
         )
 
-        if (enabled && !hasGms) {
+        if (enabled) {
             UpdateCheckWorker.schedule(app, prefs.updateCheckInterval.get())
         } else {
             UpdateCheckWorker.cancel(app)
@@ -84,6 +84,7 @@ class UpdateNotificationDelivery(
     }
 
     private fun syncTopics(enabled: Boolean, managerPrereleases: Boolean, patchesPrereleases: Boolean) {
+        if (true) return // CapyTube has no push server.
         val messaging = FirebaseMessaging.getInstance()
 
         if (!enabled) {

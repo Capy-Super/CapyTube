@@ -177,27 +177,20 @@ android {
         buildConfigField "String", "RECAPTCHA_ENTERPRISE_API_KEY", "\"${localProperties.get("recaptchaEnterpreise.apiKey", "")}\""
 
         ndk {
-            def requestedAbi = project.findProperty("abi")
-            // With -Pabi set, ABI splits below handle filtering; an ndk abiFilters
-            // would conflict with the split filters.
-            if (!requestedAbi) {
-                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
-            }
+            // -Pabi=arm64-v8a,x86_64 builds one APK for those processors (CapyTube ships arm64 and
+            // x86_64: a patched app loads Capycro-G's native code for its own processor).
+            abiFilters(*(project.findProperty("abi")?.toString()?.split(",") ?: ["armeabi-v7a", "arm64-v8a", "x86", "x86_64"]))
         }
     }
 
     // ABI splits: when -Pabi=<abi> is set, package ONLY that ABI's native libs
     // (ndk.abiFilters above does not strip jniLibs shipped inside AAR dependencies).
-    splits {
-        abi {
-            if (project.hasProperty("abi")) {
-                enable true
-                reset()
-                include project.property("abi")
-                universalApk false
-            } else {
-                enable false
-            }
+    // ndk.abiFilters does not strip the native libraries of AAR dependencies, so the other
+    // processors are left out by path.
+    packagingOptions {
+        jniLibs {
+            def wanted = project.findProperty("abi")?.toString()?.split(",")?.toList()
+            if (wanted) excludes += (["armeabi-v7a", "arm64-v8a", "x86", "x86_64"] - wanted).collect { "lib/$it/**" }
         }
     }
 

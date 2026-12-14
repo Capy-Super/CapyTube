@@ -595,7 +595,7 @@ class ImportExportViewModel(
      * Shared by [exportDebugLogs].
      */
     private suspend fun writeDebugLogContent(writer: BufferedWriter): Int = withContext(Dispatchers.IO) {
-        writer.write("=== Morphe Manager Debug Log ===\n")
+        writer.write("=== Capy Manager Debug Log ===\n")
         writer.write("Date       : ${LocalDateTime.now()}\n")
         writer.write("Version    : ${BuildConfig.VERSION_NAME}\n")
         writer.write("App mode   : ${if (Process.is64Bit()) "64-bit" else "32-bit"} (${app.processAbi() ?: "unknown ABI"})\n")
@@ -687,7 +687,7 @@ class ImportExportViewModel(
 
     companion object {
         private val knownPasswords = arrayOf("Morphe", "s3cur3p@ssw0rd")
-        private val aliases = arrayOf(KeystoreManager.DEFAULT, "alias", "Morphe Key")
+        private val aliases = arrayOf(KeystoreManager.DEFAULT, "alias", "Capy Manager Key")
 
         // Enough for the end of a run and the restart that followed it, with the run before for comparison
         private const val DEBUG_LOG_PROCESS_EXITS = 6

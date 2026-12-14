@@ -49,7 +49,7 @@ class PM(
     private val signatureCache: ApkSignatureCache
 ) {
     private companion object {
-        const val TAG = "Morphe PM"
+        const val TAG = "Capy Manager PM"
 
         // Declares the permissions of the platform, whose redeclaration the system drops instead of refusing
         const val PLATFORM_PACKAGE = "android"

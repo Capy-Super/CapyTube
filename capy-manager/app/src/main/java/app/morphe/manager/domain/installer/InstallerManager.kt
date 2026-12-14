@@ -48,7 +48,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
 
-private const val TAG = "Morphe InstallerManager"
+private const val TAG = "Capy Manager InstallerManager"
 
 private val POLL_INTERVAL = 1.5.seconds
 

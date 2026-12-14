@@ -148,13 +148,13 @@ fun MorpheWordmark(
 }
 
 /** Width over height of the wordmark's viewport, cut to the edges of the letters. */
-private const val WORDMARK_ASPECT_RATIO = 428f / 106f
+private const val WORDMARK_ASPECT_RATIO = 557f / 106f
 
 /** How far a decoration's viewport reaches past the wordmark's on every side, as a share of its height. */
 private const val WORDMARK_BLEED = 0.5f
 
 /** How much of the wordmark's width its M takes, where the rest of the name starts. */
-private const val WORDMARK_LETTER_SHARE = 0.23f
+private const val WORDMARK_LETTER_SHARE = 0.164f
 
 /**
  * The wordmark's answer to a touch: a wave spreading from where it landed, and the toss of what the

@@ -26,7 +26,7 @@
     <string name="home_app_patch_sources_last">ప్రతి యాప్ ఒక్క మూలం మిగిలి ఉండాలి ప్యాచ్ చేయడానికి</string>
     <string name="android_11_bug_dialog_title">Android 11 బగ్గు </string>
     <string name="deep_link_add_source_title">మూలాన్ని జోడించు </string>
-    <string name="deep_link_add_source_message">మీరు Morpheకి ఈ ప్యాచ్ మూలాన్ని జోడించాలనుకుంటున్నారా? </string>
+    <string name="deep_link_add_source_message">మీరు Capy Managerకి ఈ ప్యాచ్ మూలాన్ని జోడించాలనుకుంటున్నారా? </string>
     <string name="deep_link_add_source_warning">మీరు నమ్మే మూలాలనే జోడించండి </string>
     <!-- Shown under the app a link was opened for -->
     <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
@@ -36,15 +36,15 @@
     <string name="mpp_import_unreadable">ఈ ఫైల్ను చదవలేం</string>
     <string name="incoming_file_not_patch_source">ఈ ఫైలు ఒక ప్యాచ్ మూలం కాదు</string>
     <!-- Home Screen - Update Notifications -->
-    <string name="home_update_available">Morphe అప్డేటు అందుబాటులోవుంది</string>
+    <string name="home_update_available">Capy Manager అప్డేటు అందుబాటులోవుంది</string>
     <string name="home_update_available_subtitle">కొత్త వెర్షను ఎక్కించడానికి సిద్ధంగుండి </string>
     <string name="home_blocked_source_title">నిషేధించిన ప్యాచు మూలం గుర్తించబడింది</string>
     <string name="home_blocked_source_subtitle">చూసి తీసేయడానికి నొక్కు</string>
     <string name="home_metadata_errors_title">కొన్ని ప్యాచు మూలాలు అందుబాటులోలేవు</string>
     <string name="home_metadata_errors_subtitle">మూలాలను సమీక్షించడానికి నొక్కు</string>
-    <string name="home_outdated_manager_title">Morphe పాతదైపోయింది</string>
+    <string name="home_outdated_manager_title">Capy Manager పాతదైపోయింది</string>
     <string name="home_outdated_manager_subtitle">కొన్ని ప్యాచు మూలాలకు కొత్త వెర్షను కావాలి</string>
-    <string name="home_held_back_title">ఒక ప్యాచు మూలం Morphe తో ఢీకొనుండి </string>
+    <string name="home_held_back_title">ఒక ప్యాచు మూలం Capy Manager తో ఢీకొనుండి </string>
     <string name="home_held_back_subtitle"> అప్మొదలవుతానికి దాన్ని వదిలేసారు. చూడడానికి నొక్కు</string>
     <string name="home_source_updates_title">ప్యాచు అప్డేటు అందుబాటులోవుంది</string>
     <string name="home_source_updates_subtitle">వీటిని దించడానికి నొక్కు</string>

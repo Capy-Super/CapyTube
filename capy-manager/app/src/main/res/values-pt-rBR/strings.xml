@@ -35,7 +35,7 @@
     <string name="android_11_bug_dialog_title">Bug do Android 11</string>
     <string name="android_11_bug_dialog_description">A permissão de instalação do aplicativo deve ser concedida antecipadamente para evitar um bug no sistema Android 11 que afetará negativamente a experiência do usuário.</string>
     <string name="deep_link_add_source_title">Adicionar fonte</string>
-    <string name="deep_link_add_source_message">Quer adicionar essa fonte de modificações ao Morphe?</string>
+    <string name="deep_link_add_source_message">Quer adicionar essa fonte de modificações ao Capy Manager?</string>
     <string name="deep_link_add_source_warning">Adicione apenas fontes em que você confia</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Só este aplicativo foi adicionado. Você pode adicionar outros aplicativos na lista de aplicativos da fonte</string>
@@ -48,15 +48,15 @@
     <string name="mpp_import_unreadable">Este arquivo não pode ser lido</string>
     <string name="incoming_file_not_patch_source">Este arquivo não é uma fonte de modificação</string>
     <!-- Home Screen - Update Notifications -->
-    <string name="home_update_available">Atualização do Morphe disponível</string>
+    <string name="home_update_available">Atualização do Capy Manager disponível</string>
     <string name="home_update_available_subtitle">Nova versão pronta para instalar</string>
     <string name="home_blocked_source_title">Detectada fonte de modificações bloqueada</string>
     <string name="home_blocked_source_subtitle">Toque para analisar e remover</string>
     <string name="home_metadata_errors_title">Algumas fontes de modificações estão indisponíveis</string>
     <string name="home_metadata_errors_subtitle">Toque para consultar as fontes</string>
-    <string name="home_outdated_manager_title">O Morphe está desatualizado</string>
+    <string name="home_outdated_manager_title">O Capy Manager está desatualizado</string>
     <string name="home_outdated_manager_subtitle">Algumas fontes de modificações precisam de uma nova versão</string>
-    <string name="home_held_back_title">Uma fonte de modificações causou a falha do Morphe</string>
+    <string name="home_held_back_title">Uma fonte de modificações causou a falha do Capy Manager</string>
     <string name="home_held_back_subtitle">Essa etapa foi ignorada para que o aplicativo pudesse ser iniciado. Toque para revisar</string>
     <string name="home_source_updates_title">Atualizações de modificações disponíveis</string>
     <string name="home_source_updates_subtitle">Toque para baixá-las</string>
@@ -216,10 +216,10 @@
     <string name="sources_management_metadata_unavailable_hint">O arquivo de metadados remoto não está disponível. A aplicação de modificações com o pacote instalado ainda funciona, mas a atualização automática está desativada para esta fonte.</string>
     <string name="sources_management_metadata_unavailable_hint_missing">O pacote de modificações não pôde ser baixado. A URL de origem pode estar incorreta ou o arquivo não existe</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">O pacote de modificações não pôde ser baixado. A URL de origem pode estar incorreta ou o arquivo não existir. Toque para alterá-la</string>
-    <string name="sources_management_outdated_manager_badge">Atualize o Morphe</string>
-    <string name="sources_management_outdated_manager_hint">Esta fonte foi criada para o patcher %1$s, mas o Morphe %2$s já inclui o patcher %3$s. Atualize o Morphe para usá-lo</string>
+    <string name="sources_management_outdated_manager_badge">Atualize o Capy Manager</string>
+    <string name="sources_management_outdated_manager_hint">Esta fonte foi criada para o patcher %1$s, mas o Capy Manager %2$s já inclui o patcher %3$s. Atualize o Capy Manager para usá-lo</string>
     <string name="sources_management_held_back_badge">Falhou</string>
-    <string name="sources_management_held_back_hint">Esta fonte causou a falha do Morphe durante o carregamento, por isso está sendo ignorada. Atualize ou reimporte para tentar novamente</string>
+    <string name="sources_management_held_back_hint">Esta fonte causou a falha do Capy Manager durante o carregamento, por isso está sendo ignorada. Atualize ou reimporte para tentar novamente</string>
     <string name="sources_management_signed_by">Assinado por</string>
     <string name="sources_management_signing_key_changed_badge">Chave alterada</string>
     <string name="sources_management_signing_key_changed_hint">A versão mais recente não foi assinada pela chave que esta fonte usou anteriormente, por isso não foi instalada. Toque para revisá-la</string>
@@ -252,7 +252,7 @@
     <string name="sources_dialog_choose_apps_description">Escolha quais aplicativos dessa fonte manter depois que ela carregar.</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
     <string name="sources_dialog_community_notice_title">Fontes de modificações de terceiros</string>
-    <string name="sources_dialog_community_notice_message">"As fontes de modificações da comunidade são criadas e mantidas por seus próprios autores. O Morphe não analisa nem verifica patches de terceiros e não se responsabiliza pelo conteúdo deles ou pelo que fazem em seu dispositivo"</string>
+    <string name="sources_dialog_community_notice_message">"As fontes de modificações da comunidade são criadas e mantidas por seus próprios autores. O Capy Manager não analisa nem verifica patches de terceiros e não se responsabiliza pelo conteúdo deles ou pelo que fazem em seu dispositivo"</string>
     <string name="sources_update_success">Sucesso na atualização</string>
     <string name="sources_update_unavailable">Não há atualizações disponíveis</string>
     <string name="sources_download_fail">Falha ao baixar as fontes: %s</string>
@@ -285,16 +285,16 @@
     <string name="home_apk_helper_untrusted">Um aplicativo auxiliar está instalado, mas ainda não é confiado ainda, portanto, não é oferecido aqui</string>
     <string name="home_apk_helper_untrusted_action">Revisar auxiliares</string>
     <string name="home_apk_helper_title">Fazer o download com um aplicativo auxiliar</string>
-    <string name="home_apk_helper_description">O Morphe solicitará ao aplicativo auxiliar abaixo para fazer o download do APK original e devolver o arquivo de volta</string>
+    <string name="home_apk_helper_description">O Capy Manager solicitará ao aplicativo auxiliar abaixo para fazer o download do APK original e devolver o arquivo de volta</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_apk_helper_continue">Abrir o aplicativo auxiliar</string>
-    <string name="home_apk_helper_warning">Apenas continue se você confiar neste aplicativo auxiliar. O Morphe verifica o pacote, a versão e a assinatura de tudo o que receber antes de aplicar as modificações</string>
-    <string name="home_apk_helper_warning_unverified">Apenas continue se você confiar neste aplicativo auxiliar. O Morphe não pode verificar a assinatura deste APK, portanto, um arquivo modificado não seria detectado</string>
+    <string name="home_apk_helper_warning">Apenas continue se você confiar neste aplicativo auxiliar. O Capy Manager verifica o pacote, a versão e a assinatura de tudo o que receber antes de aplicar as modificações</string>
+    <string name="home_apk_helper_warning_unverified">Apenas continue se você confiar neste aplicativo auxiliar. O Capy Manager não pode verificar a assinatura deste APK, portanto, um arquivo modificado não seria detectado</string>
     <string name="home_apk_helper_no_result">O aplicativo auxiliar não devolveu um APK</string>
     <string name="home_apk_helper_no_access">O aplicativo auxiliar não concedeu acesso ao APK devolvido</string>
     <string name="home_apk_helper_no_package">O aplicativo auxiliar não informou qual aplicativo instalado usar</string>
     <string name="home_apk_helper_wrong_package">O aplicativo auxiliar retornou um aplicativo diferente daquele que está sendo modificado</string>
-    <string name="home_apk_helper_installed_unavailable">O Morphe não conseguiu usar o aplicativo instalado</string>
+    <string name="home_apk_helper_installed_unavailable">O Capy Manager não conseguiu usar o aplicativo instalado</string>
     <string name="home_apk_helper_installed_incompatible">A versão instalada não pode ser modificada</string>
     <string name="home_apk_use_saved_copy">Usar cópia salva</string>
     <string name="home_apk_use_installed_app">Usar aplicativo instalado</string>
@@ -302,7 +302,7 @@
     <string name="home_apk_use_installed_unverified">Não foi possível verificar a assinatura do aplicativo instalado, portanto, ele já pode estar modificado</string>
     <string name="home_unverified">Não verificado</string>
     <string name="home_install_verification_pending">Verificando instalação…</string>
-    <string name="home_app_info_install_unverified">O Morphe não pode confirmar se esta é a versão em que aplicou modificações. Reaplique-as ou reinstale o APK salvo para restaurar suas ações</string>
+    <string name="home_app_info_install_unverified">O Capy Manager não pode confirmar se esta é a versão em que aplicou modificações. Reaplique-as ou reinstale o APK salvo para restaurar suas ações</string>
     <string name="home_app_info_no_saved_apk">Nenhum APK salvo. A modificação exigirá selecionar o arquivo APK novamente</string>
     <string name="home_version_requires_android">Requer Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Não suportado neste dispositivo</string>
@@ -316,7 +316,7 @@
     <string name="home_download_instructions_step2_generic">Role a página para baixo e pressione o botão de download</string>
     <string name="home_download_instructions_step2_variant">Role a página para baixo e pressione o botão de download da principal &lt;b&gt;variante de APK&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_search">Abra um resultado de pesquisa de um site de sua confiança</string>
-    <string name="home_download_instructions_step2_search_note">O Morphe não se responsabiliza por esses sites. Ignore os que oferecem uma loja de aplicativos própria em vez de um arquivo APK</string>
+    <string name="home_download_instructions_step2_search_note">O Capy Manager não se responsabiliza por esses sites. Ignore os que oferecem uma loja de aplicativos própria em vez de um arquivo APK</string>
     <string name="home_download_instructions_step3_search">Nesse site, baixe o APK da versão &lt;b&gt;%s&lt;/b&gt; e não a mais recente</string>
     <string name="home_download_instructions_step3_search_any">Nesse site, baixe o APK do aplicativo. É possível aplicar modificações em &lt;b&gt;Qualquer versão&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_github">Em &lt;b&gt;Assets&lt;/b&gt; da versão &lt;b&gt;%s&lt;/b&gt;, pressione o arquivo terminado em &lt;b&gt;.apk&lt;/b&gt;</string>
@@ -327,11 +327,11 @@
     <string name="home_download_instructions_download_button_toast_3">A prática leva à perfeição e você está chegando lá 💪</string>
     <string name="home_download_instructions_download_button_toast_4">Ainda não chegou… ainda não chegou… 🙈</string>
     <string name="home_download_instructions_download_button_toast_5">OK, respeito a dedicação 🫡</string>
-    <string name="home_download_instructions_download_button_toast_6">Agora você é um testador oficial de botões do Morphe 🏅</string>
+    <string name="home_download_instructions_download_button_toast_6">Agora você é um testador oficial de botões do Capy Manager 🏅</string>
     <string name="home_download_instructions_step3">Aguarde o download terminar, e &lt;b&gt;não instale&lt;/b&gt; o APK</string>
     <string name="home_download_instructions_step3_mount">Aguarde o download terminar, então &lt;b&gt;instale o APK&lt;/b&gt;</string>
-    <string name="home_download_instructions_step4">Depois da conclusão do download, volte para o Morphe</string>
-    <string name="home_download_instructions_step4_mount">Após instalar o APK original, volte para o Morphe</string>
+    <string name="home_download_instructions_step4">Depois da conclusão do download, volte para o Capy Manager</string>
+    <string name="home_download_instructions_step4_mount">Após instalar o APK original, volte para o Capy Manager</string>
     <string name="home_download_instructions_continue_to">Continuar para %s</string>
     <string name="home_download_instructions_destination">a página de download</string>
     <string name="home_download_instructions_copy_link">Copiar link</string>
@@ -468,12 +468,12 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="adaptive_icon_themed">Temático</string>
     <string name="adaptive_icon_background_color">Cor de fundo</string>
     <string name="adaptive_icon_reset_transform">Redefinir posição e escala</string>
-    <string name="adaptive_icon_no_transparency_warning">Esta imagem não tem píxeis transparentes, então os ícones temáticos e de notificação mantêm o logotipo do Morphe</string>
+    <string name="adaptive_icon_no_transparency_warning">Esta imagem não tem píxeis transparentes, então os ícones temáticos e de notificação mantêm o logotipo do Capy Manager</string>
     <string name="adaptive_icon_created_success">Ícone adaptável criado com sucesso</string>
     <string name="adaptive_icon_creation_failed">Falha ao criar ícone adaptável</string>
     <string name="adaptive_icon_guide">Guia de criação de ícones</string>
     <string name="adaptive_icon_guide_png_title">Use uma imagem PNG com fundo transparente</string>
-    <string name="adaptive_icon_guide_png_body">Um logotipo com fundo transparente funciona melhor, com a cor de fundo escolhida abaixo. Uma imagem sem transparência, por outro lado, preenche o ícone inteiro, e os ícones temáticos e de notificação mantêm o logotipo do Morphe.</string>
+    <string name="adaptive_icon_guide_png_body">Um logotipo com fundo transparente funciona melhor, com a cor de fundo escolhida abaixo. Uma imagem sem transparência, por outro lado, preenche o ícone inteiro, e os ícones temáticos e de notificação mantêm o logotipo do Capy Manager.</string>
     <string name="adaptive_icon_guide_safe_zones_title">Zonas seguras</string>
     <string name="adaptive_icon_guide_safe_zones_body">O contorno mostra o formato do ícone do seu launcher, e tudo o que está fora dele é cortado. Outros launchers usam outros formatos, então mantenha os detalhes importantes no círculo tracejado, que todos os formatos mostram.</string>
     <string name="adaptive_icon_guide_notification_title">Ícone de notificação</string>
@@ -585,7 +585,7 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="home_app_info_version_restore">Instalado %1$s, modificado %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplicativo desinstalado</string>
     <string name="home_app_info_app_deleted_description">O aplicativo não está mais neste dispositivo. Modifique novamente para recuperá-lo</string>
-    <string name="home_app_info_not_patched_description">Uma versão sem modificações substituiu a versão que o Morphe modificou. Modifique novamente para restaurá-los</string>
+    <string name="home_app_info_not_patched_description">Uma versão sem modificações substituiu a versão que o Capy Manager modificou. Modifique novamente para restaurá-los</string>
     <string name="home_app_info_mount_replaced_description">Outra versão substituiu o aplicativo montado, então a modificação não se aplica mais. Restaurar coloca a versão modificada de volta</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">O Google Play atualizou o aplicativo montado, então a modificação não se aplica mais. Restaurar coloca a versão modificada de volta. Desative a atualização automática no Google Play para mantê-lo modificado</string>
     <string name="app_links_title">Links da web compatíveis</string>
@@ -604,8 +604,8 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="app_links_all_verified">Todos os links suportados estão configurados para abrir neste aplicativo</string>
     <string name="app_links_fix">Corrigir links</string>
     <string name="app_links_allow_shizuku">Permitir acesso ao Shizuku</string>
-    <string name="app_links_shizuku_permission_hint">Permite que o Morphe use o Shizuku para ativar esses links para você</string>
-    <string name="app_links_shizuku_not_running_hint">Inicie o Shizuku para permitir que o Morphe ative esses links para você</string>
+    <string name="app_links_shizuku_permission_hint">Permite que o Capy Manager use o Shizuku para ativar esses links para você</string>
+    <string name="app_links_shizuku_not_running_hint">Inicie o Shizuku para permitir que o Capy Manager ative esses links para você</string>
     <string name="configure">Configurar</string>
     <string name="patcher_rename_title">Isso instalará um clone</string>
     <string name="patcher_rename_description">As modificações criaram este aplicativo com um nome de pacote próprio, então instalá-lo adiciona um clone ao lado de &lt;b&gt;%s&lt;/b&gt; em vez de atualizá-lo</string>
@@ -619,7 +619,7 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="root_pre_patch_installer_description">Seu dispositivo tem acesso root. Escolha se este aplicativo deve ser modificado para montar em root ou instalação padrão</string>
     <string name="root_pre_patch_installer_mount_title">Modo de montagem root</string>
     <string name="root_pre_patch_installer_mount_description">Modificações para montagem root, então monta o APK sobre o aplicativo original correspondente. Sem necessidade de GmsCore</string>
-    <string name="root_mount_module_unmount_warning">Se o KernelSU tiver \"Desmontar módulos por padrão\" ativado, abra o KernelSU &gt; Superusuário &gt; o aplicativo que você montou &gt; Perfil &gt; Personalizado e desative \"Desmontar módulos\". Caso contrário, o APK montado com modificação pode não ter efeito, mesmo que o Morphe mostre que ele está montado</string>
+    <string name="root_mount_module_unmount_warning">Se o KernelSU tiver \"Desmontar módulos por padrão\" ativado, abra o KernelSU &gt; Superusuário &gt; o aplicativo que você montou &gt; Perfil &gt; Personalizado e desative \"Desmontar módulos\". Caso contrário, o APK montado com modificação pode não ter efeito, mesmo que o Capy Manager mostre que ele está montado</string>
     <string name="root_pre_patch_installer_standard_title">Modo de instalação padrão</string>
     <string name="root_pre_patch_installer_standard_description">Modifica como um APK normal com suporte ao GmsCore. Sua configuração de instalador é usada após a modificação</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
@@ -690,7 +690,7 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Criado para %s, então pode não rodar aqui. Salve para instalar nesse dispositivo</string>
     <string name="patcher_installed_conflict_title">Desinstalação necessária</string>
-    <string name="patcher_installed_conflict_body">"O Morphe assina os aplicativos modificados com um certificado próprio, que difere do original. O Android exige a remoção da versão existente antes que o aplicativo modificado possa ser instalado.
+    <string name="patcher_installed_conflict_body">"O Capy Manager assina os aplicativos modificados com um certificado próprio, que difere do original. O Android exige a remoção da versão existente antes que o aplicativo modificado possa ser instalado.
 
 A desinstalação apagará permanentemente todos os dados do aplicativo"</string>
     <string name="patcher_install_error_title">Erro de instalação</string>
@@ -700,8 +700,8 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="patcher_patches_excluded_for_installer">Não disponível para este método de instalação e excluído: %s</string>
     <string name="patcher_storage_permission_dialog_title">Não é possível acessar o caminho de armazenamento</string>
     <string name="patcher_incompatible_patcher_title">Atualização necessária</string>
-    <string name="patcher_incompatible_patcher_description">A origem &lt;b&gt;%1$s&lt;/b&gt; requer o patcher &lt;b&gt;%2$s&lt;/b&gt; ou mais recente. Atualize o Morphe para usá-lo</string>
-    <string name="patcher_storage_permission_description_api30">Uma ou mais opções de modificação apontam para caminhos que o Morphe não consegue ler. Conceda acesso de armazenamento e toque no botão e a modificação começará automaticamente</string>
+    <string name="patcher_incompatible_patcher_description">A origem &lt;b&gt;%1$s&lt;/b&gt; requer o patcher &lt;b&gt;%2$s&lt;/b&gt; ou mais recente. Atualize o Capy Manager para usá-lo</string>
+    <string name="patcher_storage_permission_description_api30">Uma ou mais opções de modificação apontam para caminhos que o Capy Manager não consegue ler. Conceda acesso de armazenamento e toque no botão e a modificação começará automaticamente</string>
     <string name="patcher_storage_permission_description_legacy">Uma ou mais opções de modificação apontam para caminhos que não podem ser acessados. Atualize os caminhos nas opções de modificação e tente novamente</string>
     <string name="patcher_storage_permission_grant">Conceder permissão de armazenamento</string>
     <string name="patcher_storage_permission_denied_warning">Permissão de armazenamento foi negada. Conceda a permissão para usar este caminho ou mova os arquivos para o diretório privado do aplicativo</string>
@@ -737,7 +737,7 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="patcher_task_writing_apk">Escrevendo arquivo APK</string>
     <!-- Battery optimization pre-flight dialog -->
     <string name="battery_optimization_dialog_title">Proteção de modificações em segundo plano</string>
-    <string name="battery_optimization_dialog_description">Alguns dispositivos podem fechar o patcher quando minimizado. Permita que o Morphe seja executado sem restrições de bateria para garantir que a aplicação de patches, seja concluída de forma confiável</string>
+    <string name="battery_optimization_dialog_description">Alguns dispositivos podem fechar o patcher quando minimizado. Permita que o Capy Manager seja executado sem restrições de bateria para garantir que a aplicação de patches, seja concluída de forma confiável</string>
     <string name="battery_optimization_not_now">Não agora</string>
     <!-- Patcher Screen - Patcher Worker -->
     <string name="patcher_notification_title">Modificações em andamento...</string>
@@ -783,7 +783,7 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="plugin_activity_dialog_body">Interação do usuário é necessária para prosseguir com este plugin</string>
     <string name="patcher_process_killed_message">O sistema interrompeu o patcher antes que ele terminasse, geralmente para liberar memória. Feche outros aplicativos e tente novamente</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe foi fechado antes das modificações terminarem. Tente novamente</string>
+    <string name="patcher_interrupted_message">Capy Manager foi fechado antes das modificações terminarem. Tente novamente</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">O patcher travou antes de terminar. Se isso acontecer novamente, desative %1$s e relate o problema com o log</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -793,8 +793,8 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="install_ignore_signature">Instalar mesmo assim</string>
     <string name="install_ignore_signature_description">Mantém os dados do aplicativo, mas só funciona se um módulo root desativar a verificação de assinatura do Android</string>
     <string name="uninstall_app_fail">Falha ao desinstalar o aplicativo: %s</string>
-    <string name="uninstall_app_unverified">Mantido no lugar: O Morphe não pôde verificar que o aplicativo instalado é a versão que ele modificou</string>
-    <string name="launch_app_unverified">O Morphe não pôde verificar que o aplicativo instalado é a versão que ele modificou</string>
+    <string name="uninstall_app_unverified">Mantido no lugar: O Capy Manager não pôde verificar que o aplicativo instalado é a versão que ele modificou</string>
+    <string name="launch_app_unverified">O Capy Manager não pôde verificar que o aplicativo instalado é a versão que ele modificou</string>
     <string name="uninstall_timeout">Tempo limite de desinstalação excedido</string>
     <string name="save_apk_success">APK Salvo</string>
     <string name="saved_app_export_failed">Falha ao exportar o aplicativo modificado</string>
@@ -888,7 +888,7 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Idioma do aplicativo</string>
     <string name="settings_appearance_app_language_current">Idioma atual</string>
-    <string name="settings_appearance_translate">Ajude a traduzir o Morphe</string>
+    <string name="settings_appearance_translate">Ajude a traduzir o Capy Manager</string>
     <string name="settings_appearance_translations_info_title">As traduções para alguns idiomas podem estar ausentes ou incompletas</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Escala da interface</string>
@@ -920,7 +920,7 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="settings_appearance_app_card_colors_bundle_description">Usar a cor própria de cada aplicativo ou fonte aqui, sombreada automaticamente para se ajustar</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Ícone do aplicativo</string>
-    <string name="settings_appearance_app_icon_selector_description">Como o Morphe aparece na tela inicial e na gaveta de aplicativos</string>
+    <string name="settings_appearance_app_icon_selector_description">Como o Capy Manager aparece na tela inicial e na gaveta de aplicativos</string>
     <string name="settings_appearance_app_icon_default">Padrão</string>
     <string name="settings_appearance_app_icon_light_2">Céu</string>
     <string name="settings_appearance_app_icon_light_3">Pôr do sol</string>
@@ -944,23 +944,23 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="settings_appearance_app_icon_mark_black">Preto</string>
     <string name="settings_appearance_app_icon_change_dialog_title">Alterar ícone do app?</string>
     <!-- %s is the name of the icon picked -->
-    <string name="settings_appearance_app_icon_change_restarts">O Morphe será reiniciado para alternar para &lt;b&gt;%s&lt;/b&gt;</string>
+    <string name="settings_appearance_app_icon_change_restarts">O Capy Manager será reiniciado para alternar para &lt;b&gt;%s&lt;/b&gt;</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="settings_appearance_app_icon_change_dialog_confirm">Alterar ícone</string>
     <!-- Settings - Advanced Tab - Updates Section -->
     <string name="settings_advanced_updates_manager_prereleases">Atualizações de pré-lançamento</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
-    <string name="settings_advanced_updates_manager_prereleases_description">Acesso antecipado a novas versões do Morphe</string>
+    <string name="settings_advanced_updates_manager_prereleases_description">Acesso antecipado a novas versões do Capy Manager</string>
     <string name="settings_advanced_updates_prerelease_warning_title">Ativar atualizações de pré-lançamento?</string>
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
-    <string name="settings_advanced_updates_prerelease_warning_message">"As versões de pré-lançamento do Morphe ainda estão em desenvolvimento e podem ser instáveis.
+    <string name="settings_advanced_updates_prerelease_warning_message">"As versões de pré-lançamento do Capy Manager ainda estão em desenvolvimento e podem ser instáveis.
 
 Os patches não são afetados: ative os patches de pré-lançamento para cada fonte na lista de fontes de patches"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Atualizações automáticas</string>
-    <string name="settings_auto_updates_description">O que o Morphe faz em relação às atualizações ao abrir. Arrastar para atualizar sempre verifica</string>
+    <string name="settings_auto_updates_description">O que o Capy Manager faz em relação às atualizações ao abrir. Arrastar para atualizar sempre verifica</string>
     <string name="settings_auto_updates_download">Baixar automaticamente</string>
-    <string name="settings_auto_updates_download_description">Verifica atualizações quando o Morphe abre e baixa atualizações de patch em qualquer rede</string>
+    <string name="settings_auto_updates_download_description">Verifica atualizações quando o Capy Manager abre e baixa atualizações de patch em qualquer rede</string>
     <string name="settings_auto_updates_wifi_only">Baixar apenas via Wi-Fi</string>
     <string name="settings_auto_updates_wifi_only_description">Nos dados móveis, apenas verifica e mostra o que está disponível</string>
     <string name="settings_auto_updates_check_only">Apenas verificar</string>
@@ -981,27 +981,27 @@ Os patches não são afetados: ative os patches de pré-lançamento para cada fo
     <string name="settings_advanced_external_batch_patch">Permitir gatilhos externos</string>
     <string name="settings_advanced_external_batch_patch_description">Permite que aplicativos de automação iniciem a modificação em lote</string>
     <string name="external_batch_patch_title">Iniciar a modificação em lote?</string>
-    <string name="external_batch_patch_description">%s quer que o Morphe modifique e instale aplicativos</string>
+    <string name="external_batch_patch_description">%s quer que o Capy Manager modifique e instale aplicativos</string>
     <string name="external_batch_patch_trust_caller">Sempre permitir este aplicativo</string>
     <string name="external_batch_patch_unknown_caller">Um aplicativo desconhecido</string>
     <!-- Notification content -->
     <string name="notification_bundle_update_title">Novas modificações disponíveis</string>
     <string name="notification_update_text">Versão %s está pronta para download</string>
-    <string name="notification_bundle_update_text_unversioned">Toque para abrir o Morphe e atualizar</string>
+    <string name="notification_bundle_update_text_unversioned">Toque para abrir o Capy Manager e atualizar</string>
     <string name="notification_permission_dialog_title">Permitir notificações</string>
-    <string name="notification_permission_dialog_description">O Morphe precisa de permissão de notificação para alertá-lo quando as atualizações estiverem disponíveis em segundo plano</string>
+    <string name="notification_permission_dialog_description">O Capy Manager precisa de permissão de notificação para alertá-lo quando as atualizações estiverem disponíveis em segundo plano</string>
     <string name="notification_post_patch_dialog_title">Gostaria de ser notificado quando atualizações estiverem disponíveis?</string>
-    <string name="notification_channel_manager_updates">Atualizações do Morphe</string>
-    <string name="notification_channel_manager_updates_description">Notificações sobre novas versões do Morphe</string>
+    <string name="notification_channel_manager_updates">Atualizações do Capy Manager</string>
+    <string name="notification_channel_manager_updates_description">Notificações sobre novas versões do Capy Manager</string>
     <string name="notification_channel_patch_updates">Atualizações de modificações</string>
     <string name="notification_channel_patch_updates_description">Notificações sobre novas versões de modificações</string>
-    <string name="notification_channel_patcher_description">Exibido enquanto o Morphe modifica um aplicativo em segundo plano</string>
+    <string name="notification_channel_patcher_description">Exibido enquanto o Capy Manager modifica um aplicativo em segundo plano</string>
     <string name="notification_channel_patching_results">Resultados da modificação</string>
-    <string name="notification_channel_patching_results_description">Quando a modificação termina ou uma instalação aguarda por você enquanto o Morphe está em segundo plano</string>
+    <string name="notification_channel_patching_results_description">Quando a modificação termina ou uma instalação aguarda por você enquanto o Capy Manager está em segundo plano</string>
     <string name="notification_channel_mounted_apps">Aplicativos montados</string>
     <string name="notification_channel_mounted_apps_description">Quando outra versão substituiu um aplicativo montado e sua modificação não se aplica mais</string>
     <string name="notification_mount_replaced_title">%1$s não está mais modificado</string>
-    <string name="notification_mount_replaced_text">v%1$s substituiu o v%2$s modificado. Abra o Morphe para restaurá-lo</string>
+    <string name="notification_mount_replaced_text">v%1$s substituiu o v%2$s modificado. Abra o Capy Manager para restaurá-lo</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">Modo Expert</string>
     <string name="settings_advanced_expert_mode_description">Desbloqueia configurações avançadas de modificação e opções de modificação</string>
@@ -1028,7 +1028,7 @@ Os patches não são afetados: ative os patches de pré-lançamento para cada fo
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">Não foi possível contactar %s para verificar este token</string>
     <string name="settings_advanced_github_pat_export_include_label">Incluir na exportação de configurações</string>
-    <string name="settings_advanced_access_token_export_include_supporting">Adiciona os seus tokens às configurações exportadas do Morphe</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Adiciona os seus tokens às configurações exportadas do Capy Manager</string>
     <string name="settings_advanced_access_token_export_warning">Não partilhe os seus tokens. Se os incluir numa exportação de configurações, mantenha esse arquivo privado porque ele os contém</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Opções de modificações</string>
@@ -1122,7 +1122,7 @@ As dimensões das imagens devem ser as seguintes:
     <string name="installer_status_not_supported">Não suportado para esta ação</string>
     <string name="installer_status_shizuku_not_installed">Instale Shizuku ou Sui para usar esta opção</string>
     <string name="installer_status_shizuku_not_running">Inicie Shizuku ou Sui e tente novamente</string>
-    <string name="installer_status_shizuku_permission">Conceda permissão do Shizuku ao Morphe a partir do aplicativo Shizuku</string>
+    <string name="installer_status_shizuku_permission">Conceda permissão do Shizuku ao Capy Manager a partir do aplicativo Shizuku</string>
     <string name="installer_mount_warning_install">O modo de modificação está definido como montagem root. Este aplicativo salvo não foi instalado usando montagem</string>
     <string name="mount_version_mismatch_message">A versão do aplicativo original (%2$s) não corresponde à versão do aplicativo modificado (%1$s). Monte a versão original correspondente, depois tente novamente</string>
     <string name="mount_stock_restore_failed_message">O Android rejeitou o APK original salvo. Instale a versão original correspondente e tente Montar novamente</string>
@@ -1168,7 +1168,7 @@ As dimensões das imagens devem ser as seguintes:
     <string name="settings_ignore_install_target_rules">Ignorar requisitos de destino de instalação</string>
     <string name="settings_ignore_install_target_rules_description">Permite desativar modificações que o alvo de instalação requer e ativar aquelas que ele descarta. O aplicativo modificado pode não funcionar</string>
     <string name="settings_auto_uninstall_warning_title">Ativar desinstalação automática?</string>
-    <string name="settings_auto_uninstall_warning_message">Se o Android relatar um conflito de assinatura durante a instalação automática do Shizuku, o Morphe desinstalará o aplicativo existente antes de instalar o APK modificado</string>
+    <string name="settings_auto_uninstall_warning_message">Se o Android relatar um conflito de assinatura durante a instalação automática do Shizuku, o Capy Manager desinstalará o aplicativo existente antes de instalar o APK modificado</string>
     <string name="settings_auto_uninstall_warning_risk">Isso pode remover dados do aplicativo. Se o APK modificado falhar ao instalar após a desinstalação, o aplicativo anterior pode já ter sido removido</string>
     <string name="installer_shizuku_status_action">Verificar status do Shizuku</string>
     <string name="installer_shizuku_status_title">Status do Shizuku</string>
@@ -1186,7 +1186,7 @@ As dimensões das imagens devem ser as seguintes:
     <string name="installer_shizuku_install_fail_with_details">"Falha ao instalar o Shizuku: %1$s
 
 Detalhes: %2$s"</string>
-    <string name="installer_shizuku_error_permission">A permissão do Shizuku está ausente. Conceda permissão ao Morphe e tente novamente</string>
+    <string name="installer_shizuku_error_permission">A permissão do Shizuku está ausente. Conceda permissão ao Capy Manager e tente novamente</string>
     <string name="installer_shizuku_error_timeout">O Shizuku não retornou um resultado de instalação. Certifique-se de que ele ainda está em execução e tente novamente</string>
     <string name="installer_shizuku_error_downgrade">O Android bloqueou isso porque faria o downgrade do aplicativo instalado</string>
     <string name="installer_shizuku_error_signature">O Android bloqueou isso porque o aplicativo instalado tem uma assinatura diferente</string>
@@ -1197,13 +1197,13 @@ Detalhes: %2$s"</string>
     <string name="settings_system_battery_optimization_description">Mantém o aplicador de modificações em execução quando o aplicativo é minimizado</string>
     <string name="settings_system_process_runtime">Tempo de execução do Patcher</string>
     <string name="settings_system_jvm_runtime_enable">Usar VM embutida</string>
-    <string name="settings_system_jvm_runtime_description">Modificações na própria VM Java do Morphe, que pode usar mais memória. Desative para usar o runtime do Android</string>
+    <string name="settings_system_jvm_runtime_description">Modificações na própria VM Java do Capy Manager, que pode usar mais memória. Desative para usar o runtime do Android</string>
     <string name="settings_system_jvm_runtime_unavailable">Necessita de um dispositivo ARM ou x86 de 64 bits</string>
     <string name="settings_system_patcher_completion_sound">Som de conclusão</string>
     <string name="settings_system_patcher_completion_sound_description">Reproduz um tom distinto para sucesso ou falha quando a aplicação de patch for concluída</string>
     <!-- Settings - System Tab - Notifications Section -->
     <string name="settings_system_notifications">Notificações</string>
-    <string name="settings_system_notifications_description">Como o Morphe mantém você informado</string>
+    <string name="settings_system_notifications_description">Como o Capy Manager mantém você informado</string>
     <string name="settings_system_notifications_success_sound">Som de sucesso</string>
     <string name="settings_system_notifications_error_sound">Som de falha</string>
     <string name="settings_system_notifications_sound_default">Padrão</string>
@@ -1215,8 +1215,8 @@ Detalhes: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Chave de assinatura</string>
     <string name="settings_system_signing_key_description">Faz backup ou restaura a chave que assina os aplicativos reparados</string>
-    <string name="settings_system_signing_key_dialog_description">Todo aplicativo que o Morphe modifica é assinado com esta chave. Guarde uma cópia: sem ela, os aplicativos modificados só podem ser atualizados após serem desinstalados</string>
-    <string name="settings_system_signing_key_missing">O Morphe cria uma com sua primeira modificação</string>
+    <string name="settings_system_signing_key_dialog_description">Todo aplicativo que o Capy Manager modifica é assinado com esta chave. Guarde uma cópia: sem ela, os aplicativos modificados só podem ser atualizados após serem desinstalados</string>
+    <string name="settings_system_signing_key_missing">O Capy Manager cria uma com sua primeira modificação</string>
     <string name="settings_system_signing_key_created">Criada em %s</string>
     <string name="settings_system_signing_key_fingerprint">Impressão digital SHA-256</string>
     <string name="settings_system_backup_appearance_description">Tema, cores e idioma</string>
@@ -1238,31 +1238,31 @@ Detalhes: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Falha ao exportar o armazenamento de chaves</string>
     <string name="settings_system_show_password_field">Mostrar senha</string>
     <string name="settings_system_hide_password_field">Esconder senha</string>
-    <string name="settings_system_morphe_settings">Configurações do Morphe</string>
-    <string name="settings_system_import_manager_settings_description">Faz backup e restaura suas configurações do Morphe</string>
-    <string name="settings_system_export_manager_settings_title">Exportar configurações do Morphe</string>
+    <string name="settings_system_morphe_settings">Configurações do Capy Manager</string>
+    <string name="settings_system_import_manager_settings_description">Faz backup e restaura suas configurações do Capy Manager</string>
+    <string name="settings_system_export_manager_settings_title">Exportar configurações do Capy Manager</string>
     <string name="settings_system_export_manager_settings_description">Salva as configurações escolhidas em um arquivo</string>
     <string name="settings_system_import_manager_settings_file_description">Restaura as configurações de um arquivo de backup</string>
     <string name="settings_system_auto_backup">Backup automático</string>
     <string name="settings_system_auto_backup_switch">Fazer backup automaticamente</string>
     <string name="settings_system_auto_backup_now">Fazer backup agora</string>
     <string name="settings_system_auto_backup_saved">Backup salvo</string>
-    <string name="settings_system_auto_backup_interval_description">O Morphe aguarda pelo menos este tempo após uma cópia antes de fazer a próxima</string>
-    <string name="settings_system_auto_backup_description">Salva suas configurações do Morphe em uma pasta escolhida</string>
+    <string name="settings_system_auto_backup_interval_description">O Capy Manager aguarda pelo menos este tempo após uma cópia antes de fazer a próxima</string>
+    <string name="settings_system_auto_backup_description">Salva suas configurações do Capy Manager em uma pasta escolhida</string>
     <string name="settings_system_auto_backup_last">Último backup: %s</string>
     <string name="settings_system_auto_backup_folder">Pasta</string>
-    <string name="settings_system_auto_backup_folder_name">Backups do Morphe</string>
+    <string name="settings_system_auto_backup_folder_name">Backups do Capy Manager</string>
     <string name="settings_system_auto_backup_folder_failed">Não foi possível usar esta pasta: %s</string>
     <string name="settings_system_auto_backup_interval">Frequência de backup</string>
     <string name="settings_system_auto_backup_signing_key">Incluir chave de assinatura</string>
     <string name="settings_system_auto_backup_signing_key_description">Salva a chave que assina os aplicativos modificados ao lado das configurações</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Fazer backup da chave de assinatura?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">Qualquer pessoa que obtenha este arquivo pode assinar atualizações instaladas sobre seus aplicativos modificados. Mantenha a pasta privada e compartilhe-a apenas com seus próprios dispositivos</string>
-    <string name="settings_system_auto_backup_footer">Uma cópia é salva quando você sai do Morphe após alterar algo. Os %s mais recentes são mantidos</string>
+    <string name="settings_system_auto_backup_footer">Uma cópia é salva quando você sai do Capy Manager após alterar algo. Os %s mais recentes são mantidos</string>
     <string name="settings_system_auto_backup_failed">O último backup não pôde ser salvo. Escolha a pasta novamente</string>
-    <string name="settings_system_import_manager_settings_fail">Falha ao importar as configurações do Morphe: %s</string>
-    <string name="settings_system_import_manager_settings_success">Configurações do Morphe importadas</string>
-    <string name="settings_system_import_manager_settings_mode_title">Importar configurações do Morphe</string>
+    <string name="settings_system_import_manager_settings_fail">Falha ao importar as configurações do Capy Manager: %s</string>
+    <string name="settings_system_import_manager_settings_success">Configurações do Capy Manager importadas</string>
+    <string name="settings_system_import_manager_settings_mode_title">Importar configurações do Capy Manager</string>
     <string name="settings_system_import_manager_settings_mode_description">Escolha como as configurações e fontes importadas devem ser aplicadas</string>
     <string name="settings_system_import_selections_mode_title">Importar seleções de modificações</string>
     <string name="settings_system_import_selections_mode_description">Escolha como as seleções importadas e opções de patch devem ser aplicadas</string>
@@ -1270,8 +1270,8 @@ Detalhes: %2$s"</string>
     <string name="import_mode_replace_description">Corresponder exatamente ao backup. Itens ausentes no backup serão removidos</string>
     <string name="import_mode_merge_title">Mesclar com os existentes</string>
     <string name="import_mode_merge_description">Adicionar itens ausentes do backup. Itens existentes permanecerão inalterados</string>
-    <string name="settings_system_export_manager_settings_fail">Falha ao exportar as configurações do Morphe: %s</string>
-    <string name="settings_system_export_manager_settings_success">Configurações do Morphe exportadas</string>
+    <string name="settings_system_export_manager_settings_fail">Falha ao exportar as configurações do Capy Manager: %s</string>
+    <string name="settings_system_export_manager_settings_success">Configurações do Capy Manager exportadas</string>
     <string name="settings_system_export_debug_logs">Exportar registros de depuração</string>
     <string name="settings_system_export_debug_logs_description">Salva logs do sistema para solução de problemas</string>
     <string name="settings_system_export_debug_logs_export_read_failed">Falha ao ler logs (código de saída %s)</string>
@@ -1312,7 +1312,7 @@ Detalhes: %2$s"</string>
     <string name="settings_system_storage_clear_anyway">Limpar mesmo assim</string>
     <string name="settings_system_storage_nothing_to_clear">Nada para limpar</string>
     <string name="settings_system_storage_open_app_info_title">Abrir armazenamento de aplicativos Android</string>
-    <string name="settings_system_storage_open_app_info_description">Gerenciar ou limpar todos os dados do Morphe pelas configurações do sistema</string>
+    <string name="settings_system_storage_open_app_info_description">Gerenciar ou limpar todos os dados do Capy Manager pelas configurações do sistema</string>
     <string name="settings_system_save_original_apks_title">Manter APKs originais</string>
     <string name="settings_system_save_original_apks_description">Reutilizar o APK original ao modificar novamente, sem precisar escolher o arquivo</string>
     <string name="settings_system_save_patched_apks_title">Manter APKs modificados</string>
@@ -1366,13 +1366,13 @@ Detalhes: %2$s"</string>
     <string name="copy_selection_available_format">%1$s de %2$s disponíveis</string>
     <!-- Settings - System Tab - Custom file picker -->
     <string name="settings_system_custom_file_picker">Seletor de arquivos personalizado</string>
-    <string name="settings_system_custom_file_picker_description">Usa o seletor de arquivos integrado do Morphe em vez do do sistema</string>
+    <string name="settings_system_custom_file_picker_description">Usa o seletor de arquivos integrado do Capy Manager em vez do do sistema</string>
     <!-- Settings - System Tab - APK download helper -->
     <string name="settings_system_apk_download_helper">Auxiliar de download de APK</string>
     <string name="settings_system_apk_download_helper_trusted_count">Confiáveis: %1$d de %2$d</string>
     <string name="settings_system_apk_download_helper_dialog_description">Aplicativos auxiliares podem baixar APKs originais para você. Somente aqueles em que você confia aqui são oferecidos nas instruções de download.</string>
     <string name="settings_system_apk_download_helper_trust_title">Confiar neste ajudante?</string>
-    <string name="settings_system_apk_download_helper_warning">O APK vem do aplicativo auxiliar, portanto confie apenas em aplicativos que você conhece. O Morphe ainda verifica o pacote, a versão e a assinatura de cada arquivo antes de modificar</string>
+    <string name="settings_system_apk_download_helper_warning">O APK vem do aplicativo auxiliar, portanto confie apenas em aplicativos que você conhece. O Capy Manager ainda verifica o pacote, a versão e a assinatura de cada arquivo antes de modificar</string>
     <string name="settings_system_apk_download_helper_installed_by">Instalado por %s</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">Instalador desconhecido</string>
     <string name="settings_system_apk_download_helper_open_directly">Abrir o assistente imediatamente</string>
@@ -1430,7 +1430,7 @@ Detalhes: %2$s"</string>
     <string name="people_more">E mais %s</string>
     <string name="people_unavailable">Não foi possível carregar a lista</string>
     <string name="opensource_licenses">Licenças de código aberto</string>
-    <string name="opensource_licenses_description">As bibliotecas nas quais o Morphe é construído</string>
+    <string name="opensource_licenses_description">As bibliotecas nas quais o Capy Manager é construído</string>
     <string name="opensource_licenses_search">Pesquisar bibliotecas e licenças</string>
     <!-- Easter egg offered after seven taps on the version in the About dialog -->
     <string name="easter_egg_pill_title">Uma escolha</string>
@@ -1455,12 +1455,12 @@ Detalhes: %2$s"</string>
     <string name="settings_section_patcher">Patcher</string>
     <string name="settings_section_updates">Atualizações</string>
     <string name="settings_section_patching">Modificando</string>
-    <string name="settings_section_appearance_summary">Como o Morphe se parece</string>
+    <string name="settings_section_appearance_summary">Como o Capy Manager se parece</string>
     <string name="settings_section_patch_options_summary">O que o modo simples usa para modificar os aplicativos</string>
     <string name="settings_section_general">Gerais</string>
     <string name="settings_section_patcher_summary">Como os aplicativos são modificados neste dispositivo</string>
     <string name="settings_section_help_info">Ajuda e informações</string>
-    <string name="settings_section_about_summary">Mais sobre Morphe e como obter ajuda</string>
+    <string name="settings_section_about_summary">Mais sobre Capy Manager e como obter ajuda</string>
     <string name="settings_section_local_files">Arquivos</string>
     <string name="settings_section_backup">Backup</string>
     <string name="settings_section_import_export">Importar e exportar</string>
@@ -1624,7 +1624,7 @@ Detalhes: %2$s"</string>
     <string name="update_completed">Atualização instalada</string>
     <string name="install_update_manager_failed">Falha ao instalar a atualização</string>
     <string name="installing_manager_update">Instalando atualização…</string>
-    <string name="installing_manager_update_hint">Morphe fechará para concluir a atualização.</string>
+    <string name="installing_manager_update_hint">Capy Manager fechará para concluir a atualização.</string>
     <string name="downloading_manager_update">Baixando atualização…</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <string name="manager_update_progress_downloaded">%1$s MB do download concluído</string>
@@ -1645,7 +1645,7 @@ Detalhes: %2$s"</string>
     <string name="onboarding_signing_key_desc">Faça backup da chave que assina seus aplicativos modificados. Sem ela, eles só podem ser atualizados após serem desinstalados</string>
     <string name="onboarding_swipe_title">Gestos de deslizar</string>
     <string name="onboarding_swipe_desc">Deslize o dedo para a direita em um cartão de aplicativo para visualizar as modificações disponíveis. Deslize para a esquerda para ocultar o cartão da tela inicial</string>
-    <string name="onboarding_settings_desc">Personalize o Morphe: aparência, opções avançadas e ferramentas do sistema</string>
+    <string name="onboarding_settings_desc">Personalize o Capy Manager: aparência, opções avançadas e ferramentas do sistema</string>
     <string name="onboarding_sources_patches_desc">Toque para visualizar todos as modificações disponíveis desta fonte</string>
     <string name="onboarding_sources_version_desc">Toque na versão para visualizar o registro de alterações completo desta fonte</string>
     <string name="onboarding_sources_apps_desc">Toque para ver os aplicativos que esta fonte modifica e escolha quais delas oferecem modificações</string>
@@ -1657,7 +1657,7 @@ Detalhes: %2$s"</string>
     <string name="onboarding_system_file_picker_desc">Ative para usar o navegador de arquivos integrado em vez do seletor do sistema ao selecionar APKs ou keystores</string>
     <!-- Tour prompt dialog shown after first successful patch install -->
     <string name="tour_prompt_title">Tour rápido de recursos</string>
-    <string name="tour_prompt_desc">Quer um tour rápido dos principais recursos do Morphe?</string>
+    <string name="tour_prompt_desc">Quer um tour rápido dos principais recursos do Capy Manager?</string>
     <!-- Label of a footer button beside "Skip". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="tour_prompt_confirm">Me mostre</string>
     <string name="onboarding_restart_title">Tour de recursos</string>
