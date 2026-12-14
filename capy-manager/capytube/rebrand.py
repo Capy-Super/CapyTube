@@ -16,7 +16,7 @@ APP = ROOT / "app"
 JAVA = "src/main/java/app/morphe/manager/"
 CONST = JAVA + "util/Constants.kt"
 
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 # Public half of the key the CapyTube patches are signed with (the private half is not in the repo).
 PATCHES_PUBLIC_KEY = (REPO / "patches/morphe-signing.pub").read_text().strip()
