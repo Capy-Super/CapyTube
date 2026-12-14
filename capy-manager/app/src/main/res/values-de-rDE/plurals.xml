@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="one">%s Nutzer</item>
+        <item quantity="other">%s Nutzer</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s Commit</item>
+        <item quantity="other">+%s Commits</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="one">%s Patch</item>
+        <item quantity="other">%s Patches</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s universeller Patch</item>
+        <item quantity="other">%s universelle Patches</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="one">%s Bibliothek</item>
+        <item quantity="other">%s Bibliotheken</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="one">%s Patch-Option</item>
+        <item quantity="other">%s Patch-Optionen</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="one">%s Element</item>
+        <item quantity="other">%s Elemente</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="one">%s Datei auswählen</item>
+        <item quantity="other">%s Dateien auswählen</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="one">%s Quelle hinzufügen</item>
+        <item quantity="other">%s Quellen hinzufügen</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="one">Patch-Quellen für %s App</item>
+        <item quantity="other">Patch-Quellen für %s Apps</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="one">%s Quelle ist für diese App versteckt. Wählen Sie die App auf der Registerkarte Apps und öffnen Sie Patch-Quellen, um sie wiederherzustellen</item>
+        <item quantity="other">%s Quellen sind für diese App versteckt. Wählen Sie die App auf der Registerkarte Apps und öffnen Sie Patch-Quellen, um sie wiederherzustellen</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="one">%s Quelle ausgeblendet. Zum Anzeigen tippen</item>
+        <item quantity="other">%s Quellen ausgeblendet. Zum Anzeigen tippen</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="one">%s Quelle</item>
+        <item quantity="other">%s Quellen</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="one">%s Setz</item>
+        <item quantity="other">%s Set</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="one">%s Paket</item>
+        <item quantity="other">%s Pakete</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="one">%s Patch angewendet</item>
+        <item quantity="other">%s Patches angewendet</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="one">%s APK-Datei</item>
+        <item quantity="other">%s APK-Dateien</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="one">%s App installiert</item>
+        <item quantity="other">%s Apps installiert</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="one">%s App gemountet</item>
+        <item quantity="other">%s Apps gemountet</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="one">%s App erneut installiert</item>
+        <item quantity="other">%s Apps erneut installiert</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="one">%s App deinstalliert</item>
+        <item quantity="other">%s Apps deinstalliert</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">%s App deinstallieren?</item>
+        <item quantity="other">%s Apps deinstallieren?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="one">%s App bereit zum Patchen</item>
+        <item quantity="other">%s Apps bereit zum Patchen</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s Warnung</item>
+        <item quantity="other">%s Warnungen</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s App wurde mit Warnungen gepatcht</item>
+        <item quantity="other">%s Apps wurden mit Warnungen gepatcht</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s App wird ausgelassen, bis sie eine APK hat, von der sie gepatcht werden kann</item>
+        <item quantity="other">%s Apps werden ausgelassen, bis sie eine APK haben, von der sie gepatcht werden können</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="one">%s App in der Warteschlange</item>
+        <item quantity="other">%s Apps in der Warteschlange</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="one">%s verborgene Benachrichtigung, tippen, um sie anzuzeigen</item>
+        <item quantity="other">%s verborgene Benachrichtigungen, tippen, um sie anzuzeigen</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="one">%s App kann aktualisiert werden</item>
+        <item quantity="other">%s Apps können aktualisiert werden</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s weitere App kann aktualisiert werden</item>
+        <item quantity="other">%s weitere Apps können aktualisiert werden</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="one">%s App übersprungen</item>
+        <item quantity="other">%s Apps übersprungen</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importiert, außer den Auswahlmöglichkeiten von %s Quelle, die auf diesem Gerät nicht hinzugefügt wurde</item>
+        <item quantity="other">Importiert, außer den Auswahlmöglichkeiten von %s Quellen, die auf diesem Gerät nicht hinzugefügt wurden</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="one">%s Quelle installiert</item>
+        <item quantity="other">%s Quellen installiert</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="one">%s App ausgeblendet</item>
+        <item quantity="other">%s Apps ausgeblendet</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="one">%s App angezeigt</item>
+        <item quantity="other">%s Apps angezeigt</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="one">Unhide-App %s anzeigen?</item>
+        <item quantity="other">Apps %s unhide?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="one">%s ausgeblendete App</item>
+        <item quantity="other">%s ausgeblendete Apps</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="one">%s App</item>
+        <item quantity="other">%s Apps</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="one">%s ausgewählt</item>
+        <item quantity="other">%s ausgewählt</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="one">%s Patch von ausgewähltem Paket kopiert</item>
+        <item quantity="other">%s Patches von ausgewähltem Paket kopiert</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="one">%s Kern</item>
+        <item quantity="other">%s Kerne</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="one">%s Funktion</item>
+        <item quantity="other">%s Funktionen</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="one">%s Fehlerbehebung</item>
+        <item quantity="other">%s Fehlerbehebungen</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%s Optimierung</item>
+        <item quantity="other">%s Optimierungen</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="one">%s Änderung</item>
+        <item quantity="other">%s Änderungen</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="one">%1$s · %2$d neu</item>
+        <item quantity="other">%1$s · %2$d neu</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="one">%s neues Release</item>
+        <item quantity="other">%s neue Releases</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="one">%d Link aktiviert</item>
+        <item quantity="other">%d Links aktiviert</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="one">%d nicht verifizierter Link</item>
+        <item quantity="other">%d nicht verifizierte Links</item>
+    </plurals>
+</resources>

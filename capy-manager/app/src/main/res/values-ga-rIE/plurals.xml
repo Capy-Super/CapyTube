@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="one">%s úsáideoir</item>
+        <item quantity="two">%s úsáideoir</item>
+        <item quantity="few">%s úsáideoir</item>
+        <item quantity="many">%s úsáideoir</item>
+        <item quantity="other">%s úsáideoir</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s tiomantas</item>
+        <item quantity="two">+%s tiomantais</item>
+        <item quantity="few">+%s tiomantais</item>
+        <item quantity="many">+%s tiomantais</item>
+        <item quantity="other">+%s tiomantais</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="one">%s paiste</item>
+        <item quantity="two">%s paistí</item>
+        <item quantity="few">%s paistí</item>
+        <item quantity="many">%s paistí</item>
+        <item quantity="other">%s paistí</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s paiste uilíoch</item>
+        <item quantity="two">%s paistí uilíocha</item>
+        <item quantity="few">%s paistí uilíocha</item>
+        <item quantity="many">%s paistí uilíocha</item>
+        <item quantity="other">%s paistí uilíocha</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="one">%s leabharlann</item>
+        <item quantity="two">%s leabharlann</item>
+        <item quantity="few">%s leabharlanna</item>
+        <item quantity="many">%s leabharlanna</item>
+        <item quantity="other">%s leabharlanna</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="one">%s rogha paiste</item>
+        <item quantity="two">%s roghanna paiste</item>
+        <item quantity="few">%s roghanna paiste</item>
+        <item quantity="many">%s roghanna paiste</item>
+        <item quantity="other">%s roghanna paiste</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="one">%s mhír</item>
+        <item quantity="two">%s mhír</item>
+        <item quantity="few">%s mhír</item>
+        <item quantity="many">%s mír</item>
+        <item quantity="other">%s mír</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="one">Roghnaigh %s comhad</item>
+        <item quantity="two">Roghnaigh %s chomhad</item>
+        <item quantity="few">Roghnaigh %s chomhad</item>
+        <item quantity="many">Roghnaigh %s gcomhad</item>
+        <item quantity="other">Roghnaigh %s comhad</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="one">Cuir %s foinse leis</item>
+        <item quantity="two">Cuir %s fhoinse leis</item>
+        <item quantity="few">Cuir %s fhoinse leis</item>
+        <item quantity="many">Cuir %s bhfoinse leis</item>
+        <item quantity="other">Cuir %s foinse leis</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="one">Foinsí paiste le haghaidh %s aip</item>
+        <item quantity="two">Foinsí paiste le haghaidh %s aip</item>
+        <item quantity="few">Foinsí paiste le haghaidh %s aip</item>
+        <item quantity="many">Foinsí paiste le haghaidh %s n-aip</item>
+        <item quantity="other">Foinsí paiste le haghaidh %s aip</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="one">Tá an fhoinse %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paisteála chun í a thabhairt ar ais.</item>
+        <item quantity="two">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
+        <item quantity="few">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
+        <item quantity="many">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
+        <item quantity="other">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="one">%s fhoinse i bhfolach. Tapáil chun taispeáint.</item>
+        <item quantity="two">%s fhoinse i bhfolach. Tapáil chun taispeáint.</item>
+        <item quantity="few">%s fhoinse i bhfolach. Tapáil chun taispeáint.</item>
+        <item quantity="many">%s bhfoinsí i bhfolach. Tapáil chun taispeáint.</item>
+        <item quantity="other">%s foinsí i bhfolach. Tapáil chun taispeáint.</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="one">%s foinse</item>
+        <item quantity="two">%s foinsí</item>
+        <item quantity="few">%s foinsí</item>
+        <item quantity="many">%s foinsí</item>
+        <item quantity="other">%s foinsí</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="one">tacar %s</item>
+        <item quantity="two">tacair %s</item>
+        <item quantity="few">tacair %s</item>
+        <item quantity="many">tacair %s</item>
+        <item quantity="other">tacair %s</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="one">%s pacáiste</item>
+        <item quantity="two">%s pacáistí</item>
+        <item quantity="few">%s pacáistí</item>
+        <item quantity="many">%s pacáistí</item>
+        <item quantity="other">%s pacáistí</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="one">Paiste %s curtha i gcrích</item>
+        <item quantity="two">%s paistí curtha i gcrích</item>
+        <item quantity="few">%s paistí curtha i gcrích</item>
+        <item quantity="many">%s paistí curtha i gcrích</item>
+        <item quantity="other">%s paistí curtha i gcrích</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="one">%s comhad APK</item>
+        <item quantity="two">%s comhaid APK</item>
+        <item quantity="few">%s comhaid APK</item>
+        <item quantity="many">%s comhaid APK</item>
+        <item quantity="other">%s comhaid APK</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="one">%s aip suiteáilte</item>
+        <item quantity="two">%s aipanna suiteáilte</item>
+        <item quantity="few">%s aipanna suiteáilte</item>
+        <item quantity="many">%s aipanna suiteáilte</item>
+        <item quantity="other">%s aipanna suiteáilte</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="one">Feistithe %s app</item>
+        <item quantity="two">%s aip feistithe</item>
+        <item quantity="few">%s aip feistithe</item>
+        <item quantity="many">%s aip feistithe</item>
+        <item quantity="other">%s aip feistithe</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="one">Athshuiteáladh %s aip</item>
+        <item quantity="two">Athshuiteáladh %s aipeanna</item>
+        <item quantity="few">Athshuiteáladh %s aipeanna</item>
+        <item quantity="many">Athshuiteáladh %s aipeanna</item>
+        <item quantity="other">Athshuiteáladh %s aipeanna</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="one">Díshuiteáladh %s aip</item>
+        <item quantity="two">Díshuiteáladh %s aipanna</item>
+        <item quantity="few">Díshuiteáladh %s aipeanna</item>
+        <item quantity="many">Díshuiteáladh %s aipeanna</item>
+        <item quantity="other">Díshuiteáladh %s aipeanna</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">Díshuiteáil %s aip?</item>
+        <item quantity="two">Díshuiteáil %s aipanna?</item>
+        <item quantity="few">Díshuiteáil %s aipanna?</item>
+        <item quantity="many">Díshuiteáil %s aipanna?</item>
+        <item quantity="other">Díshuiteáil %s aipanna?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="one">%s aip réidh le paisteáil</item>
+        <item quantity="two">%s aipeanna réidh le paisteáil</item>
+        <item quantity="few">%s aipeanna réidh le paisteáil</item>
+        <item quantity="many">%s aipeanna réidh le paisteáil</item>
+        <item quantity="other">%s aipeanna réidh le paisteáil</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s rabhadh</item>
+        <item quantity="two">%s rabhadh</item>
+        <item quantity="few">%s rabhadh</item>
+        <item quantity="many">%s rabhadh</item>
+        <item quantity="other">%s rabhadh</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+        <item quantity="two">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+        <item quantity="few">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+        <item quantity="many">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+        <item quantity="other">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">Fágfar an %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+        <item quantity="two">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+        <item quantity="few">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+        <item quantity="many">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+        <item quantity="other">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="one">%s aip sa scuaine</item>
+        <item quantity="two">%s aip sa scuaine</item>
+        <item quantity="few">%s aip sa scuaine</item>
+        <item quantity="many">%s aip sa scuaine</item>
+        <item quantity="other">%s aip sa scuaine</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="one">Faoi cheil %s fógra, tapáil chun é a thaispeáint</item>
+        <item quantity="two">Faoi cheil %s fógra, tapáil chun iad a thaispeáint</item>
+        <item quantity="few">Faoi cheil %s fógra, tapáil chun iad a thaispeáint</item>
+        <item quantity="many">Faoi cheil %s fógra, tapáil chun iad a thaispeáint</item>
+        <item quantity="other">Faoi cheil %s fógra, tapáil chun iad a thaispeáint</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="one">Is féidir an aip %s a nuashonrú</item>
+        <item quantity="two">Is féidir an aip %s a nuashonrú</item>
+        <item quantity="few">Is féidir an aip %s a nuashonrú</item>
+        <item quantity="many">Is féidir an aip %s a nuashonrú</item>
+        <item quantity="other">Is féidir an aip %s a nuashonrú</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Is féidir %s aip eile a nuashonrú</item>
+        <item quantity="two">Is féidir %s aip eile a nuashonrú</item>
+        <item quantity="few">Is féidir %s aip eile a nuashonrú</item>
+        <item quantity="many">Is féidir %s aip eile a nuashonrú</item>
+        <item quantity="other">Is féidir %s aip eile a nuashonrú</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="one">Scipeáladh %s aip</item>
+        <item quantity="two">Scipeáladh %s aipanna</item>
+        <item quantity="few">Scipeáladh %s aipanna</item>
+        <item quantity="many">Scipeáladh %s aipanna</item>
+        <item quantity="other">Scipeáladh %s aipanna</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Iompórtáilte, ach amháin na roghanna ón bhfoinse %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="two">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="few">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="many">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="other">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="one">%s foinse suiteáilte</item>
+        <item quantity="two">%s foinsí suiteáilte</item>
+        <item quantity="few">%s foinsí suiteáilte</item>
+        <item quantity="many">%s foinsí suiteáilte</item>
+        <item quantity="other">%s foinsí suiteáilte</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="one">%s aip i bhfolach</item>
+        <item quantity="two">%s aip i bhfolach</item>
+        <item quantity="few">%s aip i bhfolach</item>
+        <item quantity="many">%s aip i bhfolach</item>
+        <item quantity="other">%s aip i bhfolach</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="one">%s aip á dtaispeáint</item>
+        <item quantity="two">%s aip á dtaispeáint</item>
+        <item quantity="few">%s aip á dtaispeáint</item>
+        <item quantity="many">%s aip á dtaispeáint</item>
+        <item quantity="other">%s aip á dtaispeáint</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="one">Nocht %s aip?</item>
+        <item quantity="two">Nocht %s aip?</item>
+        <item quantity="few">Nocht %s aip?</item>
+        <item quantity="many">Nocht %s aip?</item>
+        <item quantity="other">Nocht %s aip?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="one">%s aip i bhfolach</item>
+        <item quantity="two">%s aipeanna i bhfolach</item>
+        <item quantity="few">%s aipeanna i bhfolach</item>
+        <item quantity="many">%s aipeanna i bhfolach</item>
+        <item quantity="other">%s aipeanna i bhfolach</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="one">%s aip</item>
+        <item quantity="two">%s aip</item>
+        <item quantity="few">%s aip</item>
+        <item quantity="many">%s aip</item>
+        <item quantity="other">%s aip</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="one">%s roghnaithe</item>
+        <item quantity="two">%s roghnaithe</item>
+        <item quantity="few">%s roghnaithe</item>
+        <item quantity="many">%s roghnaithe</item>
+        <item quantity="other">%s roghnaithe</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="one">Cóipeáladh %s paiste ón bpacáiste roghnaithe</item>
+        <item quantity="two">Cóipeáladh %s paistí ón bpacáiste roghnaithe</item>
+        <item quantity="few">Cóipeáladh %s paistí ón bpacáiste roghnaithe</item>
+        <item quantity="many">Cóipeáladh %s paistí ón bpacáiste roghnaithe</item>
+        <item quantity="other">Cóipeáladh %s paistí ón bpacáiste roghnaithe</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="one">%s croí</item>
+        <item quantity="two">%s chroílár</item>
+        <item quantity="few">%s chroílár</item>
+        <item quantity="many">%s chroílár</item>
+        <item quantity="other">%s chroílár</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="one">%s ghné</item>
+        <item quantity="two">%s ghné</item>
+        <item quantity="few">%s ghné</item>
+        <item quantity="many">%s ngné</item>
+        <item quantity="other">%s ghné</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="one">%s cheartú</item>
+        <item quantity="two">%s cheartú</item>
+        <item quantity="few">%s cheartú</item>
+        <item quantity="many">%s gceartú</item>
+        <item quantity="other">%s ceartú</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%s optamú</item>
+        <item quantity="two">%s optamú</item>
+        <item quantity="few">%s optamú</item>
+        <item quantity="many">%s optamú</item>
+        <item quantity="other">%s optamú</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="one">%s athrú</item>
+        <item quantity="two">%s athrú</item>
+        <item quantity="few">%s athrú</item>
+        <item quantity="many">%s n-athrú</item>
+        <item quantity="other">%s athrú</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="one">%1$s · %2$d nua</item>
+        <item quantity="two">%1$s · %2$d nua</item>
+        <item quantity="few">%1$s · %2$d nua</item>
+        <item quantity="many">%1$s · %2$d nua</item>
+        <item quantity="other">%1$s · %2$d nua</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="one">%s leagan nua</item>
+        <item quantity="two">%s leagan nua</item>
+        <item quantity="few">%s leagan nua</item>
+        <item quantity="many">%s leagan nua</item>
+        <item quantity="other">%s leagan nua</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="one">%d nasc cumasaithe</item>
+        <item quantity="two">%d naisc chumasaithe</item>
+        <item quantity="few">%d naisc chumasaithe</item>
+        <item quantity="many">%d naisc chumasaithe</item>
+        <item quantity="other">%d naisc cumasaithe</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="one">%d nasc neamhfhíoraithe</item>
+        <item quantity="two">%d naisc neamhfhíoraithe</item>
+        <item quantity="few">%d naisc neamhfhíoraithe</item>
+        <item quantity="many">%d naisc neamhfhíoraithe</item>
+        <item quantity="other">%d naisc neamhfhíoraithe</item>
+    </plurals>
+</resources>

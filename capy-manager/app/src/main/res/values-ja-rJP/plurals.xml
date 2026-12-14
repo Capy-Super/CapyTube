@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="other">%s 人のユーザー</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%s件のコミット</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="other">%s 個のパッチ</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="other">%s 個のユニバーサル パッチ</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="other">%s 件のライブラリ</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="other">%s 個のパッチ オプション</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="other">%s 個の項目</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="other">%s 個のファイルを選択</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="other">%s 件のソースを追加</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="other">%s 個のアプリのパッチソース</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="other">このアプリでは %s 個のソースが非表示になっています。再表示するには、「アプリ」タブで対象のアプリを選び、「パッチソース」を開いてください</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="other">%s 件のソースは非表示になっています。タップして表示してください</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="other">ソース %s 件</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="other">%s セット</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="other">パッケージ %s 件</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="other">%s 個のパッチを実行</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="other">%s 個の APK ファイル</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="other">%s 個のアプリをインストールしました</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="other">%s 個のアプリをマウントしました</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="other">%s 個のアプリを再インストールしました</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="other">%s 個のアプリをアンインストールしました</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="other">%s 個のアプリをアンインストールしますか？</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="other">%s 個のアプリがパッチ適用可能です</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s 個の警告</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">%s 個のアプリに警告付きでパッチを適用しました</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">%s 個のアプリは、パッチ適用可能な APK が用意されるまで対象外となります</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="other">キューに %s 個のアプリがあります</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="other">%s 件の非表示通知があります。タップして表示します</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="other">%s 個のアプリが再パッチ可能です</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="other">さらに %s 個のアプリが更新可能です</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="other">%s 個のアプリをスキップしました</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">このデバイスに追加されていない %s 件のソースの選択項目を除き、インポートされました</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="other">%s 件のインストール済みのソース</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="other">%s 個のアプリを非表示中</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="other">%s 個のアプリを表示中</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="other">%s 個のアプリを再表示しますか？</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="other">%s 個のアプリが非表示</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="other">%s 個のアプリ</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="other">%s 件選択中</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="other">選択したバンドルから %s 個のパッチをコピーしました</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="other">%s コア</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="other">%s 件の新機能</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="other">%s 件の修正</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="other">%s 件の最適化</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="other">%s 件の変更</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="other">%1$s · %2$d 新規</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="other">%s 件の新規リリース</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="other">%d 件のアプリリンクが有効</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="other">%d 件の未検証のアプリリンク</item>
+    </plurals>
+</resources>

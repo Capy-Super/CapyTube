@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="one">%s მომწოდებელი</item>
+        <item quantity="other">%s მომწოდებელი</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s კომიტი</item>
+        <item quantity="other">+%s კომიტი</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="one">%s პაჩი</item>
+        <item quantity="other">%s პაჩი</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s უნივერსალური პატჩი</item>
+        <item quantity="other">%s უნივერსალური პატჩი</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="one">%s ბიბლიოთეკა</item>
+        <item quantity="other">%s ბიბლიოთეკა</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="one">%s პაჩის ოფცია</item>
+        <item quantity="other">%s პაჩის ოფცია</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="one">%s ელემენტი</item>
+        <item quantity="other">%s ელემენტი</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="one">აირჩიეთ %s ფაილი</item>
+        <item quantity="other">აირჩიეთ %s ფაილი</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="one">დაამატეთ %s წყარო</item>
+        <item quantity="other">დაამატეთ %s წყარო</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="one">პაჩის წყაროები %s აპლიკაციისთვის</item>
+        <item quantity="other">პაჩის წყაროები %s აპლიკაციისთვის</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="one">%s წყარო დამალულია ამ აპლიკაციისთვის. აირჩიეთ აპლიკაცია აპების ჩანართზე და გახსენით პაჩის წყაროები, რომ დააბრუნოთ ის.</item>
+        <item quantity="other">%s წყარო დამალულია ამ აპლიკაციისთვის. აირჩიეთ აპლიკაცია აპების ჩანართზე და გახსენით პაჩის წყაროები, რომ დააბრუნოთ ისინი.</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="one">%s წყარო დამალულია. შეეხეთ საჩვენებლად</item>
+        <item quantity="other">%s წყარო დამალულია. შეეხეთ საჩვენებლად</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="one">%s წყარო</item>
+        <item quantity="other">%s წყარო</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="one">%s ნაკრები</item>
+        <item quantity="other">%s ნაკრები</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="one">%s პაკეტი</item>
+        <item quantity="other">%s პაკეტი</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="one">შესრულდა %s პაჩი</item>
+        <item quantity="other">შესრულდა %s პაჩი</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="one">%s APK ფაილი</item>
+        <item quantity="other">%s APK ფაილი</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="one">დაინსტალირდა %s აპლიკაცია</item>
+        <item quantity="other">დაინსტალირდა %s აპლიკაცია</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="one">დამონტაჟდა %s აპლიკაცია</item>
+        <item quantity="other">დამონტაჟდა %s აპლიკაცია</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="one">ხელახლა დაინსტალირდა %s აპლიკაცია</item>
+        <item quantity="other">ხელახლა დაინსტალირდა %s აპლიკაცია</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="one">წაიშალა %s აპლიკაცია</item>
+        <item quantity="other">წაიშალა %s აპლიკაცია</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">წავშალოთ %s აპლიკაცია?</item>
+        <item quantity="other">წავშალოთ %s აპლიკაცია?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="one">%s აპლიკაცია მზად არის დასაპაჩად</item>
+        <item quantity="other">%s აპლიკაცია მზად არის დასაპაჩად</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s გაფრთხილება</item>
+        <item quantity="other">%s გაფრთხილება</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s აპლიკაცია გამოსწორდა გაფრთხილებებით</item>
+        <item quantity="other">%s აპლიკაცია გამოსწორდა გაფრთხილებებით</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s აპლიკაცია იქნება გამოტოვებული, სანამ მას არ ექნება APK, რომლიდანაც შესაძლებელი იქნება პატჩის დადება</item>
+        <item quantity="other">%s აპლიკაცია იქნება გამოტოვებული, სანამ მათ არ ექნებათ APK, რომლიდანაც შესაძლებელი იქნება პატჩის დადება</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="one">%s აპლიკაციაა რიგში</item>
+        <item quantity="other">%s აპლიკაციაა რიგში</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="one">%s დამალული შეტყობინება, შეეხეთ საჩვენებლად</item>
+        <item quantity="other">%s დამალული შეტყობინება, შეეხეთ საჩვენებლად</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="one">%s აპლიკაციის განახლებაა შესაძლებელი</item>
+        <item quantity="other">%s აპლიკაციის განახლებაა შესაძლებელი</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">კიდევ %s აპლიკაციის განახლებაა შესაძლებელი</item>
+        <item quantity="other">კიდევ %s აპლიკაციის განახლებაა შესაძლებელი</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="one">გამოტოვდა %s აპლიკაცია</item>
+        <item quantity="other">გამოტოვდა %s აპლიკაცია</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">იმპორტირებულია, გარდა %s წყაროს იმ არჩევანისა, რომელიც არ დამატებულა ამ მოწყობილობაზე</item>
+        <item quantity="other">იმპორტირებულია, გარდა %s წყაროს იმ არჩევანისა, რომელიც არ დამატებულა ამ მოწყობილობაზე</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="one">%s წყარო დაყენებულია</item>
+        <item quantity="other">%s წყარო დაყენებულია</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="one">%s აპლიკაცია დამალულია</item>
+        <item quantity="other">%s აპლიკაცია დამალულია</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="one">%s აპლიკაცია ნაჩვენებია</item>
+        <item quantity="other">%s აპლიკაცია ნაჩვენებია</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="one">გამოაჩინოთ %s აპლიკაცია?</item>
+        <item quantity="other">გამოაჩინოთ %s აპლიკაცია?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="one">%s დამალული აპლიკაცია</item>
+        <item quantity="other">%s დამალული აპლიკაცია</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="one">%s აპლიკაცია</item>
+        <item quantity="other">%s აპლიკაცია</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="one">%s არჩეულია</item>
+        <item quantity="other">%s არჩეულია</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="one">დაკოპირდა %s პაჩი არჩეული ნაკრებიდან</item>
+        <item quantity="other">დაკოპირდა %s პაჩი არჩეული ნაკრებიდან</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="one">%s ბირთვი</item>
+        <item quantity="other">%s ბირთვი</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="one">%s ფუნქცია</item>
+        <item quantity="other">%s ფუნქცია</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="one">%s შესწორება</item>
+        <item quantity="other">%s შესწორება</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%s ოპტიმიზაცია</item>
+        <item quantity="other">%s ოპტიმიზაცია</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="one">%s ცვლილება</item>
+        <item quantity="other">%s ცვლილება</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="one">%1$s · %2$d ახალი</item>
+        <item quantity="other">%1$s · %2$d ახალი</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="one">%s ახალი გამოშვება</item>
+        <item quantity="other">%s ახალი გამოშვება</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="one">%d ბმული ჩართულია</item>
+        <item quantity="other">%d ბმული ჩართულია</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="one">%d დაუმოწმებელი ბმული</item>
+        <item quantity="other">%d დაუმოწმებელი ბმული</item>
+    </plurals>
+</resources>
