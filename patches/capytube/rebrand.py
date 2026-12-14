@@ -119,6 +119,9 @@ CODE = [
     (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_navigation_bar_glass_round", FALSE,', '("morphe_navigation_bar_glass_round", TRUE,'),
     (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_feed_glass_badges", FALSE,', '("morphe_feed_glass_badges", TRUE,'),
     (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java", '("morphe_glass_menus", FALSE,', '("morphe_glass_menus", TRUE,'),
+    # The floating bar covers the title and buttons of a Short, so the Shorts player goes without it
+    # (back leaves the Shorts).
+    (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_hide_shorts_navigation_bar", FALSE,', '("morphe_hide_shorts_navigation_bar", TRUE,'),
 ]
 
 # Larger blocks, replaced by pattern: (file, regex, replacement or function of the match).
