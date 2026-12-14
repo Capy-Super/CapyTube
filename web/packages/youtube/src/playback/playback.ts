@@ -49,12 +49,11 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
     // No sharper than the player shows (full screen raises it), as YouTube does: no 4K for a small window.
     abr: { enabled: true, restrictToElementSize: true },
     streaming: { bufferingGoal: 120, rebufferingGoal: 2 },
-    // Codecs this computer decodes in hardware first, as YouTube's own player does. Left to
-    // itself Shaka takes the smallest stream (AV1), which most PCs decode only on the CPU:
-    // dropped frames, seeking that never ends, playback that stops with the buffer full.
-    // ponytail: with no hardware decoding at all every codec ties and AV1 still wins; cap the
-    // resolution there if such PCs show up.
-    preferredDecodingAttributes: ['powerEfficient', 'smooth'],
+    // A codec this computer decodes in hardware, as YouTube's own player does. Left to itself
+    // Shaka takes the smallest stream (AV1), which most PCs decode only on the CPU: dropped
+    // frames, seeking that never ends. (Shaka's preferredDecodingAttributes would do this, but
+    // it breaks on streams without video: sound only, some Mixes.)
+    preferredVideo: [{ codec: await hardwareCodec(), label: '', role: '', language: '', hdrLevel: '', layout: '' }],
   })
   await player.attach(element)
   player.addEventListener('error', (event) => options.onError?.((event as unknown as { detail: unknown }).detail))
@@ -103,6 +102,26 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
       await player.destroy()
     },
   }
+}
+
+let hardware: Promise<string> | undefined
+
+/**
+ * The first of AV1, VP9 and H.264 this computer plays at 1080p without strain, as the codec
+ * prefix in the manifest; H.264 when none is power-efficient, as it is the lightest on the CPU.
+ */
+function hardwareCodec(): Promise<string> {
+  hardware ??= (async () => {
+    const candidates: [string, string][] = [['av01', 'video/mp4; codecs="av01.0.08M.08"'], ['vp9', 'video/webm; codecs="vp9"'], ['avc1', 'video/mp4; codecs="avc1.640028"']]
+    for (const [codec, contentType] of candidates) {
+      const info = await navigator.mediaCapabilities
+        .decodingInfo({ type: 'media-source', video: { contentType, width: 1920, height: 1080, bitrate: 4_000_000, framerate: 30 } })
+        .catch(() => null)
+      if (info?.supported && info.powerEfficient) return codec
+    }
+    return 'avc1'
+  })()
+  return hardware
 }
 
 export class PlaybackError extends Error {

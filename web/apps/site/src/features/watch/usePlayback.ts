@@ -33,6 +33,7 @@ export function usePlayback(element: RefObject<HTMLVideoElement | null>, videoId
         setPlayback(mine)
         await video.play().catch(() => undefined)
       } catch (e) {
+        console.warn('CapyTube play failed', e instanceof Error ? `${e.name}: ${e.message}` : JSON.stringify(e)?.slice(0, 500))
         if (!gone) setFailure({ reason: (e as { reason?: string } | null)?.reason })
       }
     })
