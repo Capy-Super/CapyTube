@@ -517,7 +517,7 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_sleep_timer_button_title">Hiện nút Hẹn giờ ngủ</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Vùng</string>
-  <string name="morphe_swipe_seek_category_title">Tìm kiếm</string>
+  <string name="morphe_swipe_seek_category_title">Tua video</string>
   <string name="morphe_swipe_behavior_category_title">Hành vi</string>
   <string name="morphe_swipe_overlay_category_title">Lớp phủ</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Độ nhạy vuốt chỉnh độ sáng</string>
@@ -554,10 +554,10 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_swipe_right_zone_title">Cử chỉ vuốt bên phải</string>
   <string name="morphe_swipe_save_and_restore_brightness_title">Lưu và khôi phục độ sáng</string>
   <string name="morphe_swipe_save_and_restore_brightness_summary">Nhớ mức độ sáng khi vào/thoát chế độ toàn màn hình</string>
-  <string name="morphe_swipe_seek_title">Vuốt để tìm kiếm</string>
-  <string name="morphe_swipe_seek_summary">Vuốt sang trái hoặc phải trên trình phát toàn màn hình để di chuyển thanh tìm kiếm, và thả ra để tìm kiếm</string>
-  <string name="morphe_swipe_seek_sensitivity_title">Độ nhạy vuốt tìm kiếm</string>
-  <string name="morphe_swipe_seek_sensitivity_summary">Khoảng cách thanh tìm kiếm di chuyển cho mỗi lần vuốt</string>
+  <string name="morphe_swipe_seek_title">Vuốt ngang để tua</string>
+  <string name="morphe_swipe_seek_summary">Vuốt sang trái hoặc phải trên trình phát toàn màn hình để kéo thanh tua, thả ra để tua đến đó</string>
+  <string name="morphe_swipe_seek_sensitivity_title">Độ nhạy vuốt để tua</string>
+  <string name="morphe_swipe_seek_sensitivity_summary">Thanh tua di chuyển bao xa mỗi lần vuốt</string>
   <string name="morphe_swipe_speed_sensitivity_title">Độ nhạy vuốt chỉnh tốc độ phát</string>
   <string name="morphe_swipe_speed_sensitivity_summary">Giá trị càng cao, vuốt càng dài hơn để chỉnh tốc độ phát</string>
   <string name="morphe_swipe_speed_zone_height_title">Chiều cao vùng vuốt chỉnh tốc độ phát</string>

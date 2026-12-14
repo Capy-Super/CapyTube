@@ -122,6 +122,26 @@ CODE = [
     # The floating bar covers the title and buttons of a Short, so the Shorts player goes without it
     # (back leaves the Shorts).
     (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_hide_shorts_navigation_bar", FALSE,', '("morphe_hide_shorts_navigation_bar", TRUE,'),
+    # Fullscreen gestures out of the box: brightness on the left, volume on the right, swipe across to seek.
+    (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_swipe_left_zone", SwipeZoneAction.OFF,', '("morphe_swipe_left_zone", SwipeZoneAction.BRIGHTNESS,'),
+    (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_swipe_right_zone", SwipeZoneAction.OFF,', '("morphe_swipe_right_zone", SwipeZoneAction.VOLUME,'),
+    (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_swipe_seek", FALSE,', '("morphe_swipe_seek", TRUE,'),
+    # Vietnamese: seeking is "tua", not "tìm kiếm" (searching).
+    ("resources/addresources/values-vi-rVN/youtube/strings.xml",
+     '<string name="morphe_swipe_seek_category_title">Tìm kiếm</string>',
+     '<string name="morphe_swipe_seek_category_title">Tua video</string>'),
+    ("resources/addresources/values-vi-rVN/youtube/strings.xml",
+     '<string name="morphe_swipe_seek_title">Vuốt để tìm kiếm</string>',
+     '<string name="morphe_swipe_seek_title">Vuốt ngang để tua</string>'),
+    ("resources/addresources/values-vi-rVN/youtube/strings.xml",
+     '<string name="morphe_swipe_seek_summary">Vuốt sang trái hoặc phải trên trình phát toàn màn hình để di chuyển thanh tìm kiếm, và thả ra để tìm kiếm</string>',
+     '<string name="morphe_swipe_seek_summary">Vuốt sang trái hoặc phải trên trình phát toàn màn hình để kéo thanh tua, thả ra để tua đến đó</string>'),
+    ("resources/addresources/values-vi-rVN/youtube/strings.xml",
+     '<string name="morphe_swipe_seek_sensitivity_title">Độ nhạy vuốt tìm kiếm</string>',
+     '<string name="morphe_swipe_seek_sensitivity_title">Độ nhạy vuốt để tua</string>'),
+    ("resources/addresources/values-vi-rVN/youtube/strings.xml",
+     '<string name="morphe_swipe_seek_sensitivity_summary">Khoảng cách thanh tìm kiếm di chuyển cho mỗi lần vuốt</string>',
+     '<string name="morphe_swipe_seek_sensitivity_summary">Thanh tua di chuyển bao xa mỗi lần vuốt</string>'),
 ]
 
 # Larger blocks, replaced by pattern: (file, regex, replacement or function of the match).
