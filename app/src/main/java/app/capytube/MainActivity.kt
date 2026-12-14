@@ -13,6 +13,7 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Rect
 import android.graphics.drawable.Icon
+import android.os.Build
 import android.os.Bundle
 import android.util.Rational
 import android.widget.Toast
@@ -22,21 +23,25 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.capytube.data.attempt
 import app.capytube.data.local.Switch
 import app.capytube.ui.AppRoot
 import app.capytube.ui.AppState
 import app.capytube.ui.CapyTheme
 import app.capytube.ui.Screen
+import app.capytube.ui.inAppLanguage
 
 class MainActivity : ComponentActivity() {
     private val state: AppState by viewModels()
@@ -46,7 +51,8 @@ class MainActivity : ComponentActivity() {
     /** The user chose to only listen: the small window goes away, the sound stays. */
     private var listening = false
     private val askToNotify = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
-    private fun mayNotify() = checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    // Before Android 13 notifications need no asking.
+    private fun mayNotify() = Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     private val smallWindow = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -66,19 +72,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(base.inAppLanguage())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) handle(intent)
         addOnNewIntentListener(::handle)
-        registerReceiver(smallWindow, IntentFilter().apply { listOf(LISTEN, TOGGLE, FORWARD).forEach(::addAction) }, RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(this, smallWindow, IntentFilter().apply { listOf(LISTEN, TOGGLE, FORWARD).forEach(::addAction) }, ContextCompat.RECEIVER_NOT_EXPORTED)
         addOnPictureInPictureModeChangedListener { info ->
             pip = info.isInPictureInPictureMode
             // Leaving the small window while the app is not visible means the user closed it.
             if (!pip && !listening && !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) state.player.controller?.pause()
         }
         val fresh = savedInstanceState == null && intent?.action == android.content.Intent.ACTION_MAIN && !app.capytube.player.PlaybackService.running
-        setContent {
+        setContent { NightBefore12 {
             val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
             val full = state.watching != null && state.expanded && !pip && (portraitFullscreen || landscape)
             LaunchedEffect(full) { showSystemBars(!full) }
@@ -99,8 +107,30 @@ class MainActivity : ComponentActivity() {
                 AppRoot(state, full, pip, ::setFullscreen)
                 if (splash) app.capytube.ui.Splash { splash = false }
             }
-        }
+        } }
     }
+
+    /**
+     * Android 11 cannot keep an app's own light or dark, so the screen is told here which the app
+     * chose. From Android 12 Android does it, and this passes straight through.
+     */
+    @androidx.compose.runtime.Composable
+    private fun NightBefore12(content: @androidx.compose.runtime.Composable () -> Unit) {
+        val mode by state.app.settings.night.collectAsStateWithLifecycle(android.app.UiModeManager.MODE_NIGHT_AUTO)
+        val config = LocalConfiguration.current
+        if (Build.VERSION.SDK_INT >= 31 || mode == android.app.UiModeManager.MODE_NIGHT_AUTO) return content()
+        val night = if (mode == android.app.UiModeManager.MODE_NIGHT_YES) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+        val chosen = Configuration(config).apply { uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or night }
+        CompositionLocalProvider(LocalConfiguration provides chosen, content = content)
+    }
+
+    /** Android 12 opens the small window itself on leaving; Android 11 is asked to here. */
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (Build.VERSION.SDK_INT < 31 && autoPip()) attempt { enterPictureInPictureMode(pipParams(false)) }
+    }
+
+    private fun autoPip() = state.player.isPlaying && state.expanded && !state.app.tuning.soundOnly && state.app.tv.current.value == null
 
     override fun onDestroy() {
         unregisterReceiver(smallWindow)
@@ -154,14 +184,15 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Android itself opens the small window when the user leaves while a video is playing. */
-    private fun updatePip(full: Boolean) {
+    private fun updatePip(full: Boolean) = setPictureInPictureParams(pipParams(full))
+
+    private fun pipParams(full: Boolean): PictureInPictureParams {
         val size = state.player.videoSize
         val ratio = if (size.width > 0 && size.height > 0) (size.width / size.height.toFloat()).coerceIn(0.42f, 2.38f) else 16 / 9f
-        setPictureInPictureParams(
-            PictureInPictureParams.Builder()
+        return PictureInPictureParams.Builder()
                 .setAspectRatio(Rational((ratio * 1000).toInt(), 1000))
                 // Nothing to look at when only the sound is wanted or the picture is on the TV.
-                .setAutoEnterEnabled(state.player.isPlaying && state.expanded && !state.app.tuning.soundOnly && state.app.tv.current.value == null)
+                .apply { if (Build.VERSION.SDK_INT >= 31) setAutoEnterEnabled(autoPip()).setSeamlessResizeEnabled(true) }
                 .setSourceRectHint(if (full) null else videoPlace(ratio))
                 .setActions(
                     listOf(
@@ -170,9 +201,7 @@ class MainActivity : ComponentActivity() {
                         action(R.drawable.ic_forward, R.string.seek_forward, FORWARD),
                     ),
                 )
-                .setSeamlessResizeEnabled(true)
-                .build(),
-        )
+                .build()
     }
 
     /** Where the picture is, so that it shrinks straight into the small window instead of jumping there. */

@@ -229,9 +229,10 @@ class Manager(private val context: Context) {
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(app.packageName)
             setInstallReason(PackageManager.INSTALL_REASON_USER)
-            setPackageSource(PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE)
+            if (Build.VERSION.SDK_INT >= 33) setPackageSource(PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE)
             // Once Android has said yes to an app this installer put there, later updates need no tap.
-            setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+            // Android 11 asks every time.
+            if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
             if (Build.VERSION.SDK_INT >= 34) setRequestUpdateOwnership(true)
         }
         installer.openSession(installer.createSession(params)).use { session ->
@@ -293,7 +294,7 @@ class InstallReceiver : BroadcastReceiver() {
         val app = attempt { Capy.valueOf(intent.getStringExtra(APP)!!) }.getOrNull() ?: return
         val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-            intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)?.let { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            androidx.core.content.IntentCompat.getParcelableExtra(intent, Intent.EXTRA_INTENT, Intent::class.java)?.let { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }
         context.manager.report(app, status, intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE), intent.getBooleanExtra(REMOVE, false))
     }

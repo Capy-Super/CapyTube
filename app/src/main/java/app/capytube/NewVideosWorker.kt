@@ -29,7 +29,7 @@ class NewVideosWorker(context: Context, params: WorkerParameters) : CoroutineWor
 
     override suspend fun doWork(): Result {
         val app = applicationContext as App
-        if (app.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return Result.success()
+        if (android.os.Build.VERSION.SDK_INT >= 33 && app.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return Result.success()
         val seen = app.getSharedPreferences("new_videos", Context.MODE_PRIVATE)
         val notifications = app.getSystemService(NotificationManager::class.java)
         notifications.createNotificationChannel(

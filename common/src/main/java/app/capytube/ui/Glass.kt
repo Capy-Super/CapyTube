@@ -106,7 +106,8 @@ fun <T> bouncy() = spring<T>(dampingRatio = 0.68f, stiffness = 420f)
 @Composable
 fun Modifier.glass(backdrop: Backdrop, shape: Shape, opacity: Float = 0.5f): Modifier {
     val dark = isSystemInDarkTheme()
-    if (!LocalGlassEnabled.current) {
+    // Before Android 12 there is no blur, and a tint alone would leave the page behind readable.
+    if (!LocalGlassEnabled.current || android.os.Build.VERSION.SDK_INT < 31) {
         return shadow(16.dp, shape, ambientColor = Color.Black.copy(.2f), spotColor = Color.Black.copy(.25f))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh, shape)
     }

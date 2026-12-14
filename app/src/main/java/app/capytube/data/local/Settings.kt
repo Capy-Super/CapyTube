@@ -116,7 +116,8 @@ class Settings(private val context: Context, scope: CoroutineScope) {
     val night: Flow<Int> = data.map { it[NIGHT] ?: UiModeManager.MODE_NIGHT_AUTO }
     suspend fun setNight(mode: Int) {
         write(NIGHT, mode)
-        context.getSystemService(UiModeManager::class.java).setApplicationNightMode(mode)
+        // Android 11 has no such setting; MainActivity lays the choice over the screen instead.
+        if (Build.VERSION.SDK_INT >= 31) context.getSystemService(UiModeManager::class.java).setApplicationNightMode(mode)
     }
 
     suspend fun account(): String? = data.first()[ACCOUNT]

@@ -76,7 +76,7 @@ class Tv(private val context: Context) {
 
     @Suppress("DEPRECATION") // The replacement is not in Android 13.
     private suspend fun NsdManager.resolve(service: NsdServiceInfo): TvDevice? = suspendCancellableCoroutine { next ->
-        resolveService(service, Executor(Runnable::run), object : NsdManager.ResolveListener {
+        val listener = object : NsdManager.ResolveListener {
             override fun onResolveFailed(info: NsdServiceInfo, error: Int) { if (next.isActive) next.resume(null) }
             override fun onServiceResolved(info: NsdServiceInfo) {
                 val name = info.attributes["fn"]?.let(::String) ?: info.serviceName
@@ -84,7 +84,10 @@ class Tv(private val context: Context) {
                 val host = (info.host as? Inet4Address)?.hostAddress
                 if (next.isActive) next.resume(host?.let { TvDevice(name, it, info.port) })
             }
-        })
+        }
+        // The kind with an executor came in an update to Android 13; Android 11 only has the old one.
+        if (android.os.ext.SdkExtensions.getExtensionVersion(android.os.Build.VERSION_CODES.TIRAMISU) >= 3) resolveService(service, Executor(Runnable::run), listener)
+        else resolveService(service, listener)
     }
 }
 

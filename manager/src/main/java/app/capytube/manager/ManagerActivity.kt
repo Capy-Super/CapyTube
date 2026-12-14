@@ -87,6 +87,7 @@ import app.capytube.ui.CapyTheme
 import app.capytube.ui.GlassButton
 import app.capytube.ui.Icons
 import app.capytube.ui.LanguagePicker
+import app.capytube.ui.inAppLanguage
 import app.capytube.ui.OneLine
 import app.capytube.ui.Panel
 import app.capytube.ui.Pill
@@ -105,12 +106,14 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.shapes.RoundedRectangle
 
 class ManagerActivity : ComponentActivity() {
+    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(base.inAppLanguage())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val prefs = getSharedPreferences("manager", MODE_PRIVATE)
         // The daily check speaks through a notification; ask once, on the first visit.
-        if (!prefs.getBoolean("asked", false) && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && !prefs.getBoolean("asked", false) && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             prefs.edit { putBoolean("asked", true) }
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
         }

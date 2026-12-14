@@ -178,7 +178,7 @@ fun SettingsScreen(state: AppState, padding: PaddingValues) {
         item { Label(R.string.notifications) }
         item {
             Group {
-                Toggle(Switch.NewVideos, Icons.Bell, R.string.new_videos, R.string.new_videos_about) { if (it) allowNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }
+                Toggle(Switch.NewVideos, Icons.Bell, R.string.new_videos, R.string.new_videos_about) { if (it && android.os.Build.VERSION.SDK_INT >= 33) allowNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }
                 RowDivider()
                 val context = LocalContext.current
                 SettingRow(

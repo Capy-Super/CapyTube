@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         applicationId = "app.capytube"
-        minSdk = 33
+        minSdk = 30
         targetSdk = 36
         // 1.2.3 becomes 10203, so a newer version always has the higher number.
         versionCode = version.split('.').fold(0) { sum, part -> sum * 100 + part.toInt() }
@@ -48,6 +48,7 @@ android {
     }
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -81,5 +82,6 @@ dependencies {
     implementation(libs.backdrop)
     implementation(libs.shapes)
     implementation(libs.newpipe.extractor)
+    coreLibraryDesugaring(libs.desugar)
     testImplementation(libs.junit)
 }

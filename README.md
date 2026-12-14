@@ -10,7 +10,7 @@ A native app written from scratch in Kotlin and Jetpack Compose, not a patched Y
 
 [![Latest release](https://img.shields.io/github/v/release/CodeForFee/CapyTube?color=E78E48&label=release)](https://github.com/CodeForFee/CapyTube/releases/latest)
 [![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-E78E48)](LICENSE)
-![Android 13+](https://img.shields.io/badge/Android-13%2B-E78E48)
+![Android 11+](https://img.shields.io/badge/Android-11%2B-E78E48)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-E78E48)
 
 [**Download**](https://github.com/CodeForFee/CapyTube/releases/latest) · [Features](#features) · [The Capy apps](#the-capy-apps) · [Signing in](#signing-in) · [Privacy](#privacy) · [Building](#building-from-source)
@@ -25,7 +25,7 @@ A native app written from scratch in Kotlin and Jetpack Compose, not a patched Y
 2. Open Capy Manager and tap **Install** on CapyTube, and on Capycro-G if you want to sign in.
 3. From then on, Capy Manager keeps all three apps up to date.
 
-Requires Android 13 or later on an arm64 phone. The app is in English and Vietnamese and follows the phone's language, or the one you choose in Settings.
+Requires Android 11 or later on an arm64 phone. On Android 11 the glass surfaces are drawn solid, since it has no blur. The app is in English and Vietnamese and follows the phone's language, or the one you choose in Settings.
 
 ## The Capy apps
 
