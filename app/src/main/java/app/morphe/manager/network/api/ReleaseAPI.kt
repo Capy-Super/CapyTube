@@ -1,0 +1,660 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-manager
+ *
+ * Original hard forked code:
+ * https://github.com/Jman-Github/Universal-ReVanced-Manager/blob/597b3173a004f5a9aae54326046dd7fd4c5b7777/app/src/main/java/app/revanced/manager/network/api/ReVancedAPI.kt
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
+package app.morphe.manager.network.api
+
+import android.util.Log
+import app.morphe.manager.BuildConfig
+import app.morphe.manager.domain.bundles.PatchBundleSource
+import app.morphe.manager.domain.bundles.PatchSourceHeaders
+import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.network.dto.*
+import app.morphe.manager.network.service.HttpService
+import app.morphe.manager.network.utils.APIFailure
+import app.morphe.manager.network.utils.APIResponse
+import app.morphe.manager.network.utils.getOrNull
+import app.morphe.manager.network.utils.hasStatus
+import app.morphe.manager.util.*
+import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.header
+import io.ktor.client.request.url
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
+
+private const val GITHUB_URL_PREFIX = "https://$GITHUB_HOST/"
+
+private const val GITHUB_API_PREFIX = "https://$GITHUB_API_HOST/"
+
+private const val CHANGELOG_FILE = "CHANGELOG.md"
+
+/** Coordinates of a single asset inside a GitHub release download link. */
+internal data class ReleaseAssetRef(
+    val owner: String,
+    val repo: String,
+    val tag: String,
+    val fileName: String
+) {
+    /** Asset names are compared against both forms because the link may percent-encode them. */
+    val decodedFileName: String
+        get() = runCatching {
+            java.net.URLDecoder.decode(fileName, Charsets.UTF_8.name())
+        }.getOrDefault(fileName)
+}
+
+/**
+ * Splits a github.com release download link into its coordinates.
+ *
+ * Returns null for anything that is not `/{owner}/{repo}/releases/download/{tag}/{file}`, which
+ * keeps callers from turning unrelated URLs into API lookups.
+ */
+internal fun parseReleaseAssetUrl(downloadUrl: String): ReleaseAssetRef? {
+    if (!downloadUrl.startsWith(GITHUB_URL_PREFIX)) return null
+
+    val parts = downloadUrl.removePrefix(GITHUB_URL_PREFIX)
+        .substringBefore('?')
+        .split("/")
+    if (parts.size < 6 || parts[2] != "releases" || parts[3] != "download") return null
+    if (parts.take(2).any { it.isBlank() } || parts[4].isBlank()) return null
+
+    val fileName = parts.drop(5).joinToString("/")
+    if (fileName.isBlank()) return null
+
+    return ReleaseAssetRef(
+        owner = parts[0],
+        repo = parts[1],
+        tag = parts[4],
+        fileName = fileName
+    )
+}
+
+/**
+ * Parses ISO-8601 / GitHub timestamp strings into [LocalDateTime] (UTC).
+ *
+ * Handles:
+ *  - Full ISO-8601 with Z suffix: `2024-01-15T12:00:00Z`
+ *  - With offset: `2024-01-15T12:00:00+02:00`
+ *  - Without timezone (assumed UTC): `2024-01-15T12:00:00`
+ */
+internal fun parseTimestamp(timestamp: String): LocalDateTime {
+    val normalized = when {
+        timestamp.endsWith("Z", ignoreCase = true) -> timestamp
+        timestamp.contains("+") -> timestamp
+        timestamp.contains("T") && timestamp.lastIndexOf("-") > 10 -> timestamp
+        else -> "${timestamp}Z" // No timezone info, assume UTC
+    }
+    return OffsetDateTime.parse(normalized).atZoneSameInstant(ZoneOffset.UTC).toLocalDateTime()
+}
+
+/**
+ * High-level network layer for Morphe.
+ *
+ * Responsible for:
+ *  - Fetching manager and patches update metadata (GitHub Releases, static JSON, Morphe API)
+ *  - Fetching and parsing CHANGELOG.md files from repositories
+ *  - Resolving GitHub pull request build artifacts
+ *
+ * All methods return [APIResponse] or nullable results, no exceptions propagate to callers
+ * except [getAssetFromPullRequest], which throws on hard failure.
+ */
+class ReleaseAPI(
+    @PublishedApi internal val client: HttpService,
+    private val prefs: PreferencesManager,
+    @PublishedApi internal val tokens: AccessTokens
+) {
+    /**
+     * GitHub repository coordinates, the one place its web, API and raw file URLs are built from.
+     */
+    private data class RepoConfig(val owner: String, val name: String) {
+        val apiBase: String
+            get() = "${GITHUB_API_PREFIX}repos/$owner/$name"
+
+        val htmlUrl: String
+            get() = "$GITHUB_URL_PREFIX$owner/$name"
+
+        /** Returns a raw.githubusercontent.com URL for a file at a specific [branch] and [path]. */
+        fun rawFileUrl(branch: String, path: String): String =
+            CodeHost.GITHUB.rawFileUrl(owner, name, branch, path)
+    }
+
+    // Lazy so URL parsing doesn't happen on construction, only when first needed
+    private val managerConfig: RepoConfig by lazy { parseRepoUrl(MANAGER_REPO_URL) }
+    private val patchesConfig: RepoConfig by lazy { parseRepoUrl(SOURCE_REPO_URL) }
+
+    /**
+     * Accepts both human-readable GitHub URLs (https://github.com/owner/repo)
+     * and API URLs (https://api.github.com/repos/owner/repo).
+     */
+    private fun parseRepoUrl(repoUrl: String): RepoConfig {
+        val trimmed = repoUrl.removeSuffix("/")
+        return when {
+            trimmed.startsWith(GITHUB_URL_PREFIX) -> parseGitHubUrl(trimmed, repoUrl)
+            trimmed.startsWith(GITHUB_API_PREFIX) -> parseGitHubApiUrl(trimmed, repoUrl)
+            else -> throw IllegalArgumentException("Unsupported repository URL: $repoUrl")
+        }
+    }
+
+    private fun parseGitHubUrl(url: String, originalUrl: String): RepoConfig {
+        val parts = url.removePrefix(GITHUB_URL_PREFIX)
+            .removeSuffix(".git")
+            .split("/")
+            .filter { it.isNotBlank() }
+        require(parts.size >= 2) { "Invalid GitHub URL: $originalUrl" }
+        return RepoConfig(owner = parts[0], name = parts[1])
+    }
+
+    private fun parseGitHubApiUrl(url: String, originalUrl: String): RepoConfig {
+        val parts = url.removePrefix(GITHUB_API_PREFIX)
+            .trim('/')
+            .removeSuffix(".git")
+            .split("/")
+            .filter { it.isNotBlank() }
+        val idx = parts.indexOf("repos")
+        val owner = parts.getOrNull(idx + 1)
+            ?: throw IllegalArgumentException("Invalid GitHub API URL: $originalUrl")
+        val name = parts.getOrNull(idx + 2)
+            ?: throw IllegalArgumentException("Invalid GitHub API URL: $originalUrl")
+        return RepoConfig(owner = owner, name = name)
+    }
+
+    /**
+     * Makes a GitHub REST API request to [path] relative to the repository API base, with the
+     * user's token when there is one, see [AccessTokens.request].
+     */
+    private suspend inline fun <reified T> githubRequest(
+        config: RepoConfig,
+        path: String
+    ): APIResponse<T> = tokens.request(TokenHost.GITHUB, "${config.apiBase}/${path.trimStart('/')}")
+
+    /**
+     * Fetches a source's file, with the token of its host where one reaches it. The token goes
+     * first or only follows a missing file, see [TokenHost.tokenFirst].
+     */
+    suspend inline fun <reified T> rawFileRequest(url: String): APIResponse<T> {
+        val route = tokens.routeFor(url) ?: return client.request { url(url) }
+        if (route.host.tokenFirst) return tokens.request(route.host, route.url, anonymousUrl = url)
+
+        val response: APIResponse<T> = client.request { url(url) }
+        if (!response.hasStatus(HttpStatusCode.NotFound)) return response
+        return client.request {
+            bearerAuth(route.token)
+            url(route.url)
+        }
+    }
+
+    /**
+     * Makes a request to the Morphe backend API at [route].
+     *
+     * Note: [HttpService.request] already retries 429 and dropped connections internally, so
+     * wrapping it in another retry layer here would only multiply the attempts.
+     */
+    private suspend inline fun <reified T> apiRequest(route: String): APIResponse<T> {
+        val url = "$MORPHE_API_URL/v2/${route.trimStart('/')}"
+        return client.request { url(url) }
+    }
+
+    /**
+     * Fetches a raw file directly from GitHub (raw.githubusercontent.com).
+     * Does not attach auth headers, as the Morphe repositories are public.
+     */
+    private suspend inline fun <reified T> rawPatchesBundleRequest(
+        config: RepoConfig,
+        branch: String
+    ): APIResponse<T> {
+        val url = cacheBusted(config.rawFileUrl(branch, DEFAULT_BUNDLE_FILE))
+        Log.d(LOG_TAG, "rawPatchesBundleRequest: $url")
+        return client.request { url(url) }
+    }
+
+    /**
+     * Resolves the API URL serving the same bytes as a github.com release download link.
+     *
+     * Source manifests point their `download_url` at github.com because that is what release
+     * tooling emits, but some networks drop that host while leaving api.github.com reachable.
+     * The API route redirects to release-assets.githubusercontent.com and supports ranges, so a
+     * download behaves identically once switched over.
+     *
+     * Returns null when [downloadUrl] is not a release link or the asset cannot be located,
+     * which leaves the caller with its original error.
+     */
+    suspend fun releaseAssetApiUrl(downloadUrl: String): String? {
+        val ref = parseReleaseAssetUrl(downloadUrl) ?: return null
+        val config = RepoConfig(owner = ref.owner, name = ref.repo)
+
+        val release = githubRequest<GitHubRelease>(config, "releases/tags/${ref.tag}").getOrNull()
+            ?: return null
+
+        return release.assets
+            .firstOrNull { it.name == ref.fileName || it.name == ref.decodedFileName }
+            ?.url
+            .also { Log.d(LOG_TAG, "releaseAssetApiUrl: $downloadUrl -> $it") }
+    }
+
+    /**
+     * Appends a per-minute cache buster to a raw file URL.
+     *
+     * The GitHub raw CDN ignores request cache headers and serves an edge copy for several
+     * minutes, which is long enough for the release JSON and CHANGELOG.md to disagree about
+     * the newest version. A per-minute key bypasses that without defeating caching entirely.
+     */
+    private fun cacheBusted(url: String): String {
+        val minute = System.currentTimeMillis() / 60_000L
+        return if ('?' in url) "$url&t=$minute" else "$url?t=$minute"
+    }
+
+    /**
+     * Maps a [GitHubRelease] + its [GitHubAsset] into the unified [ReleaseAsset] format.
+     *
+     * The release page URL is always set to the GitHub Releases tag page.
+     */
+    private fun mapReleaseToAsset(
+        config: RepoConfig,
+        release: GitHubRelease,
+        asset: GitHubAsset
+    ): ReleaseAsset {
+        val timestamp = requireNotNull(release.publishedAt ?: release.createdAt) {
+            "Release ${release.tagName} has no timestamp"
+        }
+        return ReleaseAsset(
+            downloadUrl = asset.downloadUrl,
+            createdAt = parseTimestamp(timestamp),
+            pageUrl = releasePageUrl(config.htmlUrl, release.tagName),
+            description = release.body?.ifBlank { release.name.orEmpty() } ?: release.name.orEmpty(),
+            version = release.tagName
+        )
+    }
+
+    private fun mapManagerJsonToAsset(
+        config: RepoConfig,
+        releaseInfo: ManagerReleaseInfo
+    ): ReleaseAsset {
+        val version = releaseInfo.version.withVersionPrefix()
+        return ReleaseAsset(
+            downloadUrl = releaseInfo.downloadUrl,
+            createdAt = parseTimestamp(releaseInfo.createdAt),
+            pageUrl = releasePageUrl(config.htmlUrl, version),
+            description = releaseInfo.description,
+            version = version
+        )
+    }
+
+    private fun mapPatchesJsonToAsset(
+        config: RepoConfig,
+        releaseInfo: PatchesReleaseInfo
+    ): ReleaseAsset {
+        val version = releaseInfo.version.withVersionPrefix()
+        return ReleaseAsset(
+            downloadUrl = releaseInfo.downloadUrl,
+            createdAt = parseTimestamp(releaseInfo.createdAt),
+            publicKey = releaseInfo.publicKey,
+            pageUrl = releasePageUrl(config.htmlUrl, version),
+            description = releaseInfo.description,
+            version = version
+        )
+    }
+
+    /** Returns true if [asset] looks like an Android APK by name or content-type. */
+    private fun isManagerAsset(asset: GitHubAsset): Boolean =
+        asset.name.endsWith(".apk", ignoreCase = true) ||
+                asset.contentType?.contains("android.package-archive", ignoreCase = true) == true
+
+    /** True when the currently installed manager is a dev/pre-release build. */
+    val isDevBuild: Boolean
+        get() = BuildConfig.VERSION_NAME.contains('-')
+
+    /** Fetches the latest manager release metadata from GitHub Releases. */
+    private suspend fun getManagerFromGitHub(): APIResponse<ReleaseAsset> {
+        val includePrerelease = prefs.useManagerPrereleases.get()
+        return fetchReleaseAsset(managerConfig, includePrerelease, ::isManagerAsset)
+    }
+
+    /**
+     * Fetches manager metadata from the static JSON endpoint (bypasses GitHub API rate limits).
+     *
+     * [branch] determines which JSON URL is used (`dev` → prerelease, anything else → stable).
+     * The request is cache busted because the raw CDN serves stale copies of freshly pushed files.
+     */
+    private suspend fun getManagerFromJson(branch: String): APIResponse<ReleaseAsset> {
+        val url = cacheBusted(if (branch == BRANCH_DEV) MANAGER_PRERELEASE_JSON_URL else MANAGER_RELEASE_JSON_URL)
+        return client.request<ManagerReleaseInfo> {
+            url(url)
+            header("Cache-Control", "no-cache")
+        }.toManagerAsset("JSON ($branch)")
+    }
+
+    /**
+     * Fetches the same manager metadata through the Morphe API, which redirects to wherever the
+     * release file is hosted. Kept apart from GitHub, so updates still arrive when GitHub cannot
+     * be reached or no longer hosts the manager.
+     */
+    private suspend fun getManagerFromApi(branch: String): APIResponse<ReleaseAsset> {
+        val route = if (branch == BRANCH_DEV) "manager/prerelease" else "manager"
+        return apiRequest<ManagerReleaseInfo>(route).toManagerAsset("API ($branch)")
+    }
+
+    private fun APIResponse<ManagerReleaseInfo>.toManagerAsset(source: String): APIResponse<ReleaseAsset> =
+        when (this) {
+            is APIResponse.Success -> runCatching {
+                mapManagerJsonToAsset(managerConfig, data).also {
+                    Log.d(LOG_TAG, "Manager $source: ${it.version} → ${it.downloadUrl}")
+                }
+            }.fold(
+                onSuccess = { APIResponse.Success(it) },
+                onFailure = {
+                    Log.w(LOG_TAG, "Failed to map manager $source", it)
+                    APIResponse.Failure(APIFailure(it, null))
+                }
+            )
+
+            is APIResponse.Error -> APIResponse.Error(error)
+            is APIResponse.Failure -> APIResponse.Failure(error)
+        }
+
+    /**
+     * Checks whether a newer version of the manager is out.
+     *
+     * Channel selection logic, mirroring the FCM subscriptions of
+     * [app.morphe.manager.notification.UpdateNotificationDelivery.sync]:
+     *  - [usePrereleases] → use `dev` branch / prerelease channel
+     *  - Otherwise → use `main` branch / stable channel
+     *
+     * Update sources:
+     *  - Primary: static JSON file ([USE_MANAGER_DIRECT_JSON] == true)
+     *  - Fallback: the same file through the Morphe API, then GitHub Releases API
+     *
+     * A newer version is reported only once its APK is downloadable, so a release that is
+     * already announced but still uploading is treated as if it did not exist yet.
+     */
+    suspend fun checkAppUpdate(usePrereleases: Boolean): AppUpdateCheck {
+        val branch = if (usePrereleases) BRANCH_DEV else BRANCH_STABLE
+
+        val candidate = if (USE_MANAGER_DIRECT_JSON) {
+            getManagerFromJson(branch).fallbackTo {
+                Log.w(LOG_TAG, "Manager JSON unavailable, falling back to Morphe API")
+                getManagerFromApi(branch)
+            }.fallbackTo {
+                Log.w(LOG_TAG, "Manager JSON unavailable through Morphe API, falling back to GitHub API")
+                getManagerFromGitHub()
+            }
+        } else {
+            getManagerFromGitHub()
+        }.getOrNull() ?: return AppUpdateCheck.Failed
+
+        // Return only if the remote version is strictly newer than what's installed. The stable
+        // channel offers stable builds alone: merging dev into main carries the dev release file
+        // along, and it stays there until the stable release replaces it
+        val update = candidate.takeIf {
+            (usePrereleases || !it.version.contains('-')) &&
+                    isNewerVersion(BuildConfig.VERSION_NAME, it.version)
+        } ?: return AppUpdateCheck.UpToDate
+
+        // Only a definitive "not there" hides the update: a check that could not run at all
+        // must not keep a real release from being offered
+        if (client.isReachable(update.downloadUrl) == false) {
+            Log.d(LOG_TAG, "Manager update ${update.version} is announced but its APK is not downloadable yet")
+            return AppUpdateCheck.UpToDate
+        }
+
+        return AppUpdateCheck.Available(update)
+    }
+
+    /**
+     * Fetches patches update from the Morphe backend API.
+     * Uses the `/patches/prerelease` endpoint when [usePrerelease] is true.
+     */
+    private suspend fun getPatchesFromApi(usePrerelease: Boolean): APIResponse<ReleaseAsset> {
+        val route = if (usePrerelease) "patches/prerelease" else "patches"
+        return apiRequest(route)
+    }
+
+    /**
+     * Fetches patches update from a static `patches-bundle.json` file in the repository.
+     * Uses the `dev` branch for pre-releases, `main` for stable.
+     */
+    private suspend fun getPatchesFromJson(usePrerelease: Boolean): APIResponse<ReleaseAsset> {
+        val branch = if (usePrerelease) BRANCH_DEV else BRANCH_STABLE
+        return when (val r = rawPatchesBundleRequest<PatchesReleaseInfo>(patchesConfig, branch)) {
+            is APIResponse.Success -> runCatching {
+                mapPatchesJsonToAsset(patchesConfig, r.data).also {
+                    Log.d(LOG_TAG, "Patches JSON ($branch): ${it.version} → ${it.downloadUrl}")
+                }
+            }.fold(
+                onSuccess = { APIResponse.Success(it) },
+                onFailure = {
+                    Log.w(LOG_TAG, "Failed to map patches JSON ($branch)", it)
+                    APIResponse.Failure(APIFailure(it, null))
+                }
+            )
+
+            is APIResponse.Error -> APIResponse.Error(r.error)
+            is APIResponse.Failure -> APIResponse.Failure(r.error)
+        }
+    }
+
+    /**
+     * Returns the latest patches release for a given bundle.
+     *
+     * [usePrerelease] is passed explicitly so each bundle can track its own channel
+     * independently (one bundle may use stable while another uses dev).
+     *
+     * Source priority: static JSON → Morphe API (fallback).
+     */
+    suspend fun getPatchesUpdate(usePrerelease: Boolean): APIResponse<ReleaseAsset> {
+        return if (USE_PATCHES_DIRECT_JSON) {
+            getPatchesFromJson(usePrerelease).fallbackTo {
+                Log.w(LOG_TAG, "Patches JSON unavailable, falling back to Morphe API")
+                getPatchesFromApi(usePrerelease)
+            }
+        } else {
+            getPatchesFromApi(usePrerelease)
+        }
+    }
+
+    /**
+     * Fetches the most recent GitHub release that passes [matcher] for its assets.
+     *
+     * Pre-releases are included only when [includePrerelease] is true.
+     * Draft releases are always skipped.
+     */
+    private suspend fun fetchReleaseAsset(
+        config: RepoConfig,
+        includePrerelease: Boolean,
+        matcher: (GitHubAsset) -> Boolean
+    ): APIResponse<ReleaseAsset> {
+        return when (val r = githubRequest<List<GitHubRelease>>(config, "releases")) {
+            is APIResponse.Success -> runCatching {
+                val release = r.data.firstOrNull { release ->
+                    !release.draft
+                            && (includePrerelease || !release.prerelease)
+                            && release.assets.any(matcher)
+                } ?: throw IllegalStateException("No matching release found in ${config.name}")
+
+                mapReleaseToAsset(config, release, release.assets.first(matcher))
+            }.fold(
+                onSuccess = { APIResponse.Success(it) },
+                onFailure = { APIResponse.Failure(APIFailure(it, null)) }
+            )
+
+            is APIResponse.Error -> APIResponse.Error(r.error)
+            is APIResponse.Failure -> APIResponse.Failure(r.error)
+        }
+    }
+
+    /** Fetches and parses the manager's CHANGELOG.md from the appropriate branch. */
+    suspend fun fetchManagerChangelog(forDevBranch: Boolean = isDevBuild): List<ChangelogEntry> {
+        val branch = if (forDevBranch) BRANCH_DEV else BRANCH_STABLE
+        return fetchChangelogFromRepo(managerConfig, branch, CHANGELOG_FILE)
+    }
+
+    /** Fetches and parses CHANGELOG.md from the first-party patches repository. */
+    suspend fun fetchPatchesChangelog(branch: String = BRANCH_STABLE, stopAfterFirstStable: Boolean = false): List<ChangelogEntry> =
+        fetchChangelogFromRepo(patchesConfig, branch, stopAfterFirstStable = stopAfterFirstStable)
+
+    /**
+     * Fetches and parses CHANGELOG.md from an arbitrary raw URL.
+     * Used for third-party bundles that follow the Morphe changelog format.
+     */
+    suspend fun fetchChangelogFromUrl(changelogUrl: String, stopAfterFirstStable: Boolean = false): List<ChangelogEntry> {
+        Log.d(LOG_TAG, "fetchChangelogFromUrl: $changelogUrl")
+        return parseChangelog(rawFileRequest<String>(changelogUrl), stopAfterFirstStable, changelogUrl)
+    }
+
+    private suspend fun fetchChangelogFromRepo(
+        config: RepoConfig,
+        branch: String,
+        path: String = CHANGELOG_FILE,
+        stopAfterFirstStable: Boolean = false
+    ): List<ChangelogEntry> {
+        val url = cacheBusted(config.rawFileUrl(branch, path))
+        Log.d(LOG_TAG, "fetchChangelog: $url")
+        val response = client.request<String> {
+            url(url)
+            header("Cache-Control", "no-cache")
+        }
+        return parseChangelog(response, stopAfterFirstStable, "$path for ${config.name}@$branch")
+    }
+
+    /**
+     * Parses a fetched changelog, a missing file reading as an empty one. Any other failure, a lost
+     * connection above all, is thrown, so it is neither shown nor cached as a changelog with nothing in it.
+     */
+    private suspend fun parseChangelog(
+        response: APIResponse<String>,
+        stopAfterFirstStable: Boolean,
+        source: String
+    ): List<ChangelogEntry> = when (response) {
+        is APIResponse.Success -> withContext(Dispatchers.Default) {
+            ChangelogParser.parse(response.data, stopAfterFirstStable)
+        }
+        is APIResponse.Error -> {
+            Log.w(LOG_TAG, "Failed to fetch changelog from $source: ${response.error.statusCode}")
+            if (response.error.statusCode == HttpStatusCode.NotFound) emptyList() else throw response.error
+        }
+        is APIResponse.Failure -> {
+            Log.w(LOG_TAG, "Failed to fetch changelog from $source", response.error)
+            throw response.error
+        }
+    }
+
+    /**
+     * Derives a raw CHANGELOG.md URL from a `patches-bundle.json` endpoint URL.
+     *
+     * Examples:
+     * ```
+     * https://raw.githubusercontent.com/MorpheApp/morphe-patches/main/patches-bundle.json
+     * → https://raw.githubusercontent.com/MorpheApp/morphe-patches/main/CHANGELOG.md
+     *
+     * https://github.com/MorpheApp/morphe-patches/tree/main/...
+     * → https://raw.githubusercontent.com/MorpheApp/morphe-patches/main/CHANGELOG.md
+     * ```
+     *
+     * A link that names no branch, or pins one through refs/heads, reads the [BRANCH_STABLE]
+     * changelog. Returns null for unrecognized URL formats.
+     */
+    fun changelogUrlFromBundleEndpoint(endpoint: String): String? {
+        val source = SourceUrl.parse(endpoint) ?: return null
+        return source.rawFileUrl(source.branch ?: BRANCH_STABLE, CHANGELOG_FILE)
+    }
+
+    /**
+     * Fetches the latest GitHub Actions artifact for a pull request.
+     *
+     * Steps:
+     * 1. Resolve the PR's HEAD commit SHA.
+     * 2. List the workflow runs of that SHA.
+     * 3. Return the first artifact of the first run that left one. A commit usually starts several
+     *    workflows, and only the build among them uploads anything.
+     *
+     * @throws Exception if the PR, matching run, or artifact cannot be found.
+     */
+    suspend fun getAssetFromPullRequest(
+        owner: String,
+        repo: String,
+        pullRequestNumber: String
+    ): ReleaseAsset {
+        val config = RepoConfig(owner = owner, name = repo)
+        val pull = githubRequest<GitHubPullRequest>(config, "pulls/$pullRequestNumber")
+            .successOrThrow("PR #$pullRequestNumber")
+        val targetSha = pull.head.sha
+
+        val runs = githubRequest<GitHubActionRuns>(
+            config,
+            "actions/runs?head_sha=$targetSha&per_page=100"
+        ).successOrThrow("Workflow runs for PR #$pullRequestNumber").workflowRuns
+        if (runs.isEmpty()) {
+            throw Exception("No GitHub Actions run found for PR #$pullRequestNumber (SHA: $targetSha)")
+        }
+
+        val (run, artifact) = runs.firstNotNullOfOrNull { run ->
+            getRunArtifact(config, run.id, pullRequestNumber)?.let { run to it }
+        } ?: throw Exception("No artifacts found for PR #$pullRequestNumber, did the GitHub Action run successfully?")
+        return ReleaseAsset(
+            downloadUrl = artifact.archiveDownloadUrl,
+            createdAt = parseTimestamp(artifact.createdAt),
+            pageUrl = "${config.htmlUrl}/pull/$pullRequestNumber",
+            description = run.displayTitle,
+            version = targetSha
+        )
+    }
+
+    /** The first artifact of the run that can still be downloaded, or null when it left none. */
+    private suspend fun getRunArtifact(
+        config: RepoConfig,
+        runId: String,
+        pullRequestNumber: String
+    ): GitHubActionArtifact? =
+        githubRequest<GitHubActionRunArtifacts>(
+            config,
+            "actions/runs/$runId/artifacts"
+        ).successOrThrow("Artifacts for PR #$pullRequestNumber (run $runId)")
+            .artifacts
+            .firstOrNull { !it.expired }
+
+    /**
+     * Resolves a redirect URL by delegating a HEAD request to [HttpService.headRedirect].
+     * Returns the final destination URL, or null if there is no redirect or an error occurs.
+     *
+     * @param patchSources The patch source headers, only sent to the API.
+     */
+    suspend fun resolveRedirect(url: String, patchSources: PatchSourceHeaders? = null): String? = client.headRedirect(url) {
+        if (url.startsWith("$MORPHE_API_URL/")) {
+            header(HttpHeaders.UserAgent, MORPHE_USER_AGENT)
+            patchSources?.let {
+                header(PatchBundleSource.PATCH_SOURCE_HEADER, it.sources)
+                header(PatchBundleSource.PATCH_SOURCE_VERSION_HEADER, it.versions)
+            }
+        }
+    }
+
+    /**
+     * Returns this response if successful; otherwise invokes [fallback] and returns its result.
+     * Used to chain primary → fallback data sources cleanly.
+     */
+    private inline fun <T> APIResponse<T>.fallbackTo(
+        fallback: () -> APIResponse<T>
+    ): APIResponse<T> = when (this) {
+        is APIResponse.Success -> this
+        is APIResponse.Error, is APIResponse.Failure -> fallback()
+    }
+}
+
+/**
+ * Unwraps an [APIResponse] to its data value, or throws a descriptive exception on error.
+ * Used where a missing result is unrecoverable (e.g. PR artifact resolution).
+ */
+fun <T> APIResponse<T>.successOrThrow(context: String): T = when (this) {
+    is APIResponse.Success -> data
+    is APIResponse.Error -> throw Exception("Failed fetching $context: ${error.message}", error)
+    is APIResponse.Failure -> throw Exception("Failed fetching $context: ${error.message}", error)
+}

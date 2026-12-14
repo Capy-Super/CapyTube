@@ -1,0 +1,1665 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home Screen -->
+    <string name="home_other_apps">Andre apper</string>
+    <string name="home_other_apps_action">Velg andre apper</string>
+    <string name="home_not_patched_yet">Ikke patchet ennå</string>
+    <string name="home_unpatched_version_installed">Upatchet versjon installert</string>
+    <string name="home_app_status_newer_version">Oppdater til %s</string>
+    <string name="home_app_status_newer_patches">Nye patcher</string>
+    <!-- Mark on the card of an app built for a device other than a phone -->
+    <string name="form_factor_tv">TV</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Telefon</string>
+    <string name="form_factor_automotive">Bil</string>
+    <string name="home_no_patches_available">Ingen patcher tilgjengelig</string>
+    <string name="home_no_patches_for_build">Ingen patcher for %s-versjonen av denne appen</string>
+    <string name="home_no_patches_for_phone_build">Ingen patcher for telefonversjonen av denne appen</string>
+    <string name="home_app_hide_title">Skjul denne appen?</string>
+    <string name="home_more_apps_title">Flere apper</string>
+    <string name="home_more_apps_hide_title">Skjul dette kortet?</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
+    <string name="home_more_apps_hide_message">Du kan få den tilbake når som helst i %1$s</string>
+    <string name="home_app_hide_message">Denne appen vil være skjult fra startskjermen. Du kan gjenopprette den senere fra de skjulte appene ved hjelp av knappen nederst i listen</string>
+    <string name="home_app_will_be_hidden">Denne appen vil bli skjult</string>
+    <string name="home_app_hidden_named">%s skjult</string>
+    <string name="home_app_shown_named">%s synlig</string>
+    <string name="home_app_no_hidden">Ingen skjulte apper</string>
+    <string name="home_app_hidden_apps_title">Skjulte apper</string>
+    <string name="home_app_hidden_apps_hint">Trykk for å vise</string>
+    <string name="home_apps_unhide_message">Skjulte apper vises på startsiden</string>
+    <string name="home_app_patch_sources_description">Kilder som ikke er avmerket tilbys ikke når disse appene blir patchet, og patchene deres blir aldri med i et utvalg på egen hånd. Hver kilde forblir påslått for alle andre apper.</string>
+    <string name="home_app_patch_sources_mixed">Tilbys til %1$s av %2$s</string>
+    <string name="home_app_patch_sources_covers">Har patcher for %1$s av %2$s</string>
+    <string name="home_app_patch_sources_last">Hver app trenger én kilde igjen å patche fra</string>
+    <string name="android_11_bug_dialog_title">Android 11-feil</string>
+    <string name="android_11_bug_dialog_description">Tillatelse for appinstallasjon må gis på forhånd for å unngå en feil i Android 11-systemet som vil påvirke brukeropplevelsen negativt</string>
+    <string name="deep_link_add_source_title">Legg til kilde</string>
+    <string name="deep_link_add_source_message">Vil du legge til denne patch-kilden til Morphe?</string>
+    <string name="deep_link_add_source_warning">Bruk kun betrodde kilder</string>
+    <!-- Shown under the app a link was opened for -->
+    <string name="deep_link_add_source_only_app">Bare denne appen er lagt til. Du kan legge til andre apper fra kildens appliste</string>
+    <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
+    <string name="deep_link_add_source_only_universal">Bare de universelle patchene er lagt til. Du kan legge tilapper fra kildeappens appliste</string>
+    <!-- Asked when the link names an app of a source that is already added -->
+    <string name="deep_link_add_source_app_back">Denne kilden er allerede lagt til. Vil du legge til denne appen fra den eksisterende kilden?</string>
+    <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
+    <string name="mpp_import_update_message">Dette er en ny versjon av %s. Vil du oppdatere den?</string>
+    <string name="mpp_import_unreadable">Denne filen kan ikke leses</string>
+    <string name="incoming_file_not_patch_source">Denne filen er ikke en patch-kilde</string>
+    <!-- Home Screen - Update Notifications -->
+    <string name="home_update_available">Morphe-oppdatering er tilgjengelig</string>
+    <string name="home_update_available_subtitle">Ny versjon klar for installasjon</string>
+    <string name="home_blocked_source_title">Blokkert patch-kilde oppdaget</string>
+    <string name="home_blocked_source_subtitle">Trykk for å gjennomgå og fjerne</string>
+    <string name="home_metadata_errors_title">Noen patch-kilder er ikke tilgjengelige</string>
+    <string name="home_metadata_errors_subtitle">Trykk for å se kildene</string>
+    <string name="home_outdated_manager_title">Morphe er utdatert</string>
+    <string name="home_outdated_manager_subtitle">Noen patch-kilder trenger en nyere versjon</string>
+    <string name="home_held_back_title">En patch-kilde fikk Morphe til å krasje</string>
+    <string name="home_held_back_subtitle">Den ble hoppet over slik at appen kunne starte. Trykk for å se gjennom</string>
+    <string name="home_source_updates_title">Patch-oppdateringer tilgjengelig</string>
+    <string name="home_source_updates_subtitle">Trykk for å laste dem ned</string>
+    <string name="home_repatch_available_subtitle">Nye patcher eller app-versjoner</string>
+    <string name="home_repatch_available_add_subtitle">Trykk for å legge til i køen</string>
+    <string name="home_update_error">Oppdatering mislyktes</string>
+    <string name="home_update_error_subtitle">Noe gikk galt under oppdatering av kilder</string>
+    <string name="home_updating_sources">Oppdaterer kilder…</string>
+    <string name="home_update_success">Kilder er oppdatert</string>
+    <string name="home_update_success_subtitle">Kildene dine er oppdatert</string>
+    <string name="home_sources_are_loading">Kilder lastes, vennligst vent…</string>
+    <string name="home_search_apps">Søk etter apper</string>
+    <string name="list_options_title">Sorter og filtrer</string>
+    <string name="list_options_state_description">Sortert etter %1$s, filtrert etter %2$s</string>
+    <!-- Orders every sortable list offers -->
+    <string name="list_sort_manual">Manuell</string>
+    <string name="list_sort_name_asc">Navn (A–Å)</string>
+    <string name="list_sort_name_desc">Navn (Å–A)</string>
+    <string name="home_app_filter_all">Alle</string>
+    <string name="home_app_filter_not_patched">Ikke patchet</string>
+    <string name="home_app_filter_installed_not_patched">Installert, ikke patchet</string>
+    <string name="home_app_filter_clones">Kloner</string>
+    <string name="home_app_grouping_none">Ingen</string>
+    <string name="home_app_sort_manual_hint">Hold inne en app, og trykk deretter på knappen for å endre rekkefølge</string>
+    <string name="home_app_sort_recommended">Anbefalt</string>
+    <string name="home_app_sort_updates_first">Oppdateringer først</string>
+    <string name="home_app_sort_recently_patched">Nylig patchet</string>
+    <string name="home_no_apps_title">Ingen apper tilgjengelig</string>
+    <string name="home_no_apps_subtitle">Legg til en patch-kilde eller aktiver en eksisterende i %s</string>
+    <string name="home_no_apps_search_subtitle">Ingen apper samsvarer med \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Utelatt fra kildene dine</string>
+    <string name="home_all_apps_hidden_title">Alle apper er skjult</string>
+    <string name="home_all_apps_hidden_subtitle">Du har skjult alle apper fra startskjermen</string>
+    <string name="home_no_apps_filter_title">Ingen apper matcher dette filteret</string>
+    <string name="home_no_apps_filter_subtitle">Ingenting matchet %s</string>
+    <string name="home_category_add">Legg til kategori</string>
+    <string name="home_category_all_apps">Alle apper</string>
+    <string name="home_app_grouping_categories">Kategorier</string>
+    <string name="home_category_uncategorized">Usortert</string>
+    <string name="home_category_new_title">Ny kategori</string>
+    <string name="home_category_rename_title">Gi nytt navn til kategori</string>
+    <string name="home_category_name">Kategorinavn</string>
+    <string name="home_category_name_description">Hjemmeskjermen grupperer appene sine under dette navnet</string>
+    <string name="home_category_move_to">Flytt til kategori</string>
+    <string name="home_category_move_selected_title">Flytt valgte apper</string>
+    <!-- %s is the name of the category -->
+    <string name="home_category_delete_title">Slette %s?</string>
+    <!-- %s is the name of the category the apps fall back to -->
+    <string name="home_category_delete_moves_apps">Appene flyttes tilbake til &lt;b&gt;%s&lt;/b&gt;</string>
+    <string name="home_category_actions_unavailable">Handlinger er ikke tilgjengelig for denne kategorien</string>
+    <!-- Home Screen - Home Greetings -->
+    <string name="home_greeting_1">Hvilken app vil du patche?</string>
+    <!-- Humorous hype message with light nostalgia -->
+    <string name="home_greeting_2">Klar for å lage apper legendariske igjen?</string>
+    <!-- "Buckle up" referring to fastening your vehicle seat belt. A light-hearted joke to build excitement -->
+    <string name="home_greeting_3">Fest setebeltet, det er patche-tid</string>
+    <!-- Sarcastic joke about blocking ads, intentionally over-the-top -->
+    <string name="home_greeting_4">En annen dag, et annet annonseblokkert mesterverk</string>
+    <!-- "Watch ads" refers to watching video ads in unpatched apps -->
+    <string name="home_greeting_5">Vil du se annonser? Ikke jeg heller</string>
+    <!-- Friendly, slightly mischievous joke about controlling app behavior -->
+    <string name="home_greeting_6">La oss få appene dine til å oppføre seg</string>
+    <!-- Whimsical forecast-style joke, not meant literally -->
+    <string name="home_greeting_7" formatted="false">Dagens værmelding: 100% sjanse for patch</string>
+    <!-- From mediocrity to amazing -->
+    <string name="home_greeting_8">Klar til å forvandle noe traust til noe fantastisk?</string>
+    <!-- Playful exaggeration, making patching feel heroic -->
+    <string name="home_greeting_9">Redder apper fra seg selv siden i dag</string>
+    <!-- Light sarcasm, casual and tech-savvy humor -->
+    <string name="home_greeting_10">Drevet av koffein og gode patcher</string>
+    <!-- Morning greetings (5:00–11:59) -->
+    <string name="home_greeting_morning_1">Våkn opp og patch</string>
+    <string name="home_greeting_morning_2">God morgen! Apper patcher ikke seg selv</string>
+    <!-- Afternoon greetings (12:00–16:59) -->
+    <string name="home_greeting_afternoon_1">Ettermiddagstrøtt? Patch noe</string>
+    <string name="home_greeting_afternoon_2">Etterlunsj-patching er noe særegent</string>
+    <string name="home_greeting_afternoon_3">Ettermiddagsskiftet: patch-utgaven</string>
+    <!-- Evening greetings (17:00–21:59) -->
+    <string name="home_greeting_evening_1">God kveld! Kveldspatcher har en unik følelse</string>
+    <string name="home_greeting_evening_2">Roer det seg? Patch en app først</string>
+    <string name="home_greeting_evening_3">Trekker du deg tilbake for kvelden? Patch noe først</string>
+    <!-- Late night greetings (22:00–23:59) -->
+    <string name="home_greeting_late_night_1">Fortsatt våken? Det er appene som trenger patching også</string>
+    <string name="home_greeting_late_night_2">En patch-økt sent på kvelden? Respekt</string>
+    <string name="home_greeting_late_night_3">Nattuglemodus: aktivert</string>
+    <!-- Super late night greetings (0:00–4:59) -->
+    <string name="home_greeting_super_late_1">Høysesong for patching… visstnok</string>
+    <string name="home_greeting_super_late_2">Søvnløs? Patch noe</string>
+    <string name="home_greeting_super_late_3">På dette tidspunktet, bare forbli våken og patch</string>
+    <string name="home_greeting_super_late_4">Du og serverne, begge våkne</string>
+    <string name="home_greeting_super_late_5">Nattaktiv og produktiv</string>
+    <!-- Halloween greetings, shown instead of the ones above around October 31 -->
+    <!-- Pun on "Trick or treat" -->
+    <string name="home_greeting_halloween_1">Spøk eller patch?</string>
+    <string name="home_greeting_halloween_2">Ingen spøkelser i disse APK-ene, vi har sjekket</string>
+    <string name="home_greeting_halloween_3">Skummel sesong, ferske patcher</string>
+    <!-- Pun on "Something wicked this way comes", a line from Shakespeare's Macbeth -->
+    <string name="home_greeting_halloween_4">Noe ondt patcher denne veien</string>
+    <!-- Winter holiday greetings, shown instead of the ones above from late December to early January -->
+    <string name="home_greeting_winter_1">God jul, ferske patcher</string>
+    <!-- Pun on the song "Let It Snow! Let It Snow! Let It Snow!" -->
+    <string name="home_greeting_winter_2">La det snø, la det patche</string>
+    <string name="home_greeting_winter_3">Nytt år, nye patcher</string>
+    <!-- Pun on "Dashing through the snow", the opening line of "Jingle Bells" -->
+    <string name="home_greeting_winter_4">Patcher gjennom snøen</string>
+    <!-- New Year greetings, shown instead of the ones above on December 31 and January 1 -->
+    <string name="home_greeting_new_year_1">Godt nyttår!</string>
+    <string name="home_greeting_new_year_2">Nedtelling til ferske patcher</string>
+    <string name="home_greeting_new_year_3">Nytt år, samme annonsefrie apper</string>
+    <!-- Pun on the saying "Out with the old, in with the new" -->
+    <string name="home_greeting_new_year_4">Ut med de gamle versjonene, inn med de nye</string>
+    <!-- Home Screen - Sources Management -->
+    <string name="sources_management_title">Patch-kilder</string>
+    <string name="sources_search">Søk etter kilder og patcher</string>
+    <!-- Which sources the sources page lists, each with what it keeps -->
+    <string name="sources_filter_issues">Trenger oppmerksomhet</string>
+    <string name="sources_sort_manual_hint">Trykk og hold nede en kilde for å endre rekkefølgen</string>
+    <string name="sources_sort_last_updated">Sist oppdatert</string>
+    <string name="sources_sort_enabled_first">Aktiverte først</string>
+    <string name="sources_patches_source_disabled_hint">Denne kilden er deaktivert. Patchene er oppført for referanse og blir ikke brukt</string>
+    <string name="sources_management_open_in_browser">Åpne i nettleser</string>
+    <string name="sources_management_report_issue">Rapporter et problem</string>
+    <string name="sources_management_export_patches">Eksporter patch-fil</string>
+    <string name="sources_management_export_patches_success">Patch-fil lagret</string>
+    <string name="sources_management_export_patches_failed">Kunne ikke eksportere patch-fil</string>
+    <string name="sources_management_failed_to_open_url">Kunne ikke åpne linken</string>
+    <string name="sources_apps">Apper</string>
+    <string name="sources_apps_description">Avkryssede apper kommer fra denne kilden. Trykk på en app for å ekskludere den eller inkludere den igjen, sveip den for å se patchene dens. En app uten kilde forsvinner fra startskjermen, med mindre du har patchet den</string>
+    <string name="sources_apps_brought">Levert av denne kilden</string>
+    <string name="sources_apps_left_out">Utelatt fra denne kilden</string>
+    <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
+    <string name="sources_apps_stays_patched">Beholdt som patchet</string>
+    <!-- Marks an app (not a patch) the source started supporting since its app list was last opened -->
+    <string name="sources_apps_new">Ny</string>
+    <string name="sources_apps_new_apps">Bringer nye apper</string>
+    <!-- Under the Bring new apps switch in a source's app list, whichever way it is set. "It" is the patch source -->
+    <string name="sources_apps_new_apps_description">Apper som legges til senere vises på startsiden</string>
+    <string name="sources_management_prerelease_toggle">Forhåndsutgitte patcher</string>
+    <string name="sources_management_prerelease_toggle_description">Mottar tidlig tilgang til nye eksperimentelle patchversjoner</string>
+    <string name="sources_prerelease_warning_title">Aktiver forhåndsutgitte patcher?</string>
+    <string name="sources_prerelease_warning_message">Forhåndsutgitte build\'er er fortsatt under utvikling. Patcher kan mislykkes eller ødelegge appen, og funksjoner kan endres uten forvarsel.</string>
+    <string name="expert_mode_unstable_notice">Eksperimentelle eller forhåndsutgitte patcher kan være ustabile</string>
+    <string name="sources_management_experimental_versions_toggle">Eksperimentelle appversjoner</string>
+    <string name="sources_management_experimental_versions_toggle_description">Viser og patcher eksperimentelle app-mål</string>
+    <!-- Actions of the panel for several selected sources at once -->
+    <string name="sources_management_prerelease_enable">Aktiver forhåndsutgitte patcher</string>
+    <string name="sources_management_prerelease_disable">Deaktiver forhåndsutgitte patcher</string>
+    <string name="sources_management_experimental_versions_enable">Aktiver eksperimentelle app-versjoner</string>
+    <string name="sources_management_experimental_versions_disable">Deaktiver eksperimentelle app-versjoner</string>
+    <string name="sources_management_already_exists">Denne kilden er allerede lagt til</string>
+    <string name="sources_management_invalid_url">Ugyldig kilde-URL. Vennligst sjekk adressen og prøv igjen</string>
+    <string name="sources_management_blocked">Denne patch-kilden er blokkert og kan ikke legges til</string>
+    <string name="sources_management_source_blocked_badge">Blokkert</string>
+    <string name="sources_management_metadata_unavailable">Metadata ikke tilgjengelig</string>
+    <string name="sources_management_bundle_missing_badge">Ikke nedlastet</string>
+    <string name="sources_management_metadata_unavailable_hint">Den eksterne metadatafilen er ikke tilgjengelig. Patching med den installerte pakken fungerer fortsatt, men automatisk oppdatering er deaktivert for denne kilden</string>
+    <string name="sources_management_metadata_unavailable_hint_missing">Patch-pakken kunne ikke lastes ned. Kilde-URL-en kan være feil eller filen finnes ikke</string>
+    <string name="sources_management_metadata_unavailable_hint_missing_editable">Patch-pakken kunne ikke lastes ned. Kilde-URL-en kan være feil, eller filen eksisterer ikke. Trykk for å endre den</string>
+    <string name="sources_management_outdated_manager_badge">Oppdater Morphe</string>
+    <string name="sources_management_outdated_manager_hint">Denne kilden er bygget for patcher %1$s, men Morphe %2$s inkluderer patcher %3$s. Oppdater Morphe for å bruke den</string>
+    <string name="sources_management_held_back_badge">Krasjet</string>
+    <string name="sources_management_held_back_hint">Denne kilden fikk Morphe til å krasje under innlasting, så den blir hoppet over. Oppdater eller importer den på nytt for å prøve igjen</string>
+    <string name="sources_management_signed_by">Signert av</string>
+    <string name="sources_management_signing_key_changed_badge">Nøkkel endret</string>
+    <string name="sources_management_signing_key_changed_hint">Den nyeste utgivelsen er ikke signert med nøkkelen denne kilden brukte tidligere, så den ble ikke installert. Trykk for å se over den</string>
+    <string name="sources_management_source_enabled">Kilde aktivert</string>
+    <string name="sources_management_source_disabled">Kilde deaktivert</string>
+    <string name="sources_management_source_updating">Oppdaterer kilde</string>
+    <!-- Home Screen - Sources Dialogs -->
+    <string name="sources_dialog_display_name">Visningsnavn</string>
+    <string name="sources_dialog_rename">Gi nytt navn til patchkilde</string>
+    <string name="sources_dialog_renamed">Omdøpt til %s</string>
+    <string name="sources_dialog_change_url">Endre hvor oppdateringskilden lastes ned fra</string>
+    <string name="sources_dialog_duplicate_name_error">En patchkilde med dette navnet finnes allerede</string>
+    <string name="sources_dialog_missing_error">Kunne ikke oppdatere denne patch-kilden</string>
+    <string name="sources_dialog_add_source">Legg til patchkilde</string>
+    <string name="sources_dialog_delete_confirm_body">Dette kan ikke angres</string>
+    <string name="sources_dialog_remote">Ekstern</string>
+    <string name="sources_dialog_remote_url">Kilde-URL</string>
+    <string name="sources_dialog_remote_url_hint">Et repository eller en lenke til en patch-pakke .json. Lim inn flere samtidig for å legge dem alle til</string>
+    <string name="sources_dialog_paste_no_links">Ingen lenker funnet på utklippstavlen</string>
+    <string name="sources_dialog_local">Lokal</string>
+    <string name="sources_dialog_local_files">Velg kildefiler for patcher</string>
+    <string name="sources_dialog_local_invalid_extension">Filen må ha en .mpp-utvidelse</string>
+    <!-- %s is the name of the local source that another version of the same bundle replaces -->
+    <string name="sources_dialog_local_updates">Oppdaterer %s</string>
+    <string name="sources_dialog_url_valid">Gyldig repository eller JSON URL</string>
+    <string name="sources_dialog_url_invalid">URL-en må peke til et GitHub-, GitLab- eller Codeberg-repo eller en .json-fil</string>
+    <string name="sources_dialog_preinstalled">Forhåndsinstallert</string>
+    <string name="sources_dialog_community">Patcher fra fellesskapet</string>
+    <string name="sources_dialog_choose_apps">Velg apper</string>
+    <string name="sources_dialog_choose_apps_description">Velg hvilke av appene som skal beholdes når kilden er lastet.</string>
+    <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
+    <string name="sources_dialog_community_notice_title">Patch-kilder fra tredjepart</string>
+    <string name="sources_dialog_community_notice_message">"Patch-kilder fra fellesskapet er laget og opprettholdes av deres egne skapere. Morphe verken gjennomgår eller verifiserer patcher fra tredjepart, og er ikke ansvarlig for innholdet eller virkningen de har på enheten din"</string>
+    <string name="sources_update_success">Oppdatering vellykket</string>
+    <string name="sources_update_unavailable">Ingen oppdatering tilgjengelig</string>
+    <string name="sources_download_fail">Kunne ikke laste ned kilder: %s</string>
+    <string name="sources_download_fail_named">\'%s\' kunne ikke oppdateres. Sjekk internettforbindelsen og prøv igjen</string>
+    <string name="sources_download_endpoint_not_found">\'%s\': patch-metadata ikke funnet</string>
+    <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
+    <string name="sources_local_network_denied">Kilder på det lokale nettverket ditt kan ikke oppdateres uten tillatelse for enheter i nærheten</string>
+    <string name="sources_signing_key_changed_named">\'%s\' ble ikke oppdatert fordi den nyeste utgivelsen ikke er signert med nøkkelen den brukte tidligere</string>
+    <string name="sources_signing_key_changed_local">Filen er ikke signert med nøkkelen denne kilden brukte tidligere. For å stole på den, slett kilden og legg til filen på nytt</string>
+    <string name="sources_signing_key_trust_title">Stol på den nye nøkkelen?</string>
+    <string name="sources_signing_key_trust_message">Den nyeste utgivelsen er signert med en annen nøkkel. Enten har utvikleren byttet ut nøkkelen sin, eller så har noen andre publisert denne utgivelsen. Stol kun på den hvis utvikleren har kunngjort en ny nøkkel</string>
+    <string name="sources_signing_key_trust_message_unsigned">Den nyeste utgivelsen er ikke signert. Enten har utvikleren sluttet å signere utgivelser, eller så har noen andre publisert denne utgivelsen. Stol kun på den hvis utvikleren har kunngjort det</string>
+    <string name="sources_signing_key_trusted">Godkjent nøkkel</string>
+    <string name="sources_signing_key_new">Ny nøkkel</string>
+    <string name="sources_patch_expert_badge">Ekspert</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Expert mode", built from the names on those screens. -->
+    <string name="sources_patch_expert_badge_tooltip">Slå på %1$s for å inkludere denne patchen manuelt</string>
+    <!-- Home Screen - Dialog 1: APK Availability -->
+    <string name="home_apk_availability_title">Trenger du hjelp til å finne APK-filen?</string>
+    <string name="home_apk_availability_dialog_simple">For å patche &lt;b&gt;%s&lt;/b&gt;, trenger du den upatchede APK-versjonen:</string>
+    <string name="home_apk_availability_dialog_expert">For å patche &lt;b&gt;%s&lt;/b&gt;, trenger du en upatched APK-fil av versjonene:</string>
+    <string name="home_apk_availability_recommended_label">Anbefalt</string>
+    <string name="home_apk_availability_unpatched_label">Ikke patchet</string>
+    <string name="home_apk_availability_incompatible_label">Inkompatibel</string>
+    <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
+    <string name="home_apk_availability_newer_original">Den originale %1$s på denne enheten er %2$s, som er nyere enn det utvidelsene støtter</string>
+    <string name="home_apk_availability_find">Ja, hjelp meg å finne den</string>
+    <string name="home_apk_availability_have">Nei, jeg har den allerede</string>
+    <string name="home_apk_helper_download">Bruk en hjelpeapp</string>
+    <string name="home_apk_helper_untrusted">En hjelpeapp er installert, men du har ikke gitt den tillit ennå, så den tilbys ikke her</string>
+    <string name="home_apk_helper_untrusted_action">Vurder hjelpere</string>
+    <string name="home_apk_helper_title">Last ned med en hjelpeapp</string>
+    <string name="home_apk_helper_description">Morphe vil be hjelpeappen nedenfor om å laste ned den originale APK-filen og gi filen tilbake</string>
+    <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="home_apk_helper_continue">Åpne hjelper</string>
+    <string name="home_apk_helper_warning">Fortsett bare hvis du stoler på denne hjelpeappen. Morphe sjekker pakken, versjonen og signaturen til det den mottar før patching</string>
+    <string name="home_apk_helper_warning_unverified">Fortsett bare hvis du stoler på denne hjelpeappen. Morphe kan ikke verifisere signaturen til denne APK-filen, så en modifisert fil vil ikke bli oppdaget</string>
+    <string name="home_apk_helper_no_result">Hjelpeappen returnerte ikke en APK-fil</string>
+    <string name="home_apk_helper_no_access">Hjelpeappen ga ikke tilgang til APK-filen den returnerte</string>
+    <string name="home_apk_helper_no_package">Hjelperappen sa ikke hvilken installert app som skulle brukes</string>
+    <string name="home_apk_helper_wrong_package">Hjelperappen returnerte en annen app enn den som blir patchet</string>
+    <string name="home_apk_helper_installed_unavailable">Morphe kunne ikke bruke den installerte appen</string>
+    <string name="home_apk_helper_installed_incompatible">Den installerte versjonen kan ikke bli patchet</string>
+    <string name="home_apk_use_saved_copy">Bruk lagret kopi</string>
+    <string name="home_apk_use_installed_app">Bruk installert app</string>
+    <string name="home_apk_use_saved_unsupported">Patchene støtter ikke denne lagrede kopien. Å patche den vil be deg om å bekrefte, eller velg en annen APK.</string>
+    <string name="home_apk_use_installed_unverified">Kunne ikke verifisere signaturen til den installerte appen, så den kan allerede være patchet</string>
+    <string name="home_unverified">Uverifisert</string>
+    <string name="home_install_verification_pending">Sjekker installasjon…</string>
+    <string name="home_app_info_install_unverified">Morphe kan ikke bekrefte at dette er builden som ble patchet. Patch den på nytt eller installer den lagrede APK-filen på nytt for å få tilbake funksjonene</string>
+    <string name="home_app_info_no_saved_apk">Ingen lagret APK. Patching krever at du velger APK-filen på nytt</string>
+    <string name="home_version_requires_android">Krever Android %s+</string>
+    <string name="home_apk_no_compatible_versions_title">Ikke støttes på denne enheten</string>
+    <string name="home_apk_no_compatible_versions_message">&lt;b&gt;%1$s&lt;/b&gt; har ingen støttede versjoner for Android %2$s (API %3$s). Alle deklarerte versjoner krever en høyere Android-versjon</string>
+    <!-- Home Screen - Dialog 2: Download Instructions -->
+    <string name="home_download_instructions_title">Last ned den originale APK-filen</string>
+    <string name="home_download_instructions_finding">Finner nedlastingssiden…</string>
+    <string name="home_download_instructions_step1">Trykk på \'%s\'-knappen nedenfor</string>
+    <string name="home_download_instructions_step2_part1">Rull nedover nettsiden og trykk på</string>
+    <string name="home_download_instructions_step2_apkcube">Rull ned på nettsiden, velg versjon &lt;b&gt;%s&lt;/b&gt; og trykk</string>
+    <string name="home_download_instructions_step2_generic">Rull nedover på nettsiden og trykk på nedlastingsknappen</string>
+    <string name="home_download_instructions_step2_variant">Rull nedover på nettsiden og trykk på nedlastingsknappen til den øverste &lt;b&gt;APK-varianten&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_search">Åpne et søkeresultat fra et nettsted du stoler på</string>
+    <string name="home_download_instructions_step2_search_note">Morphe kan ikke gå god for disse nettstedene. Hopp over de som tilbyr sin egen appbutikk i stedet for en APK-fil</string>
+    <string name="home_download_instructions_step3_search">På det nettstedet laster du ned APK-en til versjon &lt;b&gt;%s&lt;/b&gt;, ikke den nyeste</string>
+    <string name="home_download_instructions_step3_search_any">På det nettstedet laster du ned APK-en til appen. &lt;b&gt;Enhver versjon&lt;/b&gt; kan bli patchet</string>
+    <string name="home_download_instructions_step2_github">Under &lt;b&gt;Assets&lt;/b&gt; for utgivelse &lt;b&gt;%s&lt;/b&gt;, trykk på filen som slutter på &lt;b&gt;.apk&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_github_latest">Under &lt;b&gt;Assets&lt;/b&gt; for den nyeste utgivelsen, trykk på filen som slutter på &lt;b&gt;.apk&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_github_note">Hvis det er flere APK-filer, velg den som er oppkalt etter %s eller den universelle</string>
+    <string name="home_download_instructions_download_button_toast">Trykk på nedlastingsknappen på nettsiden, og ikke her 😊</string>
+    <string name="home_download_instructions_download_button_toast_2">Flott! Klikk nå fortsett og gå til nettsiden 👆</string>
+    <string name="home_download_instructions_download_button_toast_3">Øvelse gjør mester, og du er på vei 💪</string>
+    <string name="home_download_instructions_download_button_toast_4">Fortsatt ikke her… fortsatt ikke her… 🙈</string>
+    <string name="home_download_instructions_download_button_toast_5">OK, jeg respekterer dedikasjonen 🫡</string>
+    <string name="home_download_instructions_download_button_toast_6">Du er nå en offisiell Morphe-knapptester 🏅</string>
+    <string name="home_download_instructions_step3">Vent til nedlastingen er fullført, og &lt;b&gt;ikke installer&lt;/b&gt; APK-filen</string>
+    <string name="home_download_instructions_step3_mount">Vent til nedlastingen er fullført, og &lt;b&gt;installer APK-filen&lt;/b&gt;</string>
+    <string name="home_download_instructions_step4">Etter at nedlastingen er fullført, gå tilbake til Morphe</string>
+    <string name="home_download_instructions_step4_mount">Etter installasjon av den originale APK-filen, gå tilbake til Morphe</string>
+    <string name="home_download_instructions_continue_to">Fortsett til %s</string>
+    <string name="home_download_instructions_destination">nedlastingssiden</string>
+    <string name="home_download_instructions_copy_link">Kopier lenke</string>
+    <string name="home_download_instructions_link_copied">Linken er kopiert</string>
+    <!-- Home Screen - Dialog 3: File Picker Prompt -->
+    <!-- %s is the name of the app whose APK was just downloaded -->
+    <string name="home_file_picker_prompt_app_title">Velg %s APK</string>
+    <string name="home_file_picker_prompt_where">Nettlesere lagrer den vanligvis i Nedlastinger-mappen</string>
+    <string name="home_file_picker_prompt_open_apk">Åpne APK-fil</string>
+    <string name="home_recommended_version">Anbefalt versjon</string>
+    <string name="home_selected_version">Valgt versjon</string>
+    <string name="home_select_apk_title">Velg APK</string>
+    <string name="home_select_apk_description">"Universelle patcher fungerer med enhver app
+
+Velg hvor APK-filen skal hentes fra"</string>
+    <string name="home_use_installed_app">Bruk installert app</string>
+    <string name="home_use_installed_app_description">Velg en app som allerede er på denne enheten</string>
+    <string name="home_open_apk_file_description">Velg en APK-, APKM-, APKS- eller XAPK-fil fra lagring</string>
+    <string name="home_installed_app_picker_title">Installerte apper</string>
+    <string name="home_installed_app_picker_empty">Ingen apper funnet</string>
+    <string name="home_installed_app_picker_filter_user">Kun brukerapper</string>
+    <string name="home_installed_app_picker_filter_system">Kun systemapper</string>
+    <string name="home_invalid_apk_unreadable">Kunne ikke lese filen. Sjekk at \'Ekstern lagring\' ikke er batteribegrenset</string>
+    <string name="home_invalid_apk_not_an_apk">Den valgte filen er ikke en gyldig APK-fil</string>
+    <string name="home_invalid_apk_already_patched">Den valgte APK-en er allerede patchet. Velg den originale appen i stedet</string>
+    <string name="home_invalid_apk_io_error">Kunne ikke åpne filen. Prøv igjen</string>
+    <string name="home_external_apk_expert_mode_required">Denne funksjonen er bare tilgjengelig i ekspertmodus</string>
+    <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
+    <string name="expert_mode_search">Søk etter patcher</string>
+    <string name="expert_mode_enable_all_universal_pending">Trykk igjen for universelle patcher</string>
+    <string name="expert_mode_universal_all_warning_title">Aktiver alle universelle patcher?</string>
+    <string name="expert_mode_universal_all_warning_message">Universelle patcher er ikke testet sammen. Å aktivere alle på en gang kan forårsake konflikter, mislykket patching eller krasj.</string>
+    <string name="expert_mode_recommended">Anbefalte patcher</string>
+    <string name="expert_mode_reset_to_default_done">Anbefalte patcher er brukt</string>
+    <string name="expert_mode_selected_count">%1$s av %2$s valgt</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">For %s-bygg</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">For mobilbygg</string>
+    <string name="expert_mode_saved_selection">Lagret valg</string>
+    <string name="expert_mode_restore_saved_done">Lagret utvalg gjenopprettet</string>
+    <string name="expert_mode_copy_from_bundle_no_patches">Ingen matchede patcher i denne pakken</string>
+    <string name="expert_mode_no_results">Ingen patcher funnet</string>
+    <string name="expert_mode_selected_only">Kun valgte patcher</string>
+    <string name="expert_mode_selected_only_on">Viser kun valgte patcher</string>
+    <string name="expert_mode_selected_only_off">Viser alle patcher</string>
+    <string name="expert_mode_universal_patches">Universelle patches</string>
+    <string name="expert_mode_new_patches">Ny</string>
+    <string name="expert_mode_options_customized">Tilpasset</string>
+    <string name="expert_mode_patch_required_by_installer">Kreves for det valgte installasjonsmålet</string>
+    <string name="expert_mode_patch_unavailable_for_installer">Ikke tilgjengelig for det valgte installasjonsmålet</string>
+    <string name="expert_mode_multiple_sources_warning_title">Flere patch-kilder valgt</string>
+    <string name="expert_mode_multiple_sources_warning_conflict">Patches fra ulike kilder er ikke laget for å fungere sammen og kan føre til konflikter eller ødelegge appen</string>
+    <!-- Home Screen - Home Sub-Dialogs -->
+    <string name="home_invalid_signature_title">Uverifisert APK-fil</string>
+    <string name="home_invalid_signature_message">APK-filen du valgte for &lt;b&gt;%s&lt;/b&gt; samsvarer ikke med det forventede signatursertifikatet. Den kan være modifisert eller fra en upålitelig kilde</string>
+    <string name="home_invalid_signature_badge">Denne APK-filen er kanskje ikke original</string>
+    <string name="home_invalid_signature_broken_message">APK-filen du valgte for &lt;b&gt;%s&lt;/b&gt; feiler signaturkontrollen. Den er sannsynligvis skadet eller ikke fullstendig nedlastet, så last den ned på nytt eller velg en annen fil</string>
+    <string name="home_invalid_signature_broken_badge">Denne APK-filen kan være skadet eller ufullstendig</string>
+    <string name="home_invalid_signature_expected">Forventet sertifikat</string>
+    <string name="home_invalid_signature_actual">APK-filens sertifikat</string>
+    <string name="home_invalid_signature_none">Ingen gyldig signatur</string>
+    <string name="home_split_apk_warning_title">Splittet APK-fil oppdaget</string>
+    <string name="home_split_apk_warning_message">"Denne filen er en APK-pakke
+(&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
+
+For de beste resultatene anbefaler denne appen å patche en &lt;b&gt;full APK-fil&lt;/b&gt;"</string>
+    <string name="home_split_apk_warning_pick_another">Velg en annen APK-fil</string>
+    <string name="home_dialog_unsupported_version_experimental_label">Eksperimentell</string>
+    <string name="home_dialog_unsupported_version_experimental_description">Denne versjonen har eksperimentell støtte og kan være ustabil eller ufullstendig</string>
+    <string name="morphe_experimental_app_version_dialog_title">Vil du eksperimentere? 🧪</string>
+    <string name="morphe_experimental_app_version_dialog_message">"Denne versjonen av &lt;b&gt;%s&lt;/b&gt; har tidlig eksperimentell støtte.
+
+🔧 Forvent uvanlig app-oppførsel eller uidentifiserte feil mens patchene blir forbedret for denne app-versjonen"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Versjonen er ikke støttet</string>
+    <string name="home_dialog_unsupported_version_dialog_description">Denne APK-en er ikke en anbefalt applikasjonsversjon. Fortsettelse kan føre til en ikke-funksjonell app</string>
+    <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="home_dialog_unsupported_version_dialog_proceed">Fortsett uansett</string>
+    <string name="home_dialog_unsupported_version_compatible_versions">Kompatible versjoner:</string>
+    <string name="home_dialog_unsupported_version_unsupported_label">Ikke støttet</string>
+    <string name="home_version_copy">Kopier versjon</string>
+    <string name="home_version_copied">Versjon kopiert</string>
+    <!-- "Build" here refers to a specific compiled version of the app (versionCode) -->
+    <string name="home_dialog_unsupported_version_build">Bygg %s</string>
+    <string name="home_dialog_unsupported_version_build_mismatch_description">Dette er en annen build av samme versjon. Patchene krever en spesifikk build</string>
+    <string name="home_dialog_wrong_package_title">Feil pakke valgt</string>
+    <string name="home_dialog_wrong_package_description">Den valgte APK-en er ikke for applikasjonen du hadde tenkt å patche</string>
+    <string name="home_dialog_expected_package">Forventet pakke:</string>
+    <string name="home_dialog_selected_package">Valgt pakke:</string>
+    <string name="home_outdated_patches_dialog_title">Patches kan være utdaterte</string>
+    <string name="home_outdated_patches_dialog_message">Nyere patcher er tilgjengelige, men er ikke lastet ned ennå</string>
+    <string name="home_outdated_patches_dialog_warning">Patching med utdaterte patches kan føre til en ødelagt app</string>
+    <string name="home_outdated_patches_dialog_update_and_patch">Oppdater &amp; patch</string>
+    <string name="home_low_disk_space_dialog_title">Lite lagringsplass</string>
+    <!-- "%1$s" is the free storage and "%2$s" the amount patching needs, both in gigabytes. -->
+    <string name="home_low_disk_space_dialog_message">Kun %1$s GB ledig lagringsplass. Patching krever minst %2$s GB ledig plass for å fungere korrekt.</string>
+    <string name="home_low_disk_space_dialog_warning">Fortsetter du, kan det føre til en «fil ikke funnet»-feil eller en korrupt APK-fil</string>
+    <string name="home_simple_bundle_select_title">Velg patch-kilde</string>
+    <string name="home_simple_bundle_select_remember">Bruk alltid denne kilden for denne appen.</string>
+    <!-- Color picker -->
+    <string name="custom_color">Egendefinert farge</string>
+    <string name="color_picker_shade">Metning og lysstyrke</string>
+    <string name="color_picker_hue">Fargetone</string>
+    <!-- Patch Options -->
+    <string name="patch_option_instructions">Instruksjoner</string>
+    <string name="patch_option_enter_value">Skriv inn verdi</string>
+    <string name="patch_option_enter_number">Skriv inn tall</string>
+    <string name="patch_option_enter_decimal">Skriv inn desimaltall</string>
+    <string name="patch_option_slider_edit">Angi en nøyaktig verdi</string>
+    <string name="patch_option_slider_range_start">Fra</string>
+    <string name="patch_option_slider_range_end">Til</string>
+    <string name="patch_option_list_duplicate">Denne verdien finnes allerede</string>
+    <string name="patch_option_list_empty">Verdien kan ikke være tom</string>
+    <string name="patch_option_required_missing">%s: fyll ut alle obligatoriske alternativer</string>
+    <!-- Badge on a patch option whose value differs from the patch's own, which resets it when tapped -->
+    <string name="patch_option_changed">Endret</string>
+    <!-- Badge on a patch option that has to be filled in before patching -->
+    <string name="patch_option_required">Påkrevd</string>
+    <!-- Hint under an image patch option. "%1$s" is the width and "%2$s" the height in pixels -->
+    <string name="patch_option_recommended_size">Anbefalt: %1$s×%2$s</string>
+    <!-- Adaptive Icon Creator -->
+    <string name="adaptive_icon_create">Opprett adaptivt ikon</string>
+    <string name="adaptive_icon_select_image">Velg bilde</string>
+    <string name="adaptive_icon_change_image">Endre bilde</string>
+    <string name="image_load_failed">Kunne ikke laste dette bildet</string>
+    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <string name="adaptive_icon_launcher">Startikon</string>
+    <string name="adaptive_icon_gesture_hint">Dra for å flytte, klyp for å endre størrelsen</string>
+    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
+    <string name="adaptive_icon_preview">Forhåndsvisning</string>
+    <!-- Caption under the launcher icon in its own colors -->
+    <string name="adaptive_icon_standard">Standard</string>
+    <!-- Caption under the launcher icon recolored by the system theme -->
+    <string name="adaptive_icon_themed">Tematisert</string>
+    <string name="adaptive_icon_background_color">Bakgrunnsfarge</string>
+    <string name="adaptive_icon_reset_transform">Tilbakestill posisjon og skala</string>
+    <string name="adaptive_icon_no_transparency_warning">Dette bildet har ingen gjennomsiktige piksler, så de tematiserte ikonene og varslingsikonene beholder Morphe-logoen</string>
+    <string name="adaptive_icon_created_success">Adaptivt ikon opprettet</string>
+    <string name="adaptive_icon_creation_failed">Kunne ikke opprette adaptivt ikon</string>
+    <string name="adaptive_icon_guide">Veiledning for ikonoppretting</string>
+    <string name="adaptive_icon_guide_png_title">Bruk en PNG med en gjennomsiktig bakgrunn</string>
+    <string name="adaptive_icon_guide_png_body">En logo på gjennomsiktig bakgrunn fungerer best, med bakgrunnsfargen valgt nedenfor. Et bilde uten gjennomsiktighet fyller hele ikonet i stedet, og de tematiserte ikonene og varslingsikonene beholder da Morphe-logoen.</string>
+    <string name="adaptive_icon_guide_safe_zones_title">Sikre soner</string>
+    <string name="adaptive_icon_guide_safe_zones_body">Omrisset viser ikonformen til startprogrammet ditt, og alt utenfor blir kuttet bort. Andre startprogrammer bruker andre former, så hold viktige detaljer innenfor den stiplede sirkelen, som alle former viser.</string>
+    <string name="adaptive_icon_guide_notification_title">Ikon for varsling</string>
+    <string name="adaptive_icon_guide_notification_body">Klippes fra den synlige delen av bildet og gis samme størrelse som andre statuslinjeikoner, uansett hvilken margin filen har. Juster det med glidebryteren under forhåndsvisningen. Android viser det i én farge.</string>
+    <string name="adaptive_icon_guide_monochrome_title">Tematisert ikon</string>
+    <string name="adaptive_icon_guide_monochrome_body">Klippes fra bildet med samme plassering og størrelse som startprogramikonet. På Android 13 og nyere fargelegger startprogrammer med tematiserte ikoner aktivert det ut fra bakgrunnsbildet.</string>
+    <string name="notification_icon_preview">Varsling</string>
+    <!-- Header Creator -->
+    <string name="header_creator_create">Opprett egendefinert header</string>
+    <string name="header_creator_light_theme">Lyst tema-hode</string>
+    <string name="header_creator_dark_theme">Mørkt tema-hode</string>
+    <string name="header_creator_success">Hode opprettet</string>
+    <string name="header_creator_failed">Kunne ikke opprette hode</string>
+    <string name="header_creator_guide">Veiledning for header-oppretting</string>
+    <string name="header_creator_guide_image_title">Bildekrav</string>
+    <string name="header_creator_guide_image_body">En PNG med gjennomsiktig bakgrunn smelter inn i applinjen. Marginer rundt logoen i filen ignoreres, så den starter i samme størrelse og plassering som standardlogoen.</string>
+    <string name="header_creator_guide_themes_title">Lyse og mørke temaer</string>
+    <string name="header_creator_guide_themes_body">De fleste apper krever separate bilder for lyse og mørke temaer. Noen apper (som YouTube Music) bruker bare det mørke temaet, så bare den delen vises.</string>
+    <string name="header_creator_guide_positioning_title">Posisjonering og skalering</string>
+    <string name="header_creator_guide_positioning_body">Dra og klyp bildet i editoren, eller endre størrelsen på det med glidebryteren. Den stiplede boksen markerer hvor standardlogoen ligger, og hjelpelinjer vises når bildet er på linje med den.</string>
+    <!-- Batch patching -->
+    <string name="batch_patch_action">Patch valgte</string>
+    <string name="batch_patch_title">Batch patching</string>
+    <string name="batch_patch_planning">Forbereder køen…</string>
+    <string name="batch_patch_preparing_next">Forbereder neste app…</string>
+    <string name="batch_patch_progress_counter">Patcher %1$s av %2$s</string>
+    <string name="batch_patch_summary">%1$s patchet, %2$s feilet, %3$s hoppet over</string>
+    <string name="batch_patch_saved_hint">Patchede APK-er er lagret. Installer dem nå eller senere fra hjemskjermen</string>
+    <string name="batch_patch_not_kept_hint">Patchede APK-er blir ikke beholdt. Installer eller eksporter dem før du lukker denne skjermen</string>
+    <string name="batch_patch_multiple_sources">Noen apper kombinerer patcher fra mer enn én kilde, noe som kan føre til konflikter</string>
+    <string name="batch_patch_needs_apk">Ingen APK tilgjengelig, legg ved en fil</string>
+    <string name="batch_patch_wrong_package">Den vedlagte filen tilhører %s</string>
+    <string name="batch_patch_version_mismatch">Versjon %s støttes ikke av patchene</string>
+    <string name="batch_patch_source_saved">Original fil lagret</string>
+    <string name="batch_patch_source_installed">Installert app</string>
+    <string name="batch_patch_source_file">Vedlagt fil</string>
+    <string name="batch_patch_source_unavailable">APK-en kunne ikke klargjøres</string>
+    <string name="batch_patch_force_version">Patch uansett</string>
+    <string name="batch_patch_force_version_done">Satt i kø likevel, appen kan krasje</string>
+    <string name="batch_patch_accept_signature_done">Satt i kø likevel, APK ikke verifisert</string>
+    <string name="batch_patch_apk_selected">APK valgt</string>
+    <string name="batch_patch_auto_download_stopped">Automatiske APK-nedlastinger stoppet</string>
+    <string name="batch_patch_auto_download_stop">Stopp nedlastinger</string>
+    <string name="batch_patch_auto_download_kept">APK-en som ble lastet ned for %s kunne ikke brukes, så den forrige blir beholdt</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ikke lastet ned automatisk, da en nedlastet APK ikke kan kontrolleres mot appens signatur</string>
+    <string name="batch_patch_auto_skip_ignored">Ikke lastet ned automatisk, da denne versjonen blir ignorert</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ikke lastet ned automatisk, da en mount krever standardappen i den støttede versjonen, og den installerte er nyere</string>
+    <string name="batch_patch_auto_skip_install_newer">Ikke lastet ned automatisk, da den patchede appen på denne enheten er nyere, og Android ikke kan installere en eldre versjon over den</string>
+    <string name="batch_patch_edit_patches">Velg patcher</string>
+    <string name="batch_patch_state_no_apk">Ingen APK</string>
+    <string name="batch_patch_state_no_patches">Ingen patcher</string>
+    <string name="batch_patch_state_no_selection">Ingen valgt</string>
+    <string name="batch_patch_no_selection">Ingen av de tilgjengelige patchene er valgt</string>
+    <string name="batch_patch_policy_install">Installer når ferdig</string>
+    <string name="batch_patch_policy_install_description">Installerer hver patchede app når køen er ferdig. Av lar APK-ene bli på denne skjermen</string>
+    <string name="batch_patch_policy_mount">Monter når ferdig</string>
+    <string name="batch_patch_policy_mount_description">Monterer hver patchede app når køen er ferdig. Av lar APK-ene bli på denne skjermen</string>
+    <string name="batch_patch_policy_install_mount">Installer eller monter når ferdig</string>
+    <string name="batch_patch_policy_install_mount_description">Installerer eller monterer hver patchede app når køen er ferdig. Av lar APK-ene bli værende på denne skjermen</string>
+    <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="batch_patch_start">Start</string>
+    <string name="batch_patch_stop_title">Stopp batch-patching?</string>
+    <string name="batch_patch_stop_description">Den gjeldende appen og resten av køen vil bli avbrutt</string>
+    <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="batch_patch_install_all">Installer alle</string>
+    <string name="batch_patch_install_failed">Installering mislyktes</string>
+    <string name="batch_patch_in_progress">Batch-patching kjører allerede</string>
+    <string name="batch_patch_nothing_outdated">Alle patchede apper er oppdaterte</string>
+    <string name="batch_queue_add_action">Legg til i kø</string>
+    <string name="batch_queue_pending_subtitle">Trykk for å gjennomgå og starte</string>
+    <string name="batch_queue_clear_title">Tøm køen?</string>
+    <string name="batch_queue_clear_description">Alle appene blir fjernet fra køen</string>
+    <string name="batch_queue_keep_title">Beholde køen?</string>
+    <string name="batch_queue_keep_description">Køen venter på hjemskjermen til du starter den</string>
+    <string name="batch_queue_keep">Behold</string>
+    <string name="shortcut_repatch_short">Repatch</string>
+    <string name="shortcut_repatch_long">Repatch utdaterte apper</string>
+    <string name="shortcut_check_updates_short">Sjekk oppdateringer</string>
+    <string name="shortcut_check_updates_long">Se etter patch-oppdateringer</string>
+    <!-- Home Screen - App Info Screen -->
+    <string name="home_app_info_uninstall_title">Avinstaller denne appen?</string>
+    <string name="home_app_info_uninstall_removes_data">Appen og dataene fjernes fra denne enheten</string>
+    <string name="batch_uninstall_confirm_body">De valgte appene vil bli permanent fjernet fra enheten din</string>
+    <string name="home_app_info_remove_app_warning">Dette vil permanent slette:</string>
+    <string name="home_app_info_delete_item_database">Databaseoppføring</string>
+    <string name="home_app_info_delete_item_patched_apk">Patchet APK-fil</string>
+    <string name="home_app_info_delete_item_original_apk">Original APK-fil</string>
+    <string name="home_app_info_delete_preservation_note">Dine patchvalg og alternativer vil bli bevart for fremtidig patching</string>
+    <string name="home_app_info_patches_name_default">Patcher</string>
+    <string name="home_app_info_patches_name_fallback">Unavngitt</string>
+    <string name="home_app_info_patches_source_removed">Slettet patch-kilde</string>
+    <string name="home_app_info_patches_replace_fail">Kunne ikke importere patcher: %s</string>
+    <string name="home_app_info_repatch_no_original_apk">Original APK ikke funnet. Kan ikke patche denne appen</string>
+    <string name="home_app_info_original_package_name">Originalt pakkenavn</string>
+    <string name="home_app_info_applied_patches">Brukte patcher</string>
+    <string name="home_app_info_patch_source_used">Patch-kilde brukt</string>
+    <string name="home_app_info_install_type_custom_installer">Tilpasset installasjonsprogram</string>
+    <string name="home_app_info_install_type_system_installer">Systeminstallasjonsprogram</string>
+    <string name="home_app_info_install_type_play_store">Installer fra Play Butikk</string>
+    <string name="home_app_info_install_type_root">Root-installasjon</string>
+    <string name="home_app_info_install_type_root_play_store">Root-installasjon fra Play Butikk</string>
+    <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Butikk-installasjon</string>
+    <string name="home_app_info_patch_update_available">Patch-oppdatering tilgjengelig</string>
+    <string name="home_app_info_patch_update_available_description">Nyere patcher er tilgjengelige for denne versjonen. Patch den på nytt for å få de nyeste rettelsene</string>
+    <string name="home_app_info_app_update_available">App-oppdatering tilgjengelig</string>
+    <string name="home_app_info_app_update_available_description">Patch-kildene støtter en nyere versjon av denne appen. Patch den på nytt for å oppgradere</string>
+    <string name="home_app_info_newest_supported_version">Nyeste støttede</string>
+    <string name="home_app_info_version_move">Installert %1$s, nyeste støttede %2$s</string>
+    <string name="home_app_info_version_restore">Installert %1$s, patchet %2$s</string>
+    <string name="home_app_info_app_deleted_warning">Appen ble avinstallert</string>
+    <string name="home_app_info_app_deleted_description">Appen er ikke lenger på denne enheten. Patch den på nytt for å få den tilbake</string>
+    <string name="home_app_info_not_patched_description">En versjon uten patcher har erstattet den Morphe patchet. Patch den på nytt for å få dem tilbake</string>
+    <string name="home_app_info_mount_replaced_description">En annen versjon erstattet den monterte appen, så patchen gjelder ikke lenger. Gjenoppretting setter den patchede versjonen tilbake</string>
+    <string name="home_app_info_mount_replaced_by_play_store_description">Google Play oppdaterte den monterte appen, så patchen gjelder ikke lenger. Gjenoppretting setter den patchede versjonen tilbake. Slå av automatisk oppdatering for den i Google Play for å holde den patchet</string>
+    <string name="app_links_title">Støttede nettlenker</string>
+    <string name="app_links_description">På Android 12+ åpnes lenker til støttede domener i nettleseren din som standard med mindre de er godkjent</string>
+    <string name="app_links_unverified_banner_title">Nettlenker ikke verifisert</string>
+    <string name="app_links_unverified_banner_description">Støttede nettlenker åpnes for øyeblikket i nettleseren din i stedet for denne appen</string>
+    <string name="app_links_enable_auto">Aktiver automatisk</string>
+    <string name="app_links_enable_auto_in_progress">Aktiverer lenker…</string>
+    <string name="app_links_disable_all_in_progress">Deaktiverer lenker…</string>
+    <string name="app_links_open_settings">Åpne lenkeinnstillinger</string>
+    <string name="app_links_repair_success">App-lenker ble aktivert</string>
+    <string name="app_links_repair_failed">Kunne ikke aktivere app-lenker automatisk</string>
+    <string name="app_links_disable_success">App-lenker deaktivert</string>
+    <string name="app_links_disable_failed">Kunne ikke deaktivere app-lenker</string>
+    <string name="app_links_change_failed">Kunne ikke endre app-lenker</string>
+    <string name="app_links_all_verified">Alle støttede lenker er konfigurert til å åpnes i denne appen</string>
+    <string name="app_links_fix">Reparer lenker</string>
+    <string name="app_links_allow_shizuku">Tillat Shizuku-tilgang</string>
+    <string name="app_links_shizuku_permission_hint">Tillat Morphe å bruke Shizuku for å aktivere disse koblingene for deg</string>
+    <string name="app_links_shizuku_not_running_hint">Start Shizuku slik at Morphe kan aktivere disse koblingene for deg</string>
+    <string name="configure">Konfigurer</string>
+    <string name="patcher_rename_title">Dette vil installere en klon</string>
+    <string name="patcher_rename_description">Patchene bygde denne appen under et eget pakkenavn, så installasjonen legger til en klon sammen med &lt;b&gt;%s&lt;/b&gt; i stedet for å oppdatere den</string>
+    <string name="patcher_rename_result_package">Vil installere som</string>
+    <string name="patcher_rename_replaces">En app er allerede installert under det navnet og vil bli erstattet</string>
+    <string name="home_app_info_apk_size">APK-størrelse</string>
+    <string name="home_app_info_cpu_arch">CPU-arkitektur</string>
+    <!-- Home Screen - Root Mode -->
+    <string name="root_install_apk_required">Root-modus krever at den originale APK-en er installert på enheten din før patching</string>
+    <string name="root_pre_patch_installer_title">Velg patch-modus</string>
+    <string name="root_pre_patch_installer_description">Enheten din har root-tilgang. Velg om denne appen skal patches for root-montering eller standardinstallasjon</string>
+    <string name="root_pre_patch_installer_mount_title">Root-monteringsmodus</string>
+    <string name="root_pre_patch_installer_mount_description">Patches for root-montering og monterer deretter APK-en over den tilsvarende standardappen. Ingen GmsCore nødvendig</string>
+    <string name="root_mount_module_unmount_warning">Hvis KernelSU har \"Slett moduler som standard\" slått på, åpne KernelSU &gt; Superuser &gt; appen du monterte &gt; Profil &gt; Egendefinert og slå av \"Slett moduler\". Ellers kan den monterne patchede APK-en kanskje ikke tre i kraft, selv om Morphe viser at den er montert</string>
+    <string name="root_pre_patch_installer_standard_title">Standard installasjonsmodus</string>
+    <string name="root_pre_patch_installer_standard_description">Installerer som en vanlig APK med GmsCore-støtte. Dine installasjonsinnstillinger brukes etter installasjonen.</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
+    <string name="root_pre_patch_installer_hint">Spurt mens %1$s er satt til %2$s. Patch-modus kan ikke endres etter patching</string>
+    <!-- Patcher Screen -->
+    <string name="patcher_error_copied">Feil kopiert til utklippstavlen</string>
+    <string name="patcher_error_log">Feillogg</string>
+    <string name="patcher_error_technical">Tekniske detaljer</string>
+    <string name="patcher_error_dialog_diagnostics">Diagnostikk</string>
+    <!-- Titles of the cards the expert log shows in place of the raw start and success log lines -->
+    <string name="patcher_card_started">Patcheprosess startet</string>
+    <string name="patcher_card_succeeded">Patcheprosess fullført</string>
+    <!-- Field labels, shown in a column beside their values. Keep them short, a long one is cut off rather than wrapped -->
+    <string name="patcher_field_app">App</string>
+    <string name="patcher_field_package">Pakke</string>
+    <string name="patcher_field_failed_patch">Mislykket patch</string>
+    <string name="patcher_field_source">Kilde</string>
+    <string name="patcher_field_split">Delt APK</string>
+    <string name="patcher_field_manager">Behandler</string>
+    <string name="patcher_field_runtime">Kjøretid</string>
+    <!-- Native code libraries (.so files) packed inside the APK -->
+    <string name="patcher_field_libraries">Biblioteker</string>
+    <string name="patcher_field_android">Android</string>
+    <string name="patcher_field_device">Enhet</string>
+    <!-- Free and total RAM of the device, never its storage -->
+    <string name="patcher_field_memory">Minne</string>
+    <string name="patcher_field_storage">Lagring</string>
+    <!-- Size of the patched APK, once patching finished -->
+    <string name="patcher_field_output_size">Utdatastørrelse</string>
+    <!-- How long patching took -->
+    <string name="patcher_field_time">Tid</string>
+    <!-- Average and peak heap the patcher held while it ran -->
+    <string name="patcher_field_memory_average">Gjennomsnittlig minne</string>
+    <string name="patcher_field_memory_max">Maksimalt minne</string>
+    <!-- Fastest read or write rate reached while patching, in data per second -->
+    <string name="patcher_field_io_peak">Lagrings-I/O-topp</string>
+    <string name="patcher_field_value_unknown">ukjent</string>
+    <!-- Value of "Libraries": the libraries this device cannot use were dropped from the patched APK -->
+    <string name="patcher_field_value_stripped">fjernet</string>
+    <!-- Value of "Libraries": every library was left in the patched APK -->
+    <string name="patcher_field_value_kept">beholdt</string>
+    <string name="patcher_logs_waiting">Venter på loggutskrift…</string>
+    <string name="patcher_logs_lost">Loggutskrift lagres ikke mellom appomstarter</string>
+    <string name="patcher_long_step_warning">Dette trinnet kan ta en stund. Vennligst vent…</string>
+    <string name="patcher_installing_subtitle">Snart klar! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Venter på systeminstallatøren</string>
+    <string name="patcher_success_title">Ferdig! 🎉</string>
+    <string name="patcher_success_subtitle">Appen din er patchet og installert!</string>
+    <string name="patcher_mounted_subtitle">Appen din er patchet og montert!</string>
+    <string name="patcher_complete_title">Patchingen er fullført! ✨</string>
+    <string name="patcher_failed_title">Oops! Noe gikk galt</string>
+    <string name="patcher_failed_dialog_title">Patchingen mislyktes</string>
+    <string name="patcher_error_details">Feildetaljer</string>
+    <string name="patcher_report_title">Patching-rapport</string>
+    <string name="patcher_report_warnings">Advarsler</string>
+    <string name="patcher_report_no_warnings">Ingen advarsler</string>
+    <string name="patcher_change_patches">Endre patcher</string>
+    <string name="patcher_unknown_error">Ukjent feil oppstod</string>
+    <string name="patcher_split_step_extracting">Utpakking av delte APK-er</string>
+    <string name="patcher_split_step_merging">Slår sammen %s</string>
+    <string name="patcher_split_step_writing">Skriver sammenslått APK</string>
+    <string name="patcher_split_step_finalizing">Fullfører sammenslått APK</string>
+    <string name="patcher_conflict_title">Pakkekonflikt</string>
+    <string name="patcher_conflict_subtitle">Du må avinstallere den eksisterende versjonen</string>
+    <string name="patcher_conflict_unremovable_subtitle">Den eksisterende versjonen kan ikke avinstalleres herfra</string>
+    <string name="patcher_conflict_permissions_subtitle">Andre apper innehar tillatelsene den deklarerer</string>
+    <string name="patcher_conflict_hint">Den patchede appen bruker et annet sertifikat enn den installerte versjonen. Avinstallering vil slette alle appdata</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">Bygget for %s, så det starter kanskje ikke her. Lagre det for å installere på den enheten</string>
+    <string name="patcher_installed_conflict_title">Avinstallasjon kreves</string>
+    <string name="patcher_installed_conflict_body">"Morphe signerer patched apper med sitt eget sertifikat, som er forskjellig fra det originale. Android krever at du fjerner den eksisterende versjonen før den patched appen kan installeres.
+
+Avinstallering vil permanent slette alle appdata"</string>
+    <string name="patcher_install_error_title">Installeringsfeil</string>
+    <string name="patcher_mount_error_title">Monteringsfeil</string>
+    <string name="patcher_install_error_subtitle">Prøv å avinstallere og installere på nytt</string>
+    <string name="patcher_ready_to_mount_subtitle">Trykk på knappen nedenfor for å montere</string>
+    <string name="patcher_patches_excluded_for_installer">Ikke tilgjengelig for denne installasjonsmetoden og ekskludert: %s</string>
+    <string name="patcher_storage_permission_dialog_title">Kan ikke få tilgang til lagringsbane</string>
+    <string name="patcher_incompatible_patcher_title">Oppdatering kreves</string>
+    <string name="patcher_incompatible_patcher_description">Kilden &lt;b&gt;%1$s&lt;/b&gt; krever patcher &lt;b&gt;%2$s&lt;/b&gt; eller nyere. Oppdater Morphe for å bruke den</string>
+    <string name="patcher_storage_permission_description_api30">Én eller flere patch-alternativer peker til baner som Morphe ikke kan lese. Gi tilgang til lagring og trykk på knappen, så starter patching automatisk</string>
+    <string name="patcher_storage_permission_description_legacy">Ett eller flere patch-alternativer peker til baner som ikke kan nås. Oppdater banene i patch-alternativene og prøv igjen</string>
+    <string name="patcher_storage_permission_grant">Gi lagringstillatelse</string>
+    <string name="patcher_storage_permission_denied_warning">Lagringstillatelsen ble nektet. Gi tillatelsen for å bruke denne banen, eller flytt filene til appens private katalog</string>
+    <string name="patcher_storage_permission_open_settings">Åpne lagringsinnstillinger</string>
+    <string name="patcher_storage_badge_denied">Tillatelse nektet</string>
+    <string name="patcher_storage_badge_missing">Ikke funnet</string>
+    <string name="patcher_storage_badge_rejected">Kan ikke brukes</string>
+    <string name="batch_patch_option_paths_skipped">Patch-alternativfiler mangler og vil bli hoppet over: %1$s</string>
+    <string name="patcher_missing_patches_title">Noen patcher er borte.</string>
+    <string name="patcher_missing_patches_description">Det lagrede utvalget for denne appen navngir patcher som ingen aktiv kilde tilbyr lenger. Hvis du fortsetter, patches appen uten dem</string>
+    <string name="patcher_missing_patches_label">Tilbys ikke lenger.</string>
+    <string name="patcher_option_paths_gone_title">Patch-alternativfiler mangler.</string>
+    <string name="patcher_option_paths_gone_description">Ett eller flere patch-alternativer refererer til filer som ikke lenger finnes. Fjern stiene for å patche uten dem, eller legg filene tilbake og prøv igjen.</string>
+    <string name="patcher_option_paths_rejected_title">Valgfiler for patching kan ikke brukes</string>
+    <string name="patcher_option_paths_rejected_description">Én eller flere patch-alternativer peker til filer som mangler eller som ikke inneholder det patchen ber om. Fjern banene for å patche uten dem, eller rett filene slik instruksjonene for alternativet beskriver og prøv på nytt</string>
+    <string name="patcher_option_paths_clear">Fjern stiene og fortsett.</string>
+    <string name="patcher_storage_permission_hint">Tips: Flytt filer til /Android/data/app.morphe.manager/files/ - ingen ekstra tillatelser nødvendig</string>
+    <!-- Patcher Screen - Patcher Steps -->
+    <string name="patcher_step_group_preparing">Forbereder</string>
+    <string name="patcher_step_load_patches">Laster patcher</string>
+    <string name="patcher_step_prepare_split_apk">Slår sammen splittet APK</string>
+    <string name="patcher_step_unpack">Les APK-fil</string>
+    <string name="patcher_step_group_saving">Lagrer</string>
+    <string name="patcher_step_write_patched">Skriver patchet APK-fil</string>
+    <string name="patcher_step_sign_apk">Signerer patchet APK-fil</string>
+    <!-- Patcher Screen - Patcher Tasks -->
+    <string name="patcher_task_decoding_dex">Leser DEX-filer</string>
+    <string name="patcher_task_extracting_resources">Henter ut ressurser</string>
+    <string name="patcher_task_decoding_resources">Dekoder ressurser</string>
+    <string name="patcher_task_indexing_classes">Indekserer klasser</string>
+    <string name="patcher_task_compiling_dex">Kompilerer DEX-filer</string>
+    <string name="patcher_task_compiling_resources">Kompilerer ressurser</string>
+    <string name="patcher_task_writing_apk">Skriver APK-fil</string>
+    <!-- Battery optimization pre-flight dialog -->
+    <string name="battery_optimization_dialog_title">Beskyttelse for patching i bakgrunnen</string>
+    <string name="battery_optimization_dialog_description">Noen enheter kan stoppe patchingen når appen minimeres. La Morphe kjøre uten batteribegrensninger for å sikre at oppdateringen fullføres pålitelig.</string>
+    <string name="battery_optimization_not_now">Ikke nå</string>
+    <!-- Patcher Screen - Patcher Worker -->
+    <string name="patcher_notification_title">Patching pågår…</string>
+    <string name="patcher_notification_text">Trykk for å gå tilbake til patcheren</string>
+    <string name="patcher_stop_title">Stopp patching?</string>
+    <string name="patcher_stop_discards">Fremgangen så langt blir forkastet og ingenting blir installert</string>
+    <!-- Keeps the run going, the way out of a dialog that asks whether to stop it -->
+    <string name="patcher_keep_patching">Fortsett patching</string>
+    <!-- Patcher Screen - Patcher Messages -->
+    <string name="patcher_message_1">Transformerer appen din til noe fantastisk… 🏆</string>
+    <string name="patcher_message_2">Lærer gamle apper nye triks… 🎩</string>
+    <string name="patcher_message_3">Gir appen din en digital finjustering… 🔧</string>
+    <string name="patcher_message_4">Brygger digital magi… ☕</string>
+    <string name="patcher_message_5">Kaffepause anbefales… ☕</string>
+    <string name="patcher_message_6">Se ut, det er fint vær der ute… 🌤️</string>
+    <string name="patcher_message_7">Justerer 1-ere og 0-ere… 🤖</string>
+    <string name="patcher_message_8">Løser opp digital spaghetti… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Fikser feil i den upatchede appen… 🪲</string>
+    <string name="patcher_message_10">Flotte patcher er verdt ventetiden… ⏳</string>
+    <string name="patcher_message_11">Polerer piksler til de skinner… 💎</string>
+    <string name="patcher_message_12">Vennligst bli sittende til kapteinen slår av \"Patching pågår\"-skiltet… 💺✈️</string>
+    <string name="patcher_message_13">Lager din patched app, varm og fersk… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Forhandler høflig med bytecode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Alle systemer er normale… patchingsbane er stabil… 🚀</string>
+    <string name="patcher_message_16">Presser ekstra kraft ut, som juice fra en digital sitron… 🍋</string>
+    <string name="patcher_message_17">Oppmuntrer appen til å akseptere sitt nye, bedre selv… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Endrer appens superposisjon fra upatchet til patchet… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Appen din har feber, og den eneste kuren er flere patcher… 🩺🔔</string>
+    <string name="patcher_message_20">Fjerner tull. Vennligst vent… 🗑️</string>
+    <!-- Expert patcher Screen -->
+    <string name="patching_app">Patcher app</string>
+    <string name="memory_usage">Minnebruk</string>
+    <string name="cpu_usage">CPU-bruk</string>
+    <string name="storage_io_usage">Lagrings-I/O</string>
+    <!-- Patcher Screen - Other hidden strings -->
+    <string name="applying_patches">Bruker patcher</string>
+    <string name="failed_to_execute_patch">Kunne ikke bruke %s</string>
+    <string name="plugin_activity_dialog_body">Brukerinteraksjon er nødvendig for å fortsette med dette pluginet</string>
+    <string name="patcher_process_killed_message">Systemet stoppet patcheren før den ble ferdig, vanligvis for å frigjøre minne. Lukk andre apper og prøv igjen</string>
+    <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
+    <string name="patcher_interrupted_message">Morphe ble lukket før patching var ferdig. Prøv igjen</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
+    <string name="patcher_process_crashed_message">Patcheren krasjet før den var ferdig. Hvis dette skjer igjen, slå av %1$s og rapporter problemet med loggen</string>
+    <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
+    <string name="patcher_out_of_memory_message">Patcheren løp tom for minne med en %1$s MB heap. Denne appen er for stor for de valgte patchene. Prøv å patche med færre patch-kilder, eller velg færre patcher</string>
+    <string name="install_app_success">Installert vellykket</string>
+    <string name="install_app_fail">Kunne ikke installere app: %s</string>
+    <string name="install_ignore_signature">Installer likevel</string>
+    <string name="install_ignore_signature_description">Beholder appdata, men fungerer bare hvis en rotmodul deaktiverer Androids signaturverifisering.</string>
+    <string name="uninstall_app_fail">Kunne ikke avinstallere app: %s</string>
+    <string name="uninstall_app_unverified">Ikke flyttet: Morphe kunne ikke bekrefte at den installerte appen er det bygget som ble patchet.</string>
+    <string name="launch_app_unverified">Morphe kunne ikke bekrefte at den installerte appen er det bygget som ble patchet.</string>
+    <string name="uninstall_timeout">Avinstallasjonen tok for lang tid</string>
+    <string name="save_apk_success">APK lagret</string>
+    <string name="saved_app_export_failed">Kunne ikke eksportere patchet app</string>
+    <string name="saved_app_removed_toast">Fjernet lagret patchet app</string>
+    <string name="saved_app_launch_unavailable">Installer appen før du åpner den</string>
+    <string name="package_name">Pakkens navn</string>
+    <string name="failed_to_mount">Kunne ikke montere: %s</string>
+    <string name="failed_to_unmount">Kunne ikke demontere: %s</string>
+    <!-- Mini-games -->
+    <string name="mini_games">Minispill</string>
+    <string name="mini_games_description">Raske spill for å få tiden til å gå</string>
+    <!-- Short label of the patcher button that opens the mini-games, shared with Cancel and Copy in one row -->
+    <string name="mini_games_short">Spill</string>
+    <string name="mini_game_score">Poengsum %s</string>
+    <string name="mini_game_best">Beste %s</string>
+    <string name="mini_game_new_record">Ny rekord!</string>
+    <string name="mini_game_game_over">Spillet er over</string>
+    <string name="mini_game_try_again">Prøv igjen</string>
+    <string name="mini_game_paused">Pauset</string>
+    <string name="mini_game_resume">Fortsett</string>
+    <string name="mini_game_restart">Start på nytt</string>
+    <string name="mini_game_pause">Pause</string>
+    <string name="mini_game_score_label">Poeng</string>
+    <string name="mini_game_best_label">Beste</string>
+    <!-- Counts a game keeps besides its score, shown above the field -->
+    <string name="mini_game_level">Nivå</string>
+    <string name="mini_game_lines">Linjer</string>
+    <string name="mini_game_lives">Liv</string>
+    <string name="mini_game_flags">Flagg</string>
+    <string name="mini_game_2048_picker_subtitle">Skyv brikkene for å slå dem sammen</string>
+    <string name="mini_game_flappy_picker_subtitle">Trykk for å fly gjennom rørene</string>
+    <string name="mini_game_flappy_tap_to_start">Trykk for å fly</string>
+    <string name="mini_game_snake_picker_subtitle">Spis mat, ikke treff deg selv</string>
+    <string name="mini_game_snake_swipe_to_start">Sveip for å starte</string>
+    <string name="mini_game_dino_picker_subtitle">Trykk for å hoppe over kaktusene</string>
+    <string name="mini_game_dino_tap_to_start">Trykk for å løpe</string>
+    <string name="mini_game_blocks_picker_subtitle">Passe formene, fjern linjer</string>
+    <string name="mini_game_blocks_tap_to_start">Trykk for å rotere, sveip for å flytte, sveip ned for å slippe</string>
+    <string name="mini_game_bricks_picker_subtitle">Sprett ballen, fjern veggen</string>
+    <string name="mini_game_bricks_tap_to_start">Dra for å sikte, trykk for å skyte</string>
+    <string name="mini_game_miner_picker_subtitle">Trykk for å åpne, hold inne for å flagge</string>
+    <string name="mini_game_pairs_picker_subtitle">Vend kortene, finn paret</string>
+    <!-- Settings -->
+    <string name="appearance">Utseende</string>
+    <string name="system">System</string>
+    <!-- Settings - Appearance Tab - Background animation -->
+    <string name="settings_appearance_background">Bakgrunnsanimasjon</string>
+    <string name="settings_appearance_background_description">Animasjonen som avspilles bak appens skjermer</string>
+    <string name="settings_appearance_background_circles">Sirkler</string>
+    <string name="settings_appearance_background_rings">Ringer</string>
+    <string name="settings_appearance_background_mesh">Mesh</string>
+    <string name="settings_appearance_background_space">Rom</string>
+    <string name="settings_appearance_background_shapes">Former</string>
+    <string name="settings_appearance_background_snow">Snø</string>
+    <string name="settings_appearance_background_grid">Rutenett</string>
+    <string name="settings_appearance_background_particles">Partikler</string>
+    <string name="settings_appearance_background_lava">Lavalampe</string>
+    <string name="settings_appearance_background_halloween">Halloween</string>
+    <string name="settings_appearance_background_fireworks">Fyrverkeri</string>
+    <string name="settings_appearance_background_none">Ingen</string>
+    <string name="settings_appearance_background_random">Tilfeldig</string>
+    <string name="settings_appearance_background_random_interval_launch">Ved oppstart</string>
+    <string name="settings_appearance_background_random_interval_daily">Hver dag</string>
+    <string name="settings_appearance_background_random_interval_3days">Hver 3. dag</string>
+    <string name="settings_appearance_parallax_effect">Parallakse-effekt</string>
+    <string name="settings_appearance_parallax_effect_description">Jevn bakgrunnsforskyvning når du heller enheten</string>
+    <string name="settings_appearance_seasonal_themes">Sesongtemaer</string>
+    <string name="settings_appearance_seasonal_themes_description">Festlige bakgrunner og hilsener i høytidene</string>
+    <!-- %1$s is a holiday background name, such as Halloween. %2$s is a date, such as November 1 -->
+    <string name="settings_appearance_seasonal_background_notice">Bakgrunnen %1$s er aktiv til %2$s mens sesongtemaer er på</string>
+    <!-- Settings - Appearance Tab - Theme -->
+    <string name="settings_appearance_display">Visning</string>
+    <string name="settings_appearance_effects">Effekter</string>
+    <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_theme_mode">Temamodus</string>
+    <string name="settings_appearance_system">System</string>
+    <string name="settings_appearance_light">Lys</string>
+    <string name="settings_appearance_dark">Mørk</string>
+    <string name="settings_appearance_dynamic">Material You</string>
+    <string name="settings_appearance_monochrome">Monokrom</string>
+    <string name="settings_appearance_color_style">Fargestil</string>
+    <string name="settings_appearance_accent_color">Accentfarge</string>
+    <string name="settings_appearance_pure_black">Pure Black</string>
+    <string name="settings_appearance_pure_black_description">Bruker ekte svarte bakgrunner</string>
+    <string name="settings_appearance_color_accents">App- og kildefarger</string>
+    <string name="settings_appearance_color_accents_description">Bruker fargen fra hver app og kilde i stedet for accentfarge</string>
+    <string name="settings_appearance_outlines">Konturer</string>
+    <string name="settings_appearance_outlines_description">Tegner en tynn kant rundt kort, paneler og knapper</string>
+    <string name="settings_appearance_blur">Uskarphet</string>
+    <string name="settings_appearance_blur_description">Uskarp rulling under overskrifter, felt og paneler</string>
+    <!-- Settings - Appearance Tab - Language Selector -->
+    <string name="settings_appearance_app_language">Appspråk</string>
+    <string name="settings_appearance_app_language_current">Gjeldende språk</string>
+    <string name="settings_appearance_translate">Hjelp med å oversette Morphe</string>
+    <string name="settings_appearance_translations_info_title">Oversettelser for noen språk mangler eller er ufullstendige</string>
+    <!-- Settings - Appearance Tab - Interface Scale -->
+    <string name="settings_appearance_ui_scale">Grensesnittskala</string>
+    <!-- Settings - Appearance Tab - Screens Section -->
+    <string name="settings_appearance_home_screen">Hjemmeskjerm</string>
+    <string name="settings_appearance_screens">Skjermer</string>
+    <string name="settings_appearance_greeting_phrases">Hilsenfraser</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">Viser en hilsen</string>
+    <string name="settings_appearance_repatch_notice">Varsel om å lappe på nytt</string>
+    <string name="settings_appearance_repatch_notice_description">Viser et banner når patchede apper kan oppdateres</string>
+    <string name="settings_appearance_more_apps_card">Flere apper-kort</string>
+    <string name="settings_appearance_more_apps_card_description">Viser et kort under appene som fører til fellesskapspatcher</string>
+    <string name="settings_appearance_games_button">Spillknapp</string>
+    <string name="settings_appearance_games_button_description">Viser en knapp til minispill under patching og på resultatet</string>
+    <string name="settings_appearance_app_card_colors">Kortfarger</string>
+    <string name="settings_appearance_app_card_colors_default">Standard</string>
+    <string name="settings_appearance_app_card_colors_default_description">Gi hver app og kilde sin egen farge</string>
+    <string name="settings_appearance_app_card_colors_accent">Fargeaksent</string>
+    <string name="settings_appearance_app_card_colors_accent_description">Bruk appens aksentfarge for app- og kildekort</string>
+    <string name="settings_appearance_app_card_colors_gradient">Gradient</string>
+    <string name="settings_appearance_app_card_colors_gradient_description">Bruk én tilpasset gradient for app-kort, blandet inn i én farge for kildekort</string>
+    <string name="settings_appearance_app_card_colors_solid">Ensfarget</string>
+    <string name="settings_appearance_app_card_colors_solid_description">Bruk én tilpasset farge for app- og kildekort</string>
+    <string name="settings_appearance_app_card_colors_start">Startfarge</string>
+    <string name="settings_appearance_app_card_colors_middle">Mellomfarge</string>
+    <string name="settings_appearance_app_card_colors_end">Sluttfarge</string>
+    <string name="settings_appearance_app_card_colors_solid_color">Ensfarget farge</string>
+    <string name="settings_appearance_app_card_colors_bundle">App-pakkefarge</string>
+    <string name="settings_appearance_app_card_colors_bundle_description">Bruk hver apps eller kildes egen farge her, automatisk tonet for å passe</string>
+    <!-- Settings - Appearance Tab - App Icon Selector -->
+    <string name="settings_appearance_app_icon_selector_title">Appikon</string>
+    <string name="settings_appearance_app_icon_selector_description">Hvordan Morphe ser ut på startskjermen og i app-skuffen</string>
+    <string name="settings_appearance_app_icon_default">Standard</string>
+    <string name="settings_appearance_app_icon_light_2">Himmel</string>
+    <string name="settings_appearance_app_icon_light_3">Solnedgang</string>
+    <string name="settings_appearance_app_icon_light_4">Lavendel</string>
+    <string name="settings_appearance_app_icon_light_5">Isbre</string>
+    <string name="settings_appearance_app_icon_light_6">Dis</string>
+    <string name="settings_appearance_app_icon_light_7">Sand</string>
+    <string name="settings_appearance_app_icon_dark_1">Blågrønn</string>
+    <string name="settings_appearance_app_icon_dark_2">Tomhet</string>
+    <string name="settings_appearance_app_icon_dark_3">Plomme</string>
+    <string name="settings_appearance_app_icon_dark_4">Midnatt</string>
+    <string name="settings_appearance_app_icon_dark_5">Skifer</string>
+    <string name="settings_appearance_app_icon_accent_1">Aurora</string>
+    <string name="settings_appearance_app_icon_accent_2">Blekk</string>
+    <string name="settings_appearance_app_icon_accent_3">Papir</string>
+    <string name="settings_appearance_app_icon_accent_4">Skumring</string>
+    <string name="settings_appearance_app_icon_background">Bakgrunn</string>
+    <string name="settings_appearance_app_icon_mark">Logo</string>
+    <string name="settings_appearance_app_icon_mark_color">Farge</string>
+    <string name="settings_appearance_app_icon_mark_white">Hvit</string>
+    <string name="settings_appearance_app_icon_mark_black">Svart</string>
+    <string name="settings_appearance_app_icon_change_dialog_title">Endre appikon?</string>
+    <!-- %s is the name of the icon picked -->
+    <string name="settings_appearance_app_icon_change_restarts">Morphe starter på nytt for å bytte til &lt;b&gt;%s&lt;/b&gt;</string>
+    <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="settings_appearance_app_icon_change_dialog_confirm">Endre ikon</string>
+    <!-- Settings - Advanced Tab - Updates Section -->
+    <string name="settings_advanced_updates_manager_prereleases">Pre-release-oppdateringer</string>
+    <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
+    <string name="settings_advanced_updates_manager_prereleases_description">Tidlig tilgang til nye Morphe-versjoner</string>
+    <string name="settings_advanced_updates_prerelease_warning_title">Aktiver pre-release-oppdateringer?</string>
+    <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
+    <string name="settings_advanced_updates_prerelease_warning_message">"Pre-release-versjoner av Morphe er fortsatt under utvikling og kan være ustabile.
+
+Patcher påvirkes ikke: aktiver pre-release-patcher for hver kilde i patch-kildelisten"</string>
+    <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
+    <string name="settings_auto_updates">Automatiske oppdateringer</string>
+    <string name="settings_auto_updates_description">Hva Morphe gjør med oppdateringer når appen åpnes. Dra for å oppdatere sjekker alltid</string>
+    <string name="settings_auto_updates_download">Last ned automatisk</string>
+    <string name="settings_auto_updates_download_description">Sjekker etter oppdateringer når Morphe åpnes og laster ned patch-oppdateringer på alle nettverk</string>
+    <string name="settings_auto_updates_wifi_only">Last ned kun via Wi-Fi</string>
+    <string name="settings_auto_updates_wifi_only_description">Ved bruk av mobildata sjekkes og vises kun det som er tilgjengelig</string>
+    <string name="settings_auto_updates_check_only">Kun sjekk</string>
+    <string name="settings_auto_updates_check_only_description">Viser tilgjengelige oppdateringer og laster dem ned når du trykker</string>
+    <string name="settings_auto_updates_off">Ikke sjekk</string>
+    <string name="settings_auto_updates_off_description">Sjekker kun når du drar for å oppdatere</string>
+    <string name="settings_advanced_updates_background_notifications">Bakgrunnsoppdateringsvarsler</string>
+    <string name="settings_advanced_updates_background_notifications_description">Sjekk periodisk etter oppdateringer i bakgrunnen og varsle når de er tilgjengelige</string>
+    <string name="settings_advanced_updates_background_notifications_description_fcm">Push-varsler for nye utgivelser, selv når appen er lukket</string>
+    <string name="settings_system_notifications_categories">Varslingskategorier</string>
+    <string name="settings_system_notifications_categories_description">Velg i systeminnstillingene hvilke oppdateringer som skal varsle deg</string>
+    <string name="settings_advanced_update_interval">Sjekkfrekvens</string>
+    <string name="settings_advanced_update_interval_hourly">Hver time</string>
+    <string name="settings_advanced_update_interval_daily">Daglig</string>
+    <string name="settings_advanced_update_interval_weekly">Ukentlig</string>
+    <string name="settings_advanced_update_interval_monthly">Månedlig</string>
+    <string name="settings_advanced_update_interval_battery_warning">Bakgrunnssjekker fungerer kanskje ikke pålitelig på enheter som begrenser apper i bakgrunnen, som Xiaomi, Huawei, Samsung og OnePlus</string>
+    <string name="settings_advanced_external_batch_patch">Tillat eksterne utløsere</string>
+    <string name="settings_advanced_external_batch_patch_description">Tillater automatiseringsapper å starte batch-patching</string>
+    <string name="external_batch_patch_title">Start batch-patching?</string>
+    <string name="external_batch_patch_description">%s vil at Morphe skal patche og installere apper</string>
+    <string name="external_batch_patch_trust_caller">Tillat alltid denne appen</string>
+    <string name="external_batch_patch_unknown_caller">En ukjent app</string>
+    <!-- Notification content -->
+    <string name="notification_bundle_update_title">Nye patcher tilgjengelig</string>
+    <string name="notification_update_text">Versjon %s er klar for nedlasting</string>
+    <string name="notification_bundle_update_text_unversioned">Trykk for å åpne Morphe og oppdatere</string>
+    <string name="notification_permission_dialog_title">Tillat varsler</string>
+    <string name="notification_permission_dialog_description">Morphe trenger tillatelse til varsler for å varsle deg når oppdateringer er tilgjengelige i bakgrunnen</string>
+    <string name="notification_post_patch_dialog_title">Vil du bli varslet når oppdateringer er tilgjengelige?</string>
+    <string name="notification_channel_manager_updates">Morphe-oppdateringer</string>
+    <string name="notification_channel_manager_updates_description">Varsler om nye Morphe-utgivelser</string>
+    <string name="notification_channel_patch_updates">Patch-oppdateringer</string>
+    <string name="notification_channel_patch_updates_description">Varsler om nye patch-utgivelser</string>
+    <string name="notification_channel_patcher_description">Vises mens Morphe patcher en app i bakgrunnen</string>
+    <string name="notification_channel_patching_results">Patchingsresultater</string>
+    <string name="notification_channel_patching_results_description">Når patching avsluttes eller en installasjon venter på deg mens Morphe er i bakgrunnen</string>
+    <string name="notification_channel_mounted_apps">Monterte apper</string>
+    <string name="notification_channel_mounted_apps_description">Når en annen versjon har erstattet en montert app og patchen ikke lenger gjelder</string>
+    <string name="notification_mount_replaced_title">%1$s er ikke lenger patchet</string>
+    <string name="notification_mount_replaced_text">v%1$s erstattet den patchede v%2$s. Åpne Morphe for å gjenopprette den</string>
+    <!-- Settings - Advanced Tab - Expert settings Section -->
+    <string name="settings_advanced_expert_mode">Ekspertinnstillinger</string>
+    <string name="settings_advanced_expert_mode_description">Låser opp avanserte patch-innstillinger og patch-alternativer</string>
+    <string name="settings_advanced_expert_mode_dialog_title">Aktiver ekspertmodus?</string>
+    <string name="settings_advanced_expert_mode_dialog_message">Ekspertmodus gir mer kontroll over hvordan patcher brukes, men feilkonfigurering av innstillinger i ekspertmodus kan føre til en ikke-funksjonell app</string>
+    <string name="settings_advanced_strip_unused_libs">Optimaliser for enhetsarkitektur</string>
+    <string name="settings_advanced_strip_unused_libs_description">Fjerner ubrukte native biblioteker og APK-splitter fra patchede apper og lagrede originaler</string>
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Tilgangstokens</string>
+    <string name="settings_advanced_github_pat_summary">Låser opp kilder til trekkforespørsler og private depoter</string>
+    <string name="settings_advanced_github_pat_description">For trekkforespørselskilder, private depoter og en høyere GitHub-tilgangsgrense</string>
+    <string name="settings_advanced_gitlab_pat_description">For kilder i private GitLab-depoter</string>
+    <string name="settings_advanced_github_pat_configured">Token konfigurert</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Opprett et token på %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Åpner %1$s med %2$s-omfanget allerede valgt</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Kontrollerer med %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Logget inn på %1$s som %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s avviste dette tokenet. Det kan ha utløpt eller blitt trukket tilbake</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Kunne ikke nå %s for å kontrollere dette tokenet</string>
+    <string name="settings_advanced_github_pat_export_include_label">Inkluder i eksport av innstillinger</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Legger til tokens i eksporterte Morphe-innstillinger</string>
+    <string name="settings_advanced_access_token_export_warning">Ikke del tokens. Hvis du inkluderer dem i en eksport av innstillinger, må du holde den filen privat fordi den inneholder dem</string>
+    <!-- Settings - Advanced Tab - Patch Options Section -->
+    <string name="settings_advanced_patch_options">Patch-alternativer</string>
+    <string name="settings_advanced_patch_options_restart_message">Endring av patch-alternativer krever repatching av appen for å tre i kraft</string>
+    <string name="settings_advanced_patch_options_expert_mode_notice">I ekspertmodus vil patch-alternativer være tilgjengelige under patching-prosessen</string>
+    <string name="settings_advanced_patch_options_loading">Laster patch-alternativer…</string>
+    <string name="settings_advanced_patch_options_waiting_for_source">Vent til patch-kilden er oppdatert</string>
+    <string name="settings_advanced_patch_options_load_error">Kunne ikke laste inn patch-alternativer</string>
+    <string name="settings_advanced_patch_options_no_available">Ingen alternativer er tilgjengelige for denne patchen</string>
+    <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
+    <string name="settings_advanced_patch_options_custom_branding">Egendefinert branding</string>
+    <string name="settings_advanced_patch_options_custom_branding_description">Endrer appens visningsnavn</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_name">Appnavn</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_name_hint">Skriv inn et egendefinert navn</string>
+    <string name="settings_advanced_patch_options_path_gone">Denne mappen kan ikke lenger leses. Velg den på nytt eller fjern den, ellers vil patcheprosessen stoppe og spørre om det.</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon">App-ikon</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_description">Ikonet appen patches med, brukes også der det ikke kan endres senere, som Android Auto</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_needs_folder">Det egendefinerte app-ikonet trenger en mappe med ikonbilder.</string>
+    <string name="settings_advanced_patch_options_custom_branding_custom_icon">Egendefinert ikon</string>
+    <string name="settings_advanced_patch_options_custom_branding_custom_icon_instruction">"Mappe med bilder som skal brukes som et tilpasset ikon.
+
+Mappen må inneholde en eller flere av følgende mapper, avhengig av enhetens DPI:
+- mipmap-mdpi
+- mipmap-hdpi
+- mipmap-xhdpi
+- mipmap-xxhdpi
+- mipmap-xxxhdpi
+
+Hver av mappene må inneholde alle følgende filer:
+morphe_adaptive_background_custom.png
+morphe_adaptive_foreground_custom.png
+
+Bilde dimensjoner må være som følger:
+- mipmap-mdpi: 108x108 px
+- mipmap-hdpi: 162x162 px
+- mipmap-xhdpi: 216x216 px
+- mipmap-xxhdpi: 324x324 px
+- mipmap-xxxhdpi: 432x432 px
+
+Eventuelt inneholder banen en 'drawable'-mappe med et monokromt ikonfil:
+morphe_adaptive_monochrome_custom.xml
+
+Eventuelt inneholder banen et varslingsikon i et av følgende formater:
+- XML vector drawable i 'drawable':
+  morphe_notification_icon_custom.xml
+- PNG raster images i 'drawable-dpi'-mapper:
+  drawable-mdpi/morphe_notification_icon_custom.png (24x24 px)
+  drawable-hdpi/morphe_notification_icon_custom.png (36x36 px)
+  drawable-xhdpi/morphe_notification_icon_custom.png (48x48 px)
+  drawable-xxhdpi/morphe_notification_icon_custom.png (72x72 px)
+  drawable-xxxhdpi/morphe_notification_icon_custom.png (96x96 px)"</string>
+    <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
+    <string name="settings_advanced_patch_options_custom_header">Egendefinert header-logo</string>
+    <string name="settings_advanced_patch_options_custom_header_description">Endrer header-logoen</string>
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Mappe med bilder som skal brukes som en egendefinert header-logo.
+
+ Mappen må inneholde en eller flere av følgende mapper, avhengig av enhetens DPI:
+- drawable-hdpi
+- drawable-xhdpi
+- drawable-xxhdpi
+- drawable-xxxhdpi
+
+Hver av mappene må inneholde alle følgende filer:
+morphe_header_custom_light.png
+morphe_header_custom_dark.png
+
+ Bilde dimensjoner må være som følger:
+- drawable-hdpi: 194x72 px
+- drawable-xhdpi: 258x96 px
+- drawable-xxhdpi: 387x144 px
+- drawable-xxxhdpi: 512x192 px"</string>
+    <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
+    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Skjul Shorts-app-snarvei</string>
+    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Fjerner Shorts fra langtrykkmenyen for startskjermen</string>
+    <string name="settings_advanced_patch_options_hide_shorts_widget">Skjul Shorts-widget</string>
+    <string name="settings_advanced_patch_options_hide_shorts_widget_description">Fjerner Shorts-knappen fra startskjermwidgeten</string>
+    <!-- Settings - System Tab - Installer Section -->
+    <string name="installer">Installasjonsprogram</string>
+    <string name="installer_settings_title">Standard installasjonsprogram</string>
+    <string name="settings_installation">Installasjon</string>
+    <string name="installer_title">Velg installasjonsprogram</string>
+    <string name="installer_internal_description">Bruker Android-pakkeinstallasjonsprogrammet</string>
+    <string name="installer_play_store_description">Bruker systeminstallatøren og ber den angi Google Play Store som installasjonskilde</string>
+    <string name="installer_root_description">Installerer lydløst med root</string>
+    <string name="installer_root_play_store_description">Installeres stille med root og angir Google Play Store som installasjonskilde</string>
+    <string name="installer_shizuku_description">Installerer lydløst ved hjelp av Shizuku eller Sui</string>
+    <string name="installer_shizuku_play_store_description">Installeres stille via Shizuku eller Sui og angir Google Play Store som installasjonskilde</string>
+    <string name="installer_option_none">Ingen fallback</string>
+    <string name="installer_none_description">Ingen fallback-installasjonsprogram er konfigurert</string>
+    <string name="installer_status_requires_root">Krever rottilgang</string>
+    <string name="installer_status_not_supported">Ikke støttet for denne handlingen</string>
+    <string name="installer_status_shizuku_not_installed">Installer Shizuku eller Sui for å bruke dette alternativet</string>
+    <string name="installer_status_shizuku_not_running">Start Shizuku eller Sui og prøv igjen</string>
+    <string name="installer_status_shizuku_permission">Gi Morphe tillatelse fra Shizuku-appen</string>
+    <string name="installer_mount_warning_install">Patch-modus er satt til root-montering. Denne lagrede appen ble ikke installert ved bruk av montering</string>
+    <string name="mount_version_mismatch_message">Standardversjonen (%2$s) stemmer ikke overens med den patchede appversjonen (%1$s). Monter den matchende standardversjonen, og prøv igjen</string>
+    <string name="mount_stock_restore_failed_message">Android avviste den lagrede originale APK-en. Installer den matchende standardversjonen, og prøv å montere igjen.</string>
+    <string name="mount_stock_mismatch_message">Den installerte appen er ikke den originale. Velg den originale APK-filen eller installer fabrikkversjonen på nytt, og prøv Monter igjen</string>
+    <string name="installer_status_shizuku_unsupported">Den installerte Shizuku-versjonen støttes ikke</string>
+    <string name="installer_action_open_shizuku">Åpne Shizuku</string>
+    <string name="installer_hint_generic">Installeringen mislyktes. Prøv igjen eller bytt til et annet installasjonsprogram</string>
+    <string name="installer_hint_conflict">En annen app med dette pakkenavnet er allerede installert. Avinstaller den før du fortsetter</string>
+    <string name="installer_hint_conflict_system">En systemapp med dette pakkenavnet er installert, og systemapper kan ikke avinstalleres. Patch den under et eget pakkenavn, eller monter den med root</string>
+    <string name="installer_hint_conflict_elsewhere">En kopi av denne appen med en annen signatur er installert i en annen profil, som en arbeidsprofil eller et privat område. Det kan også være en app som er avinstallert, men hvor dataene er beholdt. Fjern den kopien for å fortsette</string>
+    <string name="installer_hint_conflict_permissions">Disse appene deler tillatelser med denne appen og er signert annerledes: %s. Avinstaller dem, eller patch denne appen under et eget pakkenavn</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Disse appene deler tillatelser med denne appen og er signert forskjellig: %s. Noen kan ikke avinstalleres herfra, så patch denne appen under et eget pakkenavn</string>
+    <string name="installer_confirm_notification_title">Bekreft installasjonen</string>
+    <string name="installer_confirm_notification_text">Trykk for å fullføre installasjonen av den patchede appen</string>
+    <string name="installer_reopen">Åpne installatør</string>
+    <string name="installer_external_launched">Åpner %s…</string>
+    <string name="installer_external_timeout">%s bekreftet ikke installasjonen. Sjekk den andre appen og prøv igjen</string>
+    <string name="installer_external_success">%s rapporterte en vellykket installasjon</string>
+    <string name="installer_unavailable_title">%s er ikke tilgjengelig</string>
+    <string name="installer_unavailable_message">Ditt foretrukne installasjonsprogram (%s) er for øyeblikket ikke tilgjengelig. Du kan fikse problemet og prøve igjen, eller bruke standardinstallasjonsprogrammet i stedet</string>
+    <string name="installer_unavailable_shizuku_hint">Sørg for at Shizuku kjører og tillatelse er gitt til denne appen</string>
+    <string name="installer_choose_another">Velg et annet installasjonsprogram</string>
+    <string name="installer_play_store_warning_title">Installer som Play Butikk?</string>
+    <string name="installer_play_store_warning_message">Den patchede appen vil bli registrert som installert fra Google Play Butikk. Dette kan hjelpe tjenester som Android Auto med å gjenkjenne den som en Play Butikk-app, men det garanteres ikke for hver app eller enhet. Oppførselen kan variere avhengig av Android-versjon, ROM, enhetsmerke og app-spesifikke kontroller</string>
+    <string name="installer_play_store_warning_risk">Play Store kan tilby oppdateringer for den patchede appen. Hvis du installerer den oppdateringen, vil den overskrive den patchede APK-filen med den originale versjonen og fjerne patchene. Hvis du blir bedt om å oppdatere, trykker du på menyen med tre prikker på appens Play Store-side og velger \"Slå av oppdateringer\"</string>
+    <string name="installer_play_store_warning_continue">Jeg forstår, fortsett</string>
+    <string name="installer_play_store_mode">Installer som Play Butikk</string>
+    <string name="installer_play_store_mode_description">Merk Google Play Butikk som installeringskilde</string>
+    <string name="settings_section_patch_mode">Patch-modus</string>
+    <string name="settings_patch_mode_ask">Spør hver gang</string>
+    <string name="settings_patch_mode_ask_description">Spør før patching av hver app om den skal patches for root-montering eller standardinstallasjon</string>
+    <string name="settings_section_after_patching">Etter patching</string>
+    <string name="settings_after_patching_install">Installer automatisk</string>
+    <string name="settings_after_patching_ask">Spør om installatør</string>
+    <string name="settings_after_patching_ask_description">Spør hvilken installatør som skal brukes hver gang en app installeres</string>
+    <string name="settings_after_patching_manual">Installer manuelt</string>
+    <string name="settings_after_patching_manual_description">Installerer med standardinstallatøren når du trykker på Installer</string>
+    <string name="settings_nomount_only">Kun NoMount</string>
+    <string name="settings_nomount_only_description">Monterer apper kun med NoMount og faller aldri tilbake til et bind-mount, slik at de forblir umonterte uten det</string>
+    <string name="settings_auto_install_with_shizuku_description">Installerer eller monterer den patchede APK-en så snart patchingen er fullført</string>
+    <string name="settings_auto_uninstall_with_shizuku">Automatisk avinstallasjon ved konflikt</string>
+    <string name="settings_auto_uninstall_with_shizuku_description">Avinstallerer den eksisterende appen ved signaturkonflikt. Dette kan fjerne appdata</string>
+    <string name="settings_ignore_install_target_rules">Ignorer installasjonsmålskrav</string>
+    <string name="settings_ignore_install_target_rules_description">Tillater å slå av patcher som installasjonsmålet krever, og slå på de det utelukker. Den patchede appen fungerer kanskje ikke</string>
+    <string name="settings_auto_uninstall_warning_title">Aktiver automatisk avinstallasjon?</string>
+    <string name="settings_auto_uninstall_warning_message">Hvis Android rapporterer en signaturkonflikt under Shizuku-autoinstallasjon, vil Morphe avinstallere den eksisterende appen før den installerer den patchede APK-en</string>
+    <string name="settings_auto_uninstall_warning_risk">Dette kan fjerne appdata. Hvis den patchede APK-en ikke klarer å installere etter avinstallasjon, kan den forrige appen allerede være borte</string>
+    <string name="installer_shizuku_status_action">Sjekk Shizuku-status</string>
+    <string name="installer_shizuku_status_title">Shizuku-status</string>
+    <string name="installer_shizuku_status_ready">Klar</string>
+    <string name="installer_shizuku_status_issue">Krever oppmerksomhet</string>
+    <string name="installer_shizuku_status_supported">Støttet</string>
+    <string name="installer_shizuku_status_running">Kjører</string>
+    <string name="installer_shizuku_status_permission">Tillatelse</string>
+    <string name="installer_shizuku_status_mode">Modus</string>
+    <string name="installer_shizuku_status_provider">Leverandør</string>
+    <string name="installer_shizuku_status_granted">Gitt</string>
+    <string name="installer_shizuku_status_missing">Manglende</string>
+    <string name="installer_shizuku_request_permission">Be om tillatelse</string>
+    <string name="installer_shizuku_install_fail">Shizuku-installasjon mislyktes: %s</string>
+    <string name="installer_shizuku_install_fail_with_details">"Shizuku-installasjon mislyktes: %1$s
+
+Detaljer: %2$s"</string>
+    <string name="installer_shizuku_error_permission">Shizuku-tillatelse mangler. Gi tillatelse til Morphe og prøv igjen</string>
+    <string name="installer_shizuku_error_timeout">Shizuku returnerte ikke et installasjonsresultat. Sørg for at den fortsatt kjører og prøv igjen</string>
+    <string name="installer_shizuku_error_downgrade">Android blokkerte dette fordi det ville nedgradere den installerte appen</string>
+    <string name="installer_shizuku_error_signature">Android blokkerte dette fordi den installerte appen har en annen signatur</string>
+    <string name="installer_shizuku_error_invalid_apk">Android kunne ikke lese denne APK-en</string>
+    <string name="installer_shizuku_error_user_profile">Systemet blokkerte denne installasjonen. På Xiaomi og lignende enheter, slå på \"Installer via USB\" i utvikleralternativer. På en arbeidsprofil kan installasjoner være begrenset av policy</string>
+    <!-- Settings - System Tab - Performance Section -->
+    <string name="settings_system_battery_optimization">Optimalisering av batteri</string>
+    <string name="settings_system_battery_optimization_description">Holder patchingen i gang når appen minimeres</string>
+    <string name="settings_system_process_runtime">Patcher-kjøretid</string>
+    <string name="settings_system_jvm_runtime_enable">Bruk innebygd VM</string>
+    <string name="settings_system_jvm_runtime_description">Patches i Morphes egen Java VM, som kan bruke mer minne. Slå av for å bruke Androids runtime</string>
+    <string name="settings_system_jvm_runtime_unavailable">Krever en ARM- eller 64-bits x86-enhet</string>
+    <string name="settings_system_patcher_completion_sound">Fullføringslyd</string>
+    <string name="settings_system_patcher_completion_sound_description">Spiller en distinkt tone for suksess eller feil når patching er fullført</string>
+    <!-- Settings - System Tab - Notifications Section -->
+    <string name="settings_system_notifications">Varsler</string>
+    <string name="settings_system_notifications_description">Hvordan Morphe holder deg informert</string>
+    <string name="settings_system_notifications_success_sound">Suksesslyd</string>
+    <string name="settings_system_notifications_error_sound">Feillyd</string>
+    <string name="settings_system_notifications_sound_default">Standard</string>
+    <string name="settings_system_notifications_sound_picker_title">Velg lydkilde</string>
+    <string name="settings_system_notifications_sound_pick_ringtone">Systemlyder</string>
+    <string name="settings_system_notifications_sound_pick_file">Velg fra filer</string>
+    <string name="settings_system_notifications_sound_reset">Tilbakestill til standard</string>
+    <string name="settings_system_notifications_ringtone_picker_title">Velg en tone</string>
+    <!-- Settings - System Tab - Import and Export Section -->
+    <string name="settings_system_signing_key">Signeringsnøkkel</string>
+    <string name="settings_system_signing_key_description">Sikkerhetskopierer eller gjenopprepper nøkkelen som signerer patched apper</string>
+    <string name="settings_system_signing_key_dialog_description">Hver app Morphe patcher er signert med denne nøkkelen. Ta vare på en kopi: uten den kan patchede apper bare oppdateres etter at de er avinstallert.</string>
+    <string name="settings_system_signing_key_missing">Morphe lager en med din første patch.</string>
+    <string name="settings_system_signing_key_created">Opprettet %s</string>
+    <string name="settings_system_signing_key_fingerprint">SHA-256-fingeravtrykk</string>
+    <string name="settings_system_backup_appearance_description">Tema, farger og språk</string>
+    <string name="settings_system_backup_home_description">Grupper, skjulte apper, sortering og brytere</string>
+    <string name="settings_system_backup_patching">Patche og installere</string>
+    <string name="settings_system_backup_patching_description">Installer, patcher og lagrede APK-er</string>
+    <string name="settings_system_backup_updates_description">Forhåndsutgivelser og oppdateringskontroller</string>
+    <string name="settings_system_backup_sources_description">Egendefinerte kilder og GitHub-token</string>
+    <string name="settings_system_backup_patch_selections_description">Valgte patcher for hver app</string>
+    <string name="settings_system_backup_signing_key_note">Signeringsnøkkelen sikkerhetskopieres separat</string>
+    <string name="settings_system_import_keystore_dialog_title">Skriv inn nøkkelbutikkens legitimasjon</string>
+    <string name="settings_system_import_keystore_dialog_description">Du må skrive inn nøkkelbutikkens legitimasjon for å importere den</string>
+    <string name="settings_system_import_keystore_dialog_alias_field">Brukernavn (Alias)</string>
+    <string name="settings_system_import_keystore_dialog_password_field">Passord</string>
+    <string name="settings_system_import_keystore_wrong_credentials">Feil nøkkelbutikklegitimasjon</string>
+    <string name="settings_system_import_keystore_success">Nøkkelbutikk importert</string>
+    <string name="settings_system_import_keystore_failed">Kunne ikke importere nøkkelbutikk</string>
+    <string name="settings_system_export_keystore_success">Nøkkelbutikk eksportert</string>
+    <string name="settings_system_export_keystore_failed">Kunne ikke eksportere nøkkelregister</string>
+    <string name="settings_system_show_password_field">Vis passord</string>
+    <string name="settings_system_hide_password_field">Skjul passord</string>
+    <string name="settings_system_morphe_settings">Morphe-innstillinger</string>
+    <string name="settings_system_import_manager_settings_description">Sikkerhetskopierer og gjenoppretter Morphe-innstillingene dine</string>
+    <string name="settings_system_export_manager_settings_title">Eksporter Morphe-innstillinger</string>
+    <string name="settings_system_export_manager_settings_description">Lagrer innstillingene du velger til en fil</string>
+    <string name="settings_system_import_manager_settings_file_description">Gjenoppretter innstillinger fra en sikkerhetskopieringsfil</string>
+    <string name="settings_system_auto_backup">Automatisk sikkerhetskopiering</string>
+    <string name="settings_system_auto_backup_switch">Sikkerhetskopier automatisk</string>
+    <string name="settings_system_auto_backup_now">Sikkerhetskopier nå</string>
+    <string name="settings_system_auto_backup_saved">Sikkerhetskopiering lagret</string>
+    <string name="settings_system_auto_backup_interval_description">Morphe venter minst så lenge etter en kopi før den lager den neste</string>
+    <string name="settings_system_auto_backup_description">Lagrer Morphe-innstillingene dine til en mappe du velger</string>
+    <string name="settings_system_auto_backup_last">Siste sikkerhetskopiering: %s</string>
+    <string name="settings_system_auto_backup_folder">Mappe</string>
+    <string name="settings_system_auto_backup_folder_name">Morphe-sikkerhetskopier</string>
+    <string name="settings_system_auto_backup_folder_failed">Kunne ikke bruke denne mappen: %s</string>
+    <string name="settings_system_auto_backup_interval">Sikkerhetskopieringsfrekvens</string>
+    <string name="settings_system_auto_backup_signing_key">Inkluder signeringsnøkkel</string>
+    <string name="settings_system_auto_backup_signing_key_description">Lagrer nøkkelen som signerer patchede apper ved siden av innstillingene</string>
+    <string name="settings_system_auto_backup_signing_key_warning_title">Sikkerhetskopiere signeringsnøkkelen?</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">Alle som får tak i denne filen kan signere oppdateringer som installeres over dine patchede apper. Hold mappen privat og del den kun med dine egne enheter</string>
+    <string name="settings_system_auto_backup_footer">En kopi lagres når du forlater Morphe etter å ha endret noe. De nyeste %s beholdes</string>
+    <string name="settings_system_auto_backup_failed">Den siste sikkerhetskopien kunne ikke lagres. Velg mappen på nytt</string>
+    <string name="settings_system_import_manager_settings_fail">Kunne ikke importere Morphe-innstillinger: %s</string>
+    <string name="settings_system_import_manager_settings_success">Morphe-innstillinger importert</string>
+    <string name="settings_system_import_manager_settings_mode_title">Importer Morphe-innstillinger</string>
+    <string name="settings_system_import_manager_settings_mode_description">Velg hvordan de importerte innstillingene og kildene skal brukes</string>
+    <string name="settings_system_import_selections_mode_title">Importer patch-utvalg</string>
+    <string name="settings_system_import_selections_mode_description">Velg hvordan de importerte utvalgene og patch-alternativene skal brukes</string>
+    <string name="import_mode_replace_title">Erstatt eksisterende</string>
+    <string name="import_mode_replace_description">Samsvar nøyaktig med sikkerhetskopien. Elementer som mangler fra sikkerhetskopien vil bli fjernet</string>
+    <string name="import_mode_merge_title">Slå sammen med eksisterende</string>
+    <string name="import_mode_merge_description">Legg til manglende elementer fra sikkerhetskopien. Eksisterende elementer forblir uendret</string>
+    <string name="settings_system_export_manager_settings_fail">Kunne ikke eksportere Morphe-innstillinger: %s</string>
+    <string name="settings_system_export_manager_settings_success">Morphe-innstillinger eksportert</string>
+    <string name="settings_system_export_debug_logs">Eksporter feilsøkingslogger</string>
+    <string name="settings_system_export_debug_logs_description">Lagrer systemlogger for feilsøking</string>
+    <string name="settings_system_export_debug_logs_export_read_failed">Kunne ikke lese logger (exit-kode %s)</string>
+    <string name="settings_system_export_debug_logs_export_failed">Kunne ikke eksportere logger</string>
+    <string name="settings_system_export_debug_logs_export_success">Logger eksportert</string>
+    <!-- Settings - System Tab - Files & Storage Section -->
+    <string name="settings_system_apks_size">Total størrelse: %s</string>
+    <string name="settings_system_apks_delete_all_confirm">Dette vil slette de lagrede APK-filene som vises her permanent.</string>
+    <string name="settings_system_apks_delete_selected_title">Slette valgte APK-er?</string>
+    <string name="settings_system_apks_delete_selected_confirm">Dette vil slette de valgte APK-filene permanent.</string>
+    <string name="settings_system_apks_deleted_all">APK-er slettet</string>
+    <string name="settings_system_apks_delete_failed">Noen APK-filer kunne ikke slettes</string>
+    <string name="settings_system_apks_export_zip_success">Valgte APK-er eksportert</string>
+    <string name="settings_system_apks_export_zip_failed">Kunne ikke eksportere valgte APK-er</string>
+    <!-- Settings - System Tab - Storage Management screen -->
+    <string name="settings_system_storage_management_title">Lagringshåndtering</string>
+    <string name="settings_system_storage_management_description">Viser diskforbruk og tømmer cachelagrede filer</string>
+    <!-- Shown under how much Morphe takes up. "%1$s" is the space still available on the device, already formatted with its unit. "Free" as in unused, not as in free of charge. -->
+    <string name="settings_system_storage_free">%1$s ledig</string>
+    <string name="settings_system_storage_saved_apks">Lagrede APK-filer</string>
+    <string name="settings_system_storage_caches">Bufret data</string>
+    <string name="settings_system_storage_keystore_title">Signeringsnøkkel</string>
+    <string name="settings_system_storage_app_data_title">Appdata</string>
+    <string name="settings_system_storage_patch_bundles_title">Patch-pakker</string>
+    <string name="settings_system_storage_http_cache_title">Nettverksbuffer</string>
+    <string name="settings_system_storage_http_cache_description">HTTP-responser er bufret for å øke hastigheten på oppdateringer</string>
+    <string name="settings_system_storage_installer_cache_title">Ekstern installasjonsprogrambuffer</string>
+    <string name="settings_system_storage_installer_cache_description">APK-kopier sendt til tredjepartsinstallasjonsprogrammer</string>
+    <string name="settings_system_storage_patcher_workspace_title">Patcher arbeidsområde</string>
+    <string name="settings_system_storage_patcher_workspace_description">Patcher-kjøretidsfiler og foreldreløse skrapdata</string>
+    <string name="settings_system_storage_temporary_title">Midlertidige filer</string>
+    <string name="settings_system_storage_temporary_description">Arbeidsfiler opprettet under patching</string>
+    <string name="settings_system_storage_clear_all">Tøm alle buffere</string>
+    <string name="settings_system_storage_clear_all_description">Hver hurtigbuffer oppført ovenfor</string>
+    <string name="settings_system_storage_clear_all_confirm">Alle cacher ovenfor vil bli tømt. Originale og patchede APK-filer bevares</string>
+    <string name="settings_system_storage_cleared">Frigjort %s</string>
+    <string name="settings_system_storage_patch_running_warning">En patch kjører og bruker disse filene. Å tømme dem nå vil gjøre det feile</string>
+    <string name="settings_system_storage_clear_anyway">Tall uansett</string>
+    <string name="settings_system_storage_nothing_to_clear">Ingenting å tømme</string>
+    <string name="settings_system_storage_open_app_info_title">Åpne Android-applagring</string>
+    <string name="settings_system_storage_open_app_info_description">Administrer eller tøm alle Morphe-data via systeminnstillinger</string>
+    <string name="settings_system_save_original_apks_title">Behold originale APK-filer</string>
+    <string name="settings_system_save_original_apks_description">Gjenbruk den originale APK-filen ved ny patching, uten å måtte velge filen på nytt</string>
+    <string name="settings_system_save_patched_apks_title">Behold patchede APK-filer</string>
+    <string name="settings_system_save_patched_apks_description">Behold en kopi for å eksportere eller installere på nytt senere</string>
+    <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
+    <string name="settings_system_patched_apks_title">Patchede APK-er</string>
+    <string name="settings_system_patched_apks_empty">Ingen patchede APK-er lagret ennå</string>
+    <string name="settings_system_patched_apks_delete_title">Slett patchet APK?</string>
+    <string name="settings_system_patched_apks_deleted">Patchet APK slettet</string>
+    <string name="settings_system_patched_apks_delete_all_title">Slette alle patchede APK-er?</string>
+    <!-- Settings - System Tab - Storage Management - Original APKs Management -->
+    <string name="settings_system_original_apks_title">Originale APK-er</string>
+    <string name="settings_system_original_apks_empty">Ingen originale APK-er lagret</string>
+    <string name="settings_system_original_apks_deleted">Original APK slettet</string>
+    <string name="settings_system_original_apks_delete_title">Slett original APK?</string>
+    <string name="settings_system_original_apks_delete_notice">Du vil ikke kunne patche på nytt uten å oppgi en ny APK</string>
+    <string name="settings_system_original_apks_delete_all_title">Slette alle originale APK-er?</string>
+    <!-- Settings - System Tab - Storage Management - Patch Selection Management -->
+    <string name="settings_system_patch_selections_title">Patch-valg</string>
+    <string name="settings_system_patch_selections_description">Lagrede patch-valg, beholdes etter avinstallasjon</string>
+    <string name="settings_system_patch_selection_reset_all_confirm_title">Tilbakestill alle valg?</string>
+    <string name="settings_system_patch_selection_reset_selected_confirm_title">Tilbakestille valgte pakker?</string>
+    <string name="settings_system_patch_selection_reset_source_confirm_title">Tilbakestill kildevalg?</string>
+    <string name="settings_system_patch_selection_total_summary_format">%1$s på tvers av %2$s</string>
+    <string name="settings_system_patch_selection_source_format">Kilde #%s</string>
+    <string name="settings_system_patch_selection_reset_all_warning">Dette vil permanent slette alle lagrede patchvalg for alle pakker og kilder</string>
+    <string name="settings_system_patch_selection_reset_source_warning">Dette vil permanent slette lagrede patch-valg for &lt;b&gt;%1$s&lt;/b&gt; i &lt;b&gt;%2$s&lt;/b&gt;</string>
+    <string name="settings_system_patch_selection_reset_selected_warning">Dette vil permanent slette alle lagrede patch-valg for de valgte pakkene</string>
+    <string name="settings_system_export_source_data_fail">Kunne ikke eksportere kildedata</string>
+    <string name="settings_system_export_source_data_success">Kildedata eksportert</string>
+    <string name="settings_system_import_source_data_fail">Kunne ikke importere kildedata</string>
+    <string name="settings_system_import_source_data_success">Kildedata importert</string>
+    <string name="settings_system_selected_patches_section">Valgte patcher</string>
+    <string name="settings_system_no_patches_or_options">Ingen patcher eller alternativer lagret</string>
+    <!-- Selection panel: saved selection, sets and copies -->
+    <string name="selection_panel_title">Utvalg</string>
+    <string name="selection_panel_copy_into">Kopier til %s</string>
+    <string name="selection_sets_title">Sett</string>
+    <string name="selection_set_name">Settnavn</string>
+    <string name="selection_set_save">Lagre som sett</string>
+    <string name="selection_set_replace">Erstatt sett</string>
+    <string name="selection_set_saved">Lagret som %s</string>
+    <string name="selection_set_applied">Byttet til %s</string>
+    <string name="selection_set_deleted">%s slettet</string>
+    <string name="selection_set_renamed">Omdøpt til %s</string>
+    <string name="selection_set_rename_title">Gi nytt navn til sett</string>
+    <string name="selection_set_rename_description">Å bruke navnet til et annet sett erstatter det settet</string>
+    <string name="selection_set_delete_title">Slette sett?</string>
+    <string name="selection_set_delete_message">Dette sletter settet %s permanent</string>
+    <string name="copy_selection_empty">Ingen andre lagrede utvalg å kopiere fra</string>
+    <string name="copy_selection_available_format">%1$s av %2$s tilgjengelig</string>
+    <!-- Settings - System Tab - Custom file picker -->
+    <string name="settings_system_custom_file_picker">Egendefinert filvelger</string>
+    <string name="settings_system_custom_file_picker_description">Bruker Morphes innebygde filvelger i stedet for systemets</string>
+    <!-- Settings - System Tab - APK download helper -->
+    <string name="settings_system_apk_download_helper">APK-nedlastingshjelper</string>
+    <string name="settings_system_apk_download_helper_trusted_count">Betrodde: %1$d av %2$d</string>
+    <string name="settings_system_apk_download_helper_dialog_description">Hjelpeapper kan laste ned originale APK-er for deg. Bare de du stoler på her, tilbys i nedlastingsinstruksjonene.</string>
+    <string name="settings_system_apk_download_helper_trust_title">Stol på denne hjelperen?</string>
+    <string name="settings_system_apk_download_helper_warning">APK-en kommer fra hjelpeappen, så stol bare på apper du kjenner. Morphe sjekker fortsatt pakken, versjonen og signaturen til hver fil før patching.</string>
+    <string name="settings_system_apk_download_helper_installed_by">Installert av %s</string>
+    <string name="settings_system_apk_download_helper_installed_by_unknown">Installasjonskilde ukjent</string>
+    <string name="settings_system_apk_download_helper_open_directly">Åpne hjelper med en gang</string>
+    <string name="settings_system_apk_download_helper_open_directly_description">Hopper over nedlastingsinstruksjonene og åpner den betrodde hjelperen</string>
+    <string name="settings_system_apk_download_helper_auto_batch">Last ned APK-filer automatisk i batch</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">Sjekker alle apper i køen for nyeste versjon som deres patcher støtter, og laster den ned med den første betrodde hjelperen når den mangler eller er utdatert</string>
+    <!-- File Picker -->
+    <string name="file_picker_no_files">Ingen filer her</string>
+    <string name="file_picker_read_error">Kan ikke lese denne mappen</string>
+    <string name="file_picker_internal_storage">Intern lagringsplass</string>
+    <string name="file_picker_sd_card">SD-kort</string>
+    <string name="file_picker_root">Rot (/)</string>
+    <string name="file_picker_storage_access_unavailable">Denne enheten har ingen skjerm for å tillate tilgang til alle filer. Tillat det over ADB med: adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
+    <string name="file_picker_storages">Lagringer</string>
+    <string name="file_saver_downloads_failed">Kunne ikke opprette filen i Nedlastinger</string>
+    <string name="file_saver_saving_to_downloads">Denne enheten har ingen lagringsskjerm, så filen lagres i Nedlastinger som %1$s</string>
+    <string name="file_picker_sort_size_desc">Størrelse (størst først)</string>
+    <string name="file_picker_sort_size_asc">Størrelse (minst først)</string>
+    <string name="file_picker_sort_date_desc">Dato (nyeste først)</string>
+    <string name="file_picker_sort_date_asc">Dato (eldste først)</string>
+    <string name="file_picker_show_hidden_files">Vis skjulte filer</string>
+    <string name="file_picker_new_folder">Ny mappe</string>
+    <string name="file_picker_folder_name">Mappenavn</string>
+    <string name="file_picker_new_folder_description">Opprettet i %1$s og åpnet umiddelbart</string>
+    <string name="file_picker_folder_name_taken">Noe med dette navnet finnes allerede her</string>
+    <string name="file_picker_folder_name_invalid">Et mappenavn kan ikke inneholde \" * / : &lt; &gt; ? \\ |</string>
+    <string name="file_picker_new_folder_failed">Kunne ikke opprette mappen</string>
+    <!-- Settings - System Tab - About Section -->
+    <string name="settings_system_about">Om</string>
+    <string name="settings_about_section_project">Prosjekt</string>
+    <string name="settings_about_section_help">Hjelp</string>
+    <string name="credits_prior_development">Tidligere utvikling</string>
+    <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
+    <string name="about_component">Behandler</string>
+    <string name="about_update_available">Oppdatering tilgjengelig: %s</string>
+    <string name="about_up_to_date">Oppdatert</string>
+    <string name="about_links">Offisielle lenker</string>
+    <string name="about_link_donate">Støtt</string>
+    <string name="about_link_website">Nettside</string>
+    <string name="about_link_translations">Oversettelser</string>
+    <string name="contributors">Bidragsytere</string>
+    <!-- Periods the contributors are listed for, picked from a menu in the header -->
+    <string name="contributors_all_time">Hele tiden</string>
+    <string name="contributors_6_months">6 måneder</string>
+    <string name="contributors_3_months">3 måneder</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub-profil</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Søk etter commits på GitHub</string>
+    <!-- People who donate to Morphe -->
+    <string name="supporters">Støttespillere</string>
+    <string name="supporters_description">Støttespillere på Open Collective</string>
+    <string name="supporters_become">Bli en støttespiller</string>
+    <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
+    <string name="people_more">Og %s til</string>
+    <string name="people_unavailable">Kunne ikke laste listen</string>
+    <string name="opensource_licenses">Lisenser med åpen kildekode</string>
+    <string name="opensource_licenses_description">Bibliotekene som Morphe er bygget på</string>
+    <string name="opensource_licenses_search">Søk i biblioteker og lisenser</string>
+    <!-- Easter egg offered after seven taps on the version in the About dialog -->
+    <string name="easter_egg_pill_title">Et valg</string>
+    <string name="easter_egg_pill_message">Ta den blå pillen og annonsene blir akkurat der de er. Ta den røde og se hvor dypt bytekoden går.</string>
+    <string name="easter_egg_pill_red">Rød pille</string>
+    <string name="easter_egg_pill_blue">Blå pille</string>
+    <string name="easter_egg_pill_red_toast">Matrix bakgrunn låst opp</string>
+    <string name="easter_egg_pill_blue_toast">Reklamene vil vente på deg</string>
+    <string name="easter_egg_pill_message_again">Du er allerede i Matrix. Den røde pillen sender deg tilbake til regnet, den blå vekker deg.</string>
+    <string name="easter_egg_pill_red_toast_again">Tilbake i regnet</string>
+    <string name="easter_egg_pill_blue_toast_again">Frakoblet. Veien tilbake er der den alltid var.</string>
+    <!-- Shared strings -->
+    <string name="select_file">Velg fil</string>
+    <string name="select_files">Velg filer</string>
+    <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="select_folder">Velg mappe</string>
+    <string name="patches">Patcher</string>
+    <string name="home">Hjem</string>
+    <string name="settings">Innstillinger</string>
+    <string name="apps">Apper</string>
+    <!-- Sections the settings page lists, each opening a page of its own. A summary names what the section holds -->
+    <string name="settings_section_patcher">Patcher</string>
+    <string name="settings_section_updates">Oppdateringer</string>
+    <string name="settings_section_patching">Lapplegging</string>
+    <string name="settings_section_appearance_summary">Slik Morphe ser ut</string>
+    <string name="settings_section_patch_options_summary">Hva enkeltmodus retter apper med</string>
+    <string name="settings_section_general">Generelt</string>
+    <string name="settings_section_patcher_summary">Slik appene blir rettet på denne enheten</string>
+    <string name="settings_section_help_info">Hjelp &amp; informasjon</string>
+    <string name="settings_section_about_summary">Mer om Morphe og hvordan du får hjelp</string>
+    <string name="settings_section_local_files">Filer</string>
+    <string name="settings_section_backup">Sikkerhetskopi</string>
+    <string name="settings_section_import_export">Import og eksport</string>
+    <string name="settings_search">Søk innstillinger</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nei</string>
+    <string name="all">Alle</string>
+    <string name="filter">Filter</string>
+    <string name="group">Gruppér</string>
+    <string name="reset">Tilbakestill</string>
+    <string name="reset_all">Tilbakestill alt</string>
+    <string name="apply">Bruk</string>
+    <string name="confirm">Bekreft</string>
+    <string name="warning">Advarsel</string>
+    <string name="error_">Feil</string>
+    <string name="failed">Mislyktes</string>
+    <string name="canceled">Avbrutt</string>
+    <string name="ready">Klar</string>
+    <string name="retry">Prøv igjen</string>
+    <string name="refresh">Oppdater</string>
+    <string name="add">Legg til</string>
+    <string name="create">Opprett</string>
+    <string name="close">Lukk</string>
+    <string name="back">Tilbake</string>
+    <string name="next">Neste</string>
+    <string name="done">Ferdig</string>
+    <string name="skip">Hopp over</string>
+    <string name="clear">Fjern</string>
+    <string name="paste">Lim inn</string>
+    <string name="delete">Slett</string>
+    <string name="delete_all">Slette alt</string>
+    <string name="remove">Fjern</string>
+    <string name="exclude">Utelukk</string>
+    <string name="excluded">Utelukket</string>
+    <string name="include">Inkluder</string>
+    <string name="disable">Deaktiver</string>
+    <string name="enable">Aktiver</string>
+    <string name="enable_all">Aktiver alle</string>
+    <string name="disable_all">Deaktiver alle</string>
+    <string name="trust">Stol på</string>
+    <string name="loading">Laster…</string>
+    <string name="creating">Opprettes…</string>
+    <string name="processing_apk">Behandler APK…</string>
+    <string name="exporting_apks">Eksporterer APK-er…</string>
+    <string name="not_installed">Ikke installert</string>
+    <string name="view">Vis</string>
+    <string name="search">Søk</string>
+    <string name="search_no_results">Ingen resultater funnet</string>
+    <string name="sort">Sorter</string>
+    <string name="any_version">Hvilken som helst</string>
+    <string name="enabled">Aktivert</string>
+    <string name="disabled">Deaktivert</string>
+    <string name="state_selected">Valgt</string>
+    <string name="state_not_selected">Ikke valgt</string>
+    <string name="select_all">Velg alle</string>
+    <string name="deselect_all">Fjern markeringen fra alle</string>
+    <string name="reorder_list">Omorganiser liste</string>
+    <string name="reorder_list_hint">Dra for å omorganisere</string>
+    <string name="reorder_done">Rekkefølge lagret</string>
+    <string name="reset_order">Tilbakestill rekkefølge</string>
+    <string name="reset_order_done">Rekkefølge tilbakestilt</string>
+    <string name="reset_order_confirm_title">Nullstill rekkefølgen?</string>
+    <string name="reset_order_confirm_message">Listen går tilbake til standard rekkefølge, og den manuelle rekkefølgen går tapt</string>
+    <string name="accessibility_select_app">Velg app</string>
+    <string name="accessibility_select_source">Velg kilde</string>
+    <string name="accessibility_move_up">Flytt opp</string>
+    <string name="accessibility_move_down">Flytt ned</string>
+    <string name="accessibility_app_moved_announcement">%1$s flyttet til posisjon %2$s av %3$s</string>
+    <string name="accessibility_scroll_to_top">Rull til toppen av listen</string>
+    <string name="rename">Gi nytt navn</string>
+    <string name="more_options">Flere alternativer</string>
+    <string name="import_">Importer</string>
+    <string name="export">Eksporter</string>
+    <string name="copy">Kopier</string>
+    <string name="copied_to_clipboard">Kopiert til utklippstavlen</string>
+    <string name="download">Last ned</string>
+    <string name="less">Mindre</string>
+    <string name="expand">Utvid</string>
+    <string name="expanded">Utvidet</string>
+    <string name="collapse">Skjul</string>
+    <string name="collapsed">Sammenfoldet</string>
+    <string name="continue_">Fortsett</string>
+    <string name="version">Versjon</string>
+    <!-- Who made a patch source, as a field label -->
+    <string name="author">Forfatter</string>
+    <!-- A file a patch source is added from, as a field label -->
+    <string name="file">Fil</string>
+    <!-- Chip marking an install as a copy of an app kept alongside it, a noun rather than an action -->
+    <string name="clone">Klon</string>
+    <!-- Button that starts patching the selected app. A verb, as in "patch this app" -->
+    <string name="patch">Patch</string>
+    <string name="patching">Patching</string>
+    <string name="patched">Patchet</string>
+    <string name="open">Åpne</string>
+    <string name="mount">Monter</string>
+    <string name="mounted">Montert</string>
+    <string name="unmount">Demonter</string>
+    <string name="unmounted">Demontert</string>
+    <string name="remount">Monter på nytt</string>
+    <string name="restore">Gjenopprett</string>
+    <string name="share">Del</string>
+    <string name="install">Installer</string>
+    <string name="installed">Installert</string>
+    <string name="reinstall">Installer på nytt</string>
+    <string name="uninstall">Avinstaller</string>
+    <string name="uninstalled">Avinstallert</string>
+    <string name="save">Lagre</string>
+    <string name="saved">Lagret</string>
+    <string name="update">Oppdater</string>
+    <string name="allow">Tillat</string>
+    <string name="hide">Skjul</string>
+    <string name="hidden">Skjult</string>
+    <string name="unhide">Vis</string>
+    <string name="show_all">Vis alle</string>
+    <string name="ignore">Ignorer</string>
+    <string name="stop_ignoring">Slutt å ignorere</string>
+    <string name="stop">Stopp</string>
+    <string name="logs">Logger</string>
+    <string name="sources">Kilder</string>
+    <string name="installing_ellipsis">Installerer…</string>
+    <string name="mounting_ellipsis">Monterer…</string>
+    <string name="mount_stage_restoring_stock">Gjenoppretter originalen…</string>
+    <string name="mount_stage_copying">Kopierer…</string>
+    <string name="unmounting_ellipsis">Demontering…</string>
+    <string name="importing_ellipsis">Importerer…</string>
+    <string name="imported_successfully">Importert vellykket</string>
+    <string name="changelog">Vis endringslogger</string>
+    <string name="changelog_for_app">Endringer for %s</string>
+    <string name="changelog_general_changes">Generelle endringer</string>
+    <string name="whats_new">Hva er nytt</string>
+    <string name="changelog_description">Hva er nytt i denne versjonen</string>
+    <string name="changelog_download_fail">Kunne ikke laste ned endringslogg: %s</string>
+    <string name="changelog_empty">Ingen endringslogg tilgjengelig</string>
+    <string name="changelog_earlier_releases">Tidligere utgivelser</string>
+    <string name="changelog_patched_with">Lappet med %s</string>
+    <string name="changelog_older_empty">Ingen eldre utgivelser å vise</string>
+    <string name="changelog_older_failed">Kunne ikke laste inn eldre utgivelser</string>
+    <!-- Label of a footer button beside "Translate". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="changelog_release_page">Utgivelsesside</string>
+    <string name="content_translate">Oversett</string>
+    <!-- Label of a footer button beside other buttons, which reads "Translate" until pressed. Keep it as short as "Translate", a longer one moves the buttons onto two rows -->
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Kunne ikke oversette: %s</string>
+    <string name="changelog_section_new">Nye</string>
+    <string name="changelog_section_fixes">Feilrettinger</string>
+    <string name="changelog_section_performance">Ytelse</string>
+    <string name="changelog_section_improvements">Forbedringer</string>
+    <string name="changelog_section_app_support">App-støtte</string>
+    <string name="changelog_section_other">Endringer</string>
+    <string name="changelog_badge_latest">Siste</string>
+    <!-- Marks the version of a patch source downloaded to the manager, which patches with it rather than the one an installed app was patched with -->
+    <string name="changelog_badge_downloaded">Nedlastet</string>
+    <string name="changelog_badge_prerelease">Forhåndsutgivelse</string>
+    <!-- "%s" is the number of changes in the section -->
+    <string name="changelog_show_all">Vis alle (%s)</string>
+    <string name="changelog_show_less">Vis mindre</string>
+    <string name="no_network_toast">Ingen internettforbindelse tilgjengelig</string>
+    <string name="download_waiting_for_network">Venter på nettverk</string>
+    <string name="update_available">En oppdatering er tilgjengelig</string>
+    <string name="ready_to_install_update">Klar til å installere oppdatering</string>
+    <string name="update_completed">Oppdatering installert</string>
+    <string name="install_update_manager_failed">Kunne ikke installere oppdatering</string>
+    <string name="installing_manager_update">Installerer oppdatering…</string>
+    <string name="installing_manager_update_hint">Morphe vil lukke seg for å fullføre oppdateringen</string>
+    <string name="downloading_manager_update">Laster ned oppdatering…</string>
+    <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
+    <string name="manager_update_progress_downloaded">%1$s MB lastet ned</string>
+    <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
+    <string name="manager_update_progress_size">%1$s / %2$s MB</string>
+    <string name="manager_update_not_ready">Denne utgivelsen er fortsatt under publisering. Prøv igjen om noen minutter</string>
+    <string name="update_download_missing">Den nedlastede oppdateringen er ikke lenger tilgjengelig. Last den ned igjen.</string>
+    <string name="failed_to_check_updates">Kunne ikke sjekke etter oppdateringer: %s</string>
+    <string name="failed_to_download_update">Kunne ikke laste ned oppdatering: %s</string>
+    <string name="download_confirmation_metered">Du er for øyeblikket på en taksert tilkobling, og datakostnader fra tjenesteleverandøren din kan påløpe</string>
+    <string name="download_update_confirmation">Last ned oppdatering?</string>
+    <!-- Onboarding coach marks -->
+    <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
+    <string name="onboarding_step_of">%1$s av %2$s</string>
+    <string name="onboarding_sources_desc">Administrer patch-kildene dine. Hver kilde tilbyr patcher som kan brukes på appene dine.</string>
+    <string name="onboarding_other_apps_desc">Patch en app som ikke er på listen, fra en APK-fil eller en app installert på enheten din</string>
+    <string name="onboarding_add_source_desc">Legg til en patch-kilde fra en lenke eller en patch-pakkefil</string>
+    <string name="onboarding_signing_key_desc">Sikkerhetskopier nøkkelen som signerer de patchede appene. Uten den kan de bare oppdateres etter avinstallering</string>
+    <string name="onboarding_swipe_title">Sveipbevegelser</string>
+    <string name="onboarding_swipe_desc">Sveip mot høyre på et app-kort for å se tilgjengelige patcher. Sveip mot venstre for å skjule kortet fra startskjermen.</string>
+    <string name="onboarding_settings_desc">Tilpass Morphe: utseende, avanserte innstillinger og systemverktøy</string>
+    <string name="onboarding_sources_patches_desc">Trykk for å se alle patcher som er tilgjengelige fra denne kilden.</string>
+    <string name="onboarding_sources_version_desc">Trykk på versjonen for å se hele endringsloggen for denne kilden.</string>
+    <string name="onboarding_sources_apps_desc">Trykk for å se appene denne kilden patcher, og velg hvilke av dem den tilbyr patcher for</string>
+    <string name="onboarding_sources_prerelease_desc">Aktiver dette for å motta forhåndsversjoner av patcher fra denne kilden.</string>
+    <string name="onboarding_appearance_tab_desc">Tilpass utseendet til appen: tema, aksentfarge og bakgrunn.</string>
+    <string name="onboarding_expert_mode_desc">Aktiver Ekspertmodus for å låse opp patch-valg, tilpassede innstillinger og andre avanserte funksjoner.</string>
+    <!-- Translate "System" the same way as the System settings tab -->
+    <string name="onboarding_system_installer_desc">Velg hvordan patchede apper installeres: standard, rotmontering eller Shizuku.</string>
+    <string name="onboarding_system_file_picker_desc">Aktiver dette for å bruke den innebygde filbehandleren i stedet for systemvelgeren når du velger APK-er eller nøkkellagre.</string>
+    <!-- Tour prompt dialog shown after first successful patch install -->
+    <string name="tour_prompt_title">Rask omvisning</string>
+    <string name="tour_prompt_desc">Vil du ha en rask omvisning i Morphes nøkkelfunksjoner?</string>
+    <!-- Label of a footer button beside "Skip". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="tour_prompt_confirm">Vis meg rundt</string>
+    <string name="onboarding_restart_title">Omvisning i funksjoner</string>
+    <string name="onboarding_restart_desc">En guidet omvisning av viktige funksjoner</string>
+</resources>

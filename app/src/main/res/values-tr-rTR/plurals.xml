@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="one">%s kullanıcı</item>
+        <item quantity="other">%s kullanıcı</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commit</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="one">%s yama</item>
+        <item quantity="other">%s yama</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s evrensel yama</item>
+        <item quantity="other">%s evrensel yama</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="one">%s kütüphane</item>
+        <item quantity="other">%s kütüphane</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="one">%s yama seçeneği</item>
+        <item quantity="other">%s yama seçeneği</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="one">%s öğe</item>
+        <item quantity="other">%s öğe</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="one">%s dosya seç</item>
+        <item quantity="other">%s dosya seç</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="one">%s kaynak ekle</item>
+        <item quantity="other">%s kaynak ekle</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="one">%s uygulama için yama kaynakları</item>
+        <item quantity="other">%s uygulama için yama kaynakları</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="one">%s kaynağı bu uygulama için gizlenmiş. Geri getirmek için Uygulamalar sekmesindeki uygulamayı seçin ve Kaynakları Düzelt\'i açın</item>
+        <item quantity="other">%s kaynağı bu uygulama için gizlenmiş. Geri getirmek için Uygulamalar sekmesindeki uygulamayı seçin ve Kaynakları Düzelt\'i açın</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="one">%s kaynak gizlendi. Göstermek için dokunun</item>
+        <item quantity="other">%s kaynak gizlendi. Göstermek için dokunun</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="one">%s kaynak</item>
+        <item quantity="other">%s kaynak</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="one">%s set</item>
+        <item quantity="other">%s set</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="one">%s paket</item>
+        <item quantity="other">%s paket</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="one">%s yama uygulandı</item>
+        <item quantity="other">%s yama uygulandı</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="one">%s APK dosyası</item>
+        <item quantity="other">%s APK dosyası</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="one">%s uygulama yüklendi</item>
+        <item quantity="other">%s uygulama yüklendi</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="one">%s uygulama bağlandı</item>
+        <item quantity="other">%s uygulama bağlandı</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="one">%s uygulama yeniden yüklendi</item>
+        <item quantity="other">%s uygulama yeniden yüklendi</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="one">%s uygulama kaldırıldı</item>
+        <item quantity="other">%s uygulama kaldırıldı</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">%s uygulama kaldırılsın mı?</item>
+        <item quantity="other">%s uygulama kaldırılsın mı?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="one">%s uygulama yamalanmaya hazır</item>
+        <item quantity="other">%s uygulama yamalanmaya hazır</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s uyarı</item>
+        <item quantity="other">%s uyarı</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s uygulama uyarılarla yamalandı</item>
+        <item quantity="other">%s uygulama uyarılarla yamalandı</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s uygulama, yamalanabileceği bir APK\'sı olana kadar dışarıda bırakılacak</item>
+        <item quantity="other">%s uygulama, yamalanabilecekleri bir APK\'ları olana kadar dışarıda bırakılacak</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="one">Kuyrukta %s uygulama</item>
+        <item quantity="other">Kuyrukta %s uygulama</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="one">%s gizli bildirim, göstermek için dokunun</item>
+        <item quantity="other">%s gizli bildirim, göstermek için dokunun</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="one">%s uygulama güncellenebilir</item>
+        <item quantity="other">%s uygulama güncellenebilir</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s uygulama daha güncellenebilir</item>
+        <item quantity="other">%s uygulama daha güncellenebilir</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="one">%s uygulama atlandı</item>
+        <item quantity="other">%s uygulama atlandı</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">İçe aktarıldı, ancak bu cihaza eklenmeyen %s kaynağın seçimleri hariç</item>
+        <item quantity="other">İçe aktarıldı, ancak bu cihaza eklenmeyen %s kaynağın seçimleri hariç</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="one">%s kaynak yüklendi</item>
+        <item quantity="other">%s kaynak yüklendi</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="one">%s uygulama gizlendi</item>
+        <item quantity="other">%s uygulama gizlendi</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="one">%s uygulama gösteriliyor</item>
+        <item quantity="other">%s uygulama gösteriliyor</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="one">%s uygulamasını gizlemesini kaldır?</item>
+        <item quantity="other">%s uygulamayı gizlemesini kaldır?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="one">%s gizli uygulama</item>
+        <item quantity="other">%s gizli uygulama</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="one">%s uygulama</item>
+        <item quantity="other">%s uygulama</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="one">%s seçili</item>
+        <item quantity="other">%s seçili</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="one">Seçili bundle\'dan %s yama kopyalandı</item>
+        <item quantity="other">Seçili bundle\'dan %s yama kopyalandı</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="one">%s çekirdek</item>
+        <item quantity="other">%s çekirdek</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="one">%s özellik</item>
+        <item quantity="other">%s özellik</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="one">%s düzeltme</item>
+        <item quantity="other">%s düzeltme</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%s optimizasyon</item>
+        <item quantity="other">%s optimizasyon</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="one">%s değişiklik</item>
+        <item quantity="other">%s değişiklik</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="one">%1$s · %2$d yeni</item>
+        <item quantity="other">%1$s · %2$d yeni</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="one">%s yeni sürüm</item>
+        <item quantity="other">%s yeni sürüm</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="one">%d bağlantı etkinleştirildi</item>
+        <item quantity="other">%d bağlantılar etkinleştirildi</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="one">%d doğrulanmamış bağlantı</item>
+        <item quantity="other">%d doğrulanmamış bağlantılar</item>
+    </plurals>
+</resources>

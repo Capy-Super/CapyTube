@@ -1,0 +1,1665 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home Screen -->
+    <string name="home_other_apps">অন্যান্য অ্যাপসমূহ</string>
+    <string name="home_other_apps_action">অন্য অ্যাপগুলো নির্বাচন করুন</string>
+    <string name="home_not_patched_yet">এখনও প্যাচ করা হয়নি</string>
+    <string name="home_unpatched_version_installed">প্যাচ না করা সংস্করণটি ইনস্টল করা হয়েছে</string>
+    <string name="home_app_status_newer_version">%s-এ আপডেট করুন</string>
+    <string name="home_app_status_newer_patches">নতুন প্যাচগুলো</string>
+    <!-- Mark on the card of an app built for a device other than a phone -->
+    <string name="form_factor_tv">টিভি</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">ফোন</string>
+    <string name="form_factor_automotive">অটোমোটিভ</string>
+    <string name="home_no_patches_available">কোনো প্যাচ উপলভ্য নয়</string>
+    <string name="home_no_patches_for_build">এই অ্যাপটির %s বিল্ডের জন্য কোনো প্যাচ নেই</string>
+    <string name="home_no_patches_for_phone_build">এই অ্যাপটির ফোন বিল্ডের জন্য কোনো প্যাচ নেই</string>
+    <string name="home_app_hide_title">এই অ্যাপটি লুকিয়ে রাখবেন?</string>
+    <string name="home_more_apps_title">আরও অ্যাপ</string>
+    <string name="home_more_apps_hide_title">এই কার্ডটি লুকিয়ে রাখবেন?</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
+    <string name="home_more_apps_hide_message">আপনি যেকোনো সময় এটি %1$s  এর মধ্যে ফিরিয়ে আনতে পারবেন</string>
+    <string name="home_app_hide_message">এই অ্যাপটি হোম স্ক্রীন থেকে লুকানো হবে। পরবর্তীতে তালিকার নিচে থাকা বাটন ব্যবহার করে লুকানো অ্যাপগুলো থেকে এটি পুনরুদ্ধার করতে পারবেন</string>
+    <string name="home_app_will_be_hidden">এই অ্যাপটি লুকিয়ে রাখা হবে</string>
+    <string name="home_app_hidden_named">%s লুকানো</string>
+    <string name="home_app_shown_named">%s প্রদর্শিত</string>
+    <string name="home_app_no_hidden">কোনো লুকানো অ্যাপ নেই</string>
+    <string name="home_app_hidden_apps_title">লুকানো অ্যাপ</string>
+    <string name="home_app_hidden_apps_hint">লুকানো অবস্থা থেকে সরাতে ট্যাপ করুন</string>
+    <string name="home_apps_unhide_message">লুকানো অবস্থা থেকে সরিয়ে আনা অ্যাপগুলো হোম স্ক্রিনে ফিরে আসে</string>
+    <string name="home_app_patch_sources_description">যেসব সোর্সের পাশে টিক চিহ্ন থাকে না, সেই অ্যাপগুলো প্যাচ করার সময় সেগুলো আর দেওয়া হয় না; তাছাড়া, এগুলোর প্যাচ কখনোই নিজে থেকে কোনো সিলেকশনে যুক্ত হয় না। তবে অন্য প্রতিটি অ্যাপের ক্ষেত্রে এই সোর্সগুলো চালু থাকে।</string>
+    <string name="home_app_patch_sources_mixed">%2$s-এর মধ্যে %1$s-কে অফার করা হয়েছে</string>
+    <string name="home_app_patch_sources_covers">%2$s-এর মধ্যে %1$s-এর জন্য প্যাচ রয়েছে</string>
+    <string name="home_app_patch_sources_last">প্রতিটি অ্যাপের প্যাচ করার জন্য একটি উৎস অবশিষ্ট থাকা প্রয়োজন।</string>
+    <string name="android_11_bug_dialog_title">অ্যান্ড্রয়েড ১১ বাগ</string>
+    <string name="android_11_bug_dialog_description">অ্যান্ড্রয়েড ১১ সিস্টেমের একটি বাগ এড়াতে অ্যাপ ইনস্টলেশনের অনুমতি আগে থেকে দিতে হবে। এটি ব্যবহারকারীর অভিজ্ঞতাকে নেতিবাচকভাবে প্রভাবিত করতে পারে</string>
+    <string name="deep_link_add_source_title">সোর্স যোগ করুন</string>
+    <string name="deep_link_add_source_message">আপনি কি এই প্যাচ সোর্স Morphe-এ যোগ করতে চান?</string>
+    <string name="deep_link_add_source_warning">আপনি শুধুমাত্র যে উৎসগুলির উপর বিশ্বাস করেন সেগুলিই যোগ করুন</string>
+    <!-- Shown under the app a link was opened for -->
+    <string name="deep_link_add_source_only_app">শুধুমাত্র এই অ্যাপটি যোগ করা হয়েছে। আপনি সোর্সের অ্যাপ তালিকা থেকে অন্যান্য অ্যাপ যোগ করতে পারেন</string>
+    <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
+    <string name="deep_link_add_source_only_universal">শুধুমাত্র ইউনিভার্সাল প্যাচগুলি যোগ করা হয়েছে। আপনি উৎসের অ্যাপ লিস্ট থেকে অ্যাপ যোগ করতে পারেন</string>
+    <!-- Asked when the link names an app of a source that is already added -->
+    <string name="deep_link_add_source_app_back">এই সোর্সটি ইতিমধ্যে যোগ করা হয়েছে। বিদ্যমান সোর্স থেকে এই অ্যাপটি যোগ করবেন?</string>
+    <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
+    <string name="mpp_import_update_message">এটি %s-এর একটি নতুন সংস্করণ। আপনি কি এটি আপডেট করতে চান?</string>
+    <string name="mpp_import_unreadable">এই ফাইলটি পড়া যাচ্ছে না</string>
+    <string name="incoming_file_not_patch_source">এই ফাইলটি প্যাচ সোর্স নয়</string>
+    <!-- Home Screen - Update Notifications -->
+    <string name="home_update_available">Morphe আপডেট উপলব্ধ</string>
+    <string name="home_update_available_subtitle">নতুন সংস্করণ ইনস্টল করতে প্রস্তুত</string>
+    <string name="home_blocked_source_title">ব্লক করা প্যাচ সোর্স সনাক্ত করা হয়েছে</string>
+    <string name="home_blocked_source_subtitle">পর্যালোচনা ও সরানোর জন্য আলতো চাপুন</string>
+    <string name="home_metadata_errors_title">কিছু প্যাচ সোর্স অনুপলব্ধ</string>
+    <string name="home_metadata_errors_subtitle">সোর্সগুলি পর্যালোচনা করার জন্য আলতো চাপুন</string>
+    <string name="home_outdated_manager_title">Morphe পুরানো হয়ে গেছে</string>
+    <string name="home_outdated_manager_subtitle">কিছু প্যাচ উৎসের একটি নতুন সংস্করণ প্রয়োজন</string>
+    <string name="home_held_back_title">একটি প্যাচ সোর্স Morphe-কে ক্র্যাশ করেছে</string>
+    <string name="home_held_back_subtitle">অ্যাপটি চালু করার জন্য এটি এড়িয়ে যাওয়া হয়েছে। পর্যালোচনা করতে ট্যাপ করুন</string>
+    <string name="home_source_updates_title">প্যাচ আপডেট পাওয়া গেছে</string>
+    <string name="home_source_updates_subtitle">ডাউনলোড করতে ট্যাপ করুন</string>
+    <string name="home_repatch_available_subtitle">নতুন প্যাচ বা অ্যাপ ভার্সন</string>
+    <string name="home_repatch_available_add_subtitle">সারিতে যোগ করতে ট্যাপ করুন</string>
+    <string name="home_update_error">আপডেট ব্যর্থ হয়েছে</string>
+    <string name="home_update_error_subtitle">সোর্স আপডেট করার সময় কিছু ভুল হয়েছে।</string>
+    <string name="home_updating_sources">সোর্স আপডেট হচ্ছে...</string>
+    <string name="home_update_success">সোর্স আপডেট সম্পূর্ণ হয়েছে</string>
+    <string name="home_update_success_subtitle">আপনার সোর্সগুলি আপ-টু-ডেট আছে</string>
+    <string name="home_sources_are_loading">সোর্স লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন…</string>
+    <string name="home_search_apps">অ্যাপস অনুসন্ধান করুন</string>
+    <string name="list_options_title">সাজান ও ফিল্টার করুন</string>
+    <string name="list_options_state_description">%1$s দ্বারা সাজানো, %2$s দ্বারা ফিল্টার করা</string>
+    <!-- Orders every sortable list offers -->
+    <string name="list_sort_manual">ম্যানুয়াল</string>
+    <string name="list_sort_name_asc">নাম (A–Z)</string>
+    <string name="list_sort_name_desc">নাম (Z–A)</string>
+    <string name="home_app_filter_all">সবগুলো</string>
+    <string name="home_app_filter_not_patched">প্যাচ করা হয়নি</string>
+    <string name="home_app_filter_installed_not_patched">ইনস্টল করা হয়েছে, প্যাচ করা হয়নি</string>
+    <string name="home_app_filter_clones">ক্লোন</string>
+    <string name="home_app_grouping_none">কোনোটিই নয়</string>
+    <string name="home_app_sort_manual_hint">একটি অ্যাপ দীর্ঘক্ষণ চেপে ধরুন, তারপর রিঅর্ডার বাটনে ট্যাপ করুন</string>
+    <string name="home_app_sort_recommended">সুপারিশকৃত</string>
+    <string name="home_app_sort_updates_first">আপডেট আগে</string>
+    <string name="home_app_sort_recently_patched">সম্প্রতি প্যাচ করা</string>
+    <string name="home_no_apps_title">কোনো অ্যাপস পাওয়া যায়নি</string>
+    <string name="home_no_apps_subtitle">একটি প্যাচ উৎস যোগ করুন অথবা %s-এ বিদ্যমান একটি সক্ষম করুন</string>
+    <string name="home_no_apps_search_subtitle">\"%s\" এর সাথে মেলে এমন কোনো অ্যাপ নেই</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">আপনার সোর্স থেকে বাদ দেওয়া হয়েছে</string>
+    <string name="home_all_apps_hidden_title">সমস্ত অ্যাপ্লিকেশন লুকানো হয়েছে</string>
+    <string name="home_all_apps_hidden_subtitle">আপনি হোম স্ক্রীন থেকে সমস্ত অ্যাপ্লিকেশন লুকিয়ে ফেলেছেন</string>
+    <string name="home_no_apps_filter_title">এই ফিল্টারের সাথে কোনো অ্যাপ মেলে না</string>
+    <string name="home_no_apps_filter_subtitle">%s-এর সাথে কিছুই মেলেনি</string>
+    <string name="home_category_add">বিভাগ যোগ করুন</string>
+    <string name="home_category_all_apps">সমস্ত অ্যাপস</string>
+    <string name="home_app_grouping_categories">ক্যাটেগরি</string>
+    <string name="home_category_uncategorized">শ্রেণীবিহীন</string>
+    <string name="home_category_new_title">নতুন বিভাগ</string>
+    <string name="home_category_rename_title">বিভাগটির নাম পরিবর্তন করুন</string>
+    <string name="home_category_name">বিভাগের নাম</string>
+    <string name="home_category_name_description">হোম স্ক্রিন এই নামের অধীনে তার অ্যাপগুলিকে গ্রুপ করে</string>
+    <string name="home_category_move_to">বিভাগে সরান</string>
+    <string name="home_category_move_selected_title">নির্বাচিত অ্যাপগুলি সরান</string>
+    <!-- %s is the name of the category -->
+    <string name="home_category_delete_title">%s মুছে ফেলবেন?</string>
+    <!-- %s is the name of the category the apps fall back to -->
+    <string name="home_category_delete_moves_apps">এর অ্যাপগুলো &lt;b&gt;%s&lt;/b&gt;-এ ফিরে যাবে</string>
+    <string name="home_category_actions_unavailable">এই বিভাগের জন্য কোনো পদক্ষেপ উপলব্ধ নেই</string>
+    <!-- Home Screen - Home Greetings -->
+    <string name="home_greeting_1">আপনি কোন অ্যাপ প্যাচ করতে চান?</string>
+    <!-- Humorous hype message with light nostalgia -->
+    <string name="home_greeting_2">আপনি কি অ্যাপ আবার ঐতিহাসিক করতে প্রস্তুত?</string>
+    <!-- "Buckle up" referring to fastening your vehicle seat belt. A light-hearted joke to build excitement -->
+    <string name="home_greeting_3">সিট বেল্ট বেঁধে নিন, এখন প্যাচিং এর সময়</string>
+    <!-- Sarcastic joke about blocking ads, intentionally over-the-top -->
+    <string name="home_greeting_4">আরেক দিন, আরেক অ্যাড-ব্লকড মাস্টারপিস</string>
+    <!-- "Watch ads" refers to watching video ads in unpatched apps -->
+    <string name="home_greeting_5">আপনি কি বিজ্ঞাপন দেখতে চান? আমিও চাইনা</string>
+    <!-- Friendly, slightly mischievous joke about controlling app behavior -->
+    <string name="home_greeting_6">চলুন আপনার অ্যাপগুলিকে ভদ্র হতে শেখাই</string>
+    <!-- Whimsical forecast-style joke, not meant literally -->
+    <string name="home_greeting_7" formatted="false">আজকের পূর্বাভাস: প্যাচিংয়ের 100% সম্ভাবনা</string>
+    <!-- From mediocrity to amazing -->
+    <string name="home_greeting_8">সাধারণ কে অসাধারণ করতে প্রস্তুত?</string>
+    <!-- Playful exaggeration, making patching feel heroic -->
+    <string name="home_greeting_9">অ্যাপ কে অ্যাপের থেকেই সাহায্য করছি আজ থেকে</string>
+    <!-- Light sarcasm, casual and tech-savvy humor -->
+    <string name="home_greeting_10">ক্যাফেইন ও ভালো প্যাচ দিয়ে চালিত</string>
+    <!-- Morning greetings (5:00–11:59) -->
+    <string name="home_greeting_morning_1">জেগে উঠুন এবং প্যাচ করুন</string>
+    <string name="home_greeting_morning_2">শুভ সকাল! অ্যাপগুলো নিজে থেকে প্যাচ হবে না</string>
+    <!-- Afternoon greetings (12:00–16:59) -->
+    <string name="home_greeting_afternoon_1">দুপুরে ঝিমুনি আসছে? চলুন কিছু একটা প্যাচ করে নেওয়া যাক</string>
+    <string name="home_greeting_afternoon_2">দুপুরে লাঞ্চের পর প্যাচিং করার মজাই আলাদা, ট্রাই করে দেখুন</string>
+    <string name="home_greeting_afternoon_3">বিকেলের শিফট: প্যাচ এডিশন পরখ করে দেখুন</string>
+    <!-- Evening greetings (17:00–21:59) -->
+    <string name="home_greeting_evening_1">শুভ সন্ধ্যা! সন্ধ্যার প্যাচগুলো সত্যিই দারুণ কাজ করে</string>
+    <string name="home_greeting_evening_2">এবার বিশ্রামের পালা? তার আগে একটা অ্যাপ প্যাচ করে ফেলুন</string>
+    <string name="home_greeting_evening_3">ছুটি নিয়ে নিচ্ছেন? যাওয়ার আগে একটা কিছু প্যাচ করে ফেলুন</string>
+    <!-- Late night greetings (22:00–23:59) -->
+    <string name="home_greeting_late_night_1">ঘুম আসলো না বুঝি? আপনার যে অ্যাপগুলোর প্যাচ দরকার, সেগুলোও কিন্তু জেগে আছে</string>
+    <string name="home_greeting_late_night_2">গভীর রাতে প্যাচ সেশন? আপনার ডেডিকেশনকে রেসপেক্ট জানাই</string>
+    <string name="home_greeting_late_night_3">নাইট আউল মোড: অ্যাক্টিভেট হয়ে গেছে</string>
+    <!-- Super late night greetings (0:00–4:59) -->
+    <string name="home_greeting_super_late_1">প্যাচ করার ব্যস্ততম সময়… অন্তত লোকে তো তাই বলে</string>
+    <string name="home_greeting_super_late_2">ঘুম উধাও? তার চেয়ে বরং একটা কিছু প্যাচ করে ফেলুন</string>
+    <string name="home_greeting_super_late_3">এখন আর ঘুমিয়ে কী হবে, বরং জেগেই থাকুন আর একটা কিছু প্যাচ করে ফেলুন</string>
+    <string name="home_greeting_super_late_4">আপনি এবং সার্ভার, দুজনেই কিন্তু এখনো জেগে আছেন</string>
+    <string name="home_greeting_super_late_5">রাতও জাগছেন, আবার কাজের কাজও করে ফেলছেন</string>
+    <!-- Halloween greetings, shown instead of the ones above around October 31 -->
+    <!-- Pun on "Trick or treat" -->
+    <string name="home_greeting_halloween_1">ট্রিক নাকি প্যাচ?</string>
+    <string name="home_greeting_halloween_2">এই APK-গুলিতে কোনো ভূত নেই, আমরা পরীক্ষা করে দেখেছি</string>
+    <string name="home_greeting_halloween_3">ভুতুড়ে মৌসুম, নতুন প্যাচ</string>
+    <!-- Pun on "Something wicked this way comes", a line from Shakespeare's Macbeth -->
+    <string name="home_greeting_halloween_4">অশুভ কিছু এই পথে প্যাচ নিয়ে আসে</string>
+    <!-- Winter holiday greetings, shown instead of the ones above from late December to early January -->
+    <string name="home_greeting_winter_1">শুভ ছুটির দিন, নতুন প্যাচ</string>
+    <!-- Pun on the song "Let It Snow! Let It Snow! Let It Snow!" -->
+    <string name="home_greeting_winter_2">তুষার পড়ুক, প্যাচ আসুক</string>
+    <string name="home_greeting_winter_3">নতুন বছর, নতুন প্যাচ</string>
+    <!-- Pun on "Dashing through the snow", the opening line of "Jingle Bells" -->
+    <string name="home_greeting_winter_4">তুষার ভেদ করে প্যাচ করা</string>
+    <!-- New Year greetings, shown instead of the ones above on December 31 and January 1 -->
+    <string name="home_greeting_new_year_1">শুভ নববর্ষ!</string>
+    <string name="home_greeting_new_year_2">নতুন প্যাচের কাউন্টডাউন চলছে</string>
+    <string name="home_greeting_new_year_3">নতুন বছর, একই বিজ্ঞাপন-মুক্ত অ্যাপস</string>
+    <!-- Pun on the saying "Out with the old, in with the new" -->
+    <string name="home_greeting_new_year_4">পুরোনো সংস্করণকে বিদায়, নতুনকে স্বাগতম</string>
+    <!-- Home Screen - Sources Management -->
+    <string name="sources_management_title">প্যাচ সোর্সগুলো</string>
+    <string name="sources_search">উৎস এবং প্যাচ অনুসন্ধান করুন</string>
+    <!-- Which sources the sources page lists, each with what it keeps -->
+    <string name="sources_filter_issues">মনোযোগের প্রয়োজন</string>
+    <string name="sources_sort_manual_hint">পুনরায় সাজানোর জন্য একটি উৎসের উপর দীর্ঘক্ষণ চাপুন</string>
+    <string name="sources_sort_last_updated">সর্বশেষ আপডেট করা হয়েছে</string>
+    <string name="sources_sort_enabled_first">প্রথমে সক্ষম</string>
+    <string name="sources_patches_source_disabled_hint">এই উৎসটি অক্ষম। এর প্যাচগুলি রেফারেন্সের জন্য তালিকাভুক্ত এবং প্রয়োগ করা হয় না।</string>
+    <string name="sources_management_open_in_browser">ব্রাউজারে ওপেন করুন</string>
+    <string name="sources_management_report_issue">একটি সমস্যা রিপোর্ট করুন</string>
+    <string name="sources_management_export_patches">প্যাচ ফাইল এক্সপোর্ট করুন</string>
+    <string name="sources_management_export_patches_success">প্যাচ ফাইল সংরক্ষণ করা হয়েছে</string>
+    <string name="sources_management_export_patches_failed">প্যাচ ফাইল এক্সপোর্ট করতে ব্যর্থ হয়েছে</string>
+    <string name="sources_management_failed_to_open_url">URL খুলতে ব্যর্থ হয়েছে</string>
+    <string name="sources_apps">অ্যাপস</string>
+    <string name="sources_apps_description">টিক করা অ্যাপগুলো এই সোর্স থেকে এসেছে। কোনো অ্যাপ বাদ দিতে বা পুনরায় ফিরিয়ে আনতে সেটিতে ট্যাপ করুন, এর প্যাচগুলো দেখতে সোয়াইপ করুন। সোর্সহীন অ্যাপ হোম স্ক্রিন থেকে চলে যায়, যদি না আপনি সেটিকে প্যাচ করে থাকেন</string>
+    <string name="sources_apps_brought">এই সোর্স থেকে আনা</string>
+    <string name="sources_apps_left_out">এই সোর্স থেকে বাদ দেওয়া</string>
+    <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
+    <string name="sources_apps_stays_patched">প্যাচ করা অবস্থায় রাখা হয়েছে</string>
+    <!-- Marks an app (not a patch) the source started supporting since its app list was last opened -->
+    <string name="sources_apps_new">নতুন</string>
+    <string name="sources_apps_new_apps">নতুন অ্যাপ আনুন</string>
+    <!-- Under the Bring new apps switch in a source's app list, whichever way it is set. "It" is the patch source -->
+    <string name="sources_apps_new_apps_description">আগে যে অ্যাপগুলো যোগ করে সেগুলো হোম স্ক্রিনে দেখা যায়</string>
+    <string name="sources_management_prerelease_toggle">প্রি-রিলিজ প্যাচ</string>
+    <string name="sources_management_prerelease_toggle_description">নতুন পরীক্ষামূলক প্যাচ সংস্করণে প্রাথমিক অ্যাক্সেস গ্রহণ করে</string>
+    <string name="sources_prerelease_warning_title">প্রি-রিলিজ প্যাচ সক্রিয় করবেন?</string>
+    <string name="sources_prerelease_warning_message">প্রি-রিলিজ বিল্ডগুলো এখনও উন্নয়নাধীন। প্যাচ ব্যর্থ হতে পারে বা অ্যাপটি ভেঙে দিতে পারে, এবং বৈশিষ্ট্যগুলি সতর্কতা ছাড়াই পরিবর্তন হতে পারে।</string>
+    <string name="expert_mode_unstable_notice">প্রি-রিলিজ বা এক্সপেরিমেন্টাল প্যাচগুলো অস্থিতিশীল হতে পারে</string>
+    <string name="sources_management_experimental_versions_toggle">পরীক্ষামূলক অ্যাপ সংস্করণ</string>
+    <string name="sources_management_experimental_versions_toggle_description">পরীক্ষামূলক অ্যাপ টার্গেট দেখায় এবং প্যাচ করে</string>
+    <!-- Actions of the panel for several selected sources at once -->
+    <string name="sources_management_prerelease_enable">প্রি-রিলিজ প্যাচগুলি সক্ষম করুন</string>
+    <string name="sources_management_prerelease_disable">প্রি-রিলিজ প্যাচগুলি অক্ষম করুন</string>
+    <string name="sources_management_experimental_versions_enable">পরীক্ষামূলক অ্যাপ সংস্করণগুলি সক্ষম করুন</string>
+    <string name="sources_management_experimental_versions_disable">পরীক্ষামূলক অ্যাপ সংস্করণগুলি অক্ষম করুন</string>
+    <string name="sources_management_already_exists">এই উৎসটি ইতিমধ্যেই যোগ করা হয়েছে</string>
+    <string name="sources_management_invalid_url">অবৈধ উৎস URL। অনুগ্রহ করে ঠিকানাটি পরীক্ষা করুন এবং পুনরায় চেষ্টা করুন</string>
+    <string name="sources_management_blocked">এই প্যাচ উৎসটি ব্লক করা হয়েছে এবং এটি যোগ করা যাবে না</string>
+    <string name="sources_management_source_blocked_badge">ব্লক করা হয়েছে</string>
+    <string name="sources_management_metadata_unavailable">মেটাডেটা উপলব্ধ নয়</string>
+    <string name="sources_management_bundle_missing_badge">ডাউনলোড করা হয়নি</string>
+    <string name="sources_management_metadata_unavailable_hint">রিমোট মেটাডেটা ফাইলটি পাওয়া যাচ্ছে না। ইনস্টল করা বান্ডেলের সাথে প্যাচিং এখনও কাজ করে, তবে এই উৎসের জন্য স্বয়ংক্রিয় আপডেট নিষ্ক্রিয় করা হয়েছে</string>
+    <string name="sources_management_metadata_unavailable_hint_missing">প্যাচ বান্ডেল ডাউনলোড করা যায়নি। উৎস URL ভুল হতে পারে অথবা ফাইলটি বিদ্যমান নেই</string>
+    <string name="sources_management_metadata_unavailable_hint_missing_editable">প্যাচ বান্ডিলটি ডাউনলোড করা যায়নি। সোর্স URL-টি ভুল হতে পারে অথবা ফাইলটি বিদ্যমান নেই। এটি পরিবর্তন করতে ট্যাপ করুন</string>
+    <string name="sources_management_outdated_manager_badge">Morphe আপডেট করুন</string>
+    <string name="sources_management_outdated_manager_hint">এই উৎসটি প্যাচার %1$s এর জন্য তৈরি করা হয়েছে, কিন্তু Morphe %2$s এ প্যাচার %3$s অন্তর্ভুক্ত রয়েছে। এটি ব্যবহার করার জন্য Morphe আপডেট করুন</string>
+    <string name="sources_management_held_back_badge">ক্র্যাশ হয়েছে</string>
+    <string name="sources_management_held_back_hint">এই সোর্সটি লোড হওয়ার সময় Morphe-কে ক্র্যাশ করেছে, তাই এটি বাদ দেওয়া হচ্ছে। আবার চেষ্টা করতে এটি আপডেট করুন বা পুনরায় ইম্পোর্ট করুন</string>
+    <string name="sources_management_signed_by">স্বাক্ষরিত হয়েছে</string>
+    <string name="sources_management_signing_key_changed_badge">কী পরিবর্তিত হয়েছে</string>
+    <string name="sources_management_signing_key_changed_hint">সর্বশেষ রিলিজটি এই সোর্স আগে যে কী ব্যবহার করেছিল তা দ্বারা স্বাক্ষরিত নয়, তাই এটি ইনস্টল করা হয়নি। এটি পর্যালোচনা করতে ট্যাপ করুন</string>
+    <string name="sources_management_source_enabled">সোর্স সক্রিয় করা হয়েছে</string>
+    <string name="sources_management_source_disabled">সোর্স নিষ্ক্রিয় করা হয়েছে</string>
+    <string name="sources_management_source_updating">সোর্স আপডেট করা হচ্ছে</string>
+    <!-- Home Screen - Sources Dialogs -->
+    <string name="sources_dialog_display_name">প্রদর্শিত নাম</string>
+    <string name="sources_dialog_rename">প্যাচ সোর্সের নাম পরিবর্তন করুন</string>
+    <string name="sources_dialog_renamed">%s নামে পুনঃনামকরণ করা হয়েছে</string>
+    <string name="sources_dialog_change_url">প্যাচ সোর্সটি কোথায় থেকে ডাউনলোড হবে তা পরিবর্তন করুন</string>
+    <string name="sources_dialog_duplicate_name_error">এই নামের একটি প্যাচ সোর্স ইতিমধ্যে রয়েছে</string>
+    <string name="sources_dialog_missing_error">এই প্যাচ সোর্স আপডেট করা যায়নি</string>
+    <string name="sources_dialog_add_source">প্যাচ সোর্স যোগ করুন</string>
+    <string name="sources_dialog_delete_confirm_body">এটি ফিরিয়ে আনা যাবে না</string>
+    <string name="sources_dialog_remote">রিমোট</string>
+    <string name="sources_dialog_remote_url">সোর্স URL</string>
+    <string name="sources_dialog_remote_url_hint">একটি রিপোজিটরি বা একটি প্যাচ বান্ডেল .json-এর লিংক। একাধিক লিংক একসাথে পেস্ট করলে সব যোগ হবে।</string>
+    <string name="sources_dialog_paste_no_links">ক্লিপবোর্ডে কোনো লিংক পাওয়া যায়নি</string>
+    <string name="sources_dialog_local">লোকাল</string>
+    <string name="sources_dialog_local_files">প্যাচ সোর্স ফাইল নির্বাচন করুন</string>
+    <string name="sources_dialog_local_invalid_extension">ফাইলের এক্সটেনশন .mpp হতে হবে।</string>
+    <!-- %s is the name of the local source that another version of the same bundle replaces -->
+    <string name="sources_dialog_local_updates">আপডেট %s</string>
+    <string name="sources_dialog_url_valid">বৈধ রিপোজিটরি অথবা JSON URL</string>
+    <string name="sources_dialog_url_invalid">URL অবশ্যই একটি GitHub, GitLab বা Codeberg রিপো বা .json ফাইল নির্দেশ করতে হবে</string>
+    <string name="sources_dialog_preinstalled">প্রি-ইনস্টল</string>
+    <string name="sources_dialog_community">কমিউনিটি প্যাচ</string>
+    <string name="sources_dialog_choose_apps">অ্যাপ নির্বাচন করুন</string>
+    <string name="sources_dialog_choose_apps_description">সোর্স লোড হয়ে গেলে তার কোন অ্যাপগুলো রাখতে চান তা বেছে নিন।</string>
+    <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
+    <string name="sources_dialog_community_notice_title">তৃতীয় পক্ষের প্যাচ উৎস</string>
+    <string name="sources_dialog_community_notice_message">"কমিউনিটি প্যাচ সোর্সগুলো তাদের নিজস্ব লেখকদের দ্বারা তৈরি এবং রক্ষণাবেক্ষণ করা হয়। Morphe তৃতীয় পক্ষের প্যাচগুলো পর্যালোচনা বা যাচাই করে না, এবং তাদের বিষয়বস্তু বা আপনার ডিভাইসে তারা যা করে তার জন্য দায়ী নয়"</string>
+    <string name="sources_update_success">আপডেট সফল হয়েছে</string>
+    <string name="sources_update_unavailable">আপডেট উপলব্ধ নেই</string>
+    <string name="sources_download_fail">সোর্স ডাউনলোড করতে ব্যর্থ হয়েছে: %s</string>
+    <string name="sources_download_fail_named">\'%s\' আপডেট করা যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং পুনরায় চেষ্টা করুন</string>
+    <string name="sources_download_endpoint_not_found">\'%s\': প্যাচ মেটাডেটা পাওয়া যায়নি</string>
+    <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
+    <string name="sources_local_network_denied">Nearby devices অনুমতি ছাড়া আপনার লোকাল নেটওয়ার্কের সোর্সগুলো আপডেট করা যাবে না</string>
+    <string name="sources_signing_key_changed_named">\'%s\' আপডেট করা হয়নি কারণ এর সর্বশেষ রিলিজটি আগে ব্যবহৃত কী দ্বারা স্বাক্ষরিত নয়</string>
+    <string name="sources_signing_key_changed_local">ফাইলটি এই সোর্স আগে যে কী ব্যবহার করেছিল তা দিয়ে সাইন করা হয়নি। এটিকে বিশ্বাস করতে, সোর্সটি মুছে ফেলুন এবং ফাইলটি আবার যোগ করুন</string>
+    <string name="sources_signing_key_trust_title">নতুন কী-টি কি বিশ্বাস করবেন?</string>
+    <string name="sources_signing_key_trust_message">সর্বশেষ রিলিজটি একটি ভিন্ন কী দ্বারা সাইন করা হয়েছে। হয়তো ডেভেলপার তাদের কী পরিবর্তন করেছেন, অথবা অন্য কেউ এই রিলিজটি প্রকাশ করেছেন। ডেভেলপার একটি নতুন কী ঘোষণা করলে তবেই এটিকে বিশ্বাস করুন</string>
+    <string name="sources_signing_key_trust_message_unsigned">সর্বশেষ রিলিজটি সাইন করা নেই। হয়তো ডেভেলপার রিলিজ সাইন করা বন্ধ করে দিয়েছেন, অথবা অন্য কেউ এই রিলিজটি প্রকাশ করেছেন। ডেভেলপার এটি ঘোষণা করলে তবেই এটিকে বিশ্বাস করুন</string>
+    <string name="sources_signing_key_trusted">বিশ্বস্ত কী</string>
+    <string name="sources_signing_key_new">নতুন কী</string>
+    <string name="sources_patch_expert_badge">এক্সপার্ট</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Expert mode", built from the names on those screens. -->
+    <string name="sources_patch_expert_badge_tooltip">এই প্যাচটি ম্যানুয়ালি অন্তর্ভুক্ত করতে %1$s চালু করুন</string>
+    <!-- Home Screen - Dialog 1: APK Availability -->
+    <string name="home_apk_availability_title">APK খুঁজে পেতে সাহায্য প্রয়োজন?</string>
+    <string name="home_apk_availability_dialog_simple">প্যাচ করতে &lt;b&gt;%s&lt;/b&gt; এর জন্য, অ-প্যাচড এপিকি (APK) সংস্করণ দরকার:</string>
+    <string name="home_apk_availability_dialog_expert">প্যাচ করতে &lt;b&gt;%s&lt;/b&gt; এর জন্য, অ-প্যাচড এপিকি (APK) সংস্করণ দরকার:</string>
+    <string name="home_apk_availability_recommended_label">সুপারিশকৃত</string>
+    <string name="home_apk_availability_unpatched_label">অ-প্যাচড</string>
+    <string name="home_apk_availability_incompatible_label">অসঙ্গতিপূর্ণ</string>
+    <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
+    <string name="home_apk_availability_newer_original">এই ডিভাইসে অরিজিনাল %1$s এর ভার্সন %2$s, যা প্যাচ সাপোর্ট করা ভার্সনের চেয়ে নতুন</string>
+    <string name="home_apk_availability_find">হ্যাঁ, আমাকে এটি খুঁজে পেতে সাহায্য করুন</string>
+    <string name="home_apk_availability_have">না, এটি আমার কাছে ইতিমধ্যে আছে</string>
+    <string name="home_apk_helper_download">একটি সহায়ক অ্যাপ ব্যবহার করুন</string>
+    <string name="home_apk_helper_untrusted">একটি সহায়ক অ্যাপ ইনস্টল করা হয়েছে কিন্তু এখনও বিশ্বস্ত নয়, তাই এটি এখানে দেখানো হচ্ছে না</string>
+    <string name="home_apk_helper_untrusted_action">সহায়ক অ্যাপ পর্যালোচনা করুন</string>
+    <string name="home_apk_helper_title">একটি সহায়ক অ্যাপ দিয়ে ডাউনলোড করুন</string>
+    <string name="home_apk_helper_description">Morphe নিচের সহায়ক অ্যাপটিকে মূল APK ডাউনলোড করতে এবং ফাইলটি ফেরত দিতে বলবে</string>
+    <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="home_apk_helper_continue">সাহায্যকারী খুলুন</string>
+    <string name="home_apk_helper_warning">আপনি যদি এই সহায়ক অ্যাপটিকে বিশ্বাস করেন তবেই চালিয়ে যান। Morphe প্যাচিং করার আগে এটি যা গ্রহণ করে তার প্যাকেজ, সংস্করণ এবং স্বাক্ষর পরীক্ষা করে</string>
+    <string name="home_apk_helper_warning_unverified">আপনি যদি এই সহায়ক অ্যাপটিকে বিশ্বাস করেন তবেই চালিয়ে যান। Morphe এই APK-এর স্বাক্ষর যাচাই করতে পারবে না, তাই একটি পরিবর্তিত ফাইল সনাক্ত করা যাবে না</string>
+    <string name="home_apk_helper_no_result">সহায়ক অ্যাপটি একটি APK ফেরত দেয়নি</string>
+    <string name="home_apk_helper_no_access">সহায়ক অ্যাপটি ফেরত দেওয়া APK-এ অ্যাক্সেস দেওয়ার অনুমতি দেয়নি</string>
+    <string name="home_apk_helper_no_package">সাহায্যকারী অ্যাপটি জানায়নি কোন ইনস্টল করা অ্যাপ ব্যবহার করতে হবে</string>
+    <string name="home_apk_helper_wrong_package">সাহায্যকারী অ্যাপটি প্যাচ করা অ্যাপের চেয়ে ভিন্ন একটি অ্যাপ ফিরিয়ে দিয়েছে</string>
+    <string name="home_apk_helper_installed_unavailable">Morphe ইনস্টল করা অ্যাপটি ব্যবহার করতে পারেনি</string>
+    <string name="home_apk_helper_installed_incompatible">ইনস্টল করা সংস্করণটি প্যাচ করা যায় না</string>
+    <string name="home_apk_use_saved_copy">সেভ করে রাখা কপিটি ব্যবহার করুন</string>
+    <string name="home_apk_use_installed_app">ইনস্টল করা অ্যাপটি ব্যবহার করুন</string>
+    <string name="home_apk_use_saved_unsupported">প্যাচগুলো এই সংরক্ষিত কপি সমর্থন করে না। এটি প্যাচ করতে গেলে আপনাকে নিশ্চিত করতে বলা হবে, অথবা অন্য একটি APK বেছে নিন</string>
+    <string name="home_apk_use_installed_unverified">ইনস্টল করা অ্যাপের স্বাক্ষর যাচাই করা যায়নি, তাই এটি ইতোমধ্যেই প্যাচ করা থাকতে পারে</string>
+    <string name="home_unverified">অপ্রমাণিত</string>
+    <string name="home_install_verification_pending">ইনস্টলেশন পরীক্ষা করা হচ্ছে…</string>
+    <string name="home_app_info_install_unverified">Morphe নিশ্চিত করতে পারছে না যে এটি সেই বিল্ড যা প্যাচ করা হয়েছিল। এর অ্যাকশনগুলো ফিরিয়ে আনতে এটি আবার প্যাচ করুন অথবা সেভ করা APK-টি পুনরায় ইনস্টল করুন</string>
+    <string name="home_app_info_no_saved_apk">কোনো সংরক্ষিত APK নেই। প্যাচিংয়ের জন্য আবার APK ফাইল নির্বাচন করতে হবে</string>
+    <string name="home_version_requires_android">Android %s+ প্রয়োজন</string>
+    <string name="home_apk_no_compatible_versions_title">এই ডিভাইসে সমর্থিত নয়</string>
+    <string name="home_apk_no_compatible_versions_message">&lt;b&gt;%1$s&lt;/b&gt;-এর Android %2$s (API %3$s)-এর জন্য কোনো সমর্থিত সংস্করণ নেই। ঘোষিত সমস্ত সংস্করণগুলির জন্য উচ্চতর Android সংস্করণ প্রয়োজন।</string>
+    <!-- Home Screen - Dialog 2: Download Instructions -->
+    <string name="home_download_instructions_title">মূল APK ডাউনলোড করুন</string>
+    <string name="home_download_instructions_finding">ডাউনলোড পেজ খোঁজা হচ্ছে…</string>
+    <string name="home_download_instructions_step1">নিচের \'%s\' বোতামটি চাপুন</string>
+    <string name="home_download_instructions_step2_part1">ওয়েবপেজটি স্ক্রোল করুন এবং চাপুন</string>
+    <string name="home_download_instructions_step2_apkcube">ওয়েবপেজটি স্ক্রল করে নিচে নামুন, ভার্সন &lt;b&gt;%s&lt;/b&gt; বেছে নিন এবং প্রেস করুন</string>
+    <string name="home_download_instructions_step2_generic">ওয়েবপেজে নিচে স্ক্রল করুন এবং এর ডাউনলোড বাটনটি চাপুন</string>
+    <string name="home_download_instructions_step2_variant">ওয়েবপেজে নিচে স্ক্রল করুন এবং উপরের &lt;b&gt;APK ভ্যারিয়েন্টের&lt;/b&gt; ডাউনলোড বাটনটি চাপুন</string>
+    <string name="home_download_instructions_step2_search">আপনি বিশ্বাস করেন এমন একটি ওয়েবসাইট থেকে একটি অনুসন্ধান ফলাফল খুলুন</string>
+    <string name="home_download_instructions_step2_search_note">Morphe এই ওয়েবসাইটগুলোর ব্যাপারে নিশ্চয়তা দিতে পারে না। যেগুলো APK ফাইলের পরিবর্তে নিজস্ব অ্যাপ স্টোর অফার করে, সেগুলো এড়িয়ে যান।</string>
+    <string name="home_download_instructions_step3_search">সেই ওয়েবসাইটে, &lt;b&gt;%s&lt;/b&gt; সংস্করণের APK ডাউনলোড করুন, সবচেয়ে নতুনটি নয়।</string>
+    <string name="home_download_instructions_step3_search_any">সেই ওয়েবসাইটে, অ্যাপটির APK ডাউনলোড করুন। &lt;b&gt;যেকোনো সংস্করণ&lt;/b&gt; প্যাচ করা যেতে পারে।</string>
+    <string name="home_download_instructions_step2_github">রিলিজ &lt;b&gt;%s&lt;/b&gt;-এর &lt;b&gt;Assets&lt;/b&gt;-এর অধীনে, &lt;b&gt;.apk&lt;/b&gt; দিয়ে শেষ হওয়া ফাইলটিতে প্রেস করুন</string>
+    <string name="home_download_instructions_step2_github_latest">সর্বশেষ রিলিজের &lt;b&gt;Assets&lt;/b&gt;-এর অধীনে, &lt;b&gt;.apk&lt;/b&gt; দিয়ে শেষ হওয়া ফাইলটিতে প্রেস করুন</string>
+    <string name="home_download_instructions_step2_github_note">যদি বেশ কয়েকটি APK ফাইল থাকে, তবে %s নামে থাকা ফাইলটি অথবা ইউনিভার্সাল ফাইলটি বেছে নিন</string>
+    <string name="home_download_instructions_download_button_toast">এখানে নয়, ওয়েবসাইটে ডাউনলোড করুন 😊</string>
+    <string name="home_download_instructions_download_button_toast_2">চমৎকার! এখন কন্টিনিউ বাটনে ক্লিক করে ওয়েবসাইটে চলে যান 👆</string>
+    <string name="home_download_instructions_download_button_toast_3">অনুশীলনের মাধ্যমেই নিখুঁত হওয়া যায় এবং আপনি সঠিক পথেই এগোচ্ছেন 💪</string>
+    <string name="home_download_instructions_download_button_toast_4">এখনো এখানে নেই… এখনো এখানে নেই… 🙈</string>
+    <string name="home_download_instructions_download_button_toast_5">ঠিক আছে, আমি আপনার নিষ্ঠা সম্মান করি 🫡</string>
+    <string name="home_download_instructions_download_button_toast_6">আপনি এখন একজন অফিসিয়াল Morphe বোতাম পরীক্ষক 🏅</string>
+    <string name="home_download_instructions_step3">ডাউনলোড শেষ হওয়ার অপেক্ষা করুন, এবং &lt;b&gt;APK ইনস্টল করবেন না&lt;/b&gt;</string>
+    <string name="home_download_instructions_step3_mount">ডাউনলোড শেষ হওয়ার অপেক্ষা করুন, তারপর &lt;b&gt;APK ইনস্টল করুন&lt;/b&gt;</string>
+    <string name="home_download_instructions_step4">পরবর্তীতে ডাউনলোড শেষ হলে, Morphe-তে ফিরে যান</string>
+    <string name="home_download_instructions_step4_mount">মূল APK ইনস্টল করার পর Morphe-এ ফিরে আসুন</string>
+    <string name="home_download_instructions_continue_to">%s-এ এগিয়ে যান</string>
+    <string name="home_download_instructions_destination">ডাউনলোড পেজ</string>
+    <string name="home_download_instructions_copy_link">লিংক কপি করুন</string>
+    <string name="home_download_instructions_link_copied">লিঙ্ক কপি করা হয়েছে</string>
+    <!-- Home Screen - Dialog 3: File Picker Prompt -->
+    <!-- %s is the name of the app whose APK was just downloaded -->
+    <string name="home_file_picker_prompt_app_title">%s APK-টি নির্বাচন করুন</string>
+    <string name="home_file_picker_prompt_where">ব্রাউজারগুলো সাধারণত এটি Download ফোল্ডারে সেভ করে</string>
+    <string name="home_file_picker_prompt_open_apk">APK ফাইল খুলুন</string>
+    <string name="home_recommended_version">সুপারিশকৃত সংস্করণ</string>
+    <string name="home_selected_version">নির্বাচিত সংস্করণ</string>
+    <string name="home_select_apk_title">APK নির্বাচন করুন</string>
+    <string name="home_select_apk_description">"ইউনিভার্সাল প্যাচ যেকোনো অ্যাপের সাথে কাজ করে
+
+এর APK কোথায় থেকে নিতে হবে তা বেছে নিন"</string>
+    <string name="home_use_installed_app">ইনস্টল করা অ্যাপ ব্যবহার করুন</string>
+    <string name="home_use_installed_app_description">এই ডিভাইসে ইতিমধ্যে থাকা একটি অ্যাপ বেছে নিন</string>
+    <string name="home_open_apk_file_description">স্টোরেজ থেকে একটি APK, APKM, APKS বা XAPK ফাইল বেছে নিন</string>
+    <string name="home_installed_app_picker_title">ইনস্টল করা অ্যাপ</string>
+    <string name="home_installed_app_picker_empty">কোনো অ্যাপস খুঁজে পাওয়া যায়নি</string>
+    <string name="home_installed_app_picker_filter_user">শুধুমাত্র ব্যবহারকারীর অ্যাপস</string>
+    <string name="home_installed_app_picker_filter_system">শুধুমাত্র সিস্টেম অ্যাপস</string>
+    <string name="home_invalid_apk_unreadable">ফাইলটি পড়া যায়নি। \'এক্সটার্নাল স্টোরেজ\' ব্যাটারি দ্বারা সীমাবদ্ধ কিনা তা পরীক্ষা করুন</string>
+    <string name="home_invalid_apk_not_an_apk">নির্বাচিত ফাইলটি একটি বৈধ APK নয়</string>
+    <string name="home_invalid_apk_already_patched">নির্বাচিত APK ইতিমধ্যে প্যাচ করা হয়েছে। পরিবর্তে মূল অ্যাপটি নির্বাচন করুন</string>
+    <string name="home_invalid_apk_io_error">ফাইলটি খুলতে ব্যর্থ। অনুগ্রহ করে আবার চেষ্টা করুন</string>
+    <string name="home_external_apk_expert_mode_required">এই বৈশিষ্ট্যটি শুধুমাত্র বিশেষজ্ঞ মোডে উপলব্ধ</string>
+    <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
+    <string name="expert_mode_search">প্যাচ খুঁজুন</string>
+    <string name="expert_mode_enable_all_universal_pending">সর্বজনীন প্যাচের জন্য আবার ট্যাপ করুন</string>
+    <string name="expert_mode_universal_all_warning_title">সব ইউনিভার্সাল প্যাচ সক্রিয় করবেন?</string>
+    <string name="expert_mode_universal_all_warning_message">ইউনিভার্সাল প্যাচগুলো একসাথে পরীক্ষা করা হয়নি। একসাথে সব সক্রিয় করলে সংঘর্ষ, ব্যর্থ প্যাচ, বা ক্র্যাশ হতে পারে।</string>
+    <string name="expert_mode_recommended">প্রস্তাবিত প্যাচ</string>
+    <string name="expert_mode_reset_to_default_done">সুপারিশ করা প্যাচগুলি প্রয়োগ করা হয়েছে</string>
+    <string name="expert_mode_selected_count">%2$s এর মধ্যে %1$s টি নির্বাচন করা হয়েছে</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">%s বিল্ডের জন্য</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">ফোন বিল্ডের জন্য</string>
+    <string name="expert_mode_saved_selection">সংরক্ষিত নির্বাচন</string>
+    <string name="expert_mode_restore_saved_done">সংরক্ষিত নির্বাচন পুনরুদ্ধার করা হয়েছে</string>
+    <string name="expert_mode_copy_from_bundle_no_patches">এই বান্ডেলে কোনো মেলানো প্যাচ নেই</string>
+    <string name="expert_mode_no_results">কোনো প্যাচ পাওয়া যায়নি</string>
+    <string name="expert_mode_selected_only">শুধুমাত্র নির্বাচিত প্যাচগুলি</string>
+    <string name="expert_mode_selected_only_on">শুধুমাত্র নির্বাচিত প্যাচ দেখানো হচ্ছে</string>
+    <string name="expert_mode_selected_only_off">সব প্যাচ দেখানো হচ্ছে</string>
+    <string name="expert_mode_universal_patches">সার্বজনীন প্যাচ</string>
+    <string name="expert_mode_new_patches">নতুন</string>
+    <string name="expert_mode_options_customized">কাস্টমাইজড</string>
+    <string name="expert_mode_patch_required_by_installer">নির্বাচিত ইনস্টল টার্গেটের জন্য এটি প্রয়োজনীয়</string>
+    <string name="expert_mode_patch_unavailable_for_installer">নির্বাচিত ইনস্টল টার্গেটের জন্য এটি পাওয়া যাচ্ছে না</string>
+    <string name="expert_mode_multiple_sources_warning_title">বহু প্যাচ সোর্স নির্বাচিত</string>
+    <string name="expert_mode_multiple_sources_warning_conflict">ভিন্ন ভিন্ন উৎসের প্যাচগুলো একসাথে কাজ করার জন্য তৈরি করা হয়নি এবং এর ফলে অ্যাপটিতে সংঘাত হতে পারে অথবা অ্যাপটি ভেঙে যেতে পারে</string>
+    <!-- Home Screen - Home Sub-Dialogs -->
+    <string name="home_invalid_signature_title"> যাচাই করা হয়নি APK</string>
+    <string name="home_invalid_signature_message">আপনি যে APK নির্বাচন করেছেন &lt;b&gt;%s&lt;/b&gt; তা প্রত্যাশিত সাইনিং সার্টিফিকেট-এর সাথে মেলে না। এটি পরিবর্তিত হতে পারে অথবা একটি অবিশ্বস্ত উৎস থেকে আসা হতে পারে</string>
+    <string name="home_invalid_signature_badge">এই APK আসল নাও হতে পারে</string>
+    <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt;-এর জন্য আপনার নির্বাচিত APK-টির সিগনেচার চেক ব্যর্থ হয়েছে। এটি সম্ভবত ক্ষতিগ্রস্ত হয়েছে অথবা এখনও সম্পূর্ণভাবে ডাউনলোড হয়নি, তাই এটি আবার ডাউনলোড করুন অথবা অন্য একটি ফাইল নির্বাচন করুন</string>
+    <string name="home_invalid_signature_broken_badge">এই APK-টি ক্ষতিগ্রস্ত বা অসম্পূর্ণ হতে পারে</string>
+    <string name="home_invalid_signature_expected">প্রত্যাশিত সার্টিফিকেট</string>
+    <string name="home_invalid_signature_actual">APK-টির সার্টিফিকেট</string>
+    <string name="home_invalid_signature_none">কোন বৈধ স্বাক্ষর নেই</string>
+    <string name="home_split_apk_warning_title">স্প্লিট APK সনাক্ত করা হয়েছে</string>
+    <string name="home_split_apk_warning_message">"এই ফাইলটি একটি APK বান্ডিল
+(&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
+
+সেরা ফলাফলের জন্য, এই অ্যাপটি একটি &lt;b&gt;পুরো APK&lt;/b&gt; প্যাচ করার পরামর্শ দেয়।"</string>
+    <string name="home_split_apk_warning_pick_another">অন্য APK নির্বাচন করুন</string>
+    <string name="home_dialog_unsupported_version_experimental_label">পরীক্ষামূলক</string>
+    <string name="home_dialog_unsupported_version_experimental_description">এই সংস্করণে পরীক্ষামূলক সমর্থন রয়েছে এবং এটি অস্থির বা অসম্পূর্ণ হতে পারে</string>
+    <string name="morphe_experimental_app_version_dialog_title">আপনি কি পরীক্ষা করতে চান? 🧪</string>
+    <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt;-এর এই ভার্সনটিতে প্রাথমিক পরীক্ষামূলক সাপোর্ট রয়েছে।
+
+🔧 এই অ্যাপ ভার্সনের জন্য প্যাচগুলো আরও উন্নত করার প্রক্রিয়ায় থাকায় অ্যাপের আচরণ অদ্ভুত হতে পারে অথবা অজ্ঞাত বাগ থাকতে পারে"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">অসমর্থিত সংস্করণ</string>
+    <string name="home_dialog_unsupported_version_dialog_description">এই APK সুপারিশকৃত অ্যাপ সংস্করণের নয়। এগিয়ে গেলে অ্যাপটি কাজ নাও করতে পারে</string>
+    <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="home_dialog_unsupported_version_dialog_proceed">তবুও এগিয়ে যান</string>
+    <string name="home_dialog_unsupported_version_compatible_versions">সামঞ্জস্যপূর্ণ সংস্করণ:</string>
+    <string name="home_dialog_unsupported_version_unsupported_label">অসমর্থিত</string>
+    <string name="home_version_copy">সংস্করণ কপি করুন</string>
+    <string name="home_version_copied">সংস্করণ কপি করা হয়েছে</string>
+    <!-- "Build" here refers to a specific compiled version of the app (versionCode) -->
+    <string name="home_dialog_unsupported_version_build">বিল্ড %s</string>
+    <string name="home_dialog_unsupported_version_build_mismatch_description">এটি একই সংস্করণের একটি ভিন্ন বিল্ড। প্যাচগুলো কাজ করার জন্য একটি নির্দিষ্ট বিল্ডের প্রয়োজন</string>
+    <string name="home_dialog_wrong_package_title">ভুল প্যাকেজ নির্বাচন করা হয়েছে</string>
+    <string name="home_dialog_wrong_package_description">নির্বাচিত APK আপনার প্যাচ করতে চাওয়া অ্যাপের নয়</string>
+    <string name="home_dialog_expected_package">প্রত্যাশিত প্যাকেজ:</string>
+    <string name="home_dialog_selected_package">নির্বাচিত প্যাকেজ:</string>
+    <string name="home_outdated_patches_dialog_title">প্যাচগুলি পুরানো হতে পারে</string>
+    <string name="home_outdated_patches_dialog_message">নতুন প্যাচ পাওয়া গেছে কিন্তু এখনও ডাউনলোড করা হয়নি</string>
+    <string name="home_outdated_patches_dialog_warning">পুরোনো প্যাচ ব্যবহার করে প্যাচ করলে অ্যাপটি কাজ নাও করতে পারে</string>
+    <string name="home_outdated_patches_dialog_update_and_patch">আপডেট ও প্যাচ করুন</string>
+    <string name="home_low_disk_space_dialog_title">কম ডিস্ক স্পেস</string>
+    <!-- "%1$s" is the free storage and "%2$s" the amount patching needs, both in gigabytes. -->
+    <string name="home_low_disk_space_dialog_message">কেবলমাত্র %1$s GB ফ্রি স্টোরেজ উপলব্ধ। সঠিকভাবে কাজ করতে প্যাচিংয়ের জন্য কমপক্ষে %2$s GB ফ্রি স্পেস প্রয়োজন।</string>
+    <string name="home_low_disk_space_dialog_warning">চালিয়ে গেলে \"ফাইল খুঁজে পাওয়া যায়নি\" ত্রুটি হতে পারে অথবা একটি দূষিত আউটপুট APK তৈরি হতে পারে</string>
+    <string name="home_simple_bundle_select_title">প্যাচ উৎস নির্বাচন করুন</string>
+    <string name="home_simple_bundle_select_remember">এই অ্যাপের জন্য সবসময় এই সোর্সটি ব্যবহার করুন</string>
+    <!-- Color picker -->
+    <string name="custom_color">কাস্টম রং</string>
+    <string name="color_picker_shade">স্যাচুরেশন এবং উজ্জ্বলতা</string>
+    <string name="color_picker_hue">হিউ</string>
+    <!-- Patch Options -->
+    <string name="patch_option_instructions">নির্দেশনা</string>
+    <string name="patch_option_enter_value">মান দিন</string>
+    <string name="patch_option_enter_number">সংখ্যা দিন</string>
+    <string name="patch_option_enter_decimal">দশমিক সংখ্যা দিন</string>
+    <string name="patch_option_slider_edit">একটি সঠিক মান লিখুন</string>
+    <string name="patch_option_slider_range_start">থেকে</string>
+    <string name="patch_option_slider_range_end">পর্যন্ত</string>
+    <string name="patch_option_list_duplicate">এই মানটি ইতিমধ্যে বিদ্যমান</string>
+    <string name="patch_option_list_empty">মানটি খালি হতে পারে না</string>
+    <string name="patch_option_required_missing">%s: প্রয়োজনীয় অপশনগুলো পূরণ করুন</string>
+    <!-- Badge on a patch option whose value differs from the patch's own, which resets it when tapped -->
+    <string name="patch_option_changed">পরিবর্তিত</string>
+    <!-- Badge on a patch option that has to be filled in before patching -->
+    <string name="patch_option_required">আবশ্যক</string>
+    <!-- Hint under an image patch option. "%1$s" is the width and "%2$s" the height in pixels -->
+    <string name="patch_option_recommended_size">প্রস্তাবিত: %1$s×%2$s</string>
+    <!-- Adaptive Icon Creator -->
+    <string name="adaptive_icon_create">অ্যাডাপ্টিভ আইকন তৈরি করুন</string>
+    <string name="adaptive_icon_select_image">ছবি নির্বাচন করুন</string>
+    <string name="adaptive_icon_change_image">ছবি পরিবর্তন করুন</string>
+    <string name="image_load_failed">এই ছবিটি লোড করা যায়নি</string>
+    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <string name="adaptive_icon_launcher">লঞ্চার আইকন</string>
+    <string name="adaptive_icon_gesture_hint">সরাতে টেনে আনুন, আকার পরিবর্তন করতে চিমটি করুন</string>
+    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
+    <string name="adaptive_icon_preview">পূর্বরূপ</string>
+    <!-- Caption under the launcher icon in its own colors -->
+    <string name="adaptive_icon_standard">স্ট্যান্ডার্ড</string>
+    <!-- Caption under the launcher icon recolored by the system theme -->
+    <string name="adaptive_icon_themed">থিমযুক্ত</string>
+    <string name="adaptive_icon_background_color">ব্যাকগ্রাউন্ড রং</string>
+    <string name="adaptive_icon_reset_transform">পজিশন এবং স্কেল রিসেট করুন</string>
+    <string name="adaptive_icon_no_transparency_warning">এই ছবিতে কোনো স্বচ্ছ পিক্সেল নেই, তাই থিমযুক্ত এবং বিজ্ঞপ্তি আইকনে Morphe লোগোই থাকে</string>
+    <string name="adaptive_icon_created_success">অ্যাডাপ্টিভ আইকন সফলভাবে তৈরি হয়েছে</string>
+    <string name="adaptive_icon_creation_failed">অ্যাডাপ্টিভ আইকন তৈরি করতে ব্যর্থ হয়েছে</string>
+    <string name="adaptive_icon_guide">আইকন তৈরি করার নির্দেশিকা</string>
+    <string name="adaptive_icon_guide_png_title">স্বচ্ছ পটভূমি সহ একটি PNG ব্যবহার করুন</string>
+    <string name="adaptive_icon_guide_png_body">নিচে বেছে নেওয়া ব্যাকগ্রাউন্ডের রঙসহ স্বচ্ছ ব্যাকগ্রাউন্ডে থাকা লোগো সবচেয়ে ভালো কাজ করে। স্বচ্ছতা ছাড়া একটি ছবি পুরো আইকনটি ভরাট করে এবং তখন থিমযুক্ত ও বিজ্ঞপ্তি আইকনে Morphe লোগোই থাকে।</string>
+    <string name="adaptive_icon_guide_safe_zones_title">নিরাপদ অঞ্চল</string>
+    <string name="adaptive_icon_guide_safe_zones_body">রূপরেখাটি আপনার লঞ্চারের আইকনের আকৃতি দেখায় এবং এর বাইরের সবকিছু কেটে যায়। অন্যান্য লঞ্চার অন্য আকৃতি ব্যবহার করে, তাই গুরুত্বপূর্ণ বিবরণ ড্যাশযুক্ত বৃত্তের ভিতরে রাখুন, যা প্রতিটি আকৃতিতে দেখা যায়।</string>
+    <string name="adaptive_icon_guide_notification_title">নোটিফিকেশন আইকন</string>
+    <string name="adaptive_icon_guide_notification_body">ছবির দৃশ্যমান অংশ থেকে কাটা হয় এবং ফাইলের মার্জিন যাই হোক না কেন, অন্যান্য স্ট্যাটাস বার আইকনের মতো আকার দেওয়া হয়। প্রিভিউয়ের নিচের স্লাইডার দিয়ে এটি সামঞ্জস্য করুন। Android এটি একটি একক রঙে দেখায়।</string>
+    <string name="adaptive_icon_guide_monochrome_title">থিমযুক্ত আইকন</string>
+    <string name="adaptive_icon_guide_monochrome_body">লঞ্চার আইকনের মতো একই অবস্থান এবং আকারে ছবি থেকে কাটা হয়। Android 13 এবং পরবর্তী সংস্করণে, থিমযুক্ত আইকন চালু থাকা লঞ্চারগুলো ওয়ালপেপার থেকে এতে রঙ করে।</string>
+    <string name="notification_icon_preview">নোটিফিকেশন</string>
+    <!-- Header Creator -->
+    <string name="header_creator_create">কাস্টম হেডার তৈরি করুন</string>
+    <string name="header_creator_light_theme">লাইট থিম হেডার</string>
+    <string name="header_creator_dark_theme">ডার্ক থিম হেডার</string>
+    <string name="header_creator_success">হেডার সফলভাবে তৈরি হয়েছে</string>
+    <string name="header_creator_failed">হেডার তৈরি করতে ব্যর্থ হয়েছে</string>
+    <string name="header_creator_guide">হেডার তৈরি করার নির্দেশিকা</string>
+    <string name="header_creator_guide_image_title">ইমেজ প্রয়োজনীয়তা</string>
+    <string name="header_creator_guide_image_body">স্বচ্ছ ব্যাকগ্রাউন্ডযুক্ত একটি PNG অ্যাপ বারের সাথে মিশে যায়। ফাইলে লোগোর চারপাশের মার্জিন উপেক্ষা করা হয়, তাই এটি স্টক লোগোর আকার এবং অবস্থানে শুরু হয়।</string>
+    <string name="header_creator_guide_themes_title">লাইট এবং ডার্ক থিম</string>
+    <string name="header_creator_guide_themes_body">বেশিরভাগ অ্যাপের জন্য লাইট এবং ডার্ক থিমের জন্য আলাদা ইমেজ প্রয়োজন। কিছু অ্যাপ (যেমন YouTube Music) শুধুমাত্র ডার্ক থিম ব্যবহার করে, তাই শুধুমাত্র সেই অংশটি দেখানো হয়েছে।</string>
+    <string name="header_creator_guide_positioning_title">অবস্থান এবং স্কেলিং</string>
+    <string name="header_creator_guide_positioning_body">এডিটরে ছবিটি টেনে আনুন বা চিমটি করুন, অথবা স্লাইডার দিয়ে এর আকার দিন। ড্যাশযুক্ত বাক্সটি স্টক লোগো যেখানে থাকে তা চিহ্নিত করে এবং ছবিটি এর সাথে সারিবদ্ধ হলে গাইড প্রদর্শিত হয়।</string>
+    <!-- Batch patching -->
+    <string name="batch_patch_action">নির্বাচিতগুলি প্যাচ করুন</string>
+    <string name="batch_patch_title">ব্যাচ প্যাচিং</string>
+    <string name="batch_patch_planning">সারি প্রস্তুত করা হচ্ছে…</string>
+    <string name="batch_patch_preparing_next">পরবর্তী অ্যাপ প্রস্তুত করা হচ্ছে…</string>
+    <string name="batch_patch_progress_counter">%2$s-এর মধ্যে %1$s প্যাচ করা হচ্ছে</string>
+    <string name="batch_patch_summary">%1$s টি প্যাচ করা হয়েছে, %2$s টি ব্যর্থ হয়েছে, %3$s টি বাদ দেওয়া হয়েছে</string>
+    <string name="batch_patch_saved_hint">Patched APK-গুলো সেভ করা হয়েছে। এখনই ইনস্টল করুন অথবা পরে হোম স্ক্রিন থেকে ইনস্টল করুন</string>
+    <string name="batch_patch_not_kept_hint">Patched APK-গুলো রাখা হয় না। এই স্ক্রিনটি বন্ধ করার আগে সেগুলো ইনস্টল অথবা এক্সপোর্ট করুন</string>
+    <string name="batch_patch_multiple_sources">কিছু অ্যাপ একাধিক উৎস থেকে প্যাচ একত্রিত করে, যা বিরোধ তৈরি করতে পারে</string>
+    <string name="batch_patch_needs_apk">কোনো APK উপলব্ধ নেই, একটি ফাইল সংযুক্ত করুন</string>
+    <string name="batch_patch_wrong_package">সংযুক্ত ফাইলটি %s এর সাথে সম্পর্কিত</string>
+    <string name="batch_patch_version_mismatch">প্যাচগুলির সাথে সংস্করণ %s সমর্থিত নয়</string>
+    <string name="batch_patch_source_saved">মূল ফাইল সেভ করা হয়েছে</string>
+    <string name="batch_patch_source_installed">অ্যাপ ইনস্টল করা হয়েছে</string>
+    <string name="batch_patch_source_file">সংযুক্ত ফাইল</string>
+    <string name="batch_patch_source_unavailable">APK প্রস্তুত করা যায়নি</string>
+    <string name="batch_patch_force_version">তবুও প্যাচ করুন</string>
+    <string name="batch_patch_force_version_done">যেভাবেই হোক সারিবদ্ধ করা হয়েছে, অ্যাপটি ভেঙে যেতে পারে</string>
+    <string name="batch_patch_accept_signature_done">যেভাবেই হোক সারিবদ্ধ করা হয়েছে, APK যাচাই করা হয়নি</string>
+    <string name="batch_patch_apk_selected">APK নির্বাচিত হয়েছে</string>
+    <string name="batch_patch_auto_download_stopped">স্বয়ংক্রিয় APK ডাউনলোড বন্ধ করা হয়েছে</string>
+    <string name="batch_patch_auto_download_stop">ডাউনলোড বন্ধ করুন</string>
+    <string name="batch_patch_auto_download_kept">%s-এর জন্য ডাউনলোড করা APK-টি ব্যবহার করা যায়নি, তাই আগেরটি রাখা হয়েছে</string>
+    <string name="batch_patch_auto_skip_unverifiable">স্বয়ংক্রিয়ভাবে ডাউনলোড করা হয়নি, কারণ একটি ডাউনলোড করা APK অ্যাপের সিগনেচারের সাথে পরীক্ষা করা সম্ভব নয়</string>
+    <string name="batch_patch_auto_skip_ignored">স্বয়ংক্রিয়ভাবে ডাউনলোড করা হয়নি, কারণ এই সংস্করণটি উপেক্ষা করা হয়েছে</string>
+    <string name="batch_patch_auto_skip_stock_newer">স্বয়ংক্রিয়ভাবে ডাউনলোড করা হয়নি, কারণ মাউন্ট করার জন্য সমর্থিত সংস্করণে স্টক অ্যাপ প্রয়োজন এবং ইনস্টল করা সংস্করণটি নতুনer</string>
+    <string name="batch_patch_auto_skip_install_newer">স্বয়ংক্রিয়ভাবে ডাউনলোড করা হয়নি, কারণ এই ডিভাইসে প্যাচ করা অ্যাপটি নতুন এবং অ্যান্ড্রয়েড এর উপর পুরনো সংস্করণ ইনস্টল করতে পারে না</string>
+    <string name="batch_patch_edit_patches">প্যাচ নির্বাচন করুন</string>
+    <string name="batch_patch_state_no_apk">কোনো APK নেই</string>
+    <string name="batch_patch_state_no_patches">কোনো প্যাচ নেই</string>
+    <string name="batch_patch_state_no_selection">কোনোটি নির্বাচন করা হয়নি</string>
+    <string name="batch_patch_no_selection">উপলব্ধ কোনো প্যাচ নির্বাচন করা হয়নি</string>
+    <string name="batch_patch_policy_install">শেষ হলে ইনস্টল করুন</string>
+    <string name="batch_patch_policy_install_description">কিউ শেষ হলে প্রতিটি প্যাচড অ্যাপ ইনস্টল করে। বন্ধ থাকলে APK-গুলো এই স্ক্রিনেই থেকে যায়</string>
+    <string name="batch_patch_policy_mount">সম্পন্ন হলে মাউন্ট করুন</string>
+    <string name="batch_patch_policy_mount_description">কিউ শেষ হলে প্রতিটি প্যাচড অ্যাপ মাউন্ট করে। বন্ধ থাকলে APK-গুলো এই স্ক্রিনেই থেকে যায়</string>
+    <string name="batch_patch_policy_install_mount">সম্পন্ন হলে ইনস্টল বা মাউন্ট করুন</string>
+    <string name="batch_patch_policy_install_mount_description">কিউ শেষ হয়ে গেলে প্রতিটি প্যাচ করা অ্যাপ ইনস্টল বা মাউন্ট করে। বন্ধ রাখলে APK গুলি এই স্ক্রিনেই থাকবে</string>
+    <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="batch_patch_start">শুরু</string>
+    <string name="batch_patch_stop_title">ব্যাচ প্যাচিং বন্ধ করবেন?</string>
+    <string name="batch_patch_stop_description">বর্তমান অ্যাপ এবং কিউ-এর বাকি অংশ বাতিল করা হবে</string>
+    <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="batch_patch_install_all">সব ইনস্টল করুন</string>
+    <string name="batch_patch_install_failed">ইনস্টল করতে ব্যর্থ</string>
+    <string name="batch_patch_in_progress">ব্যাচ প্যাচিং ইতিমধ্যে চলছে</string>
+    <string name="batch_patch_nothing_outdated">সবগুলো প্যাচ করা অ্যাপ হালনাগাদ আছে</string>
+    <string name="batch_queue_add_action">কিউতে যুক্ত করুন</string>
+    <string name="batch_queue_pending_subtitle">পর্যালোচনা করে শুরু করতে ট্যাপ করুন</string>
+    <string name="batch_queue_clear_title">কিউ পরিষ্কার করবেন?</string>
+    <string name="batch_queue_clear_description">সব অ্যাপ কিউ থেকে সরানো হবে</string>
+    <string name="batch_queue_keep_title">কিউটি কি রাখা হবে?</string>
+    <string name="batch_queue_keep_description">আপনি শুরু না করা পর্যন্ত কিউটি হোম স্ক্রিনে অপেক্ষা করবে</string>
+    <string name="batch_queue_keep">রাখুন</string>
+    <string name="shortcut_repatch_short">পুনরায় প্যাচ করুন</string>
+    <string name="shortcut_repatch_long">পুরানো অ্যাপগুলি পুনরায় প্যাচ করুন</string>
+    <string name="shortcut_check_updates_short">আপডেটগুলি দেখুন</string>
+    <string name="shortcut_check_updates_long">প্যাচ আপডেটের জন্য দেখুন</string>
+    <!-- Home Screen - App Info Screen -->
+    <string name="home_app_info_uninstall_title">এই অ্যাপটি আনইনস্টল করবেন?</string>
+    <string name="home_app_info_uninstall_removes_data">অ্যাপ এবং এর ডেটা এই ডিভাইস থেকে সরিয়ে ফেলা হবে</string>
+    <string name="batch_uninstall_confirm_body">আপনার ডিভাইস থেকে নির্বাচিত অ্যাপগুলি স্থায়ীভাবে মুছে ফেলা হবে।</string>
+    <string name="home_app_info_remove_app_warning">এটি স্থায়ীভাবে মুছে ফেলবে:</string>
+    <string name="home_app_info_delete_item_database">ডাটাবেস এন্ট্রি</string>
+    <string name="home_app_info_delete_item_patched_apk">প্যাচড APK ফাইল</string>
+    <string name="home_app_info_delete_item_original_apk">অরিজিনাল APK ফাইল</string>
+    <string name="home_app_info_delete_preservation_note">আপনার প্যাচ নির্বাচন ও অপশনগুলি ভবিষ্যতের প্যাচিংয়ের জন্য সংরক্ষিত থাকবে</string>
+    <string name="home_app_info_patches_name_default">প্যাচগুলি</string>
+    <string name="home_app_info_patches_name_fallback">নামহীন</string>
+    <string name="home_app_info_patches_source_removed">প্যাচ সোর্স মুছে ফেলা হয়েছে</string>
+    <string name="home_app_info_patches_replace_fail">প্যাচগুলি ইমপোর্ট করতে ব্যর্থ হয়েছে: %s</string>
+    <string name="home_app_info_repatch_no_original_apk">মূল APK পাওয়া যায়নি। এই অ্যাপটি পুনরায় প্যাচ করা যাবে না</string>
+    <string name="home_app_info_original_package_name">মূল প্যাকেজ নাম</string>
+    <string name="home_app_info_applied_patches">প্রয়োগকৃত প্যাচগুলি</string>
+    <string name="home_app_info_patch_source_used">ব্যবহৃত প্যাচ সোর্স</string>
+    <string name="home_app_info_install_type_custom_installer">কাস্টম ইনস্টলার</string>
+    <string name="home_app_info_install_type_system_installer">সিস্টেম ইনস্টলার</string>
+    <string name="home_app_info_install_type_play_store">Play Store-এ ইনস্টল করুন</string>
+    <string name="home_app_info_install_type_root">রুট ইনস্টল</string>
+    <string name="home_app_info_install_type_root_play_store">রুট প্লে স্টোর ইনস্টল করুন</string>
+    <string name="home_app_info_install_type_shizuku_play_store">শিজুকু প্লে স্টোর ইনস্টল করুন</string>
+    <string name="home_app_info_patch_update_available">প্যাচ আপডেট উপলব্ধ আছে</string>
+    <string name="home_app_info_patch_update_available_description">এই ভার্সনের জন্য নতুন প্যাচ এসেছে। সর্বশেষ ফিক্সগুলো পেতে এটি আবার প্যাচ করুন</string>
+    <string name="home_app_info_app_update_available">অ্যাপ আপডেট উপলব্ধ</string>
+    <string name="home_app_info_app_update_available_description">প্যাচ সোর্সগুলো এই অ্যাপের একটি নতুন ভার্সন সমর্থন করে। সেই ভার্সনে যেতে আবার প্যাচ করুন</string>
+    <string name="home_app_info_newest_supported_version">নতুনতম সমর্থিত</string>
+    <string name="home_app_info_version_move">ইনস্টল করা %1$s, নতুনতম সমর্থিত %2$s</string>
+    <string name="home_app_info_version_restore">ইনস্টল হয়েছে %1$s, প্যাচ করা হয়েছে %2$s</string>
+    <string name="home_app_info_app_deleted_warning">অ্যাপটি আনইনস্টল করা হয়েছে</string>
+    <string name="home_app_info_app_deleted_description">অ্যাপটি আর এই ডিভাইসে নেই। এটি ফিরিয়ে আনতে আবার প্যাচ করুন</string>
+    <string name="home_app_info_not_patched_description">প্যাচবিহীন একটি ভার্সন Morphe দ্বারা প্যাচ করা ভার্সনটিকে প্রতিস্থাপন করেছে। সেগুলি ফিরিয়ে আনতে পুনরায় প্যাচ করুন</string>
+    <string name="home_app_info_mount_replaced_description">অন্য একটি সংস্করণ মাউন্ট করা অ্যাপটি প্রতিস্থাপন করেছে, তাই প্যাচটি আর প্রযোজ্য নয়। পুনরুদ্ধার করলে প্যাচ করা সংস্করণটি ফিরে আসে</string>
+    <string name="home_app_info_mount_replaced_by_play_store_description">Google Play মাউন্ট করা অ্যাপটি আপডেট করেছে, তাই প্যাচটি আর প্রযোজ্য নয়। পুনরুদ্ধার করলে প্যাচ করা সংস্করণটি ফিরে আসে। এটি প্যাচ করা রাখতে Google Play-তে এর স্বয়ংক্রিয় আপডেট বন্ধ করুন</string>
+    <string name="app_links_title">সমর্থিত ওয়েব লিঙ্ক</string>
+    <string name="app_links_description">Android 12+ এ, সমর্থিত ডোমেইনের লিঙ্কগুলি অনুমোদিত না হলে ডিফল্টরূপে আপনার ব্রাউজারে খোলে</string>
+    <string name="app_links_unverified_banner_title">ওয়েব লিঙ্ক যাচাই করা হয়নি</string>
+    <string name="app_links_unverified_banner_description">সমর্থিত ওয়েব লিঙ্কগুলি বর্তমানে এই অ্যাপের পরিবর্তে আপনার ব্রাউজারে খোলে</string>
+    <string name="app_links_enable_auto">স্বয়ংক্রিয়ভাবে সক্রিয় করুন</string>
+    <string name="app_links_enable_auto_in_progress">লিঙ্ক সক্রিয় করা হচ্ছে…</string>
+    <string name="app_links_disable_all_in_progress">লিঙ্কগুলো নিষ্ক্রিয় করা হচ্ছে…</string>
+    <string name="app_links_open_settings">লিঙ্ক সেটিংস খুলুন</string>
+    <string name="app_links_repair_success">অ্যাপ লিঙ্ক সফলভাবে সক্রিয় করা হয়েছে</string>
+    <string name="app_links_repair_failed">অ্যাপ লিংক স্বয়ংক্রিয়ভাবে সক্রিয় করা যায়নি</string>
+    <string name="app_links_disable_success">অ্যাপ লিঙ্কগুলো নিষ্ক্রিয় করা হয়েছে</string>
+    <string name="app_links_disable_failed">অ্যাপ লিঙ্কগুলো নিষ্ক্রিয় করতে ব্যর্থ হয়েছে</string>
+    <string name="app_links_change_failed">অ্যাপ লিঙ্ক পরিবর্তন করতে ব্যর্থ হয়েছে</string>
+    <string name="app_links_all_verified">সকল সমর্থিত লিংক এই অ্যাপে খোলার জন্য কনফিগার করা হয়েছে</string>
+    <string name="app_links_fix">লিংক ঠিক করুন</string>
+    <string name="app_links_allow_shizuku">Shizuku-এর অ্যাক্সেসের অনুমতি দিন</string>
+    <string name="app_links_shizuku_permission_hint">আপনার জন্য এই লিঙ্কগুলো চালু করতে Morphe-কে Shizuku ব্যবহার করার অনুমতি দিন</string>
+    <string name="app_links_shizuku_not_running_hint">আপনার জন্য এই লিঙ্কগুলো চালু করতে Morphe-কে অনুমতি দিতে Shizuku শুরু করুন</string>
+    <string name="configure">কনফিগার করুন</string>
+    <string name="patcher_rename_title">এটি একটি ক্লোন ইনস্টল করবে</string>
+    <string name="patcher_rename_description">প্যাচগুলো এই অ্যাপটি তাদের নিজস্ব প্যাকেজ নামে তৈরি করেছে, তাই এটি ইনস্টল করলে &lt;b&gt;%s&lt;/b&gt;-এর পাশাপাশি একটি ক্লোন যুক্ত হবে, এটি আপডেট করার পরিবর্তে।</string>
+    <string name="patcher_rename_result_package">হিসাবে ইনস্টল হবে</string>
+    <string name="patcher_rename_replaces">এই নামে একটি অ্যাপ ইতিমধ্যে ইনস্টল করা আছে এবং এটি প্রতিস্থাপিত হবে</string>
+    <string name="home_app_info_apk_size">APK এর আকার</string>
+    <string name="home_app_info_cpu_arch">সিপিইউ আর্কিটেকচার</string>
+    <!-- Home Screen - Root Mode -->
+    <string name="root_install_apk_required">রুট মোডে প্যাচ করার আগে মূল APK ডিভাইসে ইনস্টল করা থাকতে হবে</string>
+    <string name="root_pre_patch_installer_title">প্যাচ মোড নির্বাচন করুন</string>
+    <string name="root_pre_patch_installer_description">আপনার ডিভাইসে রুট অ্যাক্সেস আছে। এই অ্যাপটি রুট মাউন্ট এর জন্য নাকি স্ট্যান্ডার্ড ইনস্টলের জন্য প্যাচ করা উচিত তা নির্বাচন করুন</string>
+    <string name="root_pre_patch_installer_mount_title">রুট মাউন্ট মোড</string>
+    <string name="root_pre_patch_installer_mount_description">রুটের জন্য প্যাচগুলি, তারপর স্টক অ্যাপের উপরে APK মাউন্ট করে। GmsCore প্রয়োজন নেই</string>
+    <string name="root_mount_module_unmount_warning">যদি KernelSU-তে \"ডিফল্টভাবে মডিউল আনমাউন্ট করুন\" চালু থাকে, তবে KernelSU &gt; সুপারইউজার &gt; আপনার মাউন্ট করা অ্যাপ &gt; প্রোফাইল &gt; কাস্টম-এ গিয়ে \"মডিউল আনমাউন্ট করুন\" বন্ধ করুন। অন্যথায়, মাউন্ট করা প্যাচড APK কার্যকর নাও হতে পারে, এমনকি Morphe এটিকে মাউন্ট করা দেখালেও</string>
+    <string name="root_pre_patch_installer_standard_title">স্ট্যান্ডার্ড ইনস্টল মোড</string>
+    <string name="root_pre_patch_installer_standard_description">GmsCore সমর্থন সহ একটি সাধারণ APK হিসাবে প্যাচ। প্যাচিং করার পরে আপনার ইনস্টলার সেটিংস ব্যবহার করা হয়</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
+    <string name="root_pre_patch_installer_hint">%1$s যখন %2$s সেট করা থাকে তখন জিজ্ঞাসা করা হয়েছে। প্যাচ করার পরে প্যাচ মোড পরিবর্তন করা যাবে না</string>
+    <!-- Patcher Screen -->
+    <string name="patcher_error_copied">ত্রুটি ক্লিপবোর্ডে অনুলিপি করা হয়েছে</string>
+    <string name="patcher_error_log">ত্রুটি রিপোর্ট</string>
+    <string name="patcher_error_technical">প্রযুক্তি বিবরণ</string>
+    <string name="patcher_error_dialog_diagnostics">ডায়াগনস্টিকস</string>
+    <!-- Titles of the cards the expert log shows in place of the raw start and success log lines -->
+    <string name="patcher_card_started">প্যাচিং শুরু হয়েছে</string>
+    <string name="patcher_card_succeeded">প্যাচিং সফল হয়েছে</string>
+    <!-- Field labels, shown in a column beside their values. Keep them short, a long one is cut off rather than wrapped -->
+    <string name="patcher_field_app">অ্যাপ</string>
+    <string name="patcher_field_package">প্যাকেজ</string>
+    <string name="patcher_field_failed_patch">প্যাচ ব্যর্থ হয়েছে</string>
+    <string name="patcher_field_source">উৎস</string>
+    <string name="patcher_field_split">স্প্লিট APK</string>
+    <string name="patcher_field_manager">ম্যানেজার</string>
+    <string name="patcher_field_runtime">রানটাইম</string>
+    <!-- Native code libraries (.so files) packed inside the APK -->
+    <string name="patcher_field_libraries">লাইব্রেরি</string>
+    <string name="patcher_field_android">অ্যান্ড্রয়েড</string>
+    <string name="patcher_field_device">ডিভাইস</string>
+    <!-- Free and total RAM of the device, never its storage -->
+    <string name="patcher_field_memory">মেমরি</string>
+    <string name="patcher_field_storage">স্টোরেজ</string>
+    <!-- Size of the patched APK, once patching finished -->
+    <string name="patcher_field_output_size">আউটপুট আকার</string>
+    <!-- How long patching took -->
+    <string name="patcher_field_time">সময়</string>
+    <!-- Average and peak heap the patcher held while it ran -->
+    <string name="patcher_field_memory_average">গড় মেমরি</string>
+    <string name="patcher_field_memory_max">সর্বোচ্চ মেমরি</string>
+    <!-- Fastest read or write rate reached while patching, in data per second -->
+    <string name="patcher_field_io_peak">স্টোরেজ I/O সর্বোচ্চ</string>
+    <string name="patcher_field_value_unknown">অজানা</string>
+    <!-- Value of "Libraries": the libraries this device cannot use were dropped from the patched APK -->
+    <string name="patcher_field_value_stripped">বাদ দেওয়া হয়েছে</string>
+    <!-- Value of "Libraries": every library was left in the patched APK -->
+    <string name="patcher_field_value_kept">রাখা হয়েছে</string>
+    <string name="patcher_logs_waiting">লগ আউটপুটের জন্য অপেক্ষা করা হচ্ছে…</string>
+    <string name="patcher_logs_lost">অ্যাপ পুনরায় চালু করলে লগ আউটপুট সংরক্ষণ করা হবে না</string>
+    <string name="patcher_long_step_warning">এই ধাপটি সম্পন্ন হতে কিছু সময় লাগতে পারে। অনুগ্রহ করে অপেক্ষা করুন…</string>
+    <string name="patcher_installing_subtitle">প্রায় রক-এর জন্য প্রস্তুত! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">সিস্টেম ইনস্টলারের জন্য অপেক্ষা করা হচ্ছে</string>
+    <string name="patcher_success_title">সবকিছু সম্পন্ন! 🎉</string>
+    <string name="patcher_success_subtitle">আপনার অ্যাপটি প্যাচ করা এবং ইনস্টল করা হয়েছে!</string>
+    <string name="patcher_mounted_subtitle">আপনার অ্যাপটি প্যাচ করা হয়েছে এবং মাউন্ট করা হয়েছে!</string>
+    <string name="patcher_complete_title">প্যাচিং সম্পন্ন! ✨</string>
+    <string name="patcher_failed_title">ওহ! কিছু একটা ভুল হয়েছে</string>
+    <string name="patcher_failed_dialog_title">প্যাচিং ব্যর্থ হয়েছে</string>
+    <string name="patcher_error_details">ত্রুটির বিবরণ</string>
+    <string name="patcher_report_title">প্যাচিং রিপোর্ট</string>
+    <string name="patcher_report_warnings">সতর্কবার্তা</string>
+    <string name="patcher_report_no_warnings">কোন সতর্কতা নেই</string>
+    <string name="patcher_change_patches">প্যাচ পরিবর্তন করুন</string>
+    <string name="patcher_unknown_error">অজানা ত্রুটি ঘটেছে</string>
+    <string name="patcher_split_step_extracting">স্প্লিট APK এক্সট্রাক্ট করা হচ্ছে</string>
+    <string name="patcher_split_step_merging">মার্জ করা হচ্ছে %s</string>
+    <string name="patcher_split_step_writing">মার্জ করা APK লেখা হচ্ছে</string>
+    <string name="patcher_split_step_finalizing">মার্জ করা APK ফাইনাল করা হচ্ছে</string>
+    <string name="patcher_conflict_title">প্যাকেজ দ্বন্দ্ব</string>
+    <string name="patcher_conflict_subtitle">আপনাকে বিদ্যমান সংস্করণটি আনইনস্টল করতে হবে</string>
+    <string name="patcher_conflict_unremovable_subtitle">বিদ্যমান সংস্করণটি এখান থেকে আনইনস্টল করা যাবে না</string>
+    <string name="patcher_conflict_permissions_subtitle">অন্যান্য অ্যাপগুলো এর ঘোষিত অনুমতিগুলো ধরে রেখেছে</string>
+    <string name="patcher_conflict_hint">প্যাচ করা অ্যাপটি ইনস্টল করা সংস্করণের চেয়ে আলাদা সার্টিফিকেট ব্যবহার করে। আনইনস্টল করলে অ্যাপের সমস্ত ডেটা মুছে যাবে।</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">%s-এর জন্য তৈরি, তাই এটি এখানে শুরু নাও হতে পারে। ওই ডিভাইসে ইনস্টল করতে এটি সেভ করুন</string>
+    <string name="patcher_installed_conflict_title">আনইনস্টল করা প্রয়োজন</string>
+    <string name="patcher_installed_conflict_body">"Morphe তার নিজস্ব সার্টিফিকেট দিয়ে প্যাচ করা অ্যাপগুলিতে স্বাক্ষর করে, যা মূলটির থেকে আলাদা। প্যাচ করা অ্যাপ ইনস্টল করার আগে, বিদ্যমান সংস্করণটি সরিয়ে ফেলতে Android-এর প্রয়োজন।
+
+আনইনস্টল করলে সমস্ত অ্যাপের ডেটা স্থায়ীভাবে মুছে যাবে"</string>
+    <string name="patcher_install_error_title">ইনস্টলেশন ত্রুটি</string>
+    <string name="patcher_mount_error_title">মাউন্ট ত্রুটি</string>
+    <string name="patcher_install_error_subtitle">আনইনস্টল করে আবার ইনস্টল করার চেষ্টা করুন</string>
+    <string name="patcher_ready_to_mount_subtitle">মাউন্ট করতে নিচের বোতামটি টিপুন</string>
+    <string name="patcher_patches_excluded_for_installer">এটি এই ইনস্টল পদ্ধতি এবং বাদ দেওয়ার জন্য পাওয়া যাচ্ছে না: %s</string>
+    <string name="patcher_storage_permission_dialog_title">স্টোরেজ পাথে অ্যাক্সেস করা যাচ্ছে না</string>
+    <string name="patcher_incompatible_patcher_title">আপডেট প্রয়োজন</string>
+    <string name="patcher_incompatible_patcher_description">উৎস &lt;b&gt;%1$s&lt;/b&gt;-এর জন্য প্যাচার &lt;b&gt;%2$s&lt;/b&gt; বা তার চেয়ে নতুন সংস্করণ প্রয়োজন। এটি ব্যবহার করতে Morphe আপডেট করুন</string>
+    <string name="patcher_storage_permission_description_api30">একটি বা একাধিক প্যাচ অপশন এমন পথে নির্দেশ করে যা Morphe পড়তে পারে না। স্টোরেজ অ্যাক্সেস দিন এবং বোতামটি টিপুন, তাহলে প্যাচিং স্বয়ংক্রিয়ভাবে শুরু হবে।</string>
+    <string name="patcher_storage_permission_description_legacy">এক বা একাধিক প্যাচ বিকল্প এমন পথের দিকে নির্দেশ করে যেখানে অ্যাক্সেস করা যায় না। প্যাচ বিকল্পগুলিতে পথ আপডেট করুন এবং আবার চেষ্টা করুন</string>
+    <string name="patcher_storage_permission_grant">স্টোরেজ অনুমতি দিন</string>
+    <string name="patcher_storage_permission_denied_warning">স্টোরেজ অনুমতি প্রত্যাখ্যাত হয়েছে। এই পথ ব্যবহার করতে অনুমতি দিন অথবা ফাইলগুলি অ্যাপের প্রাইভেট ডিরেক্টরিতে সরান।</string>
+    <string name="patcher_storage_permission_open_settings">স্টোরেজ সেটিংস খুলুন</string>
+    <string name="patcher_storage_badge_denied">অনুমতি প্রত্যাখ্যান করা হয়েছে</string>
+    <string name="patcher_storage_badge_missing">পাওয়া যায়নি</string>
+    <string name="patcher_storage_badge_rejected">ব্যবহারযোগ্য নয়</string>
+    <string name="batch_patch_option_paths_skipped">প্যাচ অপশন ফাইলগুলো অনুপস্থিত এবং সেগুলো বাদ দেওয়া হবে: %1$s</string>
+    <string name="patcher_missing_patches_title">কিছু প্যাচ আর নেই</string>
+    <string name="patcher_missing_patches_description">এই অ্যাপের জন্য সংরক্ষিত নির্বাচনে এমন প্যাচের নাম আছে যা কোনো সক্রিয় উৎস আর দেয় না। চালিয়ে গেলে অ্যাপটি সেগুলো ছাড়াই প্যাচ করা হবে</string>
+    <string name="patcher_missing_patches_label">আর অফার করা হয় না</string>
+    <string name="patcher_option_paths_gone_title">প্যাচ অপশন ফাইলগুলো অনুপস্থিত</string>
+    <string name="patcher_option_paths_gone_description">এক বা একাধিক প্যাচ অপশন এমন ফাইলগুলোর দিকে নির্দেশ করে যেগুলো আর নেই। সেগুলো ছাড়া প্যাচ করতে পাথগুলো সরান, অথবা ফাইলগুলো আবার রেখে পুনরায় চেষ্টা করুন।</string>
+    <string name="patcher_option_paths_rejected_title">প্যাচ অপশন ফাইলগুলি ব্যবহার করা যাবে না</string>
+    <string name="patcher_option_paths_rejected_description">এক বা একাধিক প্যাচ অপশন এমন ফাইলকে নির্দেশ করছে যা নিখোঁজ অথবা প্যাচের প্রয়োজনীয়তা পূরণ করছে না। সেগুলি ছাড়া প্যাচ করার জন্য পাথগুলো সরিয়ে ফেলুন, অথবা অপশন নির্দেশাবলীতে বর্ণিত অনুযায়ী ফাইলগুলো ঠিক করে পুনরায় চেষ্টা করুন</string>
+    <string name="patcher_option_paths_clear">পাথগুলো সরান এবং চালিয়ে যান</string>
+    <string name="patcher_storage_permission_hint">টিপ: ফাইলগুলি /Android/data/app.morphe.manager/files/-এ সরিয়ে নিন। এর জন্য অতিরিক্ত অনুমতির প্রয়োজন নেই</string>
+    <!-- Patcher Screen - Patcher Steps -->
+    <string name="patcher_step_group_preparing">প্রস্তুতি</string>
+    <string name="patcher_step_load_patches">প্যাচ লোড হচ্ছে</string>
+    <string name="patcher_step_prepare_split_apk">বিভক্ত APK মার্জ করা হচ্ছে</string>
+    <string name="patcher_step_unpack">APK ফাইল পড়া হচ্ছে</string>
+    <string name="patcher_step_group_saving">সংরক্ষণ</string>
+    <string name="patcher_step_write_patched">প্যাচযুক্ত APK ফাইল লেখা হচ্ছে</string>
+    <string name="patcher_step_sign_apk">প্যাচ করা APK ফাইল সাইন করা হচ্ছে</string>
+    <!-- Patcher Screen - Patcher Tasks -->
+    <string name="patcher_task_decoding_dex">DEX ফাইলগুলো পড়া হচ্ছে</string>
+    <string name="patcher_task_extracting_resources">রিসোর্স এক্সট্র্যাক্ট করা হচ্ছে</string>
+    <string name="patcher_task_decoding_resources">রিসোর্স ডিকোড করা হচ্ছে</string>
+    <string name="patcher_task_indexing_classes">ক্লাস ইনডেক্সিং করা হচ্ছে</string>
+    <string name="patcher_task_compiling_dex">DEX ফাইলগুলো কম্পাইল করা হচ্ছে</string>
+    <string name="patcher_task_compiling_resources">রিসোর্স কম্পাইল করা হচ্ছে</string>
+    <string name="patcher_task_writing_apk">APK ফাইল লেখা হচ্ছে</string>
+    <!-- Battery optimization pre-flight dialog -->
+    <string name="battery_optimization_dialog_title">ব্যাকগ্রাউন্ড প্যাচিং সুরক্ষা</string>
+    <string name="battery_optimization_dialog_description">কিছু ডিভাইস অ্যাপটি মিনিমাইজ করা হলে প্যাচার বন্ধ করতে পারে। প্যাচিং নির্ভরযোগ্যভাবে সম্পন্ন করার জন্য Morphe-কে ব্যাটারি সীমাবদ্ধতা ছাড়াই চলতে দেওয়ার অনুমতি দিন</string>
+    <string name="battery_optimization_not_now">এখন নয়</string>
+    <!-- Patcher Screen - Patcher Worker -->
+    <string name="patcher_notification_title">প্যাচিং চলছে…</string>
+    <string name="patcher_notification_text">প্যাচার-এ ফিরে যেতে ট্যাপ করুন</string>
+    <string name="patcher_stop_title">প্যাচিং বন্ধ করবেন?</string>
+    <string name="patcher_stop_discards">এখন পর্যন্ত অগ্রগতি বাতিল করা হয়েছে এবং কিছুই ইনস্টল করা হয়নি</string>
+    <!-- Keeps the run going, the way out of a dialog that asks whether to stop it -->
+    <string name="patcher_keep_patching">প্যাচিং চালিয়ে যান</string>
+    <!-- Patcher Screen - Patcher Messages -->
+    <string name="patcher_message_1">আপনার অ্যাপটিকে দুর্দান্ত কিছুতে পরিবর্তন করা হচ্ছে… 🏆</string>
+    <string name="patcher_message_2">পুরানো অ্যাপগুলিতে নতুন কৌশল শেখানো হচ্ছে… 🎩</string>
+    <string name="patcher_message_3">আপনার অ্যাপটিকে একটি ডিজিটাল টিউন-আপ দেওয়া হচ্ছে… 🔧</string>
+    <string name="patcher_message_4">ডিজিটাল জাদু তৈরি হচ্ছে… ☕</string>
+    <string name="patcher_message_5">কফি বিরতির পরামর্শ দেওয়া হচ্ছে… ☕</string>
+    <string name="patcher_message_6">বাইরে তাকান, আবহাওয়া চমৎকার… 🌤️</string>
+    <string name="patcher_message_7">1 এবং 0 সামঞ্জস্য করা হচ্ছে… 🤖</string>
+    <string name="patcher_message_8">ডিজিটাল স্প্যাগেটি খোলা হচ্ছে… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">অনপ্যাচ করা অ্যাপে বাগগুলি ঠিক করছি… 🪲</string>
+    <string name="patcher_message_10">অপেক্ষার যোগ্য দারুণ প্যাচ… ⏳</string>
+    <string name="patcher_message_11">পিক্সেল পালিশ করা হচ্ছে যতক্ষণ না সেগুলো চকচক করে… 💎</string>
+    <string name="patcher_message_12">ক্যাপ্টেন \"প্যাচিং চলছে\" চিহ্ন বন্ধ না করা পর্যন্ত অনুগ্রহ করে আপনার আসনে বসে থাকুন… 💺✈️</string>
+    <string name="patcher_message_13">আপনার প্যাচ করা অ্যাপ রান্না হচ্ছে, গরম এবং তাজা… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">বাইটকোডের সাথে ভদ্রভাবে আলোচনা করা হচ্ছে… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">সমস্ত সিস্টেম স্বাভাবিক… প্যাচিং ট্র্যাজেক্টরি স্থিতিশীল… 🚀</string>
+    <string name="patcher_message_16">অতিরিক্ত শক্তি নিংড়ে বের করছি, ডিজিটাল লেবু থেকে রস নিংড়ানোর মতো… 🍋</string>
+    <string name="patcher_message_17">অ্যাপটিকে তার নতুন, উন্নততর সত্তা গ্রহণ করতে উৎসাহিত করছি… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">অ্যাপ সুপারপজিশন আনপ্যাচড থেকে প্যাচড-এ পরিবর্তন করছি… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">আপনার অ্যাপের জ্বর হয়েছে, এবং এর একমাত্র প্রতিকার হল আরও প্যাচ… 🩺🔔</string>
+    <string name="patcher_message_20">অর্থহীন কথাগুলো সরিয়ে ফেলা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন… 🗑️</string>
+    <!-- Expert patcher Screen -->
+    <string name="patching_app">অ্যাপ প্যাচ করা হচ্ছে</string>
+    <string name="memory_usage">মেমরি ব্যবহার</string>
+    <string name="cpu_usage">CPU ব্যবহার</string>
+    <string name="storage_io_usage">স্টোরেজ I/O</string>
+    <!-- Patcher Screen - Other hidden strings -->
+    <string name="applying_patches">প্যাচ প্রয়োগ করা হচ্ছে</string>
+    <string name="failed_to_execute_patch">%s প্রয়োগ করতে ব্যর্থ</string>
+    <string name="plugin_activity_dialog_body">এই প্লাগইন চালিয়ে যেতে ব্যবহারকারীর ইন্টারঅ্যাকশন প্রয়োজন</string>
+    <string name="patcher_process_killed_message">সিস্টেমটি প্যাচারকে সম্পন্ন করার আগেই বন্ধ করে দিয়েছে, সাধারণত মেমোরি খালি করতে। অন্য অ্যাপগুলো বন্ধ করুন এবং আবার চেষ্টা করুন</string>
+    <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
+    <string name="patcher_interrupted_message">প্যাচিং শেষ হওয়ার আগেই Morphe বন্ধ হয়ে গিয়েছিল। আবার চেষ্টা করুন</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
+    <string name="patcher_process_crashed_message">প্যাচার শেষ হওয়ার আগেই ক্র্যাশ করেছে। যদি এটি আবার ঘটে, তবে %1$s বন্ধ করুন এবং লগ সহ সমস্যাটি রিপোর্ট করুন</string>
+    <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
+    <string name="patcher_out_of_memory_message">%1$s MB হিপ মেমোরি ব্যবহার করে প্যাচার রান শেষ হয়ে গেছে। এই অ্যাপটি নির্বাচিত প্যাচগুলির জন্য খুব বড়। কম প্যাচ সোর্স সহ প্যাচিং করার চেষ্টা করুন, অথবা কম প্যাচ নির্বাচন করুন</string>
+    <string name="install_app_success">সফলভাবে ইনস্টল করা হয়েছে</string>
+    <string name="install_app_fail">অ্যাপ ইনস্টল করতে ব্যর্থ: %s</string>
+    <string name="install_ignore_signature">তবুও ইনস্টল করুন</string>
+    <string name="install_ignore_signature_description">অ্যাপ ডেটা সংরক্ষণ করে, তবে এটি কেবল তখনই কাজ করে যদি একটি রুট মডিউল অ্যান্ড্রয়েডের স্বাক্ষর যাচাইকরণ নিষ্ক্রিয় করে</string>
+    <string name="uninstall_app_fail">অ্যাপ আনইনস্টল করতে ব্যর্থ: %s</string>
+    <string name="uninstall_app_unverified">জায়গায় রেখে দেওয়া হয়েছে: Morphe নিশ্চিত করতে পারেনি যে ইনস্টল করা অ্যাপটি এর প্যাচ করা বিল্ড</string>
+    <string name="launch_app_unverified">Morphe নিশ্চিত করতে পারেনি যে ইনস্টল করা অ্যাপটি এর প্যাচ করা বিল্ড।</string>
+    <string name="uninstall_timeout">আনইনস্টল করার সময়সীমা উত্তীর্ণ হয়েছে</string>
+    <string name="save_apk_success">APK সেভ করা হয়েছে</string>
+    <string name="saved_app_export_failed">প্যাচ করা অ্যাপ এক্সপোর্ট করতে ব্যর্থ</string>
+    <string name="saved_app_removed_toast">সেভ করা প্যাচ করা অ্যাপ সরানো হয়েছে</string>
+    <string name="saved_app_launch_unavailable">অ্যাপটি খোলার আগে ইনস্টল করুন</string>
+    <string name="package_name">প্যাকেজের নাম</string>
+    <string name="failed_to_mount">মাউন্ট করতে ব্যর্থ: %s</string>
+    <string name="failed_to_unmount">আনমাউন্ট করতে ব্যর্থ: %s</string>
+    <!-- Mini-games -->
+    <string name="mini_games">মিনি-গেমস</string>
+    <string name="mini_games_description">অবসরে সময় কাটানোর জন্য দ্রুত গেম</string>
+    <!-- Short label of the patcher button that opens the mini-games, shared with Cancel and Copy in one row -->
+    <string name="mini_games_short">গেমস</string>
+    <string name="mini_game_score">স্কোর %s</string>
+    <string name="mini_game_best">সেরা %s</string>
+    <string name="mini_game_new_record">নতুন রেকর্ড!</string>
+    <string name="mini_game_game_over">গেম ওভার</string>
+    <string name="mini_game_try_again">আবার চেষ্টা করুন</string>
+    <string name="mini_game_paused">বিরতি</string>
+    <string name="mini_game_resume">এগিয়ে যান</string>
+    <string name="mini_game_restart">নতুন করে শুরু করুন</string>
+    <string name="mini_game_pause">স্থগিত করুন</string>
+    <string name="mini_game_score_label">স্কোর</string>
+    <string name="mini_game_best_label">সেরা</string>
+    <!-- Counts a game keeps besides its score, shown above the field -->
+    <string name="mini_game_level">লেভেল</string>
+    <string name="mini_game_lines">লাইন</string>
+    <string name="mini_game_lives">জীবন</string>
+    <string name="mini_game_flags">পতাকা</string>
+    <string name="mini_game_2048_picker_subtitle">একসাথে মার্জ করার জন্য টাইলস স্লাইড করুন</string>
+    <string name="mini_game_flappy_picker_subtitle">পাইপের মধ্যে দিয়ে উড়তে ট্যাপ করুন</string>
+    <string name="mini_game_flappy_tap_to_start">উড়তে ট্যাপ করুন</string>
+    <string name="mini_game_snake_picker_subtitle">খাবার খান, নিজের সাথে আঘাত করবেন না</string>
+    <string name="mini_game_snake_swipe_to_start">শুরু করতে সোয়াইপ করুন</string>
+    <string name="mini_game_dino_picker_subtitle">ক্যাকটাসের উপর দিয়ে লাফ দিতে ট্যাপ করুন</string>
+    <string name="mini_game_dino_tap_to_start">দৌড়াতে ট্যাপ করুন</string>
+    <string name="mini_game_blocks_picker_subtitle">আকৃতি মিলান, লাইন পরিষ্কার করুন</string>
+    <string name="mini_game_blocks_tap_to_start">ঘোরাতে ট্যাপ করুন, সরাতে সোয়াইপ করুন, ফেলতে নিচে সোয়াইপ করুন</string>
+    <string name="mini_game_bricks_picker_subtitle">বলটি বাউন্স করুন, প্রাচীর পরিষ্কার করুন</string>
+    <string name="mini_game_bricks_tap_to_start">লক্ষ্য করতে টেনে আনুন, ছুড়তে ট্যাপ করুন</string>
+    <string name="mini_game_miner_picker_subtitle">খুলতে ট্যাপ করুন, ফ্ল্যাগ করতে ধরে রাখুন</string>
+    <string name="mini_game_pairs_picker_subtitle">কার্ড উল্টান, মিল খুঁজুন</string>
+    <!-- Settings -->
+    <string name="appearance">রূপ</string>
+    <string name="system">সিস্টেম</string>
+    <!-- Settings - Appearance Tab - Background animation -->
+    <string name="settings_appearance_background">ব্যাকগ্রাউন্ড অ্যানিমেশন</string>
+    <string name="settings_appearance_background_description">অ্যাপের স্ক্রিনগুলির পিছনে যে অ্যানিমেশনটি চলে</string>
+    <string name="settings_appearance_background_circles">বৃত্ত</string>
+    <string name="settings_appearance_background_rings">রিং</string>
+    <string name="settings_appearance_background_mesh">মেশ</string>
+    <string name="settings_appearance_background_space">মহাকাশ</string>
+    <string name="settings_appearance_background_shapes">আকৃতি</string>
+    <string name="settings_appearance_background_snow">তুষার</string>
+    <string name="settings_appearance_background_grid">গ্রিড</string>
+    <string name="settings_appearance_background_particles">কণা</string>
+    <string name="settings_appearance_background_lava">লাভা ল্যাম্প</string>
+    <string name="settings_appearance_background_halloween">হ্যালোইন</string>
+    <string name="settings_appearance_background_fireworks">আতশবাজি</string>
+    <string name="settings_appearance_background_none">কিছু নয়</string>
+    <string name="settings_appearance_background_random">র্যান্ডম</string>
+    <string name="settings_appearance_background_random_interval_launch">চালু করার সময়</string>
+    <string name="settings_appearance_background_random_interval_daily">দৈনিক</string>
+    <string name="settings_appearance_background_random_interval_3days">প্রতি ৩ দিনে</string>
+    <string name="settings_appearance_parallax_effect">প্যারাল্যাক্স ইফেক্ট</string>
+    <string name="settings_appearance_parallax_effect_description">ডিভাইস কাত করলে মসৃণ ব্যাকগ্রাউন্ড স্থানান্তর</string>
+    <string name="settings_appearance_seasonal_themes">মৌসুমি থিম</string>
+    <string name="settings_appearance_seasonal_themes_description">ছুটির দিনগুলোতে উৎসবমুখর ব্যাকগ্রাউন্ড ও শুভেচ্ছা বার্তা</string>
+    <!-- %1$s is a holiday background name, such as Halloween. %2$s is a date, such as November 1 -->
+    <string name="settings_appearance_seasonal_background_notice">মৌসুমি থিম চালু থাকলে %1$s ব্যাকগ্রাউন্ড %2$s পর্যন্ত চালু থাকবে</string>
+    <!-- Settings - Appearance Tab - Theme -->
+    <string name="settings_appearance_display">ডিসপ্লে</string>
+    <string name="settings_appearance_effects">প্রভাবসমূহ</string>
+    <string name="settings_appearance_theme">থিম</string>
+    <string name="settings_appearance_theme_mode">থিম মোড</string>
+    <string name="settings_appearance_system">সিস্টেম</string>
+    <string name="settings_appearance_light">হালকা</string>
+    <string name="settings_appearance_dark">গাঢ়</string>
+    <string name="settings_appearance_dynamic">Material You</string>
+    <string name="settings_appearance_monochrome">মনোক্রোম</string>
+    <string name="settings_appearance_color_style">কালার স্টাইল</string>
+    <string name="settings_appearance_accent_color">অ্যাকসেন্ট রং</string>
+    <string name="settings_appearance_pure_black">খাঁটি কালো</string>
+    <string name="settings_appearance_pure_black_description">খাঁটি কালো ব্যাকগ্রাউন্ড ব্যবহার করে</string>
+    <string name="settings_appearance_color_accents">অ্যাপ এবং উৎসের রং</string>
+    <string name="settings_appearance_color_accents_description">এসেন্টের পরিবর্তে প্রতিটি অ্যাপ এবং সূত্রের রং ব্যবহার করে</string>
+    <string name="settings_appearance_outlines">আউটলাইন</string>
+    <string name="settings_appearance_outlines_description">কার্ড, প্যানেল এবং বাটনের চারপাশে একটি পাতলা কিনারা আঁকে।</string>
+    <string name="settings_appearance_blur">ব্লার</string>
+    <string name="settings_appearance_blur_description">হেডার, বার এবং প্যানেলের নিচে যা স্ক্রল হয় তা ঝাপসা করে</string>
+    <!-- Settings - Appearance Tab - Language Selector -->
+    <string name="settings_appearance_app_language">অ্যাপ্লিকেশনের ভাষা</string>
+    <string name="settings_appearance_app_language_current">বর্তমান ভাষা</string>
+    <string name="settings_appearance_translate">Morphe অনুবাদ করতে সাহায্য করুন</string>
+    <string name="settings_appearance_translations_info_title">কিছু ভাষার অনুবাদ অনুপস্থিত বা অসম্পূর্ণ হতে পারে</string>
+    <!-- Settings - Appearance Tab - Interface Scale -->
+    <string name="settings_appearance_ui_scale">ইন্টারফেস স্কেল</string>
+    <!-- Settings - Appearance Tab - Screens Section -->
+    <string name="settings_appearance_home_screen">হোম স্ক্রিন</string>
+    <string name="settings_appearance_screens">স্ক্রিনসমূহ</string>
+    <string name="settings_appearance_greeting_phrases">শুভেচ্ছা বার্তা</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">একটি অভিবাদন বার্তা দেখায়</string>
+    <string name="settings_appearance_repatch_notice">পুনরায় প্যাচ বিজ্ঞপ্তি</string>
+    <string name="settings_appearance_repatch_notice_description">প্যাচ করা অ্যাপগুলো আপডেট করা গেলে একটি ব্যানার দেখায়</string>
+    <string name="settings_appearance_more_apps_card">আরও অ্যাপ কার্ড</string>
+    <string name="settings_appearance_more_apps_card_description">অ্যাপগুলির নিচে একটি কার্ড দেখায় যা কমিউনিটি প্যাচগুলোর দিকে নিয়ে যায়</string>
+    <string name="settings_appearance_games_button">গেমস বোতাম</string>
+    <string name="settings_appearance_games_button_description">প্যাচিং করার সময় এবং ফলাফলের পাতায় মিনি-গেমসের একটি বোতাম দেখায়</string>
+    <string name="settings_appearance_app_card_colors">কার্ডের রঙ</string>
+    <string name="settings_appearance_app_card_colors_default">ডিফল্ট</string>
+    <string name="settings_appearance_app_card_colors_default_description">প্রতিটি অ্যাপ এবং সোর্সকে নিজস্ব রঙ দিন</string>
+    <string name="settings_appearance_app_card_colors_accent">অ্যাকসেন্ট</string>
+    <string name="settings_appearance_app_card_colors_accent_description">অ্যাপ এবং সোর্স কার্ডের জন্য অ্যাপের অ্যাকসেন্ট রঙ ব্যবহার করুন</string>
+    <string name="settings_appearance_app_card_colors_gradient">গ্রেডিয়েন্ট</string>
+    <string name="settings_appearance_app_card_colors_gradient_description">অ্যাপ কার্ডের জন্য একটি কাস্টম গ্রেডিয়েন্ট ব্যবহার করুন, যা সোর্স কার্ডের জন্য একটি রঙে মিশে যাবে</string>
+    <string name="settings_appearance_app_card_colors_solid">সলিড</string>
+    <string name="settings_appearance_app_card_colors_solid_description">অ্যাপ এবং সোর্স কার্ডের জন্য একটি কাস্টম রঙ ব্যবহার করুন</string>
+    <string name="settings_appearance_app_card_colors_start">শুরু রং</string>
+    <string name="settings_appearance_app_card_colors_middle">মধ্যবর্তী রং</string>
+    <string name="settings_appearance_app_card_colors_end">শেষের রং</string>
+    <string name="settings_appearance_app_card_colors_solid_color">সলিড রং</string>
+    <string name="settings_appearance_app_card_colors_bundle">অ্যাপ বান্ডেল রং</string>
+    <string name="settings_appearance_app_card_colors_bundle_description">এখানে প্রতিটি অ্যাপ বা সোর্সের নিজস্ব রঙ ব্যবহার করুন, যা স্বয়ংক্রিয়ভাবে মানানসই শেডে পরিবর্তিত হবে</string>
+    <!-- Settings - Appearance Tab - App Icon Selector -->
+    <string name="settings_appearance_app_icon_selector_title">অ্যাপ আইকন</string>
+    <string name="settings_appearance_app_icon_selector_description">Morphe আপনার হোম স্ক্রিনে এবং অ্যাপ ড্রয়ারে কেমন দেখায়</string>
+    <string name="settings_appearance_app_icon_default">ডিফল্ট</string>
+    <string name="settings_appearance_app_icon_light_2">স্কাই</string>
+    <string name="settings_appearance_app_icon_light_3">সানসেট</string>
+    <string name="settings_appearance_app_icon_light_4">ল্যাভেন্ডার</string>
+    <string name="settings_appearance_app_icon_light_5">হিমবাহ</string>
+    <string name="settings_appearance_app_icon_light_6">কুয়াশা</string>
+    <string name="settings_appearance_app_icon_light_7">বালি</string>
+    <string name="settings_appearance_app_icon_dark_1">টিল</string>
+    <string name="settings_appearance_app_icon_dark_2">ভয়েড</string>
+    <string name="settings_appearance_app_icon_dark_3">প্লাম</string>
+    <string name="settings_appearance_app_icon_dark_4">মধ্যরাত</string>
+    <string name="settings_appearance_app_icon_dark_5">স্লেট</string>
+    <string name="settings_appearance_app_icon_accent_1">অরোরা</string>
+    <string name="settings_appearance_app_icon_accent_2">কালি</string>
+    <string name="settings_appearance_app_icon_accent_3">কাগজ</string>
+    <string name="settings_appearance_app_icon_accent_4">সন্ধ্যা</string>
+    <string name="settings_appearance_app_icon_background">ব্যাকগ্রাউন্ড</string>
+    <string name="settings_appearance_app_icon_mark">লোগো</string>
+    <string name="settings_appearance_app_icon_mark_color">রং</string>
+    <string name="settings_appearance_app_icon_mark_white">সাদা</string>
+    <string name="settings_appearance_app_icon_mark_black">কালো</string>
+    <string name="settings_appearance_app_icon_change_dialog_title">অ্যাপ আইকন পরিবর্তন করবেন?</string>
+    <!-- %s is the name of the icon picked -->
+    <string name="settings_appearance_app_icon_change_restarts">&lt;b&gt;%s&lt;/b&gt;-এ পরিবর্তন করতে Morphe রিস্টার্ট হবে</string>
+    <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="settings_appearance_app_icon_change_dialog_confirm">আইকন পরিবর্তন করুন</string>
+    <!-- Settings - Advanced Tab - Updates Section -->
+    <string name="settings_advanced_updates_manager_prereleases">প্রি-রিলিজ আপডেট</string>
+    <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
+    <string name="settings_advanced_updates_manager_prereleases_description">নতুন Morphe সংস্করণগুলোতে প্রাথমিক অ্যাক্সেস</string>
+    <string name="settings_advanced_updates_prerelease_warning_title">প্রি-রিলিজ আপডেট সক্রিয় করবেন?</string>
+    <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
+    <string name="settings_advanced_updates_prerelease_warning_message">"Morphe-এর প্রি-রিলিজ সংস্করণগুলো এখনও উন্নয়নাধীন এবং অস্থির হতে পারে।
+
+প্যাচগুলো প্রভাবিত হয় না: প্যাচ উৎস তালিকায় প্রতিটি উৎসের জন্য প্রি-রিলিজ প্যাচ সক্রিয় করুন।"</string>
+    <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
+    <string name="settings_auto_updates">স্বয়ংক্রিয় আপডেট</string>
+    <string name="settings_auto_updates_description">Morphe খোলার সময় আপডেটের ক্ষেত্রে কী করবে। পুল টু রিফ্রেশ সব সময় পরীক্ষা করে</string>
+    <string name="settings_auto_updates_download">স্বয়ংক্রিয়ভাবে ডাউনলোড করুন</string>
+    <string name="settings_auto_updates_download_description">Morphe খোলার সময় আপডেটের জন্য চেক করে এবং যেকোনো নেটওয়ার্কের মাধ্যমে প্যাচ আপডেট ডাউনলোড করে</string>
+    <string name="settings_auto_updates_wifi_only">শুধুমাত্র ওয়াই-ফাই-এ ডাউনলোড করুন</string>
+    <string name="settings_auto_updates_wifi_only_description">মোবাইল ডেটাতে, শুধুমাত্র কী উপলব্ধ তা চেক করে এবং দেখায়</string>
+    <string name="settings_auto_updates_check_only">শুধুমাত্র চেক করুন</string>
+    <string name="settings_auto_updates_check_only_description">উপলব্ধ আপডেটগুলি দেখায় এবং আপনি ট্যাপ করলে সেগুলি ডাউনলোড করে</string>
+    <string name="settings_auto_updates_off">চেক করবেন না</string>
+    <string name="settings_auto_updates_off_description">শুধুমাত্র আপনি রিফ্রেশ করার জন্য পুল করলে চেক করে</string>
+    <string name="settings_advanced_updates_background_notifications">ব্যাকগ্রাউন্ড আপডেট নোটিফিকেশন</string>
+    <string name="settings_advanced_updates_background_notifications_description">ব্যাকগ্রাউন্ডে আপডেটের জন্য পর্যায়ক্রমে চেক করুন এবং উপলব্ধ হলে বিজ্ঞপ্তি দিন।</string>
+    <string name="settings_advanced_updates_background_notifications_description_fcm">অ্যাপটি বন্ধ থাকা অবস্থায়ও নতুন রিলিজের জন্য পুশ বিজ্ঞপ্তি।</string>
+    <string name="settings_system_notifications_categories">বিজ্ঞপ্তি বিভাগ</string>
+    <string name="settings_system_notifications_categories_description">সিস্টেম সেটিংসে বেছে নিন কোন আপডেট আপনাকে বিজ্ঞপ্তি দেবে</string>
+    <string name="settings_advanced_update_interval">আপডেট চেকের ব্যবধান</string>
+    <string name="settings_advanced_update_interval_hourly">প্রতি ঘণ্টায়</string>
+    <string name="settings_advanced_update_interval_daily">প্রতিদিন</string>
+    <string name="settings_advanced_update_interval_weekly">সাপ্তাহিক</string>
+    <string name="settings_advanced_update_interval_monthly">মাসিক</string>
+    <string name="settings_advanced_update_interval_battery_warning">Xiaomi, Huawei, Samsung এবং OnePlus-এর মতো যেসব ডিভাইসে ব্যাকগ্রাউন্ড অ্যাপ সীমিত করা থাকে, সেখানে ব্যাকগ্রাউন্ড চেক নির্ভরযোগ্যভাবে কাজ নাও করতে পারে</string>
+    <string name="settings_advanced_external_batch_patch">বাহ্যিক ট্রিগার করার অনুমতি দিন</string>
+    <string name="settings_advanced_external_batch_patch_description">অটোমেশন অ্যাপগুলোকে ব্যাচ প্যাচিং শুরু করতে দেয়</string>
+    <string name="external_batch_patch_title">ব্যাচ প্যাচিং শুরু করবেন?</string>
+    <string name="external_batch_patch_description">%s Morphe কে অ্যাপগুলি প্যাচ এবং ইনস্টল করতে চায়</string>
+    <string name="external_batch_patch_trust_caller">সর্বদা এই অ্যাপটিকে অনুমতি দিন</string>
+    <string name="external_batch_patch_unknown_caller">একটি অজানা অ্যাপ</string>
+    <!-- Notification content -->
+    <string name="notification_bundle_update_title">নতুন প্যাচ পাওয়া গেছে</string>
+    <string name="notification_update_text">সংস্করণ %s ডাউনলোড করার জন্য প্রস্তুত</string>
+    <string name="notification_bundle_update_text_unversioned">Morphe খুলে আপডেট করতে ট্যাপ করুন</string>
+    <string name="notification_permission_dialog_title">নোটিফিকেশন অনুমতি দিন</string>
+    <string name="notification_permission_dialog_description">ব্যাকগ্রাউন্ডে আপডেট উপলব্ধ হলে আপনাকে জানাতে Morphe-এর বিজ্ঞপ্তির অনুমতি প্রয়োজন</string>
+    <string name="notification_post_patch_dialog_title">আপডেট উপলব্ধ হলে আপনি কি বিজ্ঞপ্তি পেতে চান?</string>
+    <string name="notification_channel_manager_updates">Morphe আপডেট</string>
+    <string name="notification_channel_manager_updates_description">নতুন Morphe রিলিজ সম্পর্কে বিজ্ঞপ্তি</string>
+    <string name="notification_channel_patch_updates">প্যাচ আপডেট</string>
+    <string name="notification_channel_patch_updates_description">নতুন প্যাচ রিলিজ সম্পর্কে বিজ্ঞপ্তি</string>
+    <string name="notification_channel_patcher_description">Morphe ব্যাকগ্রাউন্ডে কোনো অ্যাপ প্যাচ করার সময় দেখানো হয়</string>
+    <string name="notification_channel_patching_results">প্যাচিং ফলাফল</string>
+    <string name="notification_channel_patching_results_description">যখন প্যাচিং শেষ হয় বা Morphe ব্যাকগ্রাউন্ডে থাকা অবস্থায় কোনো ইনস্টলেশন আপনার জন্য অপেক্ষা করে</string>
+    <string name="notification_channel_mounted_apps">মাউন্ট করা অ্যাপগুলো</string>
+    <string name="notification_channel_mounted_apps_description">যখন অন্য কোনো সংস্করণ একটি মাউন্ট করা অ্যাপকে প্রতিস্থাপন করেছে এবং এর প্যাচটি আর প্রযোজ্য নয়</string>
+    <string name="notification_mount_replaced_title">%1$s আর প্যাচ করা নেই</string>
+    <string name="notification_mount_replaced_text">v%1$s প্যাচ করা v%2$s-কে প্রতিস্থাপন করেছে। এটি পুনরুদ্ধার করতে Morphe খুলুন</string>
+    <!-- Settings - Advanced Tab - Expert settings Section -->
+    <string name="settings_advanced_expert_mode">এক্সপার্ট মোড</string>
+    <string name="settings_advanced_expert_mode_description">উন্নত প্যাচিং সেটিংস এবং প্যাচ বিকল্পগুলি আনলক করে</string>
+    <string name="settings_advanced_expert_mode_dialog_title">এক্সপার্ট মোড সক্ষম করবেন?</string>
+    <string name="settings_advanced_expert_mode_dialog_message">এক্সপার্ট মোড প্যাচ কীভাবে প্রয়োগ হবে তার উপর বেশি নিয়ন্ত্রণ দেয়, কিন্তু এক্সপার্ট মোডে ভুল সেটিংস অ্যাপটিকে অকার্যকর করে দিতে পারে</string>
+    <string name="settings_advanced_strip_unused_libs">ডিভাইসের আর্কিটেকচারের জন্য অপ্টিমাইজ করুন</string>
+    <string name="settings_advanced_strip_unused_libs_description">প্যাচ করা অ্যাপ এবং সেভ করা অরিজিনাল থেকে অব্যবহৃত নেটিভ লাইব্রেরি এবং APK স্প্লিটগুলি সরিয়ে ফেলে</string>
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">অ্যাক্সেস টোকেনসমূহ</string>
+    <string name="settings_advanced_github_pat_summary">পুল রিকোয়েস্টের সোর্স এবং প্রাইভেট রিপজিটরিগুলি আনলক করে</string>
+    <string name="settings_advanced_github_pat_description">পুল রিকোয়েস্টের সোর্স, প্রাইভেট রিপজিটরি এবং উচ্চতর গিটহাব রেট লিমিটের জন্য</string>
+    <string name="settings_advanced_gitlab_pat_description">প্রাইভেট GitLab রিপোজিটরির সোর্সগুলোর জন্য</string>
+    <string name="settings_advanced_github_pat_configured">টোকেন কনফিগার করা হয়েছে</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">%s-এ একটি টোকেন তৈরি করুন</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">%1$s ওপেন করে %2$s স্কোপটি আগে থেকেই নির্বাচন করে রাখা হয়েছে</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">%s-এর মাধ্যমে যাচাই করা হচ্ছে…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">%1$s-এ %2$s হিসেবে সাইন-ইন করা হয়েছে</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s এই টোকেনটি প্রত্যাখ্যান করেছে। এটি মেয়াদোত্তীর্ণ হয়ে থাকতে পারে বা বাতিল করা হয়ে থাকতে পারে</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">এই টোকেনটি যাচাই করার জন্য %s-এর সাথে যোগাযোগ করা সম্ভব হয়নি</string>
+    <string name="settings_advanced_github_pat_export_include_label">সেটিংস এক্সপোর্টে অন্তর্ভুক্ত করুন</string>
+    <string name="settings_advanced_access_token_export_include_supporting">রপ্তানি করা Morphe সেটিংসে আপনার টোকেনগুলো যোগ করে</string>
+    <string name="settings_advanced_access_token_export_warning">আপনার টোকেনগুলো শেয়ার করবেন না। আপনি যদি সেটিংসে এক্সপোর্টে এগুলো অন্তর্ভুক্ত করেন, তবে ফাইলটি গোপন রাখুন কারণ এতে টোকেনগুলো থাকে</string>
+    <!-- Settings - Advanced Tab - Patch Options Section -->
+    <string name="settings_advanced_patch_options">প্যাচ বিকল্পগুলি</string>
+    <string name="settings_advanced_patch_options_restart_message">প্যাচ বিকল্প পরিবর্তন কার্যকর করতে অ্যাপটি পুনরায় প্যাচ করতে হবে</string>
+    <string name="settings_advanced_patch_options_expert_mode_notice">এক্সপার্ট মোডে প্যাচ বিকল্পগুলি প্যাচিং প্রক্রিয়ার সময় উপলব্ধ থাকবে</string>
+    <string name="settings_advanced_patch_options_loading">প্যাচ বিকল্পগুলি লোড করা হচ্ছে…</string>
+    <string name="settings_advanced_patch_options_waiting_for_source">প্যাচ সোর্সটি আপডেট হওয়ার জন্য অপেক্ষা করুন</string>
+    <string name="settings_advanced_patch_options_load_error">প্যাচ বিকল্পগুলি লোড করা ব্যর্থ হয়েছে</string>
+    <string name="settings_advanced_patch_options_no_available">কোনো বিকল্প উপলব্ধ নেই</string>
+    <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
+    <string name="settings_advanced_patch_options_custom_branding">কাস্টম ব্র্যান্ডিং</string>
+    <string name="settings_advanced_patch_options_custom_branding_description">অ্যাপের ডিসপ্লে নাম পরিবর্তন করে।</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_name">অ্যাপের নাম</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_name_hint">কাস্টম নাম লিখুন</string>
+    <string name="settings_advanced_patch_options_path_gone">এই ফোল্ডারটি আর পড়া যায় না। এটি আবার নির্বাচন করুন বা সাফ করুন, অন্যথায় প্যাচিং বন্ধ হয়ে যাবে এবং এটি সম্পর্কে জিজ্ঞাসা করবে।</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon">অ্যাপ আইকন</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_description">অ্যাপটি যে আইকন দিয়ে প্যাচ করা হয়েছে, এটি সেখানেও ব্যবহৃত হয় যেখানে পরবর্তীতে পরিবর্তন করা সম্ভব নয়, যেমন Android Auto</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_needs_folder">কাস্টম অ্যাপ আইকনটির জন্য আইকনের ছবিসহ একটি ফোল্ডার প্রয়োজন।</string>
+    <string name="settings_advanced_patch_options_custom_branding_custom_icon">কাস্টম আইকন</string>
+    <string name="settings_advanced_patch_options_custom_branding_custom_icon_instruction">"কাস্টম আইকন হিসাবে ব্যবহার করার জন্য ছবিসহ একটি ফোল্ডার।
+
+ডিভাইসের DPI অনুযায়ী ফোল্ডারে নিচের ফোল্ডারগুলোর এক বা একাধিক থাকতে হবে:
+- mipmap-mdpi
+- mipmap-hdpi
+- mipmap-xhdpi
+- mipmap-xxhdpi
+- mipmap-xxxhdpi
+
+প্রতিটি ফোল্ডারে নিচের সব ফাইল থাকতে হবে:
+morphe_adaptive_background_custom.png
+morphe_adaptive_foreground_custom.png
+
+ছবির মাপ নিচের মতো হতে হবে:
+- mipmap-mdpi: 108x108 px
+- mipmap-hdpi: 162x162 px
+- mipmap-xhdpi: 216x216 px
+- mipmap-xxhdpi: 324x324 px
+- mipmap-xxxhdpi: 432x432 px
+
+ঐচ্ছিকভাবে, পাথে একটি 'drawable' ফোল্ডার থাকতে পারে যাতে একটি মনোক্রোম আইকন ফাইল থাকবে:
+morphe_adaptive_monochrome_custom.xml
+
+ঐচ্ছিকভাবে, পাথে নিচের যেকোনো একটি ফরম্যাটে একটি নোটিফিকেশন আইকন থাকতে পারে:
+- 'drawable'-এ XML vector drawable:
+  morphe_notification_icon_custom.xml
+- 'drawable-dpi' ফোল্ডারগুলোতে PNG raster ছবি:
+  drawable-mdpi/morphe_notification_icon_custom.png (24x24 px)
+  drawable-hdpi/morphe_notification_icon_custom.png (36x36 px)
+  drawable-xhdpi/morphe_notification_icon_custom.png (48x48 px)
+  drawable-xxhdpi/morphe_notification_icon_custom.png (72x72 px)
+  drawable-xxxhdpi/morphe_notification_icon_custom.png (96x96 px)"</string>
+    <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
+    <string name="settings_advanced_patch_options_custom_header">কাস্টম হেডার লোগো</string>
+    <string name="settings_advanced_patch_options_custom_header_description">হেডার লোগো পরিবর্তন করে।</string>
+    <string name="settings_advanced_patch_options_custom_header_instruction">"কাস্টম হেডার লোগো হিসেবে ব্যবহারের জন্য ছবি সম্বলিত ফোল্ডার।
+
+ডিভাইসের DPI অনুসারে ফোল্ডারটিতে নিচের ফোল্ডারগুলোর এক বা একাধিক থাকতে হবে:
+- drawable-hdpi
+- drawable-xhdpi
+- drawable-xxhdpi
+- drawable-xxxhdpi
+
+প্রতিটি ফোল্ডারে নিচের সব ফাইল থাকতে হবে:
+morphe_header_custom_light.png
+morphe_header_custom_dark.png
+
+ছবির মাপ হতে হবে নিচের মতো:
+- drawable-hdpi: 194x72 px
+- drawable-xhdpi: 258x96 px
+- drawable-xxhdpi: 387x144 px
+- drawable-xxxhdpi: 512x192 px"</string>
+    <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
+    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">শর্টস অ্যাপ শর্টকাট লুকান</string>
+    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">লঞ্চার লং-প্রেস মেনু থেকে শর্টস সরিয়ে দেয়।</string>
+    <string name="settings_advanced_patch_options_hide_shorts_widget">শর্টস উইজেট লুকান</string>
+    <string name="settings_advanced_patch_options_hide_shorts_widget_description">লঞ্চার উইজেট থেকে শর্টস বোতাম সরিয়ে দেয়।</string>
+    <!-- Settings - System Tab - Installer Section -->
+    <string name="installer">ইনস্টলার</string>
+    <string name="installer_settings_title">ডিফল্ট ইনস্টলার</string>
+    <string name="settings_installation">ইনস্টলেশন</string>
+    <string name="installer_title">ইনস্টলার নির্বাচন করুন</string>
+    <string name="installer_internal_description">অ্যান্ড্রয়েড প্যাকেজ ইনস্টলার ব্যবহার করে।</string>
+    <string name="installer_play_store_description">সিস্টেম ইনস্টলার ব্যবহার করে এবং গুগল প্লে স্টোরকে ইনস্টল সোর্স হিসেবে সেট করতে অনুরোধ করে</string>
+    <string name="installer_root_description">রুট-এর সাহায্যে নিঃশব্দে ইনস্টল করে</string>
+    <string name="installer_root_play_store_description">রুট ব্যবহার করে নিঃশব্দে ইনস্টল করে এবং গুগল প্লে স্টোরকে ইনস্টল উৎস হিসেবে সেট করে</string>
+    <string name="installer_shizuku_description">Shizuku বা Sui ব্যবহার করে নিঃশব্দে ইনস্টল করে।</string>
+    <string name="installer_shizuku_play_store_description">শিজুকু অথবা সুই এর মাধ্যমে নিঃশব্দে ইনস্টল করে এবং গুগল প্লে স্টোরকে ইনস্টল উৎস হিসেবে সেট করে</string>
+    <string name="installer_option_none">কোনো ফলব্যাক নেই</string>
+    <string name="installer_none_description">কোনও ফলব্যাক ইনস্টলার কনফিগার করা নেই</string>
+    <string name="installer_status_requires_root">রুট অ্যাক্সেস প্রয়োজন</string>
+    <string name="installer_status_not_supported">এই ক্রিয়ার জন্য সমর্থিত নয়</string>
+    <string name="installer_status_shizuku_not_installed">এই বিকল্প ব্যবহার করতে Shizuku বা Sui ইনস্টল করুন</string>
+    <string name="installer_status_shizuku_not_running">Shizuku বা Sui শুরু করুন এবং আবার চেষ্টা করুন</string>
+    <string name="installer_status_shizuku_permission">Morphe-কে Shizuku অ্যাপ থেকে অনুমতি দিন</string>
+    <string name="installer_mount_warning_install">প্যাচ মোড root mount-এ সেট করা আছে। এই সেভ করা অ্যাপটি mount ব্যবহার করে ইনস্টল করা হয়নি</string>
+    <string name="mount_version_mismatch_message">স্টক অ্যাপের ভার্সন (%2$s) প্যাচ করা অ্যাপের ভার্সনের (%1$s) সাথে মেলে না। মিলে যাওয়া স্টক ভার্সনটি মাউন্ট করুন, তারপর আবার চেষ্টা করুন</string>
+    <string name="mount_stock_restore_failed_message">অ্যান্ড্রয়েড সংরক্ষিত মূল APK প্রত্যাখ্যান করেছে। মিলে যাওয়া স্টক সংস্করণ ইনস্টল করুন, তারপর আবার মাউন্ট করার চেষ্টা করুন।</string>
+    <string name="mount_stock_mismatch_message">ইনস্টল করা অ্যাপটি মূল অ্যাপ নয়। মূল APK বেছে নিন অথবা স্টক সংস্করণটি পুনরায় ইনস্টল করুন, তারপর আবার Mount করার চেষ্টা করুন</string>
+    <string name="installer_status_shizuku_unsupported">ইনস্টল করা Shizuku ভার্সন সমর্থিত নয়</string>
+    <string name="installer_action_open_shizuku">Shizuku খুলুন</string>
+    <string name="installer_hint_generic">ইনস্টলেশন ব্যর্থ হয়েছে। আবার চেষ্টা করুন বা ভিন্ন ইনস্টলার ব্যবহার করুন</string>
+    <string name="installer_hint_conflict">এই প্যাকেজ নামের আরেকটি অ্যাপ ইতিমধ্যে ইনস্টল করা আছে। এগিয়ে যাওয়ার আগে সেটি আনইনস্টল করুন</string>
+    <string name="installer_hint_conflict_system">এই প্যাকেজ নামের একটি সিস্টেম অ্যাপ ইনস্টল করা আছে, এবং সিস্টেম অ্যাপ আনইনস্টল করা যায় না। এটিকে নিজস্ব প্যাকেজ নামের অধীনে প্যাচ করুন, অথবা রুট দিয়ে মাউন্ট করুন</string>
+    <string name="installer_hint_conflict_elsewhere">এই অ্যাপটির একটি ভিন্নভাবে স্বাক্ষরিত কপি অন্য প্রোফাইলে ইনস্টল করা আছে, যেমন একটি ওয়ার্ক প্রোফাইল বা প্রাইভেট স্পেস। এটি এমন একটি অ্যাপও হতে পারে যা ডেটা রেখে আনইনস্টল করা হয়েছে। এগিয়ে যেতে সেই কপিটি সরিয়ে ফেলুন</string>
+    <string name="installer_hint_conflict_permissions">এই অ্যাপগুলো এই অ্যাপটির সাথে অনুমতি শেয়ার করে এবং ভিন্নভাবে স্বাক্ষরিত: %s। সেগুলো আনইনস্টল করুন, অথবা এই অ্যাপটিকে নিজস্ব প্যাকেজ নামের অধীনে প্যাচ করুন</string>
+    <string name="installer_hint_conflict_permissions_unremovable">এই অ্যাপগুলো এই অ্যাপটির সাথে পারমিশন শেয়ার করে এবং ভিন্নভাবে সাইন করা হয়েছে: %s। কিছু অ্যাপ এখান থেকে আনইনস্টল করা যাবে না, তাই এই অ্যাপটিকে নিজস্ব প্যাকেজ নামের অধীনে প্যাচ করুন</string>
+    <string name="installer_confirm_notification_title">ইনস্টলেশন নিশ্চিত করুন</string>
+    <string name="installer_confirm_notification_text">প্যাচ করা অ্যাপটি ইনস্টল শেষ করতে ট্যাপ করুন</string>
+    <string name="installer_reopen">ইনস্টলার খুলুন</string>
+    <string name="installer_external_launched">%s খোলা হচ্ছে…</string>
+    <string name="installer_external_timeout">%s ইনস্টলেশন নিশ্চিত করেনি। অন্য অ্যাপটি পরীক্ষা করুন এবং পুনরায় চেষ্টা করুন</string>
+    <string name="installer_external_success">%s সফল ইনস্টলেশনের খবর দিয়েছে</string>
+    <string name="installer_unavailable_title">%s অনুপলব্ধ</string>
+    <string name="installer_unavailable_message">আপনার পছন্দের ইনস্টলার (%s) বর্তমানে অনুপলব্ধ। আপনি সমস্যাটি ঠিক করে আবার চেষ্টা করতে পারেন, অথবা পরিবর্তে স্ট্যান্ডার্ড ইনস্টলার ব্যবহার করতে পারেন</string>
+    <string name="installer_unavailable_shizuku_hint">নিশ্চিত করুন যে শিজুকু চালু আছে এবং এই অ্যাপকে অনুমতি দেওয়া হয়েছে</string>
+    <string name="installer_choose_another">অন্য ইনস্টলার বেছে নিন</string>
+    <string name="installer_play_store_warning_title">প্লে স্টোর হিসাবে ইনস্টল করবেন?</string>
+    <string name="installer_play_store_warning_message">প্যাচ করা অ্যাপটি Google Play Store থেকে ইনস্টল করা হয়েছে হিসেবে গণ্য করা হবে। এটি Android Auto-এর মতো পরিষেবাগুলিকে প্লে স্টোর অ্যাপ হিসেবে চিনতে সাহায্য করতে পারে, তবে প্রতিটি অ্যাপ বা ডিভাইসের জন্য এটি নিশ্চিত নয়। Android সংস্করণ, ROM, ডিভাইসের ব্র্যান্ড এবং অ্যাপ-নির্দিষ্ট চেকের উপর নির্ভর করে আচরণ ভিন্ন হতে পারে।</string>
+    <string name="installer_play_store_warning_risk">প্লে স্টোর প্যাচ করা অ্যাপের জন্য আপডেট দিতে পারে। সেই আপডেট ইনস্টল করলে, এটি আসল সংস্করণ দিয়ে প্যাচ করা APK প্রতিস্থাপন করবে এবং প্যাচগুলি সরিয়ে দেবে। আপডেট করার জন্য অনুরোধ করা হলে, অ্যাপের প্লে স্টোর পৃষ্ঠায় তিনটি ডট মেনুতে আলতো চাপুন এবং \"আপডেট বন্ধ করুন\" নির্বাচন করুন।</string>
+    <string name="installer_play_store_warning_continue">আমি বুঝতে পেরেছি, চালিয়ে যান</string>
+    <string name="installer_play_store_mode">Play Store হিসাবে ইনস্টল করুন</string>
+    <string name="installer_play_store_mode_description">Google Play Store-কে ইনস্টলেশনের উৎস হিসেবে চিহ্নিত করে</string>
+    <string name="settings_section_patch_mode">প্যাচ মোড</string>
+    <string name="settings_patch_mode_ask">প্রতিবার জিজ্ঞাসা করুন</string>
+    <string name="settings_patch_mode_ask_description">প্রতিটি অ্যাপ প্যাচ করার আগে এটি root mount নাকি স্ট্যান্ডার্ড ইনস্টলের জন্য প্যাচ করতে হবে তা জিজ্ঞাসা করে</string>
+    <string name="settings_section_after_patching">প্যাচ করার পর</string>
+    <string name="settings_after_patching_install">স্বয়ংক্রিয়ভাবে ইনস্টল করুন</string>
+    <string name="settings_after_patching_ask">কোন ইনস্টলার ব্যবহার করবেন তা জিজ্ঞাসা করুন</string>
+    <string name="settings_after_patching_ask_description">প্রতিবার অ্যাপ ইনস্টল করার সময় কোন ইনস্টলার ব্যবহার করতে হবে তা জিজ্ঞাসা করে</string>
+    <string name="settings_after_patching_manual">ম্যানুয়ালি ইনস্টল করুন</string>
+    <string name="settings_after_patching_manual_description">আপনি Install ট্যাপ করার পর ডিফল্ট ইনস্টলারের মাধ্যমে ইনস্টল করে</string>
+    <string name="settings_nomount_only">শুধুমাত্র NoMount</string>
+    <string name="settings_nomount_only_description">অ্যাপগুলোকে শুধুমাত্র NoMount দিয়ে মাউন্ট করে এবং কখনোই বাইন্ড মাউন্টে ফিরে যায় না, ফলে NoMount ছাড়া সেগুলো আনমাউন্টেড থাকে</string>
+    <string name="settings_auto_install_with_shizuku_description">প্যাচিং সম্পন্ন হওয়ার সাথে সাথে প্যাচযুক্ত APK ইনস্টল বা মাউন্ট করে</string>
+    <string name="settings_auto_uninstall_with_shizuku">সংঘাত হলে স্বয়ংক্রিয়ভাবে আনইনস্টল করুন</string>
+    <string name="settings_auto_uninstall_with_shizuku_description">সিগনেচার সংঘাতে বিদ্যমান অ্যাপটি আনইনস্টল করে। এতে অ্যাপের ডেটা মুছে যেতে পারে</string>
+    <string name="settings_ignore_install_target_rules">ইনস্টল টার্গেটের শর্তাবলী উপেক্ষা করুন</string>
+    <string name="settings_ignore_install_target_rules_description">ইনস্টল টার্গেটের প্রয়োজনীয় প্যাচগুলো বন্ধ করতে এবং এটি যা বাতিল করে সেগুলো চালু করার অনুমতি দেয়। প্যাচ করা অ্যাপটি কাজ নাও করতে পারে</string>
+    <string name="settings_auto_uninstall_warning_title">স্বয়ংক্রিয়ভাবে আনইনস্টল করা কি সক্রিয় করবেন?</string>
+    <string name="settings_auto_uninstall_warning_message">Shizuku স্বয়ংক্রিয় ইনস্টলের সময় যদি Android স্বাক্ষরের সংঘাত রিপোর্ট করে, তাহলে Morphe প্যাচ করা APK ইনস্টল করার আগে বিদ্যমান অ্যাপটি আনইনস্টল করবে।</string>
+    <string name="settings_auto_uninstall_warning_risk">এটি অ্যাপের ডেটা মুছে ফেলতে পারে। যদি আনইনস্টল করার পরে প্যাচ করা APK ইনস্টল করতে ব্যর্থ হয়, তাহলে আগের অ্যাপটি সম্ভবত ইতিমধ্যে চলে গেছে।</string>
+    <string name="installer_shizuku_status_action">Shizuku স্ট্যাটাস পরীক্ষা করুন</string>
+    <string name="installer_shizuku_status_title">Shizuku স্ট্যাটাস</string>
+    <string name="installer_shizuku_status_ready">প্রস্তুত</string>
+    <string name="installer_shizuku_status_issue">দৃষ্টি আকর্ষণ প্রয়োজন</string>
+    <string name="installer_shizuku_status_supported">সমর্থিত</string>
+    <string name="installer_shizuku_status_running">চলমান</string>
+    <string name="installer_shizuku_status_permission">অনুমতি</string>
+    <string name="installer_shizuku_status_mode">মোড</string>
+    <string name="installer_shizuku_status_provider">প্রোভাইডার</string>
+    <string name="installer_shizuku_status_granted"> মঞ্জুর করা হয়েছে</string>
+    <string name="installer_shizuku_status_missing">অনুপলব্ধ</string>
+    <string name="installer_shizuku_request_permission">অনুমতি দিন</string>
+    <string name="installer_shizuku_install_fail">Shizuku ইনস্টল ব্যর্থ হয়েছে: %s</string>
+    <string name="installer_shizuku_install_fail_with_details">"Shizuku ইনস্টল ব্যর্থ হয়েছে: %1$s
+
+বিস্তারিত: %2$s"</string>
+    <string name="installer_shizuku_error_permission">Shizuku অনুমতি অনুপস্থিত। Morphe-কে অনুমতি দিন এবং পুনরায় চেষ্টা করুন।</string>
+    <string name="installer_shizuku_error_timeout">Shizuku কোনো ইনস্টল ফলাফল প্রদান করেনি। নিশ্চিত করুন এটি এখনও চলছে এবং পুনরায় চেষ্টা করুন।</string>
+    <string name="installer_shizuku_error_downgrade">Android এটি ব্লক করেছে কারণ এটি ইনস্টল করা অ্যাপটিকে ডাউনগ্রেড করবে।</string>
+    <string name="installer_shizuku_error_signature">Android এটি ব্লক করেছে কারণ ইনস্টল করা অ্যাপটির একটি ভিন্ন স্বাক্ষর রয়েছে।</string>
+    <string name="installer_shizuku_error_invalid_apk">Android এই APK পড়তে পারেনি।</string>
+    <string name="installer_shizuku_error_user_profile">সিস্টেম এই ইনস্টলটি ব্লক করেছে। Xiaomi এবং অনুরূপ ডিভাইসে, ডেভেলপার বিকল্পগুলিতে \"USB এর মাধ্যমে ইনস্টল করুন\" চালু করুন। একটি কাজের প্রোফাইলে, নীতি দ্বারা ইনস্টলেশন সীমাবদ্ধ হতে পারে</string>
+    <!-- Settings - System Tab - Performance Section -->
+    <string name="settings_system_battery_optimization">ব্যাটারি অপটিমাইজেশন</string>
+    <string name="settings_system_battery_optimization_description">অ্যাপটি মিনিমাইজ করা হলে প্যাচার চালু রাখে।</string>
+    <string name="settings_system_process_runtime">প্যাচার রানটাইম</string>
+    <string name="settings_system_jvm_runtime_enable">এমবেডেড VM ব্যবহার করুন</string>
+    <string name="settings_system_jvm_runtime_description">Morphe-এর নিজস্ব Java VM-এ প্যাচ করুন, যা আরও বেশি মেমরি ব্যবহার করতে পারে। অ্যান্ড্রয়েডের রানটাইম ব্যবহার করতে এটি বন্ধ করুন</string>
+    <string name="settings_system_jvm_runtime_unavailable">ARM অথবা ৬৪-বিট x86 ডিভাইস প্রয়োজন</string>
+    <string name="settings_system_patcher_completion_sound">সম্পূর্ণ হওয়ার শব্দ</string>
+    <string name="settings_system_patcher_completion_sound_description">প্যাচিং শেষ হলে সাফল্য বা ব্যর্থতার জন্য একটি স্বতন্ত্র সুর বাজায়</string>
+    <!-- Settings - System Tab - Notifications Section -->
+    <string name="settings_system_notifications">বিজ্ঞপ্তি</string>
+    <string name="settings_system_notifications_description">Morphe আপনাকে কীভাবে অবহিত রাখে</string>
+    <string name="settings_system_notifications_success_sound">সাফল্যের শব্দ</string>
+    <string name="settings_system_notifications_error_sound">ব্যর্থতার শব্দ</string>
+    <string name="settings_system_notifications_sound_default">ডিফল্ট</string>
+    <string name="settings_system_notifications_sound_picker_title">শব্দ উৎস নির্বাচন করুন</string>
+    <string name="settings_system_notifications_sound_pick_ringtone">সিস্টেম শব্দ</string>
+    <string name="settings_system_notifications_sound_pick_file">ফাইল থেকে নির্বাচন করুন</string>
+    <string name="settings_system_notifications_sound_reset">ডিফল্টে রিসেট করুন</string>
+    <string name="settings_system_notifications_ringtone_picker_title">একটি সুর নির্বাচন করুন</string>
+    <!-- Settings - System Tab - Import and Export Section -->
+    <string name="settings_system_signing_key">স্বাক্ষর কী</string>
+    <string name="settings_system_signing_key_description">প্যাচ করা অ্যাপগুলিকে সাইন করা কী ব্যাকআপ বা রিস্টোর করে</string>
+    <string name="settings_system_signing_key_dialog_description">Morphe প্যাচ করা প্রতিটি অ্যাপ এই কী দিয়ে স্বাক্ষরিত হয়। একটি কপি রাখুন: এটি ছাড়া, প্যাচ করা অ্যাপগুলো কেবল আনইনস্টল করার পরে আপডেট করা যাবে।</string>
+    <string name="settings_system_signing_key_missing">Morphe আপনার প্রথম প্যাচ করার সময় একটি তৈরি করে দেয়</string>
+    <string name="settings_system_signing_key_created">তৈরি হয়েছে %s</string>
+    <string name="settings_system_signing_key_fingerprint">SHA-256 ফিঙ্গারপ্রিন্ট</string>
+    <string name="settings_system_backup_appearance_description">থিম, রঙ এবং ভাষা</string>
+    <string name="settings_system_backup_home_description">গ্রুপ, লুকানো অ্যাপ, সাজানো এবং টগল</string>
+    <string name="settings_system_backup_patching">প্যাচিং এবং ইনস্টল করা</string>
+    <string name="settings_system_backup_patching_description">ইনস্টলার, প্যাচার এবং সংরক্ষিত APK</string>
+    <string name="settings_system_backup_updates_description">প্রি-রিলিজ এবং আপডেট পরীক্ষা</string>
+    <string name="settings_system_backup_sources_description">কাস্টম সোর্স এবং GitHub টোকেন</string>
+    <string name="settings_system_backup_patch_selections_description">প্রতিটি অ্যাপের জন্য নির্বাচিত প্যাচ</string>
+    <string name="settings_system_backup_signing_key_note">স্বাক্ষর কী আলাদাভাবে ব্যাকআপ করা হয়</string>
+    <string name="settings_system_import_keystore_dialog_title">কীস্টোরের শংসাপত্র লিখুন</string>
+    <string name="settings_system_import_keystore_dialog_description">এটি আমদানি করতে কীস্টোরের শংসাপত্র লিখতে হবে</string>
+    <string name="settings_system_import_keystore_dialog_alias_field">ব্যবহারকারীর নাম (উপনাম)</string>
+    <string name="settings_system_import_keystore_dialog_password_field">পাসওয়ার্ড</string>
+    <string name="settings_system_import_keystore_wrong_credentials">কীস্টোরের শংসাপত্র ভুল</string>
+    <string name="settings_system_import_keystore_success">কীস্টোর আমদানি করা হয়েছে</string>
+    <string name="settings_system_import_keystore_failed">কী-স্টোর আমদানি ব্যর্থ হয়েছে</string>
+    <string name="settings_system_export_keystore_success">কী-স্টোর এক্সপোর্ট হয়েছে</string>
+    <string name="settings_system_export_keystore_failed">কীস্টোর এক্সপোর্ট করা যায়নি</string>
+    <string name="settings_system_show_password_field">পাসওয়ার্ড দেখান</string>
+    <string name="settings_system_hide_password_field">পাসওয়ার্ড লুকান</string>
+    <string name="settings_system_morphe_settings">Morphe সেটিংস</string>
+    <string name="settings_system_import_manager_settings_description">আপনার Morphe সেটিংসের ব্যাকআপ এবং পুনরুদ্ধার করে।</string>
+    <string name="settings_system_export_manager_settings_title">Morphe সেটিংস রপ্তানি করুন</string>
+    <string name="settings_system_export_manager_settings_description">আপনার বাছাই করা সেটিংসগুলি একটি ফাইলে সংরক্ষণ করে</string>
+    <string name="settings_system_import_manager_settings_file_description">একটি ব্যাকআপ ফাইল থেকে সেটিংস পুনরুদ্ধার করে</string>
+    <string name="settings_system_auto_backup">স্বয়ংক্রিয় ব্যাকআপ</string>
+    <string name="settings_system_auto_backup_switch">স্বয়ংক্রিয়ভাবে ব্যাকআপ নিন</string>
+    <string name="settings_system_auto_backup_now">এখনই ব্যাকআপ নিন</string>
+    <string name="settings_system_auto_backup_saved">ব্যাকআপ সংরক্ষণ করা হয়েছে</string>
+    <string name="settings_system_auto_backup_interval_description">একটি কপি করার পর পরবর্তী কপি করার আগে Morphe অন্তত এই সময়ের জন্য অপেক্ষা করে</string>
+    <string name="settings_system_auto_backup_description">আপনার Morphe সেটিংসগুলি আপনার বাছাই করা একটি ফোল্ডারে সংরক্ষণ করে</string>
+    <string name="settings_system_auto_backup_last">শেষ ব্যাকআপ: %s</string>
+    <string name="settings_system_auto_backup_folder">ফোল্ডার</string>
+    <string name="settings_system_auto_backup_folder_name">Morphe ব্যাকআপস</string>
+    <string name="settings_system_auto_backup_folder_failed">এই ফোল্ডারটি ব্যবহার করা সম্ভব হয়নি: %s</string>
+    <string name="settings_system_auto_backup_interval">ব্যাকআপের ব্যবধান</string>
+    <string name="settings_system_auto_backup_signing_key">সাইনিং কী অন্তর্ভুক্ত করুন</string>
+    <string name="settings_system_auto_backup_signing_key_description">সেটিংসের পাশে প্যাচ করা অ্যাপগুলিকে সাইন করার কী-টি সংরক্ষণ করে</string>
+    <string name="settings_system_auto_backup_signing_key_warning_title">সাইনিং কী ব্যাকআপ করবেন?</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">যে কেউ এই ফাইলটি পাবে তারা আপনার প্যাচ করা অ্যাপগুলোর উপর আপডেট সাইন করতে পারবে। ফোল্ডারটি ব্যক্তিগত রাখুন এবং শুধুমাত্র আপনার নিজস্ব ডিভাইসের সাথে শেয়ার করুন</string>
+    <string name="settings_system_auto_backup_footer">কোনো কিছু পরিবর্তন করার পর আপনি যখন Morphe থেকে বের হয়ে যান তখন একটি কপি সংরক্ষিত হয়। সর্বশেষ %s রাখা হয়</string>
+    <string name="settings_system_auto_backup_failed">শেষ ব্যাকআপটি সেভ করা যায়নি। পুনরায় ফোল্ডারটি নির্বাচন করুন</string>
+    <string name="settings_system_import_manager_settings_fail">Morphe সেটিংস আমদানি করতে ব্যর্থ হয়েছে: %s</string>
+    <string name="settings_system_import_manager_settings_success">Morphe সেটিংস আমদানি করা হয়েছে</string>
+    <string name="settings_system_import_manager_settings_mode_title">Morphe সেটিংস আমদানি</string>
+    <string name="settings_system_import_manager_settings_mode_description">আমদানি করা সেটিংস এবং উৎসগুলি কীভাবে প্রয়োগ করা উচিত তা নির্বাচন করুন</string>
+    <string name="settings_system_import_selections_mode_title">প্যাচ নির্বাচন আমদানি করুন</string>
+    <string name="settings_system_import_selections_mode_description">আমদানি করা নির্বাচন এবং প্যাচ অপশনগুলো কীভাবে প্রয়োগ করা হবে তা নির্বাচন করুন</string>
+    <string name="import_mode_replace_title">বিদ্যমান প্রতিস্থাপন করুন</string>
+    <string name="import_mode_replace_description">ব্যাকআপের সাথে হুবহু মিলবে। ব্যাকআপ থেকে অনুপস্থিত আইটেমগুলি সরানো হবে</string>
+    <string name="import_mode_merge_title">বিদ্যমানের সাথে মার্জ করুন</string>
+    <string name="import_mode_merge_description">ব্যাকআপ থেকে অনুপস্থিত আইটেমগুলি যোগ করুন। বিদ্যমান আইটেমগুলি অপরিবর্তিত থাকবে</string>
+    <string name="settings_system_export_manager_settings_fail">Morphe সেটিংস রপ্তানি করতে ব্যর্থ হয়েছে: %s</string>
+    <string name="settings_system_export_manager_settings_success">Morphe সেটিংস রপ্তানি করা হয়েছে</string>
+    <string name="settings_system_export_debug_logs">ডিবাগ লগ এক্সপোর্ট করুন</string>
+    <string name="settings_system_export_debug_logs_description">সমস্যা সমাধানের জন্য সিস্টেম লগ সংরক্ষণ করে।</string>
+    <string name="settings_system_export_debug_logs_export_read_failed">লগ পড়তে ব্যর্থ হয়েছে (প্রস্থান কোড %s)</string>
+    <string name="settings_system_export_debug_logs_export_failed">লগ এক্সপোর্ট করা ব্যর্থ হয়েছে</string>
+    <string name="settings_system_export_debug_logs_export_success">লগ এক্সপোর্ট করা হয়েছে</string>
+    <!-- Settings - System Tab - Files & Storage Section -->
+    <string name="settings_system_apks_size">মোট আকার: %s</string>
+    <string name="settings_system_apks_delete_all_confirm">এটি এখানে দেখানো সংরক্ষিত APK ফাইলগুলি স্থায়ীভাবে মুছে ফেলবে।</string>
+    <string name="settings_system_apks_delete_selected_title">নির্বাচিত APK ফাইলগুলি মুছে ফেলবেন?</string>
+    <string name="settings_system_apks_delete_selected_confirm">এটি নির্বাচিত APK ফাইলগুলি স্থায়ীভাবে মুছে ফেলবে।</string>
+    <string name="settings_system_apks_deleted_all">APK গুলি মুছে ফেলা হয়েছে</string>
+    <string name="settings_system_apks_delete_failed">কিছু APK ফাইল মুছে ফেলা সম্ভব হয়নি</string>
+    <string name="settings_system_apks_export_zip_success">নির্বাচিত APK রপ্তানি করা হয়েছে</string>
+    <string name="settings_system_apks_export_zip_failed">নির্বাচিত APK রপ্তানি করতে ব্যর্থ</string>
+    <!-- Settings - System Tab - Storage Management screen -->
+    <string name="settings_system_storage_management_title">স্টোরেজ ব্যবস্থাপনা</string>
+    <string name="settings_system_storage_management_description">ডিস্ক ব্যবহার দেখায় এবং ক্যাশ করা ফাইল মুছে ফেলে</string>
+    <!-- Shown under how much Morphe takes up. "%1$s" is the space still available on the device, already formatted with its unit. "Free" as in unused, not as in free of charge. -->
+    <string name="settings_system_storage_free">%1$s খালি</string>
+    <string name="settings_system_storage_saved_apks">সংরক্ষিত APK সমূহ</string>
+    <string name="settings_system_storage_caches">ক্যাশ</string>
+    <string name="settings_system_storage_keystore_title">সাইন করার কীস্টোর</string>
+    <string name="settings_system_storage_app_data_title">অ্যাপ ডেটা</string>
+    <string name="settings_system_storage_patch_bundles_title">প্যাচ বান্ডেল</string>
+    <string name="settings_system_storage_http_cache_title">নেটওয়ার্ক ক্যাশে</string>
+    <string name="settings_system_storage_http_cache_description">আপডেটগুলি দ্রুত করার জন্য HTTP প্রতিক্রিয়া ক্যাশে করা হয়েছে</string>
+    <string name="settings_system_storage_installer_cache_title">বাহ্যিক ইনস্টলার ক্যাশে</string>
+    <string name="settings_system_storage_installer_cache_description">তৃতীয় পক্ষের ইনস্টলারে প্রেরণ করা APK অনুলিপি</string>
+    <string name="settings_system_storage_patcher_workspace_title">প্যাচার ওয়ার্কস্পেস</string>
+    <string name="settings_system_storage_patcher_workspace_description">প্যাচার রানটাইম ফাইল এবং পরিত্যক্ত স্ক্র্যাচ ডেটা</string>
+    <string name="settings_system_storage_temporary_title">অস্থায়ী ফাইল</string>
+    <string name="settings_system_storage_temporary_description">প্যাচিংয়ের সময় তৈরি করা কার্যকরী ফাইল</string>
+    <string name="settings_system_storage_clear_all">সমস্ত ক্যাশে পরিষ্কার করুন</string>
+    <string name="settings_system_storage_clear_all_description">উপরে তালিকাভুক্ত প্রতিটি ক্যাশে</string>
+    <string name="settings_system_storage_clear_all_confirm">উপরের প্রতিটি ক্যাশে মুছে ফেলা হবে। অরিজিনাল এবং প্যাচ করা APK গুলি রাখা হবে</string>
+    <string name="settings_system_storage_cleared">%s মুক্ত হয়েছে</string>
+    <string name="settings_system_storage_patch_running_warning">একটি প্যাচ চলছে এবং এটি এই ফাইলগুলি ব্যবহার করছে। এখন সেগুলি পরিষ্কার করলে ব্যর্থ হবে</string>
+    <string name="settings_system_storage_clear_anyway">যাইহোক পরিষ্কার করুন</string>
+    <string name="settings_system_storage_nothing_to_clear">পরিষ্কার করার জন্য কিছু নেই</string>
+    <string name="settings_system_storage_open_app_info_title">Android অ্যাপ স্টোরেজ খুলুন</string>
+    <string name="settings_system_storage_open_app_info_description">সিস্টেম সেটিংসের মাধ্যমে সমস্ত Morphe ডেটা পরিচালনা বা পরিষ্কার করুন</string>
+    <string name="settings_system_save_original_apks_title">মূল APK সমূহ</string>
+    <string name="settings_system_save_original_apks_description">পুনরায় প্যাচ করার সময় মূল APK ব্যবহার করুন, যাতে ফাইলটি আবার নির্বাচন করতে না হয়</string>
+    <string name="settings_system_save_patched_apks_title">প্যাচ করা APK সমূহ রাখুন</string>
+    <string name="settings_system_save_patched_apks_description">পরবর্তীতে এক্সপোর্ট বা পুনরায় ইনস্টল করার জন্য একটি কপি রাখুন</string>
+    <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
+    <string name="settings_system_patched_apks_title">প্যাচ করা APK সমূহ</string>
+    <string name="settings_system_patched_apks_empty">কোনো প্যাচকৃত APK সংরক্ষিত হয়নি</string>
+    <string name="settings_system_patched_apks_delete_title">প্যাচ করা APK মুছে ফেলতে চান?</string>
+    <string name="settings_system_patched_apks_deleted">প্যাচ করা APK মুছে ফেলা হয়েছে</string>
+    <string name="settings_system_patched_apks_delete_all_title">সমস্ত প্যাচ করা APK মুছে ফেলতে চান?</string>
+    <!-- Settings - System Tab - Storage Management - Original APKs Management -->
+    <string name="settings_system_original_apks_title">মূল APK সমূহ</string>
+    <string name="settings_system_original_apks_empty">কোনো মূল APK ফাইল সংরক্ষিত হয়নি</string>
+    <string name="settings_system_original_apks_deleted">মূল APK সফলভাবে মুছে ফেলা হয়েছে</string>
+    <string name="settings_system_original_apks_delete_title">মূল APK মুছে ফেলতে চান?</string>
+    <string name="settings_system_original_apks_delete_notice">নতুন APK প্রদান না করলে আপনি পুনরায় প্যাচ করতে পারবেন না</string>
+    <string name="settings_system_original_apks_delete_all_title">সমস্ত আসল APK মুছে ফেলতে চান?</string>
+    <!-- Settings - System Tab - Storage Management - Patch Selection Management -->
+    <string name="settings_system_patch_selections_title">প্যাচ নির্বাচন</string>
+    <string name="settings_system_patch_selections_description">সংরক্ষিত প্যাচ নির্বাচন, আনইনস্টল করার পরেও ধরে রাখা হয়।</string>
+    <string name="settings_system_patch_selection_reset_all_confirm_title">সব নির্বাচন রিসেট করবেন?</string>
+    <string name="settings_system_patch_selection_reset_selected_confirm_title">নির্বাচিত প্যাকেজ রিসেট করতে চান?</string>
+    <string name="settings_system_patch_selection_reset_source_confirm_title">উৎসের নির্বাচন রিসেট করবেন?</string>
+    <string name="settings_system_patch_selection_total_summary_format">%2$s জুড়ে %1$s</string>
+    <string name="settings_system_patch_selection_source_format">সোর্স #%s</string>
+    <string name="settings_system_patch_selection_reset_all_warning">সব প্যাকেজ এবং উৎসের জন্য সংরক্ষিত প্যাচ নির্বাচনগুলি স্থায়ীভাবে মুছে ফেলবে</string>
+    <string name="settings_system_patch_selection_reset_source_warning">এটি &lt;b&gt;%1$s&lt;/b&gt;-এর জন্য &lt;b&gt;%2$s&lt;/b&gt;-এ সংরক্ষিত প্যাচ নির্বাচনগুলি স্থায়ীভাবে মুছে ফেলবে।</string>
+    <string name="settings_system_patch_selection_reset_selected_warning">এটি নির্বাচিত প্যাকেজগুলির জন্য সমস্ত সংরক্ষিত প্যাচ নির্বাচনগুলি স্থায়ীভাবে মুছে ফেলবে।</string>
+    <string name="settings_system_export_source_data_fail">সোর্স ডাটা এক্সপোর্ট করা ব্যর্থ হয়েছে</string>
+    <string name="settings_system_export_source_data_success">সোর্স ডেটা সফলভাবে এক্সপোর্ট করা হয়েছে</string>
+    <string name="settings_system_import_source_data_fail">উৎস ডাটা আমদানি করতে ব্যর্থ হয়েছে</string>
+    <string name="settings_system_import_source_data_success">উৎস ডাটা সফলভাবে আমদানি করা হয়েছে</string>
+    <string name="settings_system_selected_patches_section">নির্বাচিত প্যাচ</string>
+    <string name="settings_system_no_patches_or_options">কোনো সংরক্ষিত প্যাচ বা বিকল্প নেই</string>
+    <!-- Selection panel: saved selection, sets and copies -->
+    <string name="selection_panel_title">নির্বাচনসমূহ</string>
+    <string name="selection_panel_copy_into">%s-এ কপি করুন</string>
+    <string name="selection_sets_title">সেটসমূহ</string>
+    <string name="selection_set_name">সেটের নাম</string>
+    <string name="selection_set_save">সেট হিসেবে সংরক্ষণ করুন</string>
+    <string name="selection_set_replace">সেট প্রতিস্থাপন করুন</string>
+    <string name="selection_set_saved">%s হিসেবে সংরক্ষিত হয়েছে</string>
+    <string name="selection_set_applied">%s-এ স্যুইচ করা হয়েছে</string>
+    <string name="selection_set_deleted">%s মুছে ফেলা হয়েছে</string>
+    <string name="selection_set_renamed">%s নামে পুনঃনামকরণ করা হয়েছে</string>
+    <string name="selection_set_rename_title">সেটের নাম পরিবর্তন করুন</string>
+    <string name="selection_set_rename_description">অন্য একটি সেটের নাম নিলে সেই সেটটি প্রতিস্থাপিত হবে</string>
+    <string name="selection_set_delete_title">সেটটি কি মুছে ফেলবেন?</string>
+    <string name="selection_set_delete_message">এটি স্থায়ীভাবে %s সেটটি মুছে ফেলবে</string>
+    <string name="copy_selection_empty">কপি করার জন্য আর কোনো সংরক্ষিত নির্বাচন নেই</string>
+    <string name="copy_selection_available_format">%2$s এর মধ্যে %1$s টি উপলব্ধ</string>
+    <!-- Settings - System Tab - Custom file picker -->
+    <string name="settings_system_custom_file_picker">কাস্টম ফাইল পিকার</string>
+    <string name="settings_system_custom_file_picker_description">সিস্টেমের ফাইল পিকারের পরিবর্তে Morphe-এর বিল্ট-ইন ফাইল পিকার ব্যবহার করে</string>
+    <!-- Settings - System Tab - APK download helper -->
+    <string name="settings_system_apk_download_helper">APK ডাউনলোড সহায়ক</string>
+    <string name="settings_system_apk_download_helper_trusted_count">বিশ্বস্ত: %2$d-এর মধ্যে %1$d</string>
+    <string name="settings_system_apk_download_helper_dialog_description">সহায়ক অ্যাপগুলো আপনার জন্য মূল APK ডাউনলোড করতে পারে। ডাউনলোডের নির্দেশাবলীতে কেবলমাত্র এখানে যাদের আপনি বিশ্বাস করেন সেগুলোই দেওয়া হয়।</string>
+    <string name="settings_system_apk_download_helper_trust_title">এই হেল্পারকে বিশ্বাস করবেন?</string>
+    <string name="settings_system_apk_download_helper_warning">APK সহায়ক অ্যাপ থেকে আসে, তাই শুধুমাত্র আপনার জানা অ্যাপগুলোকেই বিশ্বাস করুন। Morphe এখনও প্যাচ করার আগে প্রতিটি ফাইলের প্যাকেজ, সংস্করণ এবং স্বাক্ষর যাচাই করে।</string>
+    <string name="settings_system_apk_download_helper_installed_by">%s দ্বারা ইনস্টল করা হয়েছে</string>
+    <string name="settings_system_apk_download_helper_installed_by_unknown">ইনস্টলার অজানা</string>
+    <string name="settings_system_apk_download_helper_open_directly">তৎক্ষণাৎ হেল্পার ওপেন করুন</string>
+    <string name="settings_system_apk_download_helper_open_directly_description">ডাউনলোড নির্দেশাবলী এড়িয়ে যায় এবং বিশ্বস্ত হেল্পারটি ওপেন করে</string>
+    <string name="settings_system_apk_download_helper_auto_batch">ব্যাচ হিসেবে স্বয়ংক্রিয়ভাবে APK ডাউনলোড করুন</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">কিউ করা প্রতিটি অ্যাপের জন্য তার প্যাচগুলো সমর্থন করে এমন সর্বশেষ সংস্করণটি পরীক্ষা করে এবং সেটি অনুপস্থিত থাকলে বা পুরনো হলে প্রথম বিশ্বস্ত হেল্পারের মাধ্যমে ডাউনলোড করে</string>
+    <!-- File Picker -->
+    <string name="file_picker_no_files">এখানে কোনো ফাইল নেই</string>
+    <string name="file_picker_read_error">এই ডিরেক্টরিটি পড়া সম্ভব নয়</string>
+    <string name="file_picker_internal_storage">অভ্যন্তরীণ স্টোরেজ</string>
+    <string name="file_picker_sd_card">এসডি কার্ড</string>
+    <string name="file_picker_root">রুট (/)</string>
+    <string name="file_picker_storage_access_unavailable">সব ফাইলে অ্যাক্সেস করার অনুমতি দেওয়ার জন্য এই ডিভাইসে কোনো স্ক্রিন নেই। ADB-এর মাধ্যমে এটি অনুমতি দিন: adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
+    <string name="file_picker_storages">স্টোরেজ</string>
+    <string name="file_saver_downloads_failed">Downloads-এ ফাইলটি তৈরি করা সম্ভব হয়নি</string>
+    <string name="file_saver_saving_to_downloads">এই ডিভাইসে কোনো সেভ স্ক্রিন নেই, তাই ফাইলটি %1$s হিসেবে Downloads-এ যাচ্ছে</string>
+    <string name="file_picker_sort_size_desc">সাইজ (বৃহত্তম প্রথমে)</string>
+    <string name="file_picker_sort_size_asc">সাইজ (ক্ষুদ্রতম প্রথমে)</string>
+    <string name="file_picker_sort_date_desc">তারিখ (নতুনতম প্রথমে)</string>
+    <string name="file_picker_sort_date_asc">তারিখ (পুরানো প্রথমে)</string>
+    <string name="file_picker_show_hidden_files">লুকানো ফাইল দেখান</string>
+    <string name="file_picker_new_folder">নতুন ফোল্ডার</string>
+    <string name="file_picker_folder_name">ফোল্ডারের নাম</string>
+    <string name="file_picker_new_folder_description">%1$s-এ তৈরি করা হয়েছে এবং সাথে সাথেই খোলা হয়েছে</string>
+    <string name="file_picker_folder_name_taken">এই নামের কিছু এখানে ইতিমধ্যেই আছে</string>
+    <string name="file_picker_folder_name_invalid">একটি ফোল্ডারের নামে \" * / : &lt; &gt; ? \\ | থাকতে পারবে না</string>
+    <string name="file_picker_new_folder_failed">ফোল্ডারটি তৈরি করা সম্ভব হয়নি</string>
+    <!-- Settings - System Tab - About Section -->
+    <string name="settings_system_about">সম্পর্কে</string>
+    <string name="settings_about_section_project">প্রকল্প</string>
+    <string name="settings_about_section_help">সাহায্য</string>
+    <string name="credits_prior_development">পূর্ববর্তী উন্নয়ন</string>
+    <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
+    <string name="about_component">ম্যানেজার</string>
+    <string name="about_update_available">আপডেট উপলব্ধ: %s</string>
+    <string name="about_up_to_date">আপ-টু-ডেট</string>
+    <string name="about_links">অফিশ্যাল লিংকসমূহ</string>
+    <string name="about_link_donate">দান করুন</string>
+    <string name="about_link_website">ওয়েবসাইট</string>
+    <string name="about_link_translations">অনুবাদ</string>
+    <string name="contributors">অবদানকারী</string>
+    <!-- Periods the contributors are listed for, picked from a menu in the header -->
+    <string name="contributors_all_time">সর্বকালীন</string>
+    <string name="contributors_6_months">৬ মাস</string>
+    <string name="contributors_3_months">৩ মাস</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub প্রোফাইল</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">GitHub-এ তাদের কমিটগুলি খুঁজুন</string>
+    <!-- People who donate to Morphe -->
+    <string name="supporters">সমর্থক</string>
+    <string name="supporters_description">Open Collective-এ ব্যাককাররা</string>
+    <string name="supporters_become">একজন সমর্থক হয়ে উঠুন</string>
+    <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
+    <string name="people_more">এবং আরও %s জন</string>
+    <string name="people_unavailable">তালিকাটি লোড করা যায়নি</string>
+    <string name="opensource_licenses">ওপেন-সোর্স লাইসেন্স</string>
+    <string name="opensource_licenses_description">যে লাইব্রেরিগুলোর উপর Morphe তৈরি হয়েছে</string>
+    <string name="opensource_licenses_search">লাইব্রেরি এবং লাইসেন্স অনুসন্ধান করুন</string>
+    <!-- Easter egg offered after seven taps on the version in the About dialog -->
+    <string name="easter_egg_pill_title">একটি পছন্দ</string>
+    <string name="easter_egg_pill_message">নীল পিলটি নিন এবং বিজ্ঞাপনগুলো ঠিক যেখানে আছে সেখানেই থাকবে। লালটি নিন এবং দেখুন বাইটকোড কত গভীরে যায়।</string>
+    <string name="easter_egg_pill_red">লাল পিল</string>
+    <string name="easter_egg_pill_blue">নীল পিল</string>
+    <string name="easter_egg_pill_red_toast">ম্যাট্রিক্স ব্যাকগ্রাউন্ড আনলক হয়েছে</string>
+    <string name="easter_egg_pill_blue_toast">বিজ্ঞাপনগুলো আপনার জন্য অপেক্ষা করবে</string>
+    <string name="easter_egg_pill_message_again">আপনি ইতিমধ্যে ম্যাট্রিক্সে আছেন। লাল বড়িটি আপনাকে আবার বৃষ্টিতে ফেলে দেয়, নীল বড়িটি আপনাকে জাগিয়ে তোলে।</string>
+    <string name="easter_egg_pill_red_toast_again">আবার বৃষ্টিতে</string>
+    <string name="easter_egg_pill_blue_toast_again">আনপ্লাগড। ফিরে যাওয়ার পথ সবসময় যেখানে ছিল সেখানেই।</string>
+    <!-- Shared strings -->
+    <string name="select_file">ফাইল নির্বাচন করুন</string>
+    <string name="select_files">ফাইল নির্বাচন করুন</string>
+    <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="select_folder">ফোল্ডার নির্বাচন করুন</string>
+    <string name="patches">প্যাচ</string>
+    <string name="home">হোম</string>
+    <string name="settings">সেটিংস</string>
+    <string name="apps">অ্যাপ</string>
+    <!-- Sections the settings page lists, each opening a page of its own. A summary names what the section holds -->
+    <string name="settings_section_patcher">প্যাচার</string>
+    <string name="settings_section_updates">আপডেটসমূহ</string>
+    <string name="settings_section_patching">প্যাচিং</string>
+    <string name="settings_section_appearance_summary">Morphe কেমন দেখায়</string>
+    <string name="settings_section_patch_options_summary">যা সাধারণ মোড অ্যাপগুলিকে প্যাচ করে</string>
+    <string name="settings_section_general">সাধারণ</string>
+    <string name="settings_section_patcher_summary">এই ডিভাইসে অ্যাপগুলি কীভাবে প্যাচ করা হয়</string>
+    <string name="settings_section_help_info">সাহায্য &amp; তথ্য</string>
+    <string name="settings_section_about_summary">Morphe এবং সাহায্য পাওয়ার সম্পর্কে আরও জানুন</string>
+    <string name="settings_section_local_files">ফাইল</string>
+    <string name="settings_section_backup">ব্যাকআপ</string>
+    <string name="settings_section_import_export">ইমপোর্ট এবং এক্সপোর্ট</string>
+    <string name="settings_search">সেটিংস অনুসন্ধান করুন</string>
+    <string name="yes">হ্যাঁ</string>
+    <string name="no">না</string>
+    <string name="all">সব</string>
+    <string name="filter">ফিল্টার</string>
+    <string name="group">গ্রুপ</string>
+    <string name="reset">রিসেট</string>
+    <string name="reset_all">সব রিসেট করুন</string>
+    <string name="apply">প্রয়োগ করুন</string>
+    <string name="confirm">নিশ্চিত করুন</string>
+    <string name="warning">সতর্কবার্তা</string>
+    <string name="error_">ত্রুটি</string>
+    <string name="failed">ব্যর্থ</string>
+    <string name="canceled">বাতিল হয়েছে</string>
+    <string name="ready">প্রস্তুত</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    <string name="refresh">রিফ্রেশ করুন</string>
+    <string name="add">যোগ করুন</string>
+    <string name="create">তৈরি করুন</string>
+    <string name="close">বন্ধ করুন</string>
+    <string name="back">পিছিয়ে যান</string>
+    <string name="next">পরবর্তী</string>
+    <string name="done">সম্পন্ন</string>
+    <string name="skip">এড়িয়ে যান</string>
+    <string name="clear">পরিষ্কার করুন</string>
+    <string name="paste">পেস্ট</string>
+    <string name="delete">মুছুন</string>
+    <string name="delete_all">সবকিছু মুছে ফেলুন</string>
+    <string name="remove">সরান</string>
+    <string name="exclude">বাদ দিন</string>
+    <string name="excluded">বাদ দেওয়া হয়েছে</string>
+    <string name="include">অন্তর্ভুক্ত করুন</string>
+    <string name="disable">নিষ্ক্রিয় করুন</string>
+    <string name="enable">সক্রিয় করুন</string>
+    <string name="enable_all">সবকিছু সক্রিয় করুন</string>
+    <string name="disable_all">সবকিছু নিষ্ক্রিয় করুন</string>
+    <string name="trust">বিশ্বাস করুন</string>
+    <string name="loading">লোড হচ্ছে…</string>
+    <string name="creating">তৈরি করা হচ্ছে…</string>
+    <string name="processing_apk">APK প্রক্রিয়া করা হচ্ছে…</string>
+    <string name="exporting_apks">APK রপ্তানি করা হচ্ছে…</string>
+    <string name="not_installed">ইনস্টল করা নেই</string>
+    <string name="view">দেখুন</string>
+    <string name="search">অনুসন্ধান</string>
+    <string name="search_no_results">কোনো ফলাফল পাওয়া যায়নি</string>
+    <string name="sort">ক্রমানুসারে সাজান</string>
+    <string name="any_version">যেকোনো</string>
+    <string name="enabled">সক্রিয় করা হয়েছে</string>
+    <string name="disabled">নিষ্ক্রিয় হয়েছে</string>
+    <string name="state_selected">নির্বাচিত</string>
+    <string name="state_not_selected">নির্বাচন করা হয়নি</string>
+    <string name="select_all">সবগুলি নির্বাচন করুন</string>
+    <string name="deselect_all">সবগুলি নির্বাচন বাতিল করুন</string>
+    <string name="reorder_list">তালিকাটি নতুন করে সাজান</string>
+    <string name="reorder_list_hint">নতুন করে সাজাতে টেনে আনুন</string>
+    <string name="reorder_done">নতুন ক্রমটি সেভ করা হয়েছে</string>
+    <string name="reset_order">পূর্বের ক্রমে ফিরে যান</string>
+    <string name="reset_order_done">পূর্বের ক্রমে ফিরে যাওয়া হয়েছে</string>
+    <string name="reset_order_confirm_title">ক্রম রিসেট করবেন?</string>
+    <string name="reset_order_confirm_message">তালিকাটি তার ডিফল্ট ক্রমে ফিরে যাবে এবং হাতে টেনে সাজানো ক্রমটি মুছে যাবে</string>
+    <string name="accessibility_select_app">অ্যাপ নির্বাচন করুন</string>
+    <string name="accessibility_select_source">উৎস নির্বাচন</string>
+    <string name="accessibility_move_up">উপরে সরান</string>
+    <string name="accessibility_move_down">নিচে সরান</string>
+    <string name="accessibility_app_moved_announcement">%1$s কে %3$s এর %2$s অবস্থানে সরানো হয়েছে</string>
+    <string name="accessibility_scroll_to_top">তালিকার শীর্ষে স্ক্রোল করুন</string>
+    <string name="rename">নাম পরিবর্তন করুন</string>
+    <string name="more_options">আরও বিকল্প</string>
+    <string name="import_">আমদানি করুন</string>
+    <string name="export">এক্সপোর্ট করুন</string>
+    <string name="copy">অনুলিপি করুন</string>
+    <string name="copied_to_clipboard">ক্লিপবোর্ডে কপি করা হয়েছে</string>
+    <string name="download">ডাউনলোড</string>
+    <string name="less">কম</string>
+    <string name="expand">বিস্তারিত দেখুন</string>
+    <string name="expanded">প্রসারিত</string>
+    <string name="collapse">সংকুচিত করুন</string>
+    <string name="collapsed">সংকুচিত</string>
+    <string name="continue_">এগিয়ে যান</string>
+    <string name="version">সংস্করণ</string>
+    <!-- Who made a patch source, as a field label -->
+    <string name="author">লেখক</string>
+    <!-- A file a patch source is added from, as a field label -->
+    <string name="file">ফাইল</string>
+    <!-- Chip marking an install as a copy of an app kept alongside it, a noun rather than an action -->
+    <string name="clone">ক্লোন করুন</string>
+    <!-- Button that starts patching the selected app. A verb, as in "patch this app" -->
+    <string name="patch">প্যাচ</string>
+    <string name="patching">প্যাচিং</string>
+    <string name="patched">প্যাচ করা</string>
+    <string name="open">খুলুন</string>
+    <string name="mount">মাউন্ট</string>
+    <string name="mounted">মাউন্ট করা</string>
+    <string name="unmount">আনমাউন্ট</string>
+    <string name="unmounted">আনমাউন্ট করা</string>
+    <string name="remount">রিমাউন্ট</string>
+    <string name="restore">পুনরুদ্ধার করুন</string>
+    <string name="share">শেয়ার করুন</string>
+    <string name="install">ইনস্টল করুন</string>
+    <string name="installed">ইনস্টল করা হয়েছে</string>
+    <string name="reinstall">পুনরায় ইনস্টল করুন</string>
+    <string name="uninstall">আনইনস্টল</string>
+    <string name="uninstalled">আনইনস্টল করা হয়েছে</string>
+    <string name="save">সংরক্ষণ করুন</string>
+    <string name="saved">সংরক্ষিত হয়েছে</string>
+    <string name="update">আপডেট</string>
+    <string name="allow">অনুমতি দিন</string>
+    <string name="hide">লুকান</string>
+    <string name="hidden">লুকানো</string>
+    <string name="unhide">আবার দেখান</string>
+    <string name="show_all">সবগুলো দেখান</string>
+    <string name="ignore">উপেক্ষা করুন</string>
+    <string name="stop_ignoring">উপেক্ষা বন্ধ করুন</string>
+    <string name="stop">থামান</string>
+    <string name="logs">লগসমূহ</string>
+    <string name="sources">সোর্স</string>
+    <string name="installing_ellipsis">ইনস্টল হচ্ছে…</string>
+    <string name="mounting_ellipsis">মাউন্ট হচ্ছে…</string>
+    <string name="mount_stage_restoring_stock">মূল অ্যাপ পুনরুদ্ধার করা হচ্ছে…</string>
+    <string name="mount_stage_copying">কপি করা হচ্ছে…</string>
+    <string name="unmounting_ellipsis">আনমাউন্ট হচ্ছে…</string>
+    <string name="importing_ellipsis">আমদানি করা হচ্ছে…</string>
+    <string name="imported_successfully">সফলভাবে আমদানি করা হয়েছে</string>
+    <string name="changelog">চেঞ্জলগ দেখুন</string>
+    <string name="changelog_for_app">%s এর জন্য পরিবর্তন</string>
+    <string name="changelog_general_changes">সাধারণ পরিবর্তন</string>
+    <string name="whats_new">নতুন কী</string>
+    <string name="changelog_description">এই সংস্করণে নতুন কী আছে</string>
+    <string name="changelog_download_fail">চেঞ্জলগ ডাউনলোড করা যায়নি: %s</string>
+    <string name="changelog_empty">কোনো চেঞ্জলগ উপলব্ধ নেই</string>
+    <string name="changelog_earlier_releases">আগের রিলিজগুলো</string>
+    <string name="changelog_patched_with">%s দিয়ে প্যাচ করা হয়েছে</string>
+    <string name="changelog_older_empty">দেখানোর জন্য পুরোনো রিলিজ নেই</string>
+    <string name="changelog_older_failed">পুরনো রিলিজগুলো লোড করা যায়নি</string>
+    <!-- Label of a footer button beside "Translate". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="changelog_release_page">রিলিজ পৃষ্ঠা</string>
+    <string name="content_translate">অনুবাদ</string>
+    <!-- Label of a footer button beside other buttons, which reads "Translate" until pressed. Keep it as short as "Translate", a longer one moves the buttons onto two rows -->
+    <string name="content_show_original">মূল</string>
+    <string name="content_translation_failed">অনুবাদ ব্যর্থ হয়েছে: %s</string>
+    <string name="changelog_section_new">নতুন</string>
+    <string name="changelog_section_fixes">ফিক্স</string>
+    <string name="changelog_section_performance">পারফরম্যান্স</string>
+    <string name="changelog_section_improvements">উন্নতি</string>
+    <string name="changelog_section_app_support">অ্যাপ সাপোর্ট</string>
+    <string name="changelog_section_other">পরিবর্তন</string>
+    <string name="changelog_badge_latest">সর্বশেষ</string>
+    <!-- Marks the version of a patch source downloaded to the manager, which patches with it rather than the one an installed app was patched with -->
+    <string name="changelog_badge_downloaded">ডাউনলোড করা হয়েছে</string>
+    <string name="changelog_badge_prerelease">প্রি-রিলিজ</string>
+    <!-- "%s" is the number of changes in the section -->
+    <string name="changelog_show_all">সব দেখুন (%s)</string>
+    <string name="changelog_show_less">কম দেখুন</string>
+    <string name="no_network_toast">ইন্টারনেট সংযোগ উপলব্ধ নয়</string>
+    <string name="download_waiting_for_network">নেটওয়ার্কের জন্য অপেক্ষা করা হচ্ছে</string>
+    <string name="update_available">একটি আপডেট উপলব্ধ</string>
+    <string name="ready_to_install_update">আপডেট ইনস্টল করার জন্য প্রস্তুত</string>
+    <string name="update_completed">আপডেট ইনস্টল করা হয়েছে</string>
+    <string name="install_update_manager_failed">আপডেট ইনস্টল করতে ব্যর্থ</string>
+    <string name="installing_manager_update">আপডেট ইনস্টল করা হচ্ছে…</string>
+    <string name="installing_manager_update_hint">আপডেট শেষ করতে Morphe বন্ধ হয়ে যাবে</string>
+    <string name="downloading_manager_update">আপডেট ডাউনলোড হচ্ছে…</string>
+    <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
+    <string name="manager_update_progress_downloaded">%1$s MB ডাউনলোড হয়েছে</string>
+    <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
+    <string name="manager_update_progress_size">%1$s / %2$s MB</string>
+    <string name="manager_update_not_ready">এই রিলিজটি এখনও প্রকাশ করা হচ্ছে। কয়েক মিনিট পর আবার চেষ্টা করুন।</string>
+    <string name="update_download_missing">ডাউনলোড করা আপডেটটি আর উপলব্ধ নেই। আবার ডাউনলোড করুন।</string>
+    <string name="failed_to_check_updates">আপডেটগুলি পরীক্ষা করতে ব্যর্থ: %s</string>
+    <string name="failed_to_download_update">আপডেট ডাউনলোড করতে ব্যর্থ: %s</string>
+    <string name="download_confirmation_metered">আপনি বর্তমানে একটি মিটারড কানেকশনে আছেন, এবং আপনার পরিষেবা প্রদানকারীর কাছ থেকে ডেটা চার্জ প্রযোজ্য হতে পারে</string>
+    <string name="download_update_confirmation">আপডেট ডাউনলোড করবেন?</string>
+    <!-- Onboarding coach marks -->
+    <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
+    <string name="onboarding_step_of">%2$s এর %1$s</string>
+    <string name="onboarding_sources_desc">আপনার প্যাচ উৎসগুলি পরিচালনা করুন। প্রতিটি উৎস এমন প্যাচ সরবরাহ করে যা আপনার অ্যাপগুলিতে প্রয়োগ করা যেতে পারে।</string>
+    <string name="onboarding_other_apps_desc">তালিকায় নেই এমন কোনো অ্যাপকে APK ফাইল থেকে বা আপনার ডিভাইসে ইনস্টল করা একটি অ্যাপ থেকে প্যাচ করুন</string>
+    <string name="onboarding_add_source_desc">লিংক বা প্যাচ বান্ডেল ফাইল থেকে একটি প্যাচ উৎস যুক্ত করুন</string>
+    <string name="onboarding_signing_key_desc">আপনার প্যাচ করা অ্যাপগুলিকে সাইন করা কীটির ব্যাকআপ নিন। এটি ছাড়া, সেগুলো আনইনস্টল না করে আপডেট করা যাবে না</string>
+    <string name="onboarding_swipe_title">সোয়াইপ অঙ্গভঙ্গি</string>
+    <string name="onboarding_swipe_desc">অ্যাপ কার্ডে সোয়াইপ করে এর উপলব্ধ প্যাচগুলি দেখুন। কার্ডটি হোম স্ক্রীন থেকে লুকানোর জন্য বাম দিকে সোয়াইপ করুন</string>
+    <string name="onboarding_settings_desc">Morphe কাস্টমাইজ করুন: চেহারা, উন্নত বিকল্প এবং সিস্টেম সরঞ্জাম</string>
+    <string name="onboarding_sources_patches_desc">এই উৎস থেকে উপলব্ধ সমস্ত প্যাচ দেখতে আলতো চাপুন</string>
+    <string name="onboarding_sources_version_desc">এই উৎসের জন্য সম্পূর্ণ চেঞ্জলগ দেখতে সংস্করণে আলতো চাপুন</string>
+    <string name="onboarding_sources_apps_desc">এই উৎস কোন অ্যাপগুলোতে প্যাচ ব্যবহার করে তা দেখতে ট্যাপ করুন এবং কোনগুলোর জন্য এটি প্যাচ অফার করে তা বেছে নিন</string>
+    <string name="onboarding_sources_prerelease_desc">এই উৎস থেকে প্রি-রিলিজ প্যাচ সংস্করণ গ্রহণ করতে এটি সক্ষম করুন</string>
+    <string name="onboarding_appearance_tab_desc">অ্যাপের চেহারা কাস্টমাইজ করুন: থিম, অ্যাকসেন্ট রং এবং পটভূমি</string>
+    <string name="onboarding_expert_mode_desc">প্যাচ নির্বাচন, কাস্টম বিকল্প এবং অন্যান্য উন্নত বৈশিষ্ট্যগুলি আনলক করার জন্য এক্সপার্ট মোড সক্ষম করুন</string>
+    <!-- Translate "System" the same way as the System settings tab -->
+    <string name="onboarding_system_installer_desc">প্যাচ করা অ্যাপগুলি কীভাবে ইনস্টল করা হবে তা নির্বাচন করুন: স্ট্যান্ডার্ড, রুট মাউন্ট বা Shizuku</string>
+    <string name="onboarding_system_file_picker_desc">APK বা কিস্টোর নির্বাচন করার সময় সিস্টেম পিকারের পরিবর্তে বিল্ট-ইন ফাইল ব্রাউজার ব্যবহার করতে এটি সক্ষম করুন</string>
+    <!-- Tour prompt dialog shown after first successful patch install -->
+    <string name="tour_prompt_title">দ্রুত বৈশিষ্ট্য ভ্রমণ</string>
+    <string name="tour_prompt_desc">আপনি কি Morphe-এর মূল বৈশিষ্ট্যগুলির একটি দ্রুত ভ্রমণ চান?</string>
+    <!-- Label of a footer button beside "Skip". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="tour_prompt_confirm">আমাকে দেখান</string>
+    <string name="onboarding_restart_title">বৈশিষ্ট্য ভ্রমণ</string>
+    <string name="onboarding_restart_desc">মূল বৈশিষ্ট্যগুলির একটি গাইডেড ট্যুর</string>
+</resources>

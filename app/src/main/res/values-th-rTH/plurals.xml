@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="other">ผู้ใช้ %s คน</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%s คอมมิต</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="other">%s แพตซ์</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="other">%s แพตช์สากล</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="other">%s ไลบรารี</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="other">%s ตัวเลือกแพตซ์</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="other">%s รายการ</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="other">เลือก %s ไฟล์</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="other">เพิ่ม %s แหล่งที่มา</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="other">แหล่งที่มาแพตช์สำหรับ %s แอป</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="other">แหล่งที่มา %s ถูกซ่อนไว้สำหรับแอปนี้ เลือกแอปในแท็บแอปและเปิดแหล่งที่มาแพตช์เพื่อนำกลับคืนมา</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="other">ซ่อนแหล่งที่มาไว้ %s รายการ แตะเพื่อแสดง</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="other">%s แหล่งที่มา</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="other">%s เซต</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="other">%s แพ็กเกจ</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="other">ดำเนินการแพตช์ %s รายการแล้ว</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="other">APK %s ไฟล์</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="other">ติดตั้ง %s แอปแล้ว</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="other">เมานต์ %s แอปแล้ว</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="other">ติดตั้งใหม่ %s แอปแล้ว</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="other">ถอนการติดตั้ง %s แอปแล้ว</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="other">ถอนการติดตั้ง %s แอป?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="other">%s แอปพร้อมสำหรับการแพตช์</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">คำเตือน %s รายการ</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">แอป %s แอปถูกแพตช์พร้อมคำเตือน</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">แอป %s รายการจะถูกข้ามไปจนกว่าจะมี APK ที่สามารถใช้แพตช์ได้</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="other">มีแอป %s รายการในคิว</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="other">การแจ้งเตือนที่ซ่อนอยู่ %s รายการ แตะเพื่อแสดง</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="other">สามารถอัปเดตแอปได้ %s รายการ</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="other">สามารถอัปเดตแอปได้อีก %s รายการ</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="other">ข้ามแอป %s แอปแล้ว</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">นำเข้าแล้ว ยกเว้นแหล่งที่มา %s รายการที่เลือกซึ่งไม่ได้เพิ่มในอุปกรณ์นี้</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="other">ติดตั้ง %s ที่มาแล้ว</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="other">%s แอปถูกซ่อน</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="other">%s แอปแสดง</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="other">แสดง %s แอป?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="other">แอปที่ซ่อนอยู่ %s แอป</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="other">%s แอป</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="other">เลือกแล้ว %s</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="other">คัดลอกแพตช์ %s จากชุดที่เลือกแล้ว</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="other">%s คอร์</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="other">คุณสมบัติ %s รายการ</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="other">การแก้ไข %s รายการ</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="other">การเพิ่มประสิทธิภาพ %s รายการ</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="other">การเปลี่ยนแปลง %s รายการ</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="other">%1$s · %2$d ใหม่</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="other">รุ่นใหม่ %s รุ่น</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="other">เปิดใช้งานแล้ว %d ลิงก์</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="other">%d ลิงก์ที่ไม่ผ่านการยืนยัน</item>
+    </plurals>
+</resources>

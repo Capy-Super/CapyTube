@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="other">%s명의 사용자</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%s 커밋</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="other">%s 개의 패치</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="other">%s 유니버설 패치</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="other">%s 개의 라이브러리</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="other">%s 개의 패치 옵션</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="other">%s 개의 항목</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="other">%s 개의 파일 선택</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="other">%s 개의 소스 추가</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="other">%s 개의 앱에 대한 패치 소스</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="other">이 앱에 대한  %s 개의 소스가 숨겨져 있습니다. 소스를 다시 표시하려면 앱 탭에서 해당 앱을 선택한 다음, 패치 소스를 여세요</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="other">%s 개의 소스가 숨겨져 있습니다. 표시하려면 탭하세요</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="other">%s 개의 소스</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="other">%s 개의 세트</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="other">%s 개의 패키지</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="other">%s 개의 패치 실행</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="other">%s 개의 APK 파일</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="other">%s 개의 앱을 설치하였습니다</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="other">Mounted %s apps</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="other">%s 개의 앱을 다시 설치하였습니다</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="other">%s 개의 앱을 제거하였습니다</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="other">%s 개의 앱을 제거하시겠습니까?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="other">%s 개의 앱을 패치할 준비 완료</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s 개의 경고</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">%s 개의 앱이 경고와 함께 패치되었습니다</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">패치 가능한 APK가 생길 때까지 %s 개의 앱이 제외됩니다</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="other">대기열에 %s 개의 앱이 있음</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="other">%s 개의 알림이 숨겨져 있습니다, 표시하려면 탭하세요</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="other">%s 개의 앱을 업데이트할 수 있음</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="other">%s 개의 앱을 더 업데이트할 수 있음</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="other">%s 개의 앱을 건너뛰었습니다</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">이 기기에 추가되지 않은 %s개의 소스 선택 항목을 제외하고 가져왔습니다</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="other">%s 개의 소스 설치됨</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="other">%s 개의 앱 숨겨짐</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="other">%s 개의 앱 표시됨</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="other">%s 개의 앱을 숨김 해제하시겠습니까?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="other">%s 개의 숨겨진 앱</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="other">%s 개의 앱</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="other">%s 개 선택됨</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="other">선택된 번들에서 %s 개의 패치를 복사하였습니다</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="other">%s 개의 코어</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="other">%s 개의 기능</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="other">%s 개의 수정</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="other">%s 개의 최적화</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="other">%s 개의 변경</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="other">%1$s · %2$d 개의 신규</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="other">%s 개의 새 릴리스</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="other">%d 개의 링크가 활성화됨</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="other">%d 개의 미확인 링크</item>
+    </plurals>
+</resources>

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="one">%s коллеги</item>
+        <item quantity="other">%s коллеги</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s коммит</item>
+        <item quantity="other">+%s коммит</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="one">%s патч</item>
+        <item quantity="other">%s патч</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s универсалдуу патч</item>
+        <item quantity="other">%s универсалдуу патчтар</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="one">%s китепкана</item>
+        <item quantity="other">%s китепкана</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="one">%s патч опциясы</item>
+        <item quantity="other">%s патч опциялары</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="one">%s элемент</item>
+        <item quantity="other">%s элемент</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="one">%s файлды тандоо</item>
+        <item quantity="other">%s файлды тандоо</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="one">%s булакты кошуу</item>
+        <item quantity="other">%s булакты кошуу</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="one">%s тиркеме үчүн патч булактары</item>
+        <item quantity="other">%s тиркемелер үчүн патч булактары</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="one">Бул колдонмо үчүн %s булак жашырылган. Аны кайтаруу үчүн \"Колдонмолор\" өтмөгүндөн колдонмону тандаңыз жана \"Patch булактарын\" ачыңыз</item>
+        <item quantity="other">Бул колдонмо үчүн %s булактары жашырылган. Аларды кайтаруу үчүн \"Тиркемелер\" өтмөгүндө колдонмону тандап, \"Patch булактарын» ачыңыз</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="one">%s булак жашырылган. Көрсөтүү үчүн басыңыз</item>
+        <item quantity="other">%s булактар жашырылган. Көрсөтүү үчүн басыңыз</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="one">%s булак</item>
+        <item quantity="other">%s булактар</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="one">%s топ</item>
+        <item quantity="other">%s топтор</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="one">%s пакет</item>
+        <item quantity="other">%s пакеттер</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="one">%s патч аткарылды</item>
+        <item quantity="other">%s патчтар аткарылды</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="one">%s APK файлы</item>
+        <item quantity="other">%s APK файлдары</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="one">%s тиркеме орнотулду</item>
+        <item quantity="other">%s тиркеме орнотулду</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="one">%s колдонмо орнотулду</item>
+        <item quantity="other">%s колдонмо орнотулду</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="one">%s тиркеме кайра орнотулду</item>
+        <item quantity="other">%s тиркеме кайра орнотулду</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="one">%s тиркеме өчүрүлдү</item>
+        <item quantity="other">%s тиркеме өчүрүлдү</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">%s тиркемени өчүрүү?</item>
+        <item quantity="other">%s тиркемени өчүрүү?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="one">%s тиркеме патчтоого даяр</item>
+        <item quantity="other">%s тиркеме патчтоого даяр</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s эскертүү</item>
+        <item quantity="other">%s эскертүү</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s колдонмо эскертүүлөр менен патчталды</item>
+        <item quantity="other">%s колдонмо эскертүүлөр менен патчталды</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s колдонмосунда патчтоо үчүн APK жок болгонго чейин ал калтырылат</item>
+        <item quantity="other">%s колдонмолорунда патчтоо үчүн APK жок болгонго чейин алар калтырылат</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="one">кезекте %s тиркеме</item>
+        <item quantity="other">кезекте %s тиркеме</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="one">%s жашыруун билдирүү, көрсөтүү үчүн басыңыз</item>
+        <item quantity="other">%s жашыруун билдирүү, аларды көрсөтүү үчүн басыңыз</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="one">%s тиркемени жаңыртоло аласыз</item>
+        <item quantity="other">%s тиркемени жаңыртоло аласыз</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">дагы %s тиркемени жаңыртоло аласыз</item>
+        <item quantity="other">дагы %s тиркемени жаңыртоло аласыз</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="one">%s тиркеме өткөрүлүп кетти</item>
+        <item quantity="other">%s тиркеме өткөрүлүп кетти</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Импортталды, бул түзүлүшкө кошулбаган %s булактын тандоолорунан тышкары</item>
+        <item quantity="other">Импортталды, бул түзүлүшкө кошулбаган %s булактардын тандоолорунан тышкары</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="one">%s булак орнотулду</item>
+        <item quantity="other">%s булактар орнотулду</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="one">%s колдонмо жашырылган</item>
+        <item quantity="other">%s колдонмо жашырылган</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="one">%s колдонмо көрсөтүлгөн</item>
+        <item quantity="other">%s колдонмо көрсөтүлгөн</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="one">%s колдонмону көрсөтүү?</item>
+        <item quantity="other">%s колдонмолорду көрсөтүү?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="one">%s жашыруун колдонмо</item>
+        <item quantity="other">%s жашыруун колдонмолор</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="one">%s тиркеме</item>
+        <item quantity="other">%s тиркеме</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="one">%s тандалды</item>
+        <item quantity="other">%s тандалды</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="one">Тандалган пакеттен %s патч көчүрүлдү</item>
+        <item quantity="other">Тандалган пакеттен %s патч көчүрүлдү</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="one">%s ядро</item>
+        <item quantity="other">%s ядро</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="one">%s функция</item>
+        <item quantity="other">%s функция</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="one">%s оңдоо</item>
+        <item quantity="other">%s оңдоо</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%s оптималдаштыруу</item>
+        <item quantity="other">%s оптималдаштыруу</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="one">%s өзгөрүү</item>
+        <item quantity="other">%s өзгөрүү</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="one">%1$s · %2$d жаңы</item>
+        <item quantity="other">%1$s · %2$d жаңы</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="one">%s жаңы версия</item>
+        <item quantity="other">%s жаңы версия</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="one">%d шилтеме күйгүзүлгөн</item>
+        <item quantity="other">%d шилтеме күйгүзүлгөн</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="one">%d тастыкталбаган шилтеме</item>
+        <item quantity="other">%d тастыкталбаган шилтеме</item>
+    </plurals>
+</resources>

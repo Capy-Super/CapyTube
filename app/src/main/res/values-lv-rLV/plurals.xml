@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="zero">%s lietotājs</item>
+        <item quantity="one">%s lietotājs</item>
+        <item quantity="other">%s lietotāji</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="zero">+%s commitu</item>
+        <item quantity="one">+%s commits</item>
+        <item quantity="other">+%s commiti</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="zero">%s labojums</item>
+        <item quantity="one">%s labojums</item>
+        <item quantity="other">%s labojumi</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="zero">%s universālie labojumi</item>
+        <item quantity="one">%s universāls labojums</item>
+        <item quantity="other">%s universālie labojumi</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="zero">%s bibliotēkas</item>
+        <item quantity="one">%s bibliotēka</item>
+        <item quantity="other">%s bibliotēkas</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="zero">%s labojuma iespēja</item>
+        <item quantity="one">%s labojuma iespēja</item>
+        <item quantity="other">%s labojuma iespējas</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="zero">%s elementi</item>
+        <item quantity="one">%s elements</item>
+        <item quantity="other">%s elementi</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="zero">Atlasiet %s failus</item>
+        <item quantity="one">Atlasīt %s failu</item>
+        <item quantity="other">Atlasīt %s failus</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="zero">Pievienot %s avotus</item>
+        <item quantity="one">Pievienot %s avotu</item>
+        <item quantity="other">Pievienot %s avotu</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="zero">Lāpīšanas avoti %s lietotnēm</item>
+        <item quantity="one">Lāpīšanas avoti %s lietotnei</item>
+        <item quantity="other">Lāpīšanas avoti %s lietotnēm</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="zero">Šai lietotnei ir slēpti %s avoti. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai tos atgūtu</item>
+        <item quantity="one">%s avots šai lietotnei ir slēpts. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai to atgūtu</item>
+        <item quantity="other">%s avoti šai lietotnei ir slēpti. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai tos atgūtu</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="zero">%s avoti slēpti. Pieskarieties, lai rādītu</item>
+        <item quantity="one">%s avots slēpts. Pieskarieties, lai rādītu</item>
+        <item quantity="other">%s avoti slēpti. Pieskarieties, lai rādītu</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="zero">%s avoti</item>
+        <item quantity="one">%s avots</item>
+        <item quantity="other">%s avoti</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="zero">%s kopumi</item>
+        <item quantity="one">%s kopums</item>
+        <item quantity="other">%s kopumi</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="zero">%s pakaujas</item>
+        <item quantity="one">%s pakauja</item>
+        <item quantity="other">%s pakaujas</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="zero">Izpildīti %s patchi</item>
+        <item quantity="one">Izpildīts %s patchis</item>
+        <item quantity="other">Izpildīti %s patchi</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="zero">%s APK faili</item>
+        <item quantity="one">%s APK fails</item>
+        <item quantity="other">%s APK faili</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="zero">Instalētas %s lietotnes</item>
+        <item quantity="one">Instalēta %s lietotne</item>
+        <item quantity="other">Instalētas %s lietotnes</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="zero">Pieliktas %s lietotnes</item>
+        <item quantity="one">Pielāgota %s lietotne</item>
+        <item quantity="other">Pielāgotas %s lietotnes</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="zero">Reinstalētas %s lietotnes</item>
+        <item quantity="one">Atinstalēta %s lietotne</item>
+        <item quantity="other">Atinstalētas %s lietotnes</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="zero">Deinstalētas %s lietotnes</item>
+        <item quantity="one">Dzēsta %s lietotne</item>
+        <item quantity="other">Dzēstas %s lietotnes</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="zero">Deinstalēt %s lietotnes?</item>
+        <item quantity="one">Dzēst %s lietotni?</item>
+        <item quantity="other">Dzēst %s lietotnes?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="zero">%s lietotnes gatavas patchošanai</item>
+        <item quantity="one">%s lietotne gatava patchošanai</item>
+        <item quantity="other">%s lietotnes gatavas patchošanai</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="zero">%s brīdinājumi</item>
+        <item quantity="one">%s brīdinājums</item>
+        <item quantity="other">%s brīdinājumi</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="zero">%s lietotnes tika pielāgotas ar brīdinājumiem</item>
+        <item quantity="one">%s lietotne tika patched ar brīdinājumiem</item>
+        <item quantity="other">%s lietotnes tika patched ar brīdinājumiem</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="zero">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs patched</item>
+        <item quantity="one">%s lietotne tiks izlaista, līdz tai būs APK, no kuras tā varēs patched</item>
+        <item quantity="other">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs patched</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="zero">%s lietotnes rindā</item>
+        <item quantity="one">%s lietotne rindā</item>
+        <item quantity="other">%s lietotnes rindā</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="zero">%s slēpti paziņojumi, pieskarieties, lai rādītu tos</item>
+        <item quantity="one">%s slēpts paziņojums, pieskarieties, lai to rādītu</item>
+        <item quantity="other">%s slēpti paziņojumi, pieskarieties, lai tos rādītu</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="zero">%s lietotnes var atjaunināt</item>
+        <item quantity="one">%s lietotni var atjaunināt</item>
+        <item quantity="other">%s lietotnes var atjaunināt</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="zero">vēl %s lietotnes var atjaunināt</item>
+        <item quantity="one">vēl %s lietotni var atjaunināt</item>
+        <item quantity="other">vēl %s lietotnes var atjaunināt</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="zero">Izlaistas %s lietotnes</item>
+        <item quantity="one">Izlaista %s lietotne</item>
+        <item quantity="other">Izlaistas %s lietotnes</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="zero">Importēts, izņemot %s avotu atlases, kas nav pievienotas šai ierīcei</item>
+        <item quantity="one">Importēts, izņemot %s avota atlasi, kas nav pievienota šai ierīcei</item>
+        <item quantity="other">Importēts, izņemot %s avotu atlases, kas nav pievienotas šai ierīcei</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="zero">%s avoti uzstādīti</item>
+        <item quantity="one">%s avots uzstādīts</item>
+        <item quantity="other">%s uzstādīti avoti</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="zero">%s slēptas lietotnes</item>
+        <item quantity="one">%s slēpta lietotne</item>
+        <item quantity="other">%s slēptas lietotnes</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="zero">rādītas %s lietotnes</item>
+        <item quantity="one">%s rādīta lietotne</item>
+        <item quantity="other">%s rādītas lietotnes</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="zero">Atslēpt %s lietotnes?</item>
+        <item quantity="one">Atraidīt %s lietotni?</item>
+        <item quantity="other">Atraidīt %s lietotnes?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="zero">%s paslēptas lietotnes</item>
+        <item quantity="one">%s paslēpta lietotne</item>
+        <item quantity="other">%s paslēptas lietotnes</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="zero">%s lietotnes</item>
+        <item quantity="one">%s lietotne</item>
+        <item quantity="other">%s lietotnes</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="zero">atlasītas %s</item>
+        <item quantity="one">Atlasīts %s</item>
+        <item quantity="other">Atlasīti %s</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="zero">Kopēts %s patchi no izvēlētā pakaujumā</item>
+        <item quantity="one">Kopēts %s patchis no izvēlētā pakaujumā</item>
+        <item quantity="other">Kopēti %s patchi no izvēlētā pakaujumā</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="zero">%s kodoli</item>
+        <item quantity="one">%s kodols</item>
+        <item quantity="other">%s kodoli</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="zero">%s funkcijas</item>
+        <item quantity="one">%s funkcija</item>
+        <item quantity="other">%s funkcijas</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="zero">%s labojumi</item>
+        <item quantity="one">%s labojums</item>
+        <item quantity="other">%s labojumi</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="zero">%s optimizācijas</item>
+        <item quantity="one">%s optimizācija</item>
+        <item quantity="other">%s optimizācijas</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="zero">%s izmaiņas</item>
+        <item quantity="one">%s izmaiņa</item>
+        <item quantity="other">%s izmaiņas</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="zero">%1$s · %2$d jaunas</item>
+        <item quantity="one">%1$s · %2$d jauna</item>
+        <item quantity="other">%1$s · %2$d jaunas</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="zero">%s jauni izlaidumi</item>
+        <item quantity="one">%s jauns izlaidums</item>
+        <item quantity="other">%s jauni izlaidumi</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="zero">%d saites iespējotas</item>
+        <item quantity="one">%d saite iespējota</item>
+        <item quantity="other">%d saites iespējotas</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="zero">%d neapstiprinātas saites</item>
+        <item quantity="one">%d neapstiprināta saite</item>
+        <item quantity="other">%d neapstiprinātas saites</item>
+    </plurals>
+</resources>

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="one">%s felhasználó</item>
+        <item quantity="other">%s felhasználó</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commit</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="one">%s módosítás</item>
+        <item quantity="other">%s módosítás</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s univerzális módosítás</item>
+        <item quantity="other">%s univerzális módosítás</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="one">%s könyvtár</item>
+        <item quantity="other">%s könyvtár</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="one">%s módosítási opció</item>
+        <item quantity="other">%s módosítási opció</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="one">%s elem</item>
+        <item quantity="other">%s elem</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="one">%s fájl kiválasztása</item>
+        <item quantity="other">%s fájl kiválasztása</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="one">%s forrás hozzáadása</item>
+        <item quantity="other">%s forrás hozzáadása</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="one">Patch-források %s alkalmazáshoz</item>
+        <item quantity="other">Patch-források %s alkalmazáshoz</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="one">A(z) %s forrása rejtve van ehhez az alkalmazáshoz. Válassza ki az alkalmazást az Alkalmazások lapon és nyissa meg a Források javítása menüpontot a visszaállításhoz</item>
+        <item quantity="other">A(z) %s forrásai rejtve vannak ehhez az alkalmazáshoz. Válassza ki az alkalmazást az Alkalmazások lapon és nyissa meg a Források javítása menüpontot a visszaállításhoz</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="one">%s forrás elrejtve. Koppintson a megjelenítéshez</item>
+        <item quantity="other">%s forrás elrejtve. Koppintson a megjelenítéshez</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="one">%s forrás</item>
+        <item quantity="other">%s forrás</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="one">%s szett</item>
+        <item quantity="other">%s szett</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="one">%s csomag</item>
+        <item quantity="other">%s csomag</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="one">%s módosítás alkalmazva</item>
+        <item quantity="other">%s módosítás alkalmazva</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="one">%s APK fájl</item>
+        <item quantity="other">%s APK fájl</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="one">%s alkalmazás telepítve</item>
+        <item quantity="other">%s alkalmazás telepítve</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="one">%s alkalmazás csatlakoztatva</item>
+        <item quantity="other">%s alkalmazás csatlakoztatva</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="one">%s alkalmazás újra telepítve</item>
+        <item quantity="other">%s alkalmazás újra telepítve</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="one">%s alkalmazás eltávolítva</item>
+        <item quantity="other">%s alkalmazás eltávolítva</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">Eltávolítja az %s alkalmazást?</item>
+        <item quantity="other">Eltávolítja az %s alkalmazásokat?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="one">%s alkalmazás javításra kész</item>
+        <item quantity="other">%s alkalmazás javításra kész</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s figyelmeztetés</item>
+        <item quantity="other">%s figyelmeztetés</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s alkalmazást figyelmeztetésekkel módosították</item>
+        <item quantity="other">%s alkalmazást figyelmeztetésekkel módosították</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s alkalmazást lesz kihagyni, amíg nincs olyan APK-ja, amelyből patchelhető</item>
+        <item quantity="other">%s alkalmazást lesz kihagyni, amíg nincs olyan APK-juk, amelyből patchelhésők</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="one">%s alkalmazás a sorban</item>
+        <item quantity="other">%s alkalmazás a sorban</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="one">%s rejtett értesítés, koppintson megjelenítéséhez</item>
+        <item quantity="other">%s rejtett értesítés, koppintson a megjelenítésükhöz</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="one">%s alkalmazás frissíthető</item>
+        <item quantity="other">%s alkalmazás frissíthető</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">még %s alkalmazás frissíthető</item>
+        <item quantity="other">még %s alkalmazás frissíthető</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="one">%s alkalmazás kihagyva</item>
+        <item quantity="other">%s alkalmazás kihagyva</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importálva, kivéve a %s forrás kijelöléseit, amelyek nem kerültek hozzáadásra ezen a eszközön</item>
+        <item quantity="other">Importálva, kivéve a %s forrás kijelöléseit, amelyek nem kerültek hozzáadásra ezen a eszközön</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="one">%s forrás telepítve</item>
+        <item quantity="other">%s forrás telepítve</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="one">%s app elrejtve</item>
+        <item quantity="other">%s app elrejtve</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="one">%s app látható</item>
+        <item quantity="other">%s app látható</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="one">%s alkalmazás megjelenítése?</item>
+        <item quantity="other">%s alkalmazások megjelenítése?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="one">%s rejtett alkalmazás</item>
+        <item quantity="other">%s rejtett alkalmazás</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="one">%s alkalmazás</item>
+        <item quantity="other">%s alkalmazások</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="one">%s kiválasztva</item>
+        <item quantity="other">%s kiválasztva</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="one">Másolta a kiválasztott csomagból a(z) %s javítást</item>
+        <item quantity="other">Másolta a kiválasztott csomagból a(z) %s javításokat</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="one">%s mag</item>
+        <item quantity="other">%s mag</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="one">%s funkció</item>
+        <item quantity="other">%s funkció</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="one">%s javítás</item>
+        <item quantity="other">%s javítás</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%s optimalizálás</item>
+        <item quantity="other">%s optimalizálás</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="one">%s változás</item>
+        <item quantity="other">%s változás</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="one">%1$s · %2$d új</item>
+        <item quantity="other">%1$s · %2$d új</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="one">%s új kiadás</item>
+        <item quantity="other">%s új kiadás</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="one">%d link engedélyezve</item>
+        <item quantity="other">%d link engedélyezve</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="one">%d nem ellenőrzött link</item>
+        <item quantity="other">%d nem ellenőrzött link</item>
+    </plurals>
+</resources>

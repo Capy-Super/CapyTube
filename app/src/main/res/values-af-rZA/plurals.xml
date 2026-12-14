@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <plurals name="contributor_count">
+        <item quantity="one">%s gebruiker</item>
+        <item quantity="other">%s gebruikers</item>
+    </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commits</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="one">%s verandering</item>
+        <item quantity="other">%s veranderinge</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s universele kolk</item>
+        <item quantity="other">%s universele kolke</item>
+    </plurals>
+    <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="one">%s-biblioteek</item>
+        <item quantity="other">%s-bibliotek</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="one">%s verandering opsie</item>
+        <item quantity="other">%s verandering opsies</item>
+    </plurals>
+    <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="one">%s item</item>
+        <item quantity="other">%s items</item>
+    </plurals>
+    <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="one">Kies %s lêer</item>
+        <item quantity="other">Kies %s lêers</item>
+    </plurals>
+    <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="one">Voeg %s bron by</item>
+        <item quantity="other">Voeg %s bronne by</item>
+    </plurals>
+    <plurals name="home_app_patch_sources_title">
+        <item quantity="one">Patch-bronne vir %s toep</item>
+        <item quantity="other">Patch-bronne vir %s toeps</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="one">%s bron is vir hierdie app verberg. Seleer die app op die Apps-tab en open Bronne flikker om dit weer te kry</item>
+        <item quantity="other">%s bronne is vir hierdie app verberg. Seleer die app op die Apps-tab en open Bronne flikker om hulle weer te kry</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="one">%s bron is versteek. Tik om te wys</item>
+        <item quantity="other">%s bronne is versteek. Tik om te wys</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="one">%s oorsprong</item>
+        <item quantity="other">%s oorspronge</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="one">%s stel</item>
+        <item quantity="other">%s stelle</item>
+    </plurals>
+    <plurals name="package_count">
+        <item quantity="one">%s pakket</item>
+        <item quantity="other">%s pakkette</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="one">Begin %s verandering</item>
+        <item quantity="other">Begin %s veranderinge</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="one">%s APK vyl</item>
+        <item quantity="other">%s APK vyle</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="one">%s app geïnstalleer</item>
+        <item quantity="other">%s toepassings geïnstalleer</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="one">%s app gemonteer</item>
+        <item quantity="other">%s apps gemonteer</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="one">%s app hergeïnstalleer</item>
+        <item quantity="other">%s toepassings hergeïnstalleer</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="one">%s app gedeïnstalleer</item>
+        <item quantity="other">%s toepassings gedeïnstalleer</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">%s app verwyder?</item>
+        <item quantity="other">%s toepassings verwyder?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="one">%s app gereed om te patsj</item>
+        <item quantity="other">%s toepassings gereed om te patsj</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s waarskuwing</item>
+        <item quantity="other">%s waarskuwings</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app is met waarskuwings gepatch</item>
+        <item quantity="other">%s apps is met waarskuwings gepatch</item>
+    </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s-toepassing sal uitgelaat word totdat dit \'n APK het waaruit dit gepatch kan word</item>
+        <item quantity="other">%s-toepassings sal uitgelaat word totdat hulle \'n APK het waaruit hulle gepatch kan word</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="one">%s toepassing in die tou</item>
+        <item quantity="other">%s toepassings in die tou</item>
+    </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="one">%s verborge notificasie, tik om dit te wys</item>
+        <item quantity="other">%s verborge notificasies, tik om hulle te wys</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="one">%s toepassing kan opgedateer word</item>
+        <item quantity="other">%s toepassings kan opgedateer word</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Nog %s toepassing kan opgedateer word</item>
+        <item quantity="other">Nog %s toepassings kan opgedateer word</item>
+    </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="one">%s app oorgeslaan</item>
+        <item quantity="other">%s toepassings oorgeslaan</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Geïmporteer, behalwe vir die seleksies van %s bron wat nie op hierdie toestel bygevoeg is nie</item>
+        <item quantity="other">Geïmporteer, behalwe vir die seleksies van %s bronne wat nie op hierdie toestel bygevoeg is nie</item>
+    </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="one">%s oorsprong geïnstalleer</item>
+        <item quantity="other">%s oorspronge geïnstalleer</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="one">%s app verborge</item>
+        <item quantity="other">%s apps verborge</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="one">%s app gewys</item>
+        <item quantity="other">%s apps gewys</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="one">Onsig maak %s program?</item>
+        <item quantity="other">Onsig maak %s programme?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="one">%s versteek program</item>
+        <item quantity="other">%s versteek programme</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="one">%s app</item>
+        <item quantity="other">%s apps</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="one">%s geselekteer</item>
+        <item quantity="other">%s geselekteer</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="one">%s patch van geselekteerde bundel gekopieer</item>
+        <item quantity="other">%s patches van geselekteerde bundel gekopieer</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="one">%s kern</item>
+        <item quantity="other">%s kerne</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="one">%s kenmerk</item>
+        <item quantity="other">%s kenmerke</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="one">%s regstelling</item>
+        <item quantity="other">%s regstellings</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%s optimalisering</item>
+        <item quantity="other">%s optimaliserings</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="one">%s verandering</item>
+        <item quantity="other">%s veranderinge</item>
+    </plurals>
+    <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="one">%1$s · %2$d nuut</item>
+        <item quantity="other">%1$s · %2$d nuut</item>
+    </plurals>
+    <plurals name="changelog_new_releases">
+        <item quantity="one">%s nuwe vrystelling</item>
+        <item quantity="other">%s nuwe vrystellings</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="one">%d skakel is geaktiveer</item>
+        <item quantity="other">%d skakels is geaktiveer</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="one">%d ongeverifieerde skakel</item>
+        <item quantity="other">%d ongeverifieerde skakels</item>
+    </plurals>
+</resources>
