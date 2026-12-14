@@ -12,14 +12,17 @@ const REQUEST_KEY = 'O43z0dpjhgX20SCx4KAo'
  * frame) and by CapyTube Desktop (in a hidden youtube.com window).
  */
 export class Minter {
-  private minter: Promise<WebPoMinter> | null = null
+  private minter: Promise<{ minter: WebPoMinter; until: number }> | null = null
 
   /** Tokens for [bindings] (visitor data, video ids), in the same order. */
   async mint(bindings: string[]): Promise<string[]> {
     try {
+      // The integrity token runs out (hours): tokens minted from an old one are refused, and
+      // YouTube then stops sending video after a minute. Make a new one before that.
+      if (this.minter && (await this.minter).until < Date.now()) this.minter = null
       this.minter ??= createMinter()
-      const made = await this.minter
-      return await Promise.all(bindings.map((b) => made.mintAsWebsafeString(b)))
+      const { minter } = await this.minter
+      return await Promise.all(bindings.map((b) => minter.mintAsWebsafeString(b)))
     } catch (error) {
       this.minter = null
       throw error
@@ -27,7 +30,7 @@ export class Minter {
   }
 }
 
-async function createMinter(): Promise<WebPoMinter> {
+async function createMinter(): Promise<{ minter: WebPoMinter; until: number }> {
   const challenge = await getChallenge({ requestKey: REQUEST_KEY, fetchFunction: fetch.bind(window) })
   const script = challenge.interpreterJavascript?.privateDoNotAccessOrElseSafeScriptWrappedValue
   if (!script || !challenge.program || !challenge.globalName) throw new Error('No BotGuard challenge')
@@ -38,5 +41,6 @@ async function createMinter(): Promise<WebPoMinter> {
   const answer = await fetch(buildURL('GenerateIT', false), { method: 'POST', headers: getHeaders(), body: JSON.stringify([REQUEST_KEY, response]) })
   if (!answer.ok) throw new Error(`Integrity token refused: ${answer.status}`)
   const [integrityToken, estimatedTtlSecs, mintRefreshThreshold, websafeFallbackToken] = (await answer.json()) as [string, number, number, string]
-  return WebPoMinter.create({ integrityToken, estimatedTtlSecs, mintRefreshThreshold, websafeFallbackToken }, signals)
+  const minter = await WebPoMinter.create({ integrityToken, estimatedTtlSecs, mintRefreshThreshold, websafeFallbackToken }, signals)
+  return { minter, until: Date.now() + Math.max(60, (estimatedTtlSecs ?? 3600) - (mintRefreshThreshold ?? 120)) * 1000 }
 }

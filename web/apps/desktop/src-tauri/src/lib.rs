@@ -7,6 +7,15 @@ const MINTER: &str = include_str!("../minter/minter.js");
 /// Google's own sign-in page, coming back to YouTube when done, as youtube.com's "Sign in" does.
 const SIGN_IN: &str = "https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252F";
 
+/// The hidden window's page: any youtube.com page will do, this one is small.
+const MINTER_URL: &str = "https://www.youtube.com/robots.txt";
+
+/// WebView2 arguments, the same for every window (they share one browser, which refuses a window
+/// asking for others): wry's own, and no slowing or freezing of hidden pages. Chromium slows the
+/// hidden youtube.com window, more so on battery and short of memory, until it no longer answers;
+/// without its tokens YouTube stops sending video after a minute. Also in tauri.conf.json (main).
+const BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows";
+
 const SIGN_OUT: &str = "https://accounts.google.com/Logout?continue=https%3A%2F%2Fwww.youtube.com%2F";
 
 /// The YouTube cookies of the signed-in account; on disk in the app's own folder, never in the page's storage.
@@ -25,6 +34,14 @@ fn account_cookie(window: Window, account: tauri::State<Account>) -> Option<Stri
     account.0.lock().ok()?.clone()
 }
 
+/// Loads the hidden youtube.com window again when it did not answer: its page may have failed to
+/// load (no network yet when the app started) or its renderer may be gone.
+#[tauri::command]
+async fn reload_minter(app: AppHandle) -> Result<(), String> {
+    let minter = app.get_webview_window("minter").ok_or("No youtube.com window")?;
+    minter.navigate(MINTER_URL.parse::<Url>().map_err(|e| e.to_string())?).map_err(|e| e.to_string())
+}
+
 /// Opens Google's sign-in in a window of its own. Back on youtube.com, the window reads YouTube's
 /// cookies, keeps them, tells the main window and closes.
 // async: on Windows a window made inside a synchronous command never loads (it waits on the same thread).
@@ -36,6 +53,7 @@ async fn sign_in(app: AppHandle) -> Result<(), String> {
     let done = app.clone();
     WebviewWindowBuilder::new(&app, "signin", WebviewUrl::External(SIGN_IN.parse::<Url>().map_err(|e| e.to_string())?))
         .title("Sign in – CapyTube")
+        .additional_browser_args(BROWSER_ARGS)
         .inner_size(480.0, 680.0)
         .center()
         .on_page_load(move |webview, payload| {
@@ -82,6 +100,7 @@ async fn sign_out(app: AppHandle, account: tauri::State<'_, Account>) -> Result<
         WebviewWindowBuilder::new(&app, "signout", WebviewUrl::External(SIGN_OUT.parse::<Url>().map_err(|e| e.to_string())?))
             .visible(false)
             .skip_taskbar(true)
+            .additional_browser_args(BROWSER_ARGS)
             .on_page_load(|webview, payload| {
                 if payload.event() == PageLoadEvent::Finished && payload.url().host_str() == Some("www.youtube.com") {
                     let _ = webview.close();
@@ -103,13 +122,14 @@ pub fn run() {
         // Updates: latest.json on the "desktop-latest" release, signed with CapyTube's updater key.
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
-        .invoke_handler(tauri::generate_handler![account_cookie, sign_in, sign_out])
+        .invoke_handler(tauri::generate_handler![account_cookie, sign_in, sign_out, reload_minter])
         .setup(|app| {
             let kept = account_file(app.handle()).and_then(|file| fs::read_to_string(file).ok());
             app.manage(Account(Mutex::new(kept)));
-            WebviewWindowBuilder::new(app, "minter", WebviewUrl::External("https://www.youtube.com/robots.txt".parse()?))
+            WebviewWindowBuilder::new(app, "minter", WebviewUrl::External(MINTER_URL.parse()?))
                 .visible(false)
                 .skip_taskbar(true)
+                .additional_browser_args(BROWSER_ARGS)
                 .initialization_script(MINTER)
                 .build()?;
             Ok(())

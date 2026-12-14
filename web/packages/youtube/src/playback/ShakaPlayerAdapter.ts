@@ -428,7 +428,16 @@ export class ShakaPlayerAdapter implements SabrPlayerAdapter {
     if (!networkingEngine)
       return;
 
+    // Shaka runs request filters again on each retry, over the request this filter already rewrote
+    // (sabr: URL to googlevideo, the SABR body). googlevideo then takes it for a plain request and
+    // sends a 2-byte body: YouTube answers sabr.malformed_config to that and every later request,
+    // and playback stops once the buffer runs out. Retries follow redirects and reloads, so this
+    // hit only some PCs and networks. Each retry starts again from the request as Shaka made it.
+    const originals = new WeakMap<object, Pick<shaka.extern.Request, 'uris' | 'method' | 'headers' | 'body'>>();
     this.requestFilter = async (type, request, context) => {
+      const original = originals.get(request);
+      if (original) Object.assign(request, { ...original, uris: [ ...original.uris ], headers: { ...original.headers } });
+      else originals.set(request, { uris: [ ...request.uris ], method: request.method, headers: { ...request.headers }, body: request.body });
       if (type !== shaka.net.NetworkingEngine.RequestType.SEGMENT || !isGoogleVideoURL(request.uris[0] ?? '')) return;
 
       const modifiedRequest = await interceptor({

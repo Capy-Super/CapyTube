@@ -26,9 +26,19 @@ interface Minted { id: string; ok: boolean; tokens?: string[]; error?: string }
 
 /**
  * Proof-of-origin tokens from the app's hidden youtube.com window (see src-tauri/src/lib.rs).
- * The request is repeated until that window answers, since it may still be loading.
+ * The request is repeated until that window answers, since it may still be loading. When it
+ * fails, the window is loaded again for the next try (the player asks again soon).
  */
 async function mint(bindings: string[]): Promise<string[]> {
+  try {
+    return await mintOnce(bindings)
+  } catch (error) {
+    void invoke('reload_minter').catch(() => {})
+    throw error
+  }
+}
+
+async function mintOnce(bindings: string[]): Promise<string[]> {
   const id = crypto.randomUUID()
   let stop = () => {}
   let timer = 0
