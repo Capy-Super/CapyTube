@@ -100,6 +100,9 @@ CODE = [
      "                app.capytube.manager.CapyTubeCard(apps.visible + apps.hidden, appActions.onAppClick, appActions.onUpdateApp)\n"
      "                greeting?.invoke()\n"
      "            },\n"),
+    # The card that leads to the upstream community patches website stays away.
+    (JAVA + "domain/manager/PreferencesManager.kt", 'booleanPreference("show_more_apps_card", true)',
+     'booleanPreference("show_more_apps_card", false)'),
     # The patched app is installed right after patching, without a second tap.
     (JAVA + "domain/manager/PreferencesManager.kt", 'enumPreference("after_patching", AfterPatching.MANUAL)',
      'enumPreference("after_patching", AfterPatching.INSTALL)'),

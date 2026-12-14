@@ -84,7 +84,7 @@ class PreferencesManager(
     val showRepatchNotice = booleanPreference("show_repatch_notice", true)
 
     /** Whether the apps list ends on a card leading to the community patches for more apps. */
-    val showMoreAppsCard = booleanPreference("show_more_apps_card", true)
+    val showMoreAppsCard = booleanPreference("show_more_apps_card", false)
 
     /** The games stay reachable from the settings, so the patcher screens can do without their button. */
     val showGamesButton = booleanPreference("show_games_button", true)
