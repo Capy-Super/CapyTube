@@ -4,16 +4,15 @@
 
 # CapyTube
 
-**An ad-free YouTube client for Android, with a liquid glass interface.**
+**YouTube without ads, with a capybara's touch.**
 
-A native app written from scratch in Kotlin and Jetpack Compose, not a patched YouTube APK.
+CapyTube is the official YouTube app for Android, patched on your phone by Capy Manager: everything YouTube does, without the ads, with dozens of features YouTube does not have.
 
 [![Latest release](https://img.shields.io/github/v/release/CodeForFee/CapyTube?color=E78E48&label=release)](https://github.com/CodeForFee/CapyTube/releases/latest)
 [![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-E78E48)](LICENSE)
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-E78E48)
-![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-E78E48)
 
-[**Download**](https://github.com/CodeForFee/CapyTube/releases/latest) · [Features](#features) · [The Capy apps](#the-capy-apps) · [Signing in](#signing-in) · [Privacy](#privacy) · [Building](#building-from-source)
+[**Download**](https://github.com/CodeForFee/CapyTube/releases/latest) · [How it works](#how-it-works) · [Features](#features) · [Signing in](#signing-in) · [Privacy](#privacy) · [Building](#building-from-source)
 
 </div>
 
@@ -21,124 +20,75 @@ A native app written from scratch in Kotlin and Jetpack Compose, not a patched Y
 
 ## Getting started
 
-1. Open the [latest release](https://github.com/CodeForFee/CapyTube/releases/latest) and download `CapyManager-<version>.apk`.
-2. Open Capy Manager and tap **Install** on CapyTube, and on Capycro-G if you want to sign in.
-3. From then on, Capy Manager keeps all three apps up to date.
+1. Open the [latest release](https://github.com/CodeForFee/CapyTube/releases/latest) and install `CapyManager-<version>.apk`.
+2. Open Capy Manager and tap **Install CapyTube**. That is all: Capy Manager does the rest.
+3. Android asks you to confirm the first installs of Capycro-G and CapyTube. From then on Capy Manager keeps both up to date; Android 11 also asks to confirm each update.
 
-Requires Android 11 or later on an arm64 phone. On Android 11 the glass surfaces are drawn solid, since it has no blur. The app is in English and Vietnamese and follows the phone's language, or the one you choose in Settings.
+Requires Android 11 or later. The app is in your phone's language: CapyTube in every language YouTube has, Capy Manager in English, Vietnamese and many more.
 
-## The Capy apps
+## How it works
+
+CapyTube is not a copy of YouTube and no patched YouTube is ever published. When you tap **Install CapyTube**, Capy Manager:
+
+1. installs **Capycro-G**, which comes inside Capy Manager, so you can sign in with a Google account;
+2. downloads the **original YouTube app**, the version the patches are made for, and checks that it is signed by Google;
+3. **patches it on your phone** with the CapyTube patches, signed by the CapyTube key, which Capy Manager checks;
+4. **installs CapyTube** next to YouTube, as its own app.
+
+When new patches come out, Capy Manager tells you and patches CapyTube again.
 
 | | App | What it does | Source |
 |:-:|---|---|---|
-| <img src="docs/images/capytube.svg" width="48"> | **CapyTube** | The YouTube client | [`app/`](app) |
-| <img src="docs/images/capy-manager.svg" width="48"> | **Capy Manager** | Installs, updates and removes the three apps with its own installer, and checks for new versions once a day | [`manager/`](manager) |
-| <img src="docs/images/capycro-g.svg" width="48"> | **Capycro-G** | The Capy team's microG, for signing in to CapyTube with a Google account | [`capycro-g/`](capycro-g) |
-
-Every release contains all three apps, named after the app and its version, for example `CapyTube-0.5.0.apk`. The three are signed with the same key:
-
-- Capy Manager installs only files signed with that key.
-- CapyTube only works with a Capycro-G signed with that key.
-- The first install of each app shows Android's confirmation once. Later updates install without a tap.
+| <img src="docs/images/capytube.svg" width="48"> | **CapyTube** | YouTube, patched | [`patches/`](patches) |
+| <img src="docs/images/capy-manager.svg" width="48"> | **Capy Manager** | Downloads YouTube, patches it, installs and updates CapyTube and Capycro-G | [`capy-manager/`](capy-manager) |
+| <img src="docs/images/capycro-g.svg" width="48"> | **Capycro-G** | Signing in with a Google account, without Google Play services | [`capycro-g/`](capycro-g) |
 
 ## Features
 
-### No ads
+All of these are settings in CapyTube, under **Settings → CapyTube**.
 
-CapyTube never requests ads. It only shows the kinds of content it recognises: videos, Shorts, channels and playlists. Sponsored segments inside videos are skipped with [SponsorBlock](https://sponsor.ajay.app).
-
-### Home and library
-
-- Home loads fresh every time the app opens, with placeholders while it loads. Tap the logo or the Home tab to reload it.
-- Your account's playlists appear on Home and in the Library without searching.
-- Mixes, Watch later, likes, history and subscriptions come from your account when you are signed in, or are kept on the phone when you are not.
-- Offline downloads, as video or sound only, that can also be saved to the phone's gallery.
-- Local playlists, incognito mode, backup and restore, and channel import from NewPipe.
-
-### Playback
-
-- Adaptive quality up to 4K with a default of your choice, a default speed, live streams and Shorts.
-- Background playback, a queue and autoplay.
-- Picture-in-picture, with a listen-only button that hides the window but keeps the sound, even with the screen off.
-- A–B loop, sleep timer, silence skipping and volume levelling.
-- Chapters, the most replayed parts drawn on the seek bar, frame previews while seeking, and screenshots.
-- Casting to Chromecast and Google TV, without Google Play services.
-- A playing card outside the app with the video's picture behind frosted glass.
-
-### Gestures
-
-- Swipe up or down on the right for volume, on the left for brightness.
-- Drag sideways to seek. Double-tap either side to skip 5, 10, 15 or 30 seconds.
-- Hold for 2× speed, pinch to fill the screen, and lock the controls in full screen.
-
-### Subtitles
-
-- Always show captions in your language, styled the way Android's caption settings say.
-- Show the original and a translation together.
-- Search the transcript and jump to a line.
-
-### A feed you control
-
-- Block channels and keywords, and hide Shorts, watched videos, comments or related videos.
-- Get a reminder after a set viewing time each day.
-- Speed, quality and subtitles are remembered per channel.
-- Dislike counts from [Return YouTube Dislike](https://returnyoutubedislike.com) and less sensational titles from [DeArrow](https://dearrow.ajay.app).
-
-### Settings
-
-Settings come in two parts. **YouTube settings** come first, in YouTube's order: account, general, video quality, subtitles, notifications, downloads, history and privacy. **CapyTube settings** follow, with everything CapyTube adds: playback extras, content filters, appearance (liquid glass, pure black) and backup.
+- **No ads**: video ads, banners, Premium promotions and sponsored cards are hidden. [SponsorBlock](https://sponsor.ajay.app) skips sponsored segments inside videos.
+- **Playback**: background play, picture-in-picture, a default quality and speed, an A–B loop, playback speeds beyond 2×, hold to speed up, swipe for volume and brightness, double tap to seek by your own step.
+- **Downloads**: save videos and sound to the phone.
+- **Layout**: hide Shorts, the parts of Home and the player you do not use, and the buttons you never press; open Shorts in the regular player; choose the start page.
+- **Return YouTube Dislike** and **DeArrow** (titles and thumbnails without clickbait).
+- **Subtitles**: captions in your language by default, and other caption options.
+- **Casting** to Chromecast and Google TV without Google Play services.
+- **CapyTube's look**: the capybara icon in five styles, the CapyTube logo at the top of Home and a CapyTube start animation.
 
 ## Signing in
 
-You do not need an account to watch. If you want one, sign in with [Capycro-G](capycro-g), installed from Capy Manager, or on Google's own sign-in page. CapyTube only contacts Capycro-G while CapyTube is on screen, so **Capycro-G does not need permission to run in the background**.
-
-Once you are signed in, recommendations, subscriptions, playlists, Watch later, likes and history come from your account. Settings has a check that shows which of these work.
+You do not need an account to watch. To sign in, use your Google account in CapyTube as in YouTube: Capycro-G handles it. Capy Manager installs Capycro-G with CapyTube.
 
 > [!WARNING]
-> Signing in is experimental. CapyTube is an unofficial client and using it may put your account at risk. Try it with a secondary account first.
-
-## Limitations
-
-- Private and age-restricted videos, and videos made for kids, cannot be played yet.
-- Paid content is not available: members-only videos, films and 1080p Premium.
-- YouTube changes often. CapyTube has two independent playback sources, but it may still stop working until an update is released.
+> CapyTube is unofficial. Signing in may put your account at risk; try a secondary account first.
 
 ## Privacy
 
-CapyTube has no server of its own and does no tracking. It connects to:
+CapyTube and Capy Manager have no server of their own and do no tracking.
 
 | Service | When | What is sent |
 |---|---|---|
-| YouTube | Always | What is needed to browse and play |
+| YouTube and Google | Always | What YouTube itself sends |
+| APKMirror | When Capy Manager downloads YouTube | Which YouTube version it needs |
+| GitHub | When Capy Manager checks for updates | Nothing about you or what you watch |
 | SponsorBlock and DeArrow | When enabled | The first 4 characters of a hash of the video ID |
 | Return YouTube Dislike | When enabled | The video ID |
-| Google Translate | When translated subtitles are on | The subtitle text |
-| GitHub | When Capy Manager checks for updates | Nothing about you or what you watch |
-| Your TV | While casting | The title and cover of the video; the video itself passes through your phone |
 
 ## Building from source
 
-You need JDK 21 and Android SDK 37. Capycro-G is a separate Gradle build that needs JDK 17; its [README](capycro-g/README.md) explains how.
+| Folder | Contents | Build |
+|---|---|---|
+| `patches` | The CapyTube patches | JDK 21: `./gradlew :patches:buildAndroid` |
+| `capy-manager` | Capy Manager | JDK 17, 21 and 25, Android NDK: `./gradlew :app:assembleDebug` |
+| `capycro-g` | Capycro-G | JDK 17, see its [README](capycro-g/README.md) |
 
-| Module | Contents |
-|---|---|
-| `app` | CapyTube |
-| `manager` | Capy Manager |
-| `common` | The theme, glass and controls the two share |
-| `capycro-g` | Capycro-G (separate build) |
+Each folder's own `capytube/` scripts hold what CapyTube changes: see the [patches README](patches/README.md). When a `v*` tag is pushed, GitHub Actions builds all three and publishes them in one release.
 
-```sh
-./gradlew assembleDebug
-./gradlew testDebugUnitTest
-
-# Test against the real YouTube
-CAPY_LIVE=1 ./gradlew testDebugUnitTest --tests '*LiveYouTubeTest*'
-```
-
-When a `v*` tag is pushed, GitHub Actions builds all three apps and publishes them in one release.
+The CapyTube client written from scratch, used up to 0.5, is still in `app/`, `manager/` and `common/`; it is no longer released.
 
 ## Licence
 
-CapyTube and Capy Manager are released under the [GPL-3.0](LICENSE). Capycro-G keeps microG's [Apache-2.0](capycro-g/LICENSE) licence. Third-party components are listed in [NOTICE](NOTICE) and [capycro-g/NOTICE](capycro-g/NOTICE).
+GPL-3.0, with the additional terms in [patches/NOTICE](patches/NOTICE) and [capy-manager/NOTICE](capy-manager/NOTICE), which every copy must keep. Capycro-G keeps microG's [Apache-2.0](capycro-g/LICENSE) licence. Other components are listed in [NOTICE](NOTICE).
 
 <sub>CapyTube is not affiliated with YouTube or Google.</sub>
