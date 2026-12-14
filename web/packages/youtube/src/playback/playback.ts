@@ -45,7 +45,17 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
   if (status?.status !== 'OK' || !info.streaming_data) throw new PlaybackError(status?.status ?? 'UNPLAYABLE', status?.reason)
 
   const player = new shaka.Player()
-  player.configure({ abr: { enabled: true }, streaming: { bufferingGoal: 120, rebufferingGoal: 2 } })
+  player.configure({
+    // No sharper than the player shows (full screen raises it), as YouTube does: no 4K for a small window.
+    abr: { enabled: true, restrictToElementSize: true },
+    streaming: { bufferingGoal: 120, rebufferingGoal: 2 },
+    // Codecs this computer decodes in hardware first, as YouTube's own player does. Left to
+    // itself Shaka takes the smallest stream (AV1), which most PCs decode only on the CPU:
+    // dropped frames, seeking that never ends, playback that stops with the buffer full.
+    // ponytail: with no hardware decoding at all every codec ties and AV1 still wins; cap the
+    // resolution there if such PCs show up.
+    preferredDecodingAttributes: ['powerEfficient', 'smooth'],
+  })
   await player.attach(element)
   player.addEventListener('error', (event) => options.onError?.((event as unknown as { detail: unknown }).detail))
 
