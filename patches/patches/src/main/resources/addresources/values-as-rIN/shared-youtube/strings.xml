@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">launch ৰ সময়ত এপটো খোলাৰ সময়ত দেখুওৱা এনিমেটেড ল’গ’টো</string>
   <string name="morphe_splash_screen_style_entry_1">নিষ্ক্ৰীয়</string>
   <string name="morphe_splash_screen_style_entry_2">ৰং</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe ৰং</string>
+  <string name="morphe_splash_screen_style_entry_3">CapyTube ৰং</string>
   <string name="morphe_splash_screen_style_entry_4">মোন’ক্ৰোম</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe মনোক্ৰোম</string>
+  <string name="morphe_splash_screen_style_entry_5">CapyTube মনোক্ৰোম</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">ছেটআপ সম্পূৰ্ণ কৰিবলৈ পুনৰ আৰম্ভ কৰক</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">কষ্টম</string>
   <string name="morphe_custom_branding_icon_entry_1">মূল</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe ক\'লা</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe গাঢ়</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe হালকা</string>
+  <string name="morphe_custom_branding_icon_entry_2">CapyTube ক\'লা</string>
+  <string name="morphe_custom_branding_icon_entry_3">CapyTube গাঢ়</string>
+  <string name="morphe_custom_branding_icon_entry_4">CapyTube হালকা</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play light</string>
+  <string name="morphe_custom_branding_icon_entry_5">CapyTube play light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play black</string>
+  <string name="morphe_custom_branding_icon_entry_6">CapyTube play black</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">কষ্টম</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"ইয়াৰ দ্বাৰা আপোনাৰ এপ লঞ্চাৰত দেখুৱা আইকনটো সলনি হয়।
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">নটিফিকেচন আইকন</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">ষ্টেটাছ বাৰ আৰু জাননীসমূহত থকা সৰু আইকনটো</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">এপ আইকনৰ সৈতে মিল কৰক</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">CapyTube play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe জাননী</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">CapyTube জাননী</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">আপোনাৰ চোৱাৰ ইতিহাস সংৰক্ষণ কৰা হোৱা নাই।&lt;br&gt;&lt;br&gt;এইটো সম্ভৱতঃ DNS বিজ্ঞাপনৰোধক বা নেটৱৰ্ক প্ৰক্সিৰ কাৰণে হৈছে।&lt;br&gt;&lt;br&gt;এইটো সমাধান কৰিবলৈ, &lt;b&gt;s.youtube.com&lt;/b&gt; হোয়াইটলিষ্ট কৰক বা সকলো DNS ব্লকাৰ আৰু প্ৰক্সি বন্ধ কৰক</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">ভিডিঅ\' ষ্ট্ৰীমস অনুকৰণ কৰক</string>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">এই বৈশিষ্ট্যটো ব্যৱহাৰ কৰিবলৈ, \'ডিফল্ট ক্লায়েন্ট\'ক \'Android VR\'-লৈ সলনি কৰক</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE দ্বাৰা নিয়ন্ত্ৰিত
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Capycro-G দ্বাৰা নিয়ন্ত্ৰিত
 
 পুৰণি ছাইন-ইন প্ৰক্ৰিয়াটো ব্যৱহাৰ কৰিবলৈ, 'Google এপছত ছাইন ইন কৰক' নিষ্ক্ৰীয় কৰক"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'ত ছাইন ইন কৰক</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">সফলভাৱে ছাইন ইন কৰা হৈছে</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"প্ৰমাণীকৰণ সংৰক্ষিত হৈছে
 
-• আপোনাৰ Morphe ছেটিংছবোৰে Android VR প্ৰমাণীকৰণ আমদানি/ৰপ্তানি নকৰিব
+• আপোনাৰ CapyTube ছেটিংছবোৰে Android VR প্ৰমাণীকৰণ আমদানি/ৰপ্তানি নকৰিব
 • যদি এই এপটো ৬ মাহৰ বাবে ব্যৱহাৰ নকৰা হয় তেন্তে Google-এ এই প্ৰমাণীকৰণটো আঁতৰাই দিব
 • যদি আপুনি আপোনাৰ Google পাছৱৰ্ড সলনি কৰে বা আপোনাৰ Google ছেটিংছৰ পৰা এই ডিভাইচটো ডি-ৰেজিষ্টৰ কৰে তেন্তে আপুনি পুনৰ ছাইন ইন কৰিব লাগিব"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">ৱেব ছাইন ইন</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 ছাইন ইন কৰিবলৈ, তলত কন্টিনিউত ক্লিক কৰক"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"ছাইন-ইন সংৰক্ষিত হৈছে
 
-• আপোনাৰ Morphe ছেটিংসে YouTube ৱেবচাইট ছাইন-ইন আমদানি/ৰপ্তন নকৰিব
+• আপোনাৰ CapyTube ছেটিংসে YouTube ৱেবচাইট ছাইন-ইন আমদানি/ৰপ্তন নকৰিব
 • যদি Google-এ ছাইন-ইন বন্ধ কৰে, তেন্তে আপুনি পুনৰ ছাইন-ইন নকৰা পৰ্যন্ত ভিডিঅ'বোৰ ছাইন-আউট অৱস্থাত চলিব
 • ছাইন-আউট কৰিলে এই ডিভাইচটো YouTube ৱেবচাইটৰ পৰাও ছাইন-আউট হৈ যাব"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ৱেব ছাইন-ইনৰ মেয়াদ শেষ হৈছে, অনুগ্ৰহ কৰি পুনৰ ছাইন-ইন কৰক</string>
@@ -374,7 +374,7 @@ AI-ক চুটি কোডৰ বাবে অনুৰোধ কৰক, অ�
   <string name="morphe_external_potoken_provider_unavailable_summary">"বাহ্যিক PoToken minter ব্যৱহাৰ কৰি প্লেবেকৰ সমস্যাবোৰ সমাধান কৰে (পৰীক্ষামূলক)
 
 এই বৈশিষ্ট্যটো ব্যৱহাৰ কৰিবলৈ, 'Spoof video streams' বন্ধ কৰক"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">যদি ই কাম নকৰে, তেন্তে MicroG বলপূৰ্বকভাৱে বন্ধ কৰি চেষ্টা কৰক</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">যদি ই কাম নকৰে, তেন্তে Capycro-G বলপূৰ্বকভাৱে বন্ধ কৰি চেষ্টা কৰক</string>
   <string name="morphe_external_potoken_provider_settings_summary">PotHelper ছেটিংছ খোলক</string>
   <string name="morphe_external_potoken_provider_about_summary">"এই বৈশিষ্ট্যটো বৰ্তমান উন্নয়নৰ অধীনত আছে আৰু ই কাম নকৰিব পাৰে
 

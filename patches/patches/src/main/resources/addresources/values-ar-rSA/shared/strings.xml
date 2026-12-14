@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">أعد تشغيل التطبيق لكي يسري هذا التغيير</string>
   <string name="morphe_settings_restart">إعادة التشغيل</string>
   <string name="morphe_settings_import">استيراد</string>
-  <string name="morphe_settings_import_reset">إعادة تعيين إعدادات Morphe إلى الوضع الافتراضي</string>
+  <string name="morphe_settings_import_reset">إعادة تعيين إعدادات CapyTube إلى الوضع الافتراضي</string>
   <string name="morphe_settings_import_success">تم استيراد %s إعدادات</string>
   <string name="morphe_settings_import_failure_parse">فشل الاستيراد: %s</string>
   <string name="morphe_settings_navigate_up">الانتقال لأعلى</string>
   <string name="morphe_settings_search_hint">بحث الإعدادات</string>
   <string name="morphe_settings_search_bar_hint">البحث %s</string>
-  <string name="morphe_settings_search_idle_description">البحث في إعدادات Morphe</string>
+  <string name="morphe_settings_search_idle_description">البحث في إعدادات CapyTube</string>
   <string name="morphe_settings_screen_info_title">لمحة</string>
   <string name="morphe_settings_search_no_results_title">لم يتم العثور على نتائج لـ \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">جرّب كلمة مفتاحية أخرى</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">إظهار سجل بحث الإعدادات</string>
   <string name="morphe_settings_search_bar_title">عرض شريط البحث في الإعدادات</string>
   <string name="morphe_settings_search_bar_summary">تعرض شاشة الإعدادات شريط بحث مع زري اللغة ولمحة، بدلًا من اسم الإعدادات وزر البحث</string>
-  <string name="morphe_settings_name_title">اسم إعدادات Morphe</string>
+  <string name="morphe_settings_name_title">اسم إعدادات CapyTube</string>
   <string name="morphe_settings_name_default_item">الافتراضي</string>
   <string name="morphe_settings_name_entry_2">الإضافات</string>
   <string name="morphe_settings_name_entry_3">الأدوات</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">إزالة النقطة من كل الإعدادات والخيارات الجديدة</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">تحديد كل الإعدادات كمُشاهدة؟</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">تتم إزالة النقطة من كل الإعدادات والخيارات الجديدة. ستظل الإعدادات المضافة في التحديثات المستقبلية مميزة.</string>
-  <string name="morphe_show_menu_icons_title">إظهار أيقونات إعدادات Morphe</string>
+  <string name="morphe_show_menu_icons_title">إظهار أيقونات إعدادات CapyTube</string>
   <string name="morphe_settings_menu_copy_path">تم نسخ: %s</string>
-  <string name="morphe_language_title">لغة Morphe</string>
+  <string name="morphe_language_title">لغة CapyTube</string>
   <string name="morphe_language_ai_hint">استخدام التطبيق بلغة مختلفة عن لغة الهاتف</string>
   <string name="morphe_language_user_dialog_message">"قد تكون ترجمات بعض اللغات مفقودة أو غير مكتملة.
 
-لترجمة لغات جديدة أو تحسين الترجمات الحالية، تفضل بزيارة morphe.software/translate"</string>
+لترجمة لغات جديدة أو تحسين الترجمات الحالية، تفضل بزيارة github.com/CodeForFee/CapyTube"</string>
   <string name="morphe_language_DEFAULT">لغة التطبيق</string>
   <string name="morphe_pref_import_export_title">استيراد / تصدير</string>
-  <string name="morphe_pref_import_export_summary">استيراد / تصدير إعدادات Morphe</string>
+  <string name="morphe_pref_import_export_summary">استيراد / تصدير إعدادات CapyTube</string>
   <string name="morphe_settings_import_file">استيراد من ملف</string>
   <string name="morphe_settings_import_file_success">تم استيراد الإعدادات بنجاح، انقر على حفظ للتطبيق</string>
   <string name="morphe_settings_import_file_failed">فشل استيراد الإعدادات</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">الإصدار</string>
   <string name="morphe_settings_about_prerelease">إصدار ما قبل الإطلاق</string>
   <string name="morphe_settings_about_update_available">تحديث متاح: %s</string>
-  <string name="morphe_settings_about_update_hint">لتحديث التعديلات الخاصة بك، استخدم Morphe لإعادة تعديل هذا التطبيق</string>
+  <string name="morphe_settings_about_update_hint">لتحديث التعديلات الخاصة بك، استخدم CapyTube لإعادة تعديل هذا التطبيق</string>
   <string name="morphe_settings_about_links_header">الروابط الرسمية</string>
   <string name="morphe_settings_about_links_website">الموقع الإلكتروني</string>
   <string name="morphe_settings_about_links_donate">تبرع</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">معطّل</string>
   <string name="morphe_debug_level_entry_debug">Debug</string>
   <string name="morphe_debug_level_entry_verbose">مفصل</string>
-  <string name="morphe_debug_toast_on_error_title">عرض ملاحظة عند وجود خطأ في Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"يؤدي إيقاف تشغيل ملاحظات الأخطاء إلى إخفاء كافة إشعارات أخطاء Morphe.
+  <string name="morphe_debug_toast_on_error_title">عرض ملاحظة عند وجود خطأ في CapyTube</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"يؤدي إيقاف تشغيل ملاحظات الأخطاء إلى إخفاء كافة إشعارات أخطاء CapyTube.
 
 لن يتم إعلامك بأي أخطاء غير متوقعة"</string>
   <string name="morphe_debug_export_logs_title">تصدير سجلات تصحيح الأخطاء</string>
-  <string name="morphe_debug_export_logs_summary">تصدير سجلات تصحيح Morphe</string>
+  <string name="morphe_debug_export_logs_summary">تصدير سجلات تصحيح CapyTube</string>
   <string name="morphe_debug_export_logs_success">تم تصدير سجلات التصحيح بنجاح</string>
   <string name="morphe_debug_export_logs_failed">فشل تصدير سجلات التصحيح</string>
   <string name="morphe_debug_logs_search_hint">البحث في سجلات التصحيح...</string>
@@ -214,44 +214,44 @@ Second \"item\" text"</string>
 اختفى السلوك في خطوة سابقة أثناء البحث، لذا قد يكون هناك أكثر من flag متسبب في ذلك أو أن إحدى الإجابات كانت غير صحيحة"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">تكوين خيارات MicroG</string>
+  <string name="morphe_gms_core_screen_summary">تكوين خيارات Capycro-G</string>
   <string name="microg_settings_ai_hint">إدارة تسجيل الدخول إلى حساب Google، إعدادات GmsCore والإشعارات الفورية في الخلفية</string>
-  <string name="microg_settings_summary">فتح إعدادات MicroG</string>
+  <string name="microg_settings_summary">فتح إعدادات Capycro-G</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG لم يتم تثبيته. قم بتثبيته</string>
+  <string name="gms_core_toast_not_installed_message">Capycro-G لم يتم تثبيته. قم بتثبيته</string>
   <string name="gms_core_dialog_title">الإجراء مطلوب</string>
-  <string name="gms_core_dialog_outdated_message">"إصدار MicroG v%1$s لديك قديم وقد يسبب مشاكل.
+  <string name="gms_core_dialog_outdated_message">"إصدار Capycro-G v%1$s لديك قديم وقد يسبب مشاكل.
 
-يرجى تحديث MicroG إلى أحدث إصدار v%2$s"</string>
+يرجى تحديث Capycro-G إلى أحدث إصدار v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">تجاهل</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG الذي تم تثبيته غير موصّى به من قِبل Morphe:
+  <string name="gms_core_dialog_conflict_message">"Capycro-G الذي تم تثبيته غير موصّى به من قِبل CapyTube:
 
 %s
 
-انقر لإزالته، ثم أعد فتح هذا التطبيق وقم بتثبيت MicroG RE"</string>
+انقر لإزالته، ثم أعد فتح هذا التطبيق وقم بتثبيت Capycro-G"</string>
   <string name="gms_core_dialog_uninstall_text">إلغاء التثبيت</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"لا يملك MicroG صلاحية التشغيل في الخلفية.
+  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"لا يملك Capycro-G صلاحية التشغيل في الخلفية.
 
-اتبَع دليل \"Don't kill my app\" الخاص بجوالك، وطبّق التعليمات على تثبيت MicroG.
+اتبَع دليل \"Don't kill my app\" الخاص بجوالك، وطبّق التعليمات على تثبيت Capycro-G.
 
 هذا ضروري لعمل التطبيق"</string>
   <string name="gms_core_dialog_open_website_text">فتح الموقع</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"يجب تعطيل تحسينات البطارية في MicroG لمنع حدوث مشكلات.
+  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"يجب تعطيل تحسينات البطارية في Capycro-G لمنع حدوث مشكلات.
 
-لا يؤثر تعطيل تحسينات البطارية لـ MicroG سلبًا على استخدام البطارية.
+لا يؤثر تعطيل تحسينات البطارية لـ Capycro-G سلبًا على استخدام البطارية.
 
 انقر فوق زر المتابعة واسمح بتغييرات التحسين"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">عرض نافذة تحسين بطارية MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"تعطيل هذا سيخفي مطالبة تحسين البطارية لـ MicroG.
+  <string name="morphe_gms_core_battery_optimization_dialog_title">عرض نافذة تحسين بطارية Capycro-G</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"تعطيل هذا سيخفي مطالبة تحسين البطارية لـ Capycro-G.
 
 إذا لم يتم تغيير تحسينات البطارية فقد تواجه:
 • قد يغلق التطبيق بشكل عشوائي
 • قد لا تعمل الإشعارات
 • قد لا يعمل التشغيل في الخلفية"</string>
   <string name="morphe_gms_core_remote_auth_title">تسجيل الدخول إلى تطبيقات Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">يسمح بتسجيل الدخول إلى تطبيقات Google الأخرى عبر MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">يتطلب التحديث إلى أحدث إصدار من MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_summary">يسمح بتسجيل الدخول إلى تطبيقات Google الأخرى عبر Capycro-G</string>
+  <string name="morphe_gms_core_remote_auth_not_available">يتطلب التحديث إلى أحدث إصدار من Capycro-G</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">فتح قائمة مشاركة النظام</string>
   <string name="morphe_open_system_share_sheet_summary">يفتح قائمة مشاركة الخاصة بالنظام بدلًا من قائمة التطبيق عند مشاركة المحتوى</string>
@@ -280,7 +280,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">الإصدارات المستقرة</string>
   <string name="morphe_patches_update_notice_entry_dev">إصدارات مستقرة وتجريبية</string>
   <string name="morphe_patches_update_notice_dialog_title">تعديلات جديدة متاحة</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (الحالي: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">CapyTube Patches &lt;b&gt;%1$s&lt;/b&gt; (الحالي: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ ميزات جديدة</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 إصلاحات الأخطاء</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 تغييرات أخرى</string>
@@ -353,7 +353,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">جارٍ تحضير البحث بالذكاء الاصطناعي… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">فشل التنزيل. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.</string>
   <string name="morphe_settings_assistant_model_no_space">مساحة التخزين غير كافية. يتطلب التنزيل %s مساحة فارغة.</string>
-  <string name="morphe_settings_assistant_no_match">لا يستطيع Morphe القيام بذلك بعد</string>
+  <string name="morphe_settings_assistant_no_match">لا يستطيع CapyTube القيام بذلك بعد</string>
   <string name="morphe_settings_assistant_reason_match">يطابق \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">ذكره %s أعلاه</string>
   <string name="morphe_settings_assistant_more">إعدادات أخرى قد تساعد</string>

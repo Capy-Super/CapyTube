@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL টো অবৈধ</string>
   <string name="morphe_sb_api_url_changed">API URL সলনি কৰা হৈছে</string>
   <string name="morphe_sb_settings_ie_title">Import / Export ছেটিংছ</string>
-  <string name="morphe_sb_settings_ie_summary">আপোনাৰ SponsorBlock JSON কনফিগাৰেশ্যন যিটো Morphe আৰু অন্যান্য SponsorBlock প্লেটফৰ্মলৈ আমদানি / ৰপ্তানি কৰিব পাৰি</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"আপোনাৰ SponsorBlock JSON কনফিগাৰেশ্যন যিটো Morphe আৰু অন্যান্য SponsorBlock প্লেটফৰ্মলৈ আমদানি / ৰপ্তানি কৰিব পাৰি
+  <string name="morphe_sb_settings_ie_summary">আপোনাৰ SponsorBlock JSON কনফিগাৰেশ্যন যিটো CapyTube আৰু অন্যান্য SponsorBlock প্লেটফৰ্মলৈ আমদানি / ৰপ্তানি কৰিব পাৰি</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"আপোনাৰ SponsorBlock JSON কনফিগাৰেশ্যন যিটো CapyTube আৰু অন্যান্য SponsorBlock প্লেটফৰ্মলৈ আমদানি / ৰপ্তানি কৰিব পাৰি
 
 ইয়াত আপোনাৰ ব্যক্তিগত ইউজাৰ ID অন্তৰ্ভুক্ত থাকে। ইয়াক সাৱধানে শ্বেয়াৰ কৰক"</string>
   <string name="morphe_sb_settings_import_successful">ছেটিংছসমূহ সফলতাৰে আমদানি কৰা হৈছে</string>

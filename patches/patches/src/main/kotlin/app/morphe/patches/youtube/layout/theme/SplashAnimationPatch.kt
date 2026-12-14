@@ -161,7 +161,7 @@ val splashAnimationPatch = patch {
         //   the newer Rive startup animation of 21.30+.
         if (is_21_30_or_greater) {
             // The Morphe glow animation is the default style.
-            SplashAnimationIsRiveIncludedFingerprint.method.returnEarly(true)
+            SplashAnimationIsRiveIncludedFingerprint.method.returnEarly(false)
 
             RiveSplashScreenFeatureFlagFingerprint.matchAll().forEach {
                 it.method.insertLiteralOverride(

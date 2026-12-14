@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">כתובת ה-URL של ה-API אינה חוקית</string>
   <string name="morphe_sb_api_url_changed">כתובת API שונתה</string>
   <string name="morphe_sb_settings_ie_title">ייבוא/ייצוא הגדרות</string>
-  <string name="morphe_sb_settings_ie_summary">תצורת JSON של ה-SponsorBlock שלך שניתן לייבא/לייצא אל Morphe ופלטפורמות SponsorBlock אחרות</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"תצורת JSON של ה-SponsorBlock שלך שניתן לייבא/לייצא ל-Morphe ופלטפורמות SponsorBlock אחרות. זה כולל את מזהה המשתמש הפרטי שלך. הקפד לשתף את זה בתבונה"</string>
+  <string name="morphe_sb_settings_ie_summary">תצורת JSON של ה-SponsorBlock שלך שניתן לייבא/לייצא אל CapyTube ופלטפורמות SponsorBlock אחרות</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"תצורת JSON של ה-SponsorBlock שלך שניתן לייבא/לייצא ל-CapyTube ופלטפורמות SponsorBlock אחרות. זה כולל את מזהה המשתמש הפרטי שלך. הקפד לשתף את זה בתבונה"</string>
   <string name="morphe_sb_settings_import_successful">ההגדרות יובאו בהצלחה</string>
   <string name="morphe_sb_settings_import_failed">נכשל לייבא את: %s</string>
   <string name="morphe_sb_settings_import_partial">"חלק מההגדרות לא יובאו:

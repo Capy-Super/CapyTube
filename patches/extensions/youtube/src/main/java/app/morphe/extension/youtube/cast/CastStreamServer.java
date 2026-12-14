@@ -84,7 +84,7 @@ final class CastStreamServer implements Closeable {
      * Serves only on the network of the Cast device, and only to it.
      */
     CastStreamServer(InetAddress castDevice) throws IOException {
-        server = new LocalHttpServer(castDevice, castDevice, "Morphe cast server", this::serve);
+        server = new LocalHttpServer(castDevice, castDevice, "CapyTube cast server", this::serve);
     }
 
     void put(String path, Source source) {

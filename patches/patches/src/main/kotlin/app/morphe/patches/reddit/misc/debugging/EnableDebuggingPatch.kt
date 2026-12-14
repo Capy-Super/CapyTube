@@ -27,7 +27,7 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val enableDebuggingPatch = patch(
     name = "Enable debugging",
-    description = "Adds options for exporting Morphe logs and for blocking or forcing Reddit experiments."
+    description = "Adds options for exporting CapyTube logs and for blocking or forcing Reddit experiments."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 

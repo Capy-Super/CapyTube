@@ -58,8 +58,8 @@ public final class CheckEnvironmentPatch {
          */
         ADB((String) null),
         ROOT_MOUNT_ON_APP_STORE("com.android.vending"),
-        MANAGER("app.morphe.manager",
-                "app.morphe.manager.debug");
+        MANAGER("app.capytube.manager",
+                "app.capytube.manager.debug");
 
         @Nullable
         static InstallationType installTypeFromPackageName(@Nullable String packageName) {

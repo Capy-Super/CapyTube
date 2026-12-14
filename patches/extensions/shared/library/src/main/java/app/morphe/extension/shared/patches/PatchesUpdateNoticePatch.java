@@ -78,8 +78,8 @@ public final class PatchesUpdateNoticePatch {
             "https://raw.githubusercontent.com/MorpheApp/morphe-patches/main/CHANGELOG.md";
     private static final String DEV_CHANGELOG_URL =
             "https://raw.githubusercontent.com/MorpheApp/morphe-patches/dev/CHANGELOG.md";
-    private static final String MANAGER_PACKAGE = "app.morphe.manager";
-    private static final String WEBSITE_URL = "https://morphe.software";
+    private static final String MANAGER_PACKAGE = "app.capytube.manager";
+    private static final String WEBSITE_URL = "https://github.com/CodeForFee/CapyTube/releases/latest";
 
     private static final int CONNECT_TIMEOUT_MS = 5000;
     private static final int READ_TIMEOUT_MS = 10000;
@@ -164,6 +164,7 @@ public final class PatchesUpdateNoticePatch {
      * Injection point.
      */
     public static void showNoticeIfNeeded(Activity activity) {
+        if (true) return; // Capy Manager updates the patches by itself.
         try {
             final UpdateNoticeType noticeType = SharedSettings.PATCHES_UPDATE_NOTICE.get();
             if (noticeType == UpdateNoticeType.OFF || checkedThisSession) return;

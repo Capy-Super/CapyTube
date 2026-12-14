@@ -445,7 +445,7 @@ Začasna ustavitev crossfadea za ogled glasbenega videoposnetka lahko pusti neka
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Skrij gumb Nadgradnja</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Prikaži gumb Prenosi</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Ko je omogočeno, tap odpre nastavitve Morphe, dolg pritisk pa nastavitve YouTube Music; onemogočite za zamenjavo</string>
+  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Ko je omogočeno, tap odpre nastavitve CapyTube, dolg pritisk pa nastavitve YouTube Music; onemogočite za zamenjavo</string>
   <string name="morphe_music_navigation_bar_glass_summary">Prikaže navigacijsko vrstico kot plavajočo, zaobljeno, polprozorno kapsulo</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Velikost in slog steklene navigacijske vrstice</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Prilagodite višino, širino, razmik gumbov, prozornost in svetlost robov steklene navigacijske vrstice s predogledom. Gumbi, ki se ne prilegajo v širino zaslona, so skriti</string>
@@ -758,7 +758,7 @@ Prijavite se z elektronskim naslovom in geslom ali s kodo za prijavo. Prijava z 
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: neveljaven sp_dc - preverite in poskusite znova</string>
   <string name="morphe_music_apple_token_optional_hint">Žeton za Apple Music ni obvezen. Brez njega bo Lyrically uporabljen kot rezerva</string>
   <string name="morphe_music_spicylyrics_key_title">Ključ leptonica Spicy Lyrics</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Dodajte Morphe iz kataloga aplikacij Spicy Lyrics, nato prilepite prejeti ključ leptonica.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Dodajte CapyTube iz kataloga aplikacij Spicy Lyrics, nato prilepite prejeti ključ leptonica.
 
 Uporabite objavable ključ (sl_pk_...). Nikoli ne vnesite skrivnega ključa (sl_sk_...) - skrivni ključi morajo ostati na strežniku."</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: ključ leptonica shranjen</string>
@@ -1124,7 +1124,7 @@ Kliknite spodaj dvakrat za posnetek segmenta SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Krediti QuickLRC so za to skladbo potrošeni</string>
   <string name="morphe_music_lyrics_about_summary">"Besedila skladb se ujamejo po naslovu in izvajalcu; nenavadni metapodatki lahko ne najdejo ničesar ali najdejo napačno različico. Za menjavo različice uporabite osvežitev. Ponudniki, označeni z *, zahtevajo žeton. Vsi omogočeni ponudniki niso vedno zahtevani v vašem vrstnem redu, ampak odgovarjajo glede na svojo hitrost.
 
-Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem Morphe, ga ne podpirajo ali odobravajo. Vsaka se uporabi takšna, kakršna je: besedila, njihova razpoložljivost in licenciranje ostajajo pri tistih storitvah in njihovih licencirnikih, njihova uporaba pa je lahko predmet pogojev storitve. Tisto, kar doseže omogočeno storitev, je le iskalni klic, ki ste ga zahtevali - naslov, izvajalec in, kjer storitev to potrebuje, ID videa. Opcijski zaključek AI in transkripcija QuickLRC potekata šele po vaši konfiguraciji in prejmeta besedilo pesmi ali URL videoposnetka skladbe."</string>
+Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem CapyTube, ga ne podpirajo ali odobravajo. Vsaka se uporabi takšna, kakršna je: besedila, njihova razpoložljivost in licenciranje ostajajo pri tistih storitvah in njihovih licencirnikih, njihova uporaba pa je lahko predmet pogojev storitve. Tisto, kar doseže omogočeno storitev, je le iskalni klic, ki ste ga zahtevali - naslov, izvajalec in, kjer storitev to potrebuje, ID videa. Opcijski zaključek AI in transkripcija QuickLRC potekata šele po vaši konfiguraciji in prejmeta besedilo pesmi ali URL videoposnetka skladbe."</string>
   <string name="morphe_music_lyrics_source_advice_summary">Vklopite le ponudnike, ki jih uporabljate, ali pustite privzete - stalne zahteve lahko obremenijo majhna spletna mesta s skupnostnimi besedili</string>
   <string name="morphe_music_lyrics_hide_info_title">Skrijte vrstico z avtorstvom</string>
   <string name="morphe_music_lyrics_hide_info_summary">Skrijte vrstico z avtorstvom, prikazano pod besedilom.</string>

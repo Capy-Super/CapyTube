@@ -50,7 +50,7 @@ internal fun enableDebuggingPatch(
     additionalDebugPreferences: List<BasePreference> = emptyList()
 ) = patch(
     name = "Enable debugging",
-    description = "Adds options for debugging and exporting Morphe logs to the clipboard.",
+    description = "Adds options for debugging and exporting CapyTube logs to the clipboard.",
 ) {
 
     block()

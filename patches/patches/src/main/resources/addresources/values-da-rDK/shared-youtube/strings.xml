@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Det animerede logo, der vises, mens appen åbnes ved start</string>
   <string name="morphe_splash_screen_style_entry_1">Deaktiveret</string>
   <string name="morphe_splash_screen_style_entry_2">Farve</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Farve</string>
+  <string name="morphe_splash_screen_style_entry_3">CapyTube Farve</string>
   <string name="morphe_splash_screen_style_entry_4">Monokrom</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monokrom</string>
+  <string name="morphe_splash_screen_style_entry_5">CapyTube Monokrom</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Genstart for at færdiggøre opsætningen</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Kontroller, at pakkenavnet er korrekt, og at appen er installeret"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Brugerdefineret</string>
   <string name="morphe_custom_branding_icon_entry_1">Original</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe mørke</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe mørk</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe lys</string>
+  <string name="morphe_custom_branding_icon_entry_2">CapyTube mørke</string>
+  <string name="morphe_custom_branding_icon_entry_3">CapyTube mørk</string>
+  <string name="morphe_custom_branding_icon_entry_4">CapyTube lys</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe afspilning af lys</string>
+  <string name="morphe_custom_branding_icon_entry_5">CapyTube afspilning af lys</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe afspilning af sort</string>
+  <string name="morphe_custom_branding_icon_entry_6">CapyTube afspilning af sort</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Brugerdefineret</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Dette ændrer ikonet, der vises i din appstarter.
@@ -109,9 +109,9 @@ For at ændre ikonet overalt skal du patche igen og ændre patchindstillingen �
   <string name="morphe_custom_branding_notification_icon_title">Notifikationsikon</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Det lille ikon i statuslinjen og meddelelserne</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Match appikon</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">CapyTube play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe Meddelelse</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">CapyTube Meddelelse</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Din afspilningshistorik gemmes ikke.&lt;br&gt;&lt;br&gt;Dette skyldes sandsynligvis en DNS-annonceblokker eller netværksproxy.&lt;br&gt;&lt;br&gt;For at løse dette, tilføj &lt;b&gt;s.youtube.com&lt;/b&gt; til hvidlisten eller slå alle DNS-blokkere og proxyservere fra</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Spoof videostreams</string>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">For at bruge denne funktion skal du ændre \'Standardklient\' til \'Android VR\'</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolleret af MicroG-RE
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolleret af Capycro-G
 
 For at bruge det gamle login-flow skal du deaktivere 'Log på Google-apps'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Log ind på \'Android VR\'</string>
@@ -210,7 +210,7 @@ For at logge ind skal du trykke på fortsæt nedenfor"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Succesfuldt logget ind</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentificering gemt
 
-• Dine Morphe indstillinger vil ikke importere/eksportere Android VR autentificering
+• Dine CapyTube indstillinger vil ikke importere/eksportere Android VR autentificering
 • Hvis denne app ikke bruges i 6 måneder, vil Google fjerne denne autentificering
 • Du skal logge ind igen, hvis du ændrer din Google-adgangskode eller deautoriserer denne enhed fra dine Google-instillinger"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web-tilmelding</string>
@@ -230,7 +230,7 @@ For at logge ind skal du trykke på fortsæt nedenfor"</string>
 For at logge ind skal du trykke på fortsæt nedenfor"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Log-in gemt
 
-• Dine Morphe-indstillinger vil ikke importere/eksportere log-in til YouTubes websted
+• Dine CapyTube-indstillinger vil ikke importere/eksportere log-in til YouTubes websted
 • Hvis Google afslutter log-ind, afspilles videoer uden log-in, indtil du logger ind igen
 • Ved at logge ud logges denne enhed også ud af YouTubes websted"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web-log-ind er udløbet, prøv at logge ind igen</string>
@@ -374,7 +374,7 @@ Hvis du er en YouTube Premium-bruger, er denne indstilling muligvis ikke nødven
   <string name="morphe_external_potoken_provider_unavailable_summary">"Retter afspilningsproblemer ved at bruge en ekstern PoToken-minter (Eksperimentel)
 
 For at bruge denne funktion skal du slå 'Spoof video streams' fra"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Hvis det ikke virker, så prøv at tvangsafslutte MicroG</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Hvis det ikke virker, så prøv at tvangsafslutte Capycro-G</string>
   <string name="morphe_external_potoken_provider_settings_summary">Åbn PotHelper-indstillinger</string>
   <string name="morphe_external_potoken_provider_about_summary">"Denne funktion er i øjeblikket under udvikling og virker muligvis ikke
 

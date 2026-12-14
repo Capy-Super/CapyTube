@@ -46,7 +46,7 @@ public class ExperimentalAppNoticePatch {
                     .setMessage(Html.fromHtml(str("morphe_experimental_app_version_dialog_message",
                             appVersionName, recommendedAppVersion), Html.FROM_HTML_MODE_LEGACY))
                     .setOkButton(str("morphe_experimental_app_version_dialog_open_homepage"), () -> {
-                        Utils.openLink("https://morphe.software"); // TODO? Send users to a unique page.
+                        Utils.openLink("https://github.com/CodeForFee/CapyTube"); // TODO? Send users to a unique page.
                         activity.finishAndRemoveTask(); // Shutdown the app. More proper than calling System.exit().
                     })
                     .setNeutralButton(str("morphe_experimental_app_version_dialog_confirm"),

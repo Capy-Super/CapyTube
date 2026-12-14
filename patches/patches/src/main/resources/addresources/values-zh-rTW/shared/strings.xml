@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">重新啟動應用程式以使此變更生效</string>
   <string name="morphe_settings_restart">重新啟動</string>
   <string name="morphe_settings_import">匯入</string>
-  <string name="morphe_settings_import_reset">將 Morphe 設定重設為預設值</string>
+  <string name="morphe_settings_import_reset">將 CapyTube 設定重設為預設值</string>
   <string name="morphe_settings_import_success">已匯入 %s 個設定</string>
   <string name="morphe_settings_import_failure_parse">無法匯入：%s</string>
   <string name="morphe_settings_navigate_up">向上瀏覽</string>
   <string name="morphe_settings_search_hint">搜尋設定</string>
   <string name="morphe_settings_search_bar_hint">%s 搜尋</string>
-  <string name="morphe_settings_search_idle_description">搜尋 Morphe 設定</string>
+  <string name="morphe_settings_search_idle_description">搜尋 CapyTube 設定</string>
   <string name="morphe_settings_screen_info_title">關於</string>
   <string name="morphe_settings_search_no_results_title">沒有找到「%s」的結果</string>
   <string name="morphe_settings_search_no_results_summary">嘗試其他關鍵字</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">顯示設定搜尋記錄</string>
   <string name="morphe_settings_search_bar_title">在設定中顯示搜尋列</string>
   <string name="morphe_settings_search_bar_summary">設定畫面顯示具有「語言」和「關於」按鈕的搜尋列，而非設定名稱和搜尋按鈕</string>
-  <string name="morphe_settings_name_title">Morphe 設定名稱</string>
+  <string name="morphe_settings_name_title">CapyTube 設定名稱</string>
   <string name="morphe_settings_name_default_item">預設</string>
   <string name="morphe_settings_name_entry_2">額外設定</string>
   <string name="morphe_settings_name_entry_3">微調</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">移除所有新設定和選項的圓點</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">將所有設定標記為已閱嗎？</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">所有新設定和選項的圓點都將被移除。未來更新新增的設定仍會被標記。</string>
-  <string name="morphe_show_menu_icons_title">顯示 Morphe 設定圖示</string>
+  <string name="morphe_show_menu_icons_title">顯示 CapyTube 設定圖示</string>
   <string name="morphe_settings_menu_copy_path">已複製：%s</string>
-  <string name="morphe_language_title">Morphe 語言</string>
+  <string name="morphe_language_title">CapyTube 語言</string>
   <string name="morphe_language_ai_hint">使用與手機不同的語言來使用此應用程式</string>
   <string name="morphe_language_user_dialog_message">"部份語言的翻譯可能缺少或不完整。
 
-若要翻譯新的語言或改善現有翻譯，請前往 morphe.software/translate"</string>
+若要翻譯新的語言或改善現有翻譯，請前往 github.com/CodeForFee/CapyTube"</string>
   <string name="morphe_language_DEFAULT">應用程式語言</string>
   <string name="morphe_pref_import_export_title">匯入/匯出</string>
-  <string name="morphe_pref_import_export_summary">匯入/匯出 Morphe 設定</string>
+  <string name="morphe_pref_import_export_summary">匯入/匯出 CapyTube 設定</string>
   <string name="morphe_settings_import_file">從檔案匯入</string>
   <string name="morphe_settings_import_file_success">設定已成功匯入，點擊儲存以套用</string>
   <string name="morphe_settings_import_file_failed">匯入設定失敗</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">版本</string>
   <string name="morphe_settings_about_prerelease">預先發佈</string>
   <string name="morphe_settings_about_update_available">可用更新：%s</string>
-  <string name="morphe_settings_about_update_hint">若要更新您的修補，請使用 Morphe 重新為此應用程式套用修補</string>
+  <string name="morphe_settings_about_update_hint">若要更新您的修補，請使用 CapyTube 重新為此應用程式套用修補</string>
   <string name="morphe_settings_about_links_header">官方連結</string>
   <string name="morphe_settings_about_links_website">網站</string>
   <string name="morphe_settings_about_links_donate">捐贈</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">已停用</string>
   <string name="morphe_debug_level_entry_debug">偵錯</string>
   <string name="morphe_debug_level_entry_verbose">詳細</string>
-  <string name="morphe_debug_toast_on_error_title">在 Morphe 發生錯誤時顯示浮動式訊息</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"關閉錯誤提示會隱藏所有 Morphe 錯誤通知。
+  <string name="morphe_debug_toast_on_error_title">在 CapyTube 發生錯誤時顯示浮動式訊息</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"關閉錯誤提示會隱藏所有 CapyTube 錯誤通知。
 
 您將不會收到任何非預期事件的通知"</string>
   <string name="morphe_debug_export_logs_title">匯出偵錯記錄</string>
-  <string name="morphe_debug_export_logs_summary">匯出 Morphe 偵錯記錄</string>
+  <string name="morphe_debug_export_logs_summary">匯出 CapyTube 偵錯記錄</string>
   <string name="morphe_debug_export_logs_success">Debug 記錄已成功匯出</string>
   <string name="morphe_debug_export_logs_failed">匯出 Debug 記錄失敗</string>
   <string name="morphe_debug_logs_search_hint">搜尋偵錯記錄…</string>
@@ -214,44 +214,44 @@ Second \"item\" text"</string>
 行為在搜尋過程中消失，因此可能涉及多個旗標，或某個答案有誤"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">設定 MicroG 選項</string>
+  <string name="morphe_gms_core_screen_summary">設定 Capycro-G 選項</string>
   <string name="microg_settings_ai_hint">管理 Google 帳戶登入、GmsCore 和背景推送通知設定</string>
-  <string name="microg_settings_summary">開啟 MicroG 設定</string>
+  <string name="microg_settings_summary">開啟 Capycro-G 設定</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">未安裝 MicroG。請安裝它</string>
+  <string name="gms_core_toast_not_installed_message">未安裝 Capycro-G。請安裝它</string>
   <string name="gms_core_dialog_title">需要採取行動</string>
-  <string name="gms_core_dialog_outdated_message">"您的 MicroG v%1$s 版本過舊，可能會導致問題。
+  <string name="gms_core_dialog_outdated_message">"您的 Capycro-G v%1$s 版本過舊，可能會導致問題。
 
-請將 MicroG 更新至最新版本 v%2$s"</string>
+請將 Capycro-G 更新至最新版本 v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">忽略</string>
-  <string name="gms_core_dialog_conflict_message">"已安裝的 MicroG 並非 Morphe 所推薦：
+  <string name="gms_core_dialog_conflict_message">"已安裝的 Capycro-G 並非 CapyTube 所推薦：
 
 %s
 
-輕觸以將其解除安裝，然後重新開啟此應用程式並安裝 MicroG RE"</string>
+輕觸以將其解除安裝，然後重新開啟此應用程式並安裝 Capycro-G"</string>
   <string name="gms_core_dialog_uninstall_text">解除安裝</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG 沒有後台執行權限。
+  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"Capycro-G 沒有後台執行權限。
 
-請依照適合您手機的 \"Don't kill my app\" 指南，並將指示應用於您的 MicroG 安裝。
+請依照適合您手機的 \"Don't kill my app\" 指南，並將指示應用於您的 Capycro-G 安裝。
 
 這是應用程式正常運作所必需的"</string>
   <string name="gms_core_dialog_open_website_text">開啟網站</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"必須停用 MicroG 的電池最佳化設定以避免問題。
+  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"必須停用 Capycro-G 的電池最佳化設定以避免問題。
 
-停用 MicroG 的電池最佳化不會對電池使用產生負面影響。
+停用 Capycro-G 的電池最佳化不會對電池使用產生負面影響。
 
 點擊繼續按鈕並允許調整最佳化設定"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">顯示 MicroG 電池最佳化對話方塊</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"停用此功能將隱藏 MicroG 電池最佳化提示。
+  <string name="morphe_gms_core_battery_optimization_dialog_title">顯示 Capycro-G 電池最佳化對話方塊</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"停用此功能將隱藏 Capycro-G 電池最佳化提示。
 
 如果未更改電池最佳化設定，您可能會遇到：
 • 應用程式可能隨機關閉
 • 通知可能無法正常運作
 • 背景播放可能無法正常運作"</string>
   <string name="morphe_gms_core_remote_auth_title">登入 Google 應用程式</string>
-  <string name="morphe_gms_core_remote_auth_summary">允許透過 MicroG 登入其他 Google 應用程式</string>
-  <string name="morphe_gms_core_remote_auth_not_available">需要更新至最新的 MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_summary">允許透過 Capycro-G 登入其他 Google 應用程式</string>
+  <string name="morphe_gms_core_remote_auth_not_available">需要更新至最新的 Capycro-G</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">開啟系統分享面板</string>
   <string name="morphe_open_system_share_sheet_summary">分享內容時，開啟系統分享面板而非應用程式內建的面板</string>
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">穩定版本</string>
   <string name="morphe_patches_update_notice_entry_dev">穩定與開發版本</string>
   <string name="morphe_patches_update_notice_dialog_title">有新的修補程式可用</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (目前版本: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">CapyTube Patches &lt;b&gt;%1$s&lt;/b&gt; (目前版本: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ 新功能</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 修正錯誤</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 其他變更</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">正在準備 AI 搜尋… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">下載失敗。請檢查您的連線後再試一次。</string>
   <string name="morphe_settings_assistant_model_no_space">儲存空間不足。下載需要 %s 的可用空間。</string>
-  <string name="morphe_settings_assistant_no_match">Morphe 目前還無法執行此操作</string>
+  <string name="morphe_settings_assistant_no_match">CapyTube 目前還無法執行此操作</string>
   <string name="morphe_settings_assistant_reason_match">符合 \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">上方由 %s 提及</string>
   <string name="morphe_settings_assistant_more">其他可能有幫助的設定</string>

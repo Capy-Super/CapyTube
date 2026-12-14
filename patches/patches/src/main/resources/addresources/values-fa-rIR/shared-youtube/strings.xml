@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">لوگوی متحرکی که هنگام باز شدن برنامه در زمان اجرا نمایش داده می‌شود</string>
   <string name="morphe_splash_screen_style_entry_1">غیرفعال</string>
   <string name="morphe_splash_screen_style_entry_2">رنگی</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe رنگی</string>
+  <string name="morphe_splash_screen_style_entry_3">CapyTube رنگی</string>
   <string name="morphe_splash_screen_style_entry_4">تک‌رنگ</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe تک‌رنگ</string>
+  <string name="morphe_splash_screen_style_entry_5">CapyTube تک‌رنگ</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">برای پایان راه‌اندازی، مجدداً راه‌اندازی کنید</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">سفارشی</string>
   <string name="morphe_custom_branding_icon_entry_1">اصلی</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe سیاه</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe تاریک</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe روشن</string>
+  <string name="morphe_custom_branding_icon_entry_2">CapyTube سیاه</string>
+  <string name="morphe_custom_branding_icon_entry_3">CapyTube تاریک</string>
+  <string name="morphe_custom_branding_icon_entry_4">CapyTube روشن</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play روشن</string>
+  <string name="morphe_custom_branding_icon_entry_5">CapyTube play روشن</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play سیاه</string>
+  <string name="morphe_custom_branding_icon_entry_6">CapyTube play سیاه</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">سفارشی</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"این گزینه نمادی را که در لانچر برنامه‌ها نمایش داده می‌شود تغییر می‌دهد.
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">آیکون اعلان</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">آیکون کوچک در نوار وضعیت و اعلان‌ها</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">همسان با آیکون برنامه</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">CapyTube play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">اعلان Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">اعلان CapyTube</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">سابقهٔ تماشای شما ذخیره نمی‌شود.&lt;br&gt;&lt;br&gt;این مشکل به احتمال زیاد ناشی از مسدودکنندهٔ تبلیغات DNS یا پروکسی شبکه است.&lt;br&gt;&lt;br&gt;برای رفع آن، &lt;b&gt;s.youtube.com&lt;/b&gt; را در فهرست مجاز قرار دهید یا همهٔ مسدودکننده‌ها و پروکسی‌های DNS را خاموش کنید</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">جعل جریان‌های ویدئویی</string>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">برای استفاده از این قابلیت، «کلاینت پیش‌فرض» را به \'Android VR\' تغییر دهید</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"توسط MicroG-RE کنترل می‌شود
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"توسط Capycro-G کنترل می‌شود
 
 برای استفاده از جریان ورود قدیمی، «ورود به برنامه‌های گوگل» را غیرفعال کنید"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ورود به \'Android VR\'</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">ورود با موفقیت انجام شد</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"احراز هویت ذخیره شد
 
-• تنظیمات Morphe شما احراز هویت Android VR را وارد یا صادر نمی‌کنند
+• تنظیمات CapyTube شما احراز هویت Android VR را وارد یا صادر نمی‌کنند
 • اگر این برنامه به مدت ۶ ماه استفاده نشود، Google این احراز هویت را حذف می‌کند
 • اگر گذرواژهٔ Google خود را تغییر دهید یا این دستگاه را از تنظیمات Google لغو ثبت کنید، باید دوباره وارد شوید"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">ورود به حساب وب</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 برای ورود به حساب، دکمه ادامه در پایین را فشار دهید"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"ورود ذخیره شد
 
-• تنظیمات Morphe شما، ورود به وب‌سایت YouTube را وارد/خارج نخواهد کرد
+• تنظیمات CapyTube شما، ورود به وب‌سایت YouTube را وارد/خارج نخواهد کرد
 • اگر Google ورود را پایان دهد، ویدیوها تا زمانی که دوباره وارد شوید، در حالت خارج از حساب پخش می‌شوند
 • خارج شدن از حساب، این دستگاه را از وب‌سایت YouTube نیز خارج می‌کند"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ورود به وب منقضی شده است، دوباره برای ورود تلاش کنید</string>
@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_unavailable_summary">"با استفاده از تولیدکنندهٔ خارجی PoToken، مشکلات پخش را برطرف می‌کند (آزمایشی)
 
 برای استفاده از این قابلیت، «جعل جریان‌های ویدئویی» را خاموش کنید"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">اگر کار نکرد، MicroG را به‌اجبار ببندید</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">اگر کار نکرد، Capycro-G را به‌اجبار ببندید</string>
   <string name="morphe_external_potoken_provider_settings_summary">بازکردن تنظیمات PotHelper</string>
   <string name="morphe_external_potoken_provider_about_summary">"این قابلیت در حال حاضر در دست توسعه است و ممکن است کار نکند
 

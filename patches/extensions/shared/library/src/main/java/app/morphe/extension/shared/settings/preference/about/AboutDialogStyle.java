@@ -41,8 +41,8 @@ final class AboutDialogStyle {
      * Morphe logo gradient, which the logo is drawn in and an app without a usable accent of its
      * own takes its accent from.
      */
-    private static final String MORPHE_BLUE = "#1E5AA8";
-    private static final String MORPHE_TEAL = "#00AFAE";
+    private static final String MORPHE_BLUE = "#D9772F";
+    private static final String MORPHE_TEAL = "#F7B06C";
 
     // The yellow of a Mega Supporter, the warning color of Morphe's own dark and light themes.
     private static final String MEGA_DARK = "#F5BD48";
@@ -167,23 +167,28 @@ final class AboutDialogStyle {
     /**
      * The mark of the Morphe logo, drawn in place so it needs no network and is there from the start.
      */
-    static final String LOGO = "<svg viewBox='63 88 386 340'>"
-            + "<defs><linearGradient id='morphe-mark' gradientUnits='userSpaceOnUse' x1='83' y1='216' x2='429' y2='216'>"
-            + "<stop offset='0' stop-color='" + MORPHE_BLUE + "'/><stop offset='1' stop-color='" + MORPHE_TEAL + "'/>"
-            + "</linearGradient></defs>"
-            + "<path fill='" + MORPHE_BLUE + "' d='M123,140 c-21,0 -39,17 -40,38 v192 c1,21 19,38 40,38 21,0 39,-17 "
-            + "40,-38 V178 c-1,-21 -19,-38 -40,-38 z'/>"
-            + "<path fill='" + MORPHE_TEAL + "' d='M349,285 v85 c1,21 19,38 40,38 21,0 39,-17 40,-38 V182 c-11,-14 "
-            + "-74,63 -80,103 z'/>"
-            + "<path fill='url(#morphe-mark)' d='M127,108 c-34,0 -44,25 -44,40 v54 c30,-33 75,27 80,33 28,32 44,87 "
-            + "93,89 48,-2 67,-56 93,-89 0,0 45,-74 80,-80 0,-28 -11,-47 -44,-47 -34,0 -58,50 -75,72 -17,22 -25,46 "
-            + "-54,46 -29,0 -38,-25 -54,-46 -17,-22 -41,-72 -75,-72 z'/>"
-            + "</svg>";
+    static final String LOGO = "<svg viewBox='24 28 60 57'><defs><linearGradient id='capy-g1' gradientUnits='userSpaceOnUse' x1='54' y1='14' x"
+            + "2='54' y2='94'><stop offset='0' stop-color='#FFFFFF' stop-opacity='1.0'/><stop offset='1' stop-color='#FFF1E0'"
+            + " stop-opacity='1.0'/></linearGradient><linearGradient id='capy-g2' gradientUnits='userSpaceOnUse' x1='36' y1='"
+            + "31' x2='36' y2='48'><stop offset='0' stop-color='#E79A58' stop-opacity='1.0'/><stop offset='1' stop-color='#D1"
+            + "7F3C' stop-opacity='1.0'/></linearGradient><linearGradient id='capy-g3' gradientUnits='userSpaceOnUse' x1='72'"
+            + " y1='31' x2='72' y2='48'><stop offset='0' stop-color='#E79A58' stop-opacity='1.0'/><stop offset='1' stop-color"
+            + "='#D17F3C' stop-opacity='1.0'/></linearGradient><linearGradient id='capy-g4' gradientUnits='userSpaceOnUse' x1"
+            + "='54' y1='33' x2='54' y2='70'><stop offset='0' stop-color='#F7B06C' stop-opacity='1.0'/><stop offset='1' stop-"
+            + "color='#E78E48' stop-opacity='1.0'/></linearGradient><linearGradient id='capy-g5' gradientUnits='userSpaceOnUs"
+            + "e' x1='54' y1='53' x2='54' y2='82'><stop offset='0' stop-color='#FFDDB8' stop-opacity='1.0'/><stop offset='1' "
+            + "stop-color='#FAC08A' stop-opacity='1.0'/></linearGradient></defs><path d='M27.500,39.500a8.500,8.500 0 1,1 17,"
+            + "0a8.500,8.500 0 1,1 -17,0z' fill='url(#capy-g2)'/><path d='M63.500,39.500a8.500,8.500 0 1,1 17,0a8.500,8.500 0"
+            + " 1,1 -17,0z' fill='url(#capy-g3)'/><path d='M51,33h6c14.4,0 23,8.600 23,23v8c0,12 -7,18 -18,18h-16c-11,0 -18,-"
+            + "6 -18,-18v-8c0,-14.400 8.600,-23 23,-23z' fill='url(#capy-g4)'/><path d='M28,61c8,-5.500 17,-8 26,-8s18,2.500 "
+            + "26,8v3c0,12 -7,18 -18,18h-16c-11,0 -18,-6 -18,-18z' fill='url(#capy-g5)'/><path d='M49.500,60.200c0,-1.700 1.9"
+            + "00,-2.800 3.400,-1.900l9.300,5.500c1.500,0.900 1.500,3 0,3.900l-9.300,5.500c-1.500,0.900 -3.400,-0.200 -3.400,"
+            + "-1.900z' fill='#FFFFFF' fill-opacity='1.0'/></svg>";
 
     /**
      * Dummy url of the button closing a dialog.
      */
-    static final String CLOSE_LINK_PLACEHOLDER_URL = "https://morphe.software/close/";
+    static final String CLOSE_LINK_PLACEHOLDER_URL = "https://capytube.invalid/close/";
 
     /**
      * @param centered Whether the content and its footer stand together in the middle of the

@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Animowane logo wyświetlane podczas uruchamiania aplikacji</string>
   <string name="morphe_splash_screen_style_entry_1">Wyłączona</string>
   <string name="morphe_splash_screen_style_entry_2">Kolorowa</string>
-  <string name="morphe_splash_screen_style_entry_3">Kolorowa Morphe</string>
+  <string name="morphe_splash_screen_style_entry_3">Kolorowa CapyTube</string>
   <string name="morphe_splash_screen_style_entry_4">Monochromatyczna</string>
-  <string name="morphe_splash_screen_style_entry_5">Monochromatyczna Morphe</string>
+  <string name="morphe_splash_screen_style_entry_5">Monochromatyczna CapyTube</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Uruchom ponownie, aby dokończyć konfigurację</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Upewnij się, że nazwa pakietu jest poprawna i czy aplikacja jest zainstalowana
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Własna</string>
   <string name="morphe_custom_branding_icon_entry_1">Oryginalna</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe czarna</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe ciemna</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe jasna</string>
+  <string name="morphe_custom_branding_icon_entry_2">CapyTube czarna</string>
+  <string name="morphe_custom_branding_icon_entry_3">CapyTube ciemna</string>
+  <string name="morphe_custom_branding_icon_entry_4">CapyTube jasna</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe Play jasna</string>
+  <string name="morphe_custom_branding_icon_entry_5">CapyTube Play jasna</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe Play czarna</string>
+  <string name="morphe_custom_branding_icon_entry_6">CapyTube Play czarna</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Własna</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"To zmienia ikonę wyświetlaną w launcherze.
@@ -109,9 +109,9 @@ Aby zmienić ikonę wszędzie, zmodyfikuj ponownie i zmień opcję modyfikacji \
   <string name="morphe_custom_branding_notification_icon_title">Ikona powiadomienia</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Mała ikona na pasku stanu i w powiadomieniach</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Zgodna z ikoną aplikacji</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe Play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">CapyTube Play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Powiadomienie Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Powiadomienie CapyTube</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Twoja historia oglądania nie jest zapisywana.&lt;br&gt;&lt;br&gt;Najprawdopodobniej jest to spowodowane przez blokadę reklam DNS lub serwer proxy.&lt;br&gt;&lt;br&gt;Aby to naprawić, dodaj do białej listy &lt;b&gt;s.youtube.com&lt;/b&gt; lub wyłącz wszystkie blokady DNS i serwery proxy</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Fałszowanie strumieni filmów</string>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Aby użyć tej funkcji, zmień \"Domyślny klient\" na \"Android VR\"</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Zarządzane przez MicroG-RE
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Zarządzane przez Capycro-G
 
 ​Aby użyć starszego sposobu logowania, wyłącz opcję \"Logowanie w aplikacjach Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Zaloguj się do \"Android VR\"</string>
@@ -210,7 +210,7 @@ Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Zalogowano pomyślnie</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autoryzacja zapisana
 
-• Przy imporcie/eksporcie ustawień Morphe autoryzacja Android VR jest pomijana
+• Przy imporcie/eksporcie ustawień CapyTube autoryzacja Android VR jest pomijana
 • Jeśli aplikacja nie będzie używana przez 6 miesięcy, Google usunie autoryzację
 • W przypadku zmiany hasła lub wyrejestrowania urządzenia w ustawieniach konta Google konieczne będzie ponowne zalogowanie się"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Logowanie Web</string>
@@ -230,7 +230,7 @@ Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
 Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Zapisano logowanie
 
-• Ustawienia Morphe nie importują ani nie eksportują logowania ze strony YouTube
+• Ustawienia CapyTube nie importują ani nie eksportują logowania ze strony YouTube
 • ​Jeśli Google zakończy sesję, filmy będą odtwarzane bez logowania do czasu ponownego zalogowania
 • Wylogowanie spowoduje również wylogowanie tego urządzenia ze strony YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Logowanie Web wygasło, spróbuj zalogować się ponownie</string>
@@ -374,7 +374,7 @@ Jeśli masz YouTube Premium, to ustawienie może nie być wymagane"</string>
   <string name="morphe_external_potoken_provider_unavailable_summary">"Rozwiązuje problemy z odtwarzaniem za pomocą zewnętrznego generatora PoToken (Eksperymentalne)
 
 Aby użyć tej funkcji, wyłącz \"Fałszuj strumienie filmów\""</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Jeśli to nie zadziała, spróbuj wymusić zatrzymanie microG</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Jeśli to nie zadziała, spróbuj wymusić zatrzymanie Capycro-G</string>
   <string name="morphe_external_potoken_provider_settings_summary">Otwórz ustawienia PotHelper</string>
   <string name="morphe_external_potoken_provider_about_summary">"Ta funkcja jest obecnie w fazie rozwoju i może nie działać
 

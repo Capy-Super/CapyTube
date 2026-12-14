@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Animirani logotip koji se prikazuje dok se aplikacija otvara pri pokretanju</string>
   <string name="morphe_splash_screen_style_entry_1">Onemogućeno</string>
   <string name="morphe_splash_screen_style_entry_2">Boja</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe u boji</string>
+  <string name="morphe_splash_screen_style_entry_3">CapyTube u boji</string>
   <string name="morphe_splash_screen_style_entry_4">Monohromatska</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe monohromski</string>
+  <string name="morphe_splash_screen_style_entry_5">CapyTube monohromski</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Ponovo pokreni za završetak konfiguracije</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Provjerite je li naziv paketa ispravan i je li aplikacija instalirana"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Prilagođeno</string>
   <string name="morphe_custom_branding_icon_entry_1">Original</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe crna</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe tamna</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe svijetla</string>
+  <string name="morphe_custom_branding_icon_entry_2">CapyTube crna</string>
+  <string name="morphe_custom_branding_icon_entry_3">CapyTube tamna</string>
+  <string name="morphe_custom_branding_icon_entry_4">CapyTube svijetla</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play svijetla</string>
+  <string name="morphe_custom_branding_icon_entry_5">CapyTube play svijetla</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play crna</string>
+  <string name="morphe_custom_branding_icon_entry_6">CapyTube play crna</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Prilagođeno</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Ovo mijenja ikonu prikazanu u pokretaču aplikacija.
@@ -109,9 +109,9 @@ Da biste promijenili ikonu svuda, ponovo zakrpite aplikaciju i promijenite opcij
   <string name="morphe_custom_branding_notification_icon_title">Ikona obavještenja</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Mala ikona u statusnoj traci i obavještenjima</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Usklađivanje s ikonom aplikacije</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">CapyTube play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe obavještenje</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">CapyTube obavještenje</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Vaša historija gledanja se ne sprema.&lt;br&gt;&lt;br&gt;Ovo je najvjerovatnije uzrokovano DNS blokatorom oglasa ili mrežnim proxyjem.&lt;br&gt;&lt;br&gt;Da biste ovo popravili, dodajte &lt;b&gt;s.youtube.com&lt;/b&gt; na bijelu listu ili isključite sve DNS blokatore i proxyje</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Simuliraj video streamove</string>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Da biste koristili ovu funkciju, promijenite \'Podrazumijevani klijent\' u \'Android VR\'</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolisano putem MicroG-RE
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolisano putem Capycro-G
 
 Da biste koristili stari postupak prijave, onemogućite 'Prijava u Google aplikacije'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Prijavite se na \'Android VR\'</string>
@@ -210,7 +210,7 @@ Da biste se prijavili, pritisnite „Nastavi“ ispod"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Uspješno ste se prijavili</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentifikacija je sačuvana
 
-• Vaša Morphe postavke neće uvoziti/izvoziti Android VR autentifikaciju
+• Vaša CapyTube postavke neće uvoziti/izvoziti Android VR autentifikaciju
 • Ako se ova aplikacija ne koristi 6 mjeseci, Google će ukloniti ovu autentifikaciju
 • Morat ćete se ponovo prijaviti ako promijenite svoju Google lozinku ili odjavite ovaj uređaj iz svojih Google postavki"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web prijava</string>
@@ -230,7 +230,7 @@ Da biste se prijavili, pritisnite „Nastavi“ ispod"</string>
 Za prijavu pritisnite nastavite ispod"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Prijava je sačuvana
 
-• Vaša Morphe postavke neće uvoziti/izvoziti prijavu na YouTube web stranici
+• Vaša CapyTube postavke neće uvoziti/izvoziti prijavu na YouTube web stranici
 • Ako Google prekine prijavu, videozapisi se reproduciraju bez prijave dok se ponovo ne prijavite
 • Odjava također odjavljuje ovaj uređaj sa YouTube web stranice"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web prijava je istekaola, pokušajte se ponovo prijaviti</string>
@@ -374,7 +374,7 @@ Ako ste korisnik YouTube Premium usluge, ovo podešavanje možda nije potrebno"<
   <string name="morphe_external_potoken_provider_unavailable_summary">"Popravlja probleme s reprodukcijom koristeći vanjski PoToken minter (Eksperimentalno)
 
 Da biste koristili ovu funkciju, isključite 'Simuliraj video streamove'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Ako ne radi, pokušajte prisilno zatvoriti MicroG</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Ako ne radi, pokušajte prisilno zatvoriti Capycro-G</string>
   <string name="morphe_external_potoken_provider_settings_summary">Otvori PotHelper postavke</string>
   <string name="morphe_external_potoken_provider_about_summary">"Ova funkcija je trenutno u razvoju i možda neće raditi
 

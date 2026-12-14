@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL არასწორია</string>
   <string name="morphe_sb_api_url_changed">API URL შეიცვალა</string>
   <string name="morphe_sb_settings_ie_title">პარამეტრების იმპორტი / ექსპორტი</string>
-  <string name="morphe_sb_settings_ie_summary">თქვენი SponsorBlock JSON კონფიგურაცია, რომელიც შეიძლება được იმპორტირებული / ექსპორტირებული იყოს Morphe-სა და სხვა SponsorBlock პლატფორმებზე</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"თქვენი SponsorBlock JSON კონფიგურაცია, რომელიც შეიძლება იმპორტირებული / ექსპორტირებული იყოს Morphe-სა და სხვა SponsorBlock პლატფორმებზე
+  <string name="morphe_sb_settings_ie_summary">თქვენი SponsorBlock JSON კონფიგურაცია, რომელიც შეიძლება được იმპორტირებული / ექსპორტირებული იყოს CapyTube-სა და სხვა SponsorBlock პლატფორმებზე</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"თქვენი SponsorBlock JSON კონფიგურაცია, რომელიც შეიძლება იმპორტირებული / ექსპორტირებული იყოს CapyTube-სა და სხვა SponsorBlock პლატფორმებზე
 
 ეს მოიცავს თქვენს პირად მომხმარებლის ID-ს. ფრთხილად გააზიარეთ"</string>
   <string name="morphe_sb_settings_import_successful">პარამეტრები წარმატებით იქნა იმპორტირებული</string>

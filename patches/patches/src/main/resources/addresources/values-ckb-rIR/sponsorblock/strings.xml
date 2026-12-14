@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">URLی API نادروستە</string>
   <string name="morphe_sb_api_url_changed">ناونیشانی API گۆڕدرا</string>
   <string name="morphe_sb_settings_ie_title">ڕێکخستنەکانی هاوردە / هەناردە</string>
-  <string name="morphe_sb_settings_ie_summary">ڕێکخستنی JSON ی SponsorBlock ی تۆ کە دەکرێت هاوردە / هەناردە بکرێت بۆ Morphe و پلاتفۆرمەکانی دیکەی SponsorBlock</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"ڕێکخستنی JSON ی SponsorBlock ی تۆ کە دەکرێت هاوردە / هەناردە بکرێت بۆ Morphe و پلاتفۆرمەکانی تری SponsorBlock
+  <string name="morphe_sb_settings_ie_summary">ڕێکخستنی JSON ی SponsorBlock ی تۆ کە دەکرێت هاوردە / هەناردە بکرێت بۆ CapyTube و پلاتفۆرمەکانی دیکەی SponsorBlock</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"ڕێکخستنی JSON ی SponsorBlock ی تۆ کە دەکرێت هاوردە / هەناردە بکرێت بۆ CapyTube و پلاتفۆرمەکانی تری SponsorBlock
 
 ئەمە ناسنامەی بەکارهێنەری تایبەتی تۆ لەخۆدەگرێت. دڵنیابە لەوەی ئەمە بە ژیری هاوبەش بکەیت"</string>
   <string name="morphe_sb_settings_import_successful">ڕێکخستنەکان بە سەرکەوتوویی هاوردەکران</string>

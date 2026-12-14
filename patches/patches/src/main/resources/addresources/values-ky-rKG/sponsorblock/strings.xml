@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL жарамсыз</string>
   <string name="morphe_sb_api_url_changed">API URL өзгөрдү</string>
   <string name="morphe_sb_settings_ie_title">Орнотууларды импорттоо / экспорттоо</string>
-  <string name="morphe_sb_settings_ie_summary">Сиздин Morphe жана башка SponsorBlock платформаларына импорттоого / экспорттоого мүмкүн болгон SponsorBlock JSON конфигурацияңыз</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Сиздин Morphe жана башка SponsorBlock платформаларына импорттоого / экспорттоого мүмкүн болгон SponsorBlock JSON конфигурацияңыз
+  <string name="morphe_sb_settings_ie_summary">Сиздин CapyTube жана башка SponsorBlock платформаларына импорттоого / экспорттоого мүмкүн болгон SponsorBlock JSON конфигурацияңыз</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Сиздин CapyTube жана башка SponsorBlock платформаларына импорттоого / экспорттоого мүмкүн болгон SponsorBlock JSON конфигурацияңыз
 
 Бул жерге сиздин жеке колдонуучу ID'ңыз кирет. Бул маалыматты этияттык менен бөлүшүңүз"</string>
   <string name="morphe_sb_settings_import_successful">Жөндөөлөр ийгиликтүү импортталды</string>

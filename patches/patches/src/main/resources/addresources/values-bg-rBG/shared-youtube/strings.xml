@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Анимираното лого, което се показва при стартиране на приложението</string>
   <string name="morphe_splash_screen_style_entry_1">Изключено</string>
   <string name="morphe_splash_screen_style_entry_2">Цвят</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Цвят</string>
+  <string name="morphe_splash_screen_style_entry_3">CapyTube Цвят</string>
   <string name="morphe_splash_screen_style_entry_4">Монохром</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Монохромен - черно и бяло</string>
+  <string name="morphe_splash_screen_style_entry_5">CapyTube Монохромен - черно и бяло</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Рестартирайте, за да завършите настройката</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">По избор</string>
   <string name="morphe_custom_branding_icon_entry_1">Оригинал</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe black</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe dark</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe light</string>
+  <string name="morphe_custom_branding_icon_entry_2">CapyTube black</string>
+  <string name="morphe_custom_branding_icon_entry_3">CapyTube dark</string>
+  <string name="morphe_custom_branding_icon_entry_4">CapyTube light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe светъл</string>
+  <string name="morphe_custom_branding_icon_entry_5">CapyTube светъл</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe черен</string>
+  <string name="morphe_custom_branding_icon_entry_6">CapyTube черен</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">По избор</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Това променя иконата в стартовия екран на приложенията.
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">Икона на известие</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Малката икона в лентата за状态 и известията</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Съвпадение на иконата на приложението</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">CapyTube play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Уведомление Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Уведомление CapyTube</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Историята ви на гледане не се запазва.&lt;br&gt;&lt;br&gt;Това най-вероятно е причинено от DNS блокер на реклами или мрежов прокси.&lt;br&gt;&lt;br&gt;За да коригирате това, добавете &lt;b&gt;s.youtube.com&lt;/b&gt; в белия списък или изключете всички DNS блокери и проксита</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Подправяне на видео потоци</string>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">За да използвате тази функционалност, променете \'Стандартен клиент\' на \'Android VR\'</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Контролира се от MicroG-RE
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Контролира се от Capycro-G
 
 За да използвате стария процес на вход, деактивирайте 'Вход в приложенията на Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Влезте в \"Android VR\"</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Успешно се влязохте</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Автентификацията е запазена
 
-• Настройките за Morphe няма да бъдат импортирани/експортирани за Android VR автентификация
+• Настройките за CapyTube няма да бъдат импортирани/експортирани за Android VR автентификация
 • Ако приложението не се използва в продължение на 6 месеца, Google ще премахне тази автентификация
 • Ще трябва да се впишете отново, ако промените своя Google парола или изключите това устройство от Google настройки"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Уеб вход</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 За да влезете с профила си, натиснете „Продължи“ по-долу"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Входът е запазен
 
-• Настройките на Morphe няма да импортират/експортират входа в уебсайта на YouTube
+• Настройките на CapyTube няма да импортират/експортират входа в уебсайта на YouTube
 • Ако Google прекрати сесията, видеоклиповете се възпроизвеждат без вход, докато влезете отново
 • Излизането от профила също извежда това устройство от уебсайта на YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Уеб входът е изтекъл, опитайте се да влезете отново</string>
@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_unavailable_summary">"Поправя проблеми с възпроизвеждането чрез външен PoToken минтер (Експериментално)
 
 За да използвате тази функция, изключете „Симулиране на видео потоци“"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Ако не работи, опитайте да затворите принудително MicroG</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Ако не работи, опитайте да затворите принудително Capycro-G</string>
   <string name="morphe_external_potoken_provider_settings_summary">Отворете настройките на PotHelper</string>
   <string name="morphe_external_potoken_provider_about_summary">"Тази функция в момента е в процес на разработка и може да не работи
 

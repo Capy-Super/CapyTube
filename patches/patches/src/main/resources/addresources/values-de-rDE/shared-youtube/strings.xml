@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Das animierte Logo, das beim Starten der App angezeigt wird</string>
   <string name="morphe_splash_screen_style_entry_1">Deaktiviert</string>
   <string name="morphe_splash_screen_style_entry_2">Farbe</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Farbe</string>
+  <string name="morphe_splash_screen_style_entry_3">CapyTube Farbe</string>
   <string name="morphe_splash_screen_style_entry_4">Einfarbig</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monochrom</string>
+  <string name="morphe_splash_screen_style_entry_5">CapyTube Monochrom</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Starte die App neu, um die Einrichtung abzuschließen</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Benutzerdefiniert</string>
   <string name="morphe_custom_branding_icon_entry_1">Original</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe dunkel</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe Dunkel</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe Hell</string>
+  <string name="morphe_custom_branding_icon_entry_2">CapyTube dunkel</string>
+  <string name="morphe_custom_branding_icon_entry_3">CapyTube Dunkel</string>
+  <string name="morphe_custom_branding_icon_entry_4">CapyTube Hell</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe Spiellicht</string>
+  <string name="morphe_custom_branding_icon_entry_5">CapyTube Spiellicht</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe Spielschwarz</string>
+  <string name="morphe_custom_branding_icon_entry_6">CapyTube Spielschwarz</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Benutzerdefiniert</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Dies ändert das Symbol, das in deinem App-Launcher angezeigt wird.
@@ -109,9 +109,9 @@ Um das Symbol überall zu ändern, patche erneut und ändere die Patch-Option 'A
   <string name="morphe_custom_branding_notification_icon_title">Benachrichtigungsicon</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Das kleine Symbol in der Statusleiste und den Benachrichtigungen</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">App-Symbol anpassen</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe Spiel</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">CapyTube Spiel</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe-Hinweis</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">CapyTube-Hinweis</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Dein Verlauf wird nicht gespeichert.&lt;br&gt;&lt;br&gt;Dies wird höchstwahrscheinlich durch einen DNS-Werbeblocker oder einen Netzwerkproxy verursacht.&lt;br&gt;&lt;br&gt;Um dies zu beheben, setze &lt;b&gt;s.youtube.com&lt;/b&gt; auf die Whitelist oder schalte alle DNS-Blocker und Proxies aus</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Video-Streams spoofen</string>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Um diese Funktion zu nutzen, ändern Sie \"Standard-Client\" zu \"Android VR\"</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Wird von MicroG-RE gesteuert
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Wird von Capycro-G gesteuert
 
 Um den alten Anmeldefluss zu nutzen, deaktivieren Sie \"In Google-Apps anmelden\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Bei \'Android VR\' anmelden</string>
@@ -210,7 +210,7 @@ Um sich anzumelden, drücken Sie unten auf \"Weiter\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Erfolgreich angemeldet</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Authentifizierung gespeichert
 
-• Ihre Morphe-Einstellungen importieren/-exportieren keine Android VR-Authentifizierung
+• Ihre CapyTube-Einstellungen importieren/-exportieren keine Android VR-Authentifizierung
 • Wenn diese App 6 Monate lang nicht genutzt wird, entfernt Google diese Authentifizierung
 • Wenn Sie Ihr Google-Kennwort ändern oder dieses Gerät von Ihren Google-Einstellungen deregistrieren, müssen Sie sich erneut anmelden"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web-Anmeldung</string>
@@ -230,7 +230,7 @@ Um sich anzumelden, drücken Sie unten auf \"Weiter\""</string>
 Um sich anzumelden, drücken Sie unten auf Weiter"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Anmeldung gespeichert
 
-• Ihre Morphe-Einstellungen importieren/exportieren nicht die Anmeldung auf der YouTube-Website
+• Ihre CapyTube-Einstellungen importieren/exportieren nicht die Anmeldung auf der YouTube-Website
 • Wenn Google die Anmeldung beendet, werden Videos nicht angemeldet abgespielt, bis Sie sich erneut anmelden
 • Das Abmelden meldet dieses Gerät auch von der YouTube-Website ab"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web-Anmeldung abgelaufen, versuchen Sie erneut sich anzumelden</string>
@@ -374,7 +374,7 @@ Wenn du ein YouTube-Premium-Nutzer bist, ist diese Einstellung möglicherweise n
   <string name="morphe_external_potoken_provider_unavailable_summary">"Behebt Wiedergabeprobleme mit einem externen PoToken-Minter (Experimentell)
 
 Um diese Funktion zu nutzen, deaktiviere 'Video-Streams vortäuschen'."</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Wenn es nicht funktioniert, versuche, MicroG zwangsweise zu beenden.</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Wenn es nicht funktioniert, versuche, Capycro-G zwangsweise zu beenden.</string>
   <string name="morphe_external_potoken_provider_settings_summary">Öffne die PotHelper-Einstellungen.</string>
   <string name="morphe_external_potoken_provider_about_summary">"Diese Funktion befindet sich derzeit in der Entwicklung und funktioniert möglicherweise nicht
 

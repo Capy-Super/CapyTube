@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">نشانی API نامعتبر است</string>
   <string name="morphe_sb_api_url_changed">نشانی API تغییر کرد</string>
   <string name="morphe_sb_settings_ie_title">واردکردن / صادرکردن تنظیمات</string>
-  <string name="morphe_sb_settings_ie_summary">پیکربندی JSON مربوط به SponsorBlock شما که می‌تواند در Morphe و دیگر پلتفرم‌های SponsorBlock وارد یا صادر شود</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"پیکربندی JSON مربوط به SponsorBlock شما که می‌تواند در Morphe و دیگر پلتفرم‌های SponsorBlock وارد یا صادر شود
+  <string name="morphe_sb_settings_ie_summary">پیکربندی JSON مربوط به SponsorBlock شما که می‌تواند در CapyTube و دیگر پلتفرم‌های SponsorBlock وارد یا صادر شود</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"پیکربندی JSON مربوط به SponsorBlock شما که می‌تواند در CapyTube و دیگر پلتفرم‌های SponsorBlock وارد یا صادر شود
 
 این پیکربندی شامل شناسهٔ کاربری خصوصی شماست. حتماً آن را هوشمندانه به اشتراک بگذارید"</string>
   <string name="morphe_sb_settings_import_successful">تنظیمات با موفقیت وارد شدند</string>

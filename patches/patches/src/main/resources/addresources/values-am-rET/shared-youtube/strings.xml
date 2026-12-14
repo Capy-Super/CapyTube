@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">መተግበሪያው ሲከፈት የሚታየው ተንቀሳቃሽ ሎጎ</string>
   <string name="morphe_splash_screen_style_entry_1">ተዘግቷል</string>
   <string name="morphe_splash_screen_style_entry_2">ቀለም</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe ቀለም</string>
+  <string name="morphe_splash_screen_style_entry_3">CapyTube ቀለም</string>
   <string name="morphe_splash_screen_style_entry_4">ሞኖክሮም</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe ሞኖክሮም</string>
+  <string name="morphe_splash_screen_style_entry_5">CapyTube ሞኖክሮም</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">ቅንብሩን ለማጠናቀቅ እንደገና ያስነሱ</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">ብጁ</string>
   <string name="morphe_custom_branding_icon_entry_1">ኦሪጅናል</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe ጥቁር</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe ጥቁር ሰማያዊ</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe ቀላል</string>
+  <string name="morphe_custom_branding_icon_entry_2">CapyTube ጥቁር</string>
+  <string name="morphe_custom_branding_icon_entry_3">CapyTube ጥቁር ሰማያዊ</string>
+  <string name="morphe_custom_branding_icon_entry_4">CapyTube ቀላል</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play light</string>
+  <string name="morphe_custom_branding_icon_entry_5">CapyTube play light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play black</string>
+  <string name="morphe_custom_branding_icon_entry_6">CapyTube play black</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">ብጁ</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"ይህ በመተግበሪያ ማስጀምሪያዎ ላይ የሚታየውን ምልክት ይቀይራል።
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">የማሳወቂያ ምልክት</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">በሁኔታው አሞሌ እና ማሳወቂያዎች ውስጥ የሚታየው ትንሽ አይኮን</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">ከመተግበሪያው ምልክት ጋር አመሳስል</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">CapyTube play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">የMorphe ማሳሰቢያ</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">የCapyTube ማሳሰቢያ</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">የተመለከቱት ታሪክ እየተቀመጠ አይደለም።&lt;br&gt;&lt;br&gt;ይህ በአብዛኛው በDNS ማስታወቂያ ማገጃ ወይም በኔትወርክ ፕሮክሲ ምክንያት የሚከሰት ነው።&lt;br&gt;&lt;br&gt;ይህንን ለማስተካከል &lt;b&gt;s.youtube.com&lt;/b&gt;ን በነጭ ዝርዝር ውስጥ ያስገቡ ወይም ሁሉንም የDNS ማገጃዎች እና ፕሮክሲዎች ያጥፉ</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">የቪዲዮ ስትሪሞችን አስመስል</string>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ይህን ባህሪ ለመጠቀም \'Default client\'ን ወደ \'Android VR\' ይቀይሩ</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"በ MicroG-RE ቁጥጥር ስር ነው
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"በ Capycro-G ቁጥጥር ስር ነው
 
 የድሮውን የምዝገባ ሂደት ለመጠቀም 'Sign in to Google apps'ን ያጥፉ"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ወደ \'Android VR\' ይግቡ</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">በተሳካ ሁኔታ ገብተዋል</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"ማረጋገጫ ተቀምጧል
 
-• የMorphe ቅንብሮች የAndroid VR ማረጋገጫን ወደ ውስጥ አያስገቡም/ወደ ውጭ አይልኩም
+• የCapyTube ቅንብሮች የAndroid VR ማረጋገጫን ወደ ውስጥ አያስገቡም/ወደ ውጭ አይልኩም
 • ይህ መተግበሪያ ለ6 ወራት ጥቅም ላይ ካልዋለ Google ይህን ማረጋገጫ ያስወግደዋል
 • የGoogle የይለፍ ቃልዎን ከቀየሩ ወይም ይህን መሣሪያ ከGoogle ቅንብሮችዎ ካስወገዱ እንደገና መግባት ይኖርብዎታል"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">የዌብ መግቢያ</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 ለመግባት፣ ከታች ያለውን ቀጥል የሚለውን ይጫኑ"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"የመግቢያ መረጃ ተቀምጧል
 
-• የ Morphe ቅንብሮች የ YouTube ድረ-ገጽ መግቢያን አያስገቡም/አያወጡም
+• የ CapyTube ቅንብሮች የ YouTube ድረ-ገጽ መግቢያን አያስገቡም/አያወጡም
 • Google መግቢያውን ካስቆመው፣ እንደገና እስኪገቡ ድረስ ቪዲዮዎች ያለ መግቢያ ይጫወታሉ
 • መውጣት ይህንን መሳሪያ ከ YouTube ድረ-ገጽ ላይም ያስወጣዋል"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">የድረ-ገጽ መግቢያው ጊዜ አብቅቷል፣ እንደገና ለመግባት ይሞክሩ</string>
@@ -374,7 +374,7 @@ AIውን አጭር ኮድ እንዲሰጥዎት ይጠይቁ፣ ወይም ኮዱ
   <string name="morphe_external_potoken_provider_unavailable_summary">"የውጫዊ PoToken minter በመጠቀም የቪዲዮ ማጫወቻ ችግሮችን ያስተካክላል (ሙከራ)
 
 ይህንን ባህሪ ለመጠቀም 'የቪዲዮ ስትሪሞችን አስመስል' የሚለውን ያጥፉ"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">ካልሰራ MicroG በግዳጅ ለመዝጋት ይሞክሩ</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">ካልሰራ Capycro-G በግዳጅ ለመዝጋት ይሞክሩ</string>
   <string name="morphe_external_potoken_provider_settings_summary">የPotHelper ቅንብሮችን ክፈት</string>
   <string name="morphe_external_potoken_provider_about_summary">"ይህ ባህሪ በአሁኑ ጊዜ በልማት ላይ ነው እና ላይሰራ ይችላል
 

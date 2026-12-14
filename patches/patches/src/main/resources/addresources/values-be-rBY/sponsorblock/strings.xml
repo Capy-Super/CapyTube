@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL няправільны</string>
   <string name="morphe_sb_api_url_changed">API URL зменены</string>
   <string name="morphe_sb_settings_ie_title">Імпарт / Экспарт налад</string>
-  <string name="morphe_sb_settings_ie_summary">Ваша JSON-канфігурацыя SponsorBlock, якую можна імпартаваць / экспартаваць у Morphe і іншыя платформы SponsorBlock</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Ваша JSON-канфігурацыя SponsorBlock, якую можна імпартаваць / экспартаваць у Morphe і іншыя платформы SponsorBlock
+  <string name="morphe_sb_settings_ie_summary">Ваша JSON-канфігурацыя SponsorBlock, якую можна імпартаваць / экспартаваць у CapyTube і іншыя платформы SponsorBlock</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Ваша JSON-канфігурацыя SponsorBlock, якую можна імпартаваць / экспартаваць у CapyTube і іншыя платформы SponsorBlock
 
 Гэта ўключае ваш прыватны ідэнтыфікатар карыстальніка. Будзьце ўважлівыя пры яго перадачы"</string>
   <string name="morphe_sb_settings_import_successful">Налады паспяхова імпартаваны</string>

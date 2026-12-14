@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">URL ya API si sahihi</string>
   <string name="morphe_sb_api_url_changed">URL ya API imebadilika</string>
   <string name="morphe_sb_settings_ie_title">Mipangilio ya Kuagiza / Kusafirisha</string>
-  <string name="morphe_sb_settings_ie_summary">Usanidi wako wa JSON wa SponsorBlock ambao unaweza kuagizwa / kusafirishwa kwenda Morphe na majukwaa mengine ya SponsorBlock</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Usanidi wako wa JSON wa SponsorBlock ambao unaweza kuagizwa / kusafirishwa kwenda Morphe na majukwaa mengine ya SponsorBlock
+  <string name="morphe_sb_settings_ie_summary">Usanidi wako wa JSON wa SponsorBlock ambao unaweza kuagizwa / kusafirishwa kwenda CapyTube na majukwaa mengine ya SponsorBlock</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Usanidi wako wa JSON wa SponsorBlock ambao unaweza kuagizwa / kusafirishwa kwenda CapyTube na majukwaa mengine ya SponsorBlock
 
 Hii inajumuisha ID yako binafsi ya mtumiaji. Hakikisha unashiriki hii kwa busara"</string>
   <string name="morphe_sb_settings_import_successful">Mipangilio imeingizwa kwa mafanikio</string>

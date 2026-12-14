@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Аппликейшн ачааллах үед гардаг хөдөлгөөнт лого</string>
   <string name="morphe_splash_screen_style_entry_1">Идэвхгүй</string>
   <string name="morphe_splash_screen_style_entry_2">Өнгө</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Өнгөт</string>
+  <string name="morphe_splash_screen_style_entry_3">CapyTube Өнгөт</string>
   <string name="morphe_splash_screen_style_entry_4">Монохром</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monochrome</string>
+  <string name="morphe_splash_screen_style_entry_5">CapyTube Monochrome</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Тохиргоог дуусгахын тулд дахин ачаална уу</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Захиалгаар</string>
   <string name="morphe_custom_branding_icon_entry_1">Эх хувилбар</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe хар</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe бараан</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe цайвар</string>
+  <string name="morphe_custom_branding_icon_entry_2">CapyTube хар</string>
+  <string name="morphe_custom_branding_icon_entry_3">CapyTube бараан</string>
+  <string name="morphe_custom_branding_icon_entry_4">CapyTube цайвар</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play light</string>
+  <string name="morphe_custom_branding_icon_entry_5">CapyTube play light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play хар</string>
+  <string name="morphe_custom_branding_icon_entry_6">CapyTube play хар</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Захиалгаар</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Энэ нь таны апп лунчер дээр харагдах дүрсгэлийг өөрчилнө.
@@ -110,9 +110,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">Мэдэгдлийн дүрс</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Статус бар болон мэдэгдэл дээрх жижиг дүрс</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Апп-ын дүрстэй тааруулах</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">CapyTube play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe-ийн мэдэгдэл</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">CapyTube-ийн мэдэгдэл</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Таны үзсэн түүх хадгалагдахгүй байна.&lt;br&gt;&lt;br&gt;Энэ нь ихэвчлэн DNS зар шугалуулагч эсвэл сүлжээний прокси-оос болсон байж болно.&lt;br&gt;&lt;br&gt;Үүнийг засахын тулд &lt;b&gt;s.youtube.com&lt;/b&gt; хаягийг зөвшөөрөгдсөн жагсаалтад нэмэх эсвэл бүх DNS шугалуулагч болон прокси-г унтраана уу</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Видео урсгалыг дуурайх</string>
@@ -189,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Энэ функцийг ашиглахын тулд \'Default client\'-ийг \'Android VR\' болгож өөрчилнө үү</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE-ээр удирдагдана
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Capycro-G-ээр удирдагдана
 
 Хуучин нэвтрэх процессыг ашиглахын тулд 'Sign in to Google apps'-ийг идэвхгүй болгоно уу"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'-т нэвтрэх</string>
@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Амжилттай нэвтэрлээ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Баталгаажуулалт хадгалагдлаа
 
-• Таны Morphe тохиргоо Android VR баталгаажуулалтыг импортлах/экспортлохгүй
+• Таны CapyTube тохиргоо Android VR баталгаажуулалтыг импортлах/экспортлохгүй
 • Хэрэв энэ аппликейшнийг 6 сарын турш ашиглаагүй бол Google энэ баталгаажуулалтыг устгах болно
 • Хэрэв та Google нууц үгээ сольсон эсвэл Google тохиргооноосоо энэ төхөөрөмжийг хассан бол дахин нэвтрэх шаардлагатай болно"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Вебээр нэвтрэх</string>
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Нэвтрэхийн тулд доорх үргэлжлүүлэх товчийг дарна уу"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Нэвтрэлт хадгалагдлаа
 
-• Таны Morphe тохиргоо нь YouTube вэб сайтын нэвтрэлтийг импортлох/экспортлохгүй
+• Таны CapyTube тохиргоо нь YouTube вэб сайтын нэвтрэлтийг импортлох/экспортлохгүй
 • Хэрэв Google нэвтрэлтийг дуусгавал, та дахин нэвтрэх хүртэл видеонууд нэвтрээгүй төлөвт тоглогдоно
 • Гарцах нь энэ төхөөрөмжийг YouTube вэб сайтаас мөн гаргадаг"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Вэб нэвтрэлт дууссан тул дахин нэвтрэхийг оролдоно уу</string>
@@ -375,7 +375,7 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_external_potoken_provider_unavailable_summary">"Гадаад PoToken minter ашиглан тоглуулах алдааг засах (Туршилтын)
 
 Энэхүү функцийг ашиглахын тулд 'Видео урсгалыг хуурах' тохиргоог унтраана уу"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Хэрэв ажиллахгүй бол MicroG-ийг албадан хааж үзнэ үү</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Хэрэв ажиллахгүй бол Capycro-G-ийг албадан хааж үзнэ үү</string>
   <string name="morphe_external_potoken_provider_settings_summary">PotHelper тохиргоог нээх</string>
   <string name="morphe_external_potoken_provider_about_summary">"Энэхүү функц нь одоогоор хөгжүүлэлтийн шатандаа байгаа тул ажиллахгүй байж магадгүй
 

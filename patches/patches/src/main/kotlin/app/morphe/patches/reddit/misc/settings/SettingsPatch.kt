@@ -78,7 +78,7 @@ private const val SETTING_ICON_SIZE = "0x1400000014L"
 private const val SETTINGS_LIST_HEADER_NOT_DEFAULT_MASK = "-0x41"
 
 val settingsPatch = patch(
-    description = "Applies mandatory patches to implement Morphe settings into the application."
+    description = "Applies mandatory patches to implement CapyTube settings into the application."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -215,7 +215,7 @@ val settingsPatch = patch(
             // This also renames the privacy policy link of the community drawer.
             listDecodableFiles("res/values*/strings.xml").forEach { path ->
                 resourceXml(path).use { strings ->
-                    strings.resourceOrNull("label_privacy_policy")?.text = "Morphe"
+                    strings.resourceOrNull("label_privacy_policy")?.text = "CapyTube"
                 }
             }
 

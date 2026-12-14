@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL érvénytelen</string>
   <string name="morphe_sb_api_url_changed">API URL megváltoztatva</string>
   <string name="morphe_sb_settings_ie_title">Beállítások importálása/exportálása</string>
-  <string name="morphe_sb_settings_ie_summary">Az Ön SponsorBlock JSON-konfigurációja, amely importálható/exportálható Morphe és más SponsorBlock platformokra</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"A SponsorBlock JSON-konfigurációja, amely importálható / exportálható a Morphe és más SponsorBlock platformokra
+  <string name="morphe_sb_settings_ie_summary">Az Ön SponsorBlock JSON-konfigurációja, amely importálható/exportálható CapyTube és más SponsorBlock platformokra</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"A SponsorBlock JSON-konfigurációja, amely importálható / exportálható a CapyTube és más SponsorBlock platformokra
 
 Ez magában foglalja a privát felhasználói azonosítóját. Gondosan ossza meg"</string>
   <string name="morphe_sb_settings_import_successful">A beállítások sikeresen importálva</string>

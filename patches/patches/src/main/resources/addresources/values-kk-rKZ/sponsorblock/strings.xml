@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL дұрыс емес</string>
   <string name="morphe_sb_api_url_changed">API URL өзгертілді</string>
   <string name="morphe_sb_settings_ie_title">Баптауларды импорттау / экспорттау</string>
-  <string name="morphe_sb_settings_ie_summary">Morphe және басқа SponsorBlock платформаларына импортталатын / экспорттайтын SponsorBlock JSON конфигурациясы</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Morphe және басқа SponsorBlock платформаларына импортталатын / экспорттайтын SponsorBlock JSON конфигурациясы
+  <string name="morphe_sb_settings_ie_summary">CapyTube және басқа SponsorBlock платформаларына импортталатын / экспорттайтын SponsorBlock JSON конфигурациясы</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"CapyTube және басқа SponsorBlock платформаларына импортталатын / экспорттайтын SponsorBlock JSON конфигурациясы
 
 Бұған сіздің жеке пайдаланушы ID-іңіз кіреді. Оны абайлап бөлісіңіз"</string>
   <string name="morphe_sb_settings_import_successful">Баптаулар сәтті импортталды</string>

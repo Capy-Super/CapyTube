@@ -40,7 +40,7 @@ private const val EXTENSION_CONTROLLER_INTERFACE =
 
 val playbackInFeedsPatch = patch(
     name = "Playback in feeds",
-    description = "Adds the 'Playback in feeds' setting of YouTube to the Morphe settings, " +
+    description = "Adds the 'Playback in feeds' setting of YouTube to the CapyTube settings, " +
             "where it is always available even if YouTube hides it, " +
             "and an option to show the seek buttons of the videos that play in feeds."
 ) {

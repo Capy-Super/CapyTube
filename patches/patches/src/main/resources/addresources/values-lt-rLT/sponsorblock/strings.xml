@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL neteisingas</string>
   <string name="morphe_sb_api_url_changed">API URL pakeistas</string>
   <string name="morphe_sb_settings_ie_title">Importo / eksporto nustatymai</string>
-  <string name="morphe_sb_settings_ie_summary">Jūsų SponsorBlock JSON konfigūracija, kurią galima importuoti / eksportuoti į Morphe ir kitas SponsorBlock platformas</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Jūsų SponsorBlock JSON konfigūracija, kurią galima importuoti / eksportuoti į Morphe ir kitas SponsorBlock platformas
+  <string name="morphe_sb_settings_ie_summary">Jūsų SponsorBlock JSON konfigūracija, kurią galima importuoti / eksportuoti į CapyTube ir kitas SponsorBlock platformas</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Jūsų SponsorBlock JSON konfigūracija, kurią galima importuoti / eksportuoti į CapyTube ir kitas SponsorBlock platformas
 
 Tai apima jūsų privatų vartotojo ID. Dalinkitės ja apgalvotai"</string>
   <string name="morphe_sb_settings_import_successful">Nustatymai sėkmingai importuoti</string>

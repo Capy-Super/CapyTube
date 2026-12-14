@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">एपीआई यूआरएल अमान्य है</string>
   <string name="morphe_sb_api_url_changed">एपीआई यूआरएल बदला गया</string>
   <string name="morphe_sb_settings_ie_title">सेटिंग आयात / निर्यात करें</string>
-  <string name="morphe_sb_settings_ie_summary">आपका SponsorBlock JSON कॉन्फ़िगरेशन जिसे Morphe और अन्य SponsorBlock प्लेटफ़ॉर्म पर आयात / निर्यात किया जा सकता है</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"आपका SponsorBlock JSON कॉन्फ़िगरेशन जिसे Morphe और अन्य SponsorBlock प्लेटफ़ॉर्म पर आयात / निर्यात किया जा सकता है
+  <string name="morphe_sb_settings_ie_summary">आपका SponsorBlock JSON कॉन्फ़िगरेशन जिसे CapyTube और अन्य SponsorBlock प्लेटफ़ॉर्म पर आयात / निर्यात किया जा सकता है</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"आपका SponsorBlock JSON कॉन्फ़िगरेशन जिसे CapyTube और अन्य SponsorBlock प्लेटफ़ॉर्म पर आयात / निर्यात किया जा सकता है
 
 इसमें आपकी निजी उपयोगकर्ता आईडी शामिल है। सुनिश्चित करें कि आप इसे सोच-समझकर साझा करें"</string>
   <string name="morphe_sb_settings_import_successful">सेटिंग्स सफलतापूर्वक आयात की गईं</string>

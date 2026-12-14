@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Reinicia a aplicación para que o cambio teña efecto</string>
   <string name="morphe_settings_restart">Reiniciar</string>
   <string name="morphe_settings_import">Importar</string>
-  <string name="morphe_settings_import_reset">As configuracións de Morphe se restablecerán os valores predeterminados</string>
+  <string name="morphe_settings_import_reset">As configuracións de CapyTube se restablecerán os valores predeterminados</string>
   <string name="morphe_settings_import_success">Configuracións %s importadas</string>
   <string name="morphe_settings_import_failure_parse">Importación falida: %s</string>
   <string name="morphe_settings_navigate_up">Navegar cara arriba</string>
   <string name="morphe_settings_search_hint">Buscar axustes</string>
   <string name="morphe_settings_search_bar_hint">Buscar en %s</string>
-  <string name="morphe_settings_search_idle_description">Buscar axustes de Morphe</string>
+  <string name="morphe_settings_search_idle_description">Buscar axustes de CapyTube</string>
   <string name="morphe_settings_screen_info_title">Acerca de</string>
   <string name="morphe_settings_search_no_results_title">Sen resultados para \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Probe outra palabra clave</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Amosar o historial de busca da configuración</string>
   <string name="morphe_settings_search_bar_title">Amosar a barra de busca nos axustes</string>
   <string name="morphe_settings_search_bar_summary">A pantalla de Axustes mostra unha barra de busca cos botóns de Idioma e Sobre, en lugar do nome dos axustes e un botón de busca</string>
-  <string name="morphe_settings_name_title">Nome dos axustes de Morphe</string>
+  <string name="morphe_settings_name_title">Nome dos axustes de CapyTube</string>
   <string name="morphe_settings_name_default_item">Predefinido</string>
   <string name="morphe_settings_name_entry_2">Extras</string>
   <string name="morphe_settings_name_entry_3">Ajustes</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Eliminar o punto de todos os axustes e opcións novos</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marcar todos os axustes como vistos?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">O punto elimínase de todos os axustes e opcións novos. Os axustes engadidos por futuras actualizacións seguirán destacadas.</string>
-  <string name="morphe_show_menu_icons_title">Amosar os icones de configuración de Morphe</string>
+  <string name="morphe_show_menu_icons_title">Amosar os icones de configuración de CapyTube</string>
   <string name="morphe_settings_menu_copy_path">Copiado: %s</string>
-  <string name="morphe_language_title">Idioma de Morphe</string>
+  <string name="morphe_language_title">Idioma de CapyTube</string>
   <string name="morphe_language_ai_hint">Use a aplicación nun idioma diferente ao do teléfono</string>
   <string name="morphe_language_user_dialog_message">"As traducións de algunhas linguas poden faltar ou estar incompletas.
 
-Para traducir novas linguas ou mellorar as traducións existentes, visita morphe.software/translate"</string>
+Para traducir novas linguas ou mellorar as traducións existentes, visita github.com/CodeForFee/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Idioma da aplicación</string>
   <string name="morphe_pref_import_export_title">Importar / Exportar</string>
-  <string name="morphe_pref_import_export_summary">Importar / Exportar a configuración de Morphe</string>
+  <string name="morphe_pref_import_export_summary">Importar / Exportar a configuración de CapyTube</string>
   <string name="morphe_settings_import_file">Importar desde ficheiro</string>
   <string name="morphe_settings_import_file_success">Ajustes importados con éxito, toca Garda para aplicalos</string>
   <string name="morphe_settings_import_file_failed">Non se puido importar os axustes</string>
@@ -104,7 +104,7 @@ Exporta a configuración a un ficheiro para gardala toda, ou cópiaa sen as conf
   <string name="morphe_settings_about_version">Versión</string>
   <string name="morphe_settings_about_prerelease">Pre-lanzamento</string>
   <string name="morphe_settings_about_update_available">Actualización dispoñible: %s</string>
-  <string name="morphe_settings_about_update_hint">Para actualizar os teus parches, usa Morphe para volver parchear esta aplicación</string>
+  <string name="morphe_settings_about_update_hint">Para actualizar os teus parches, usa CapyTube para volver parchear esta aplicación</string>
   <string name="morphe_settings_about_links_header">Ligazóns oficiais</string>
   <string name="morphe_settings_about_links_website">Sitio web</string>
   <string name="morphe_settings_about_links_donate">Doar</string>
@@ -145,12 +145,12 @@ Exporta a configuración a un ficheiro para gardala toda, ou cópiaa sen as conf
   <string name="morphe_debug_level_entry_disabled">Desactivado</string>
   <string name="morphe_debug_level_entry_debug">Depuración</string>
   <string name="morphe_debug_level_entry_verbose">Detallado</string>
-  <string name="morphe_debug_toast_on_error_title">Mostrar mensaxe toast en caso de erro de Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Desactivar as mensaxes toast en caso de erro ocultará tódalas notificacións de erros de Morphe.
+  <string name="morphe_debug_toast_on_error_title">Mostrar mensaxe toast en caso de erro de CapyTube</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Desactivar as mensaxes toast en caso de erro ocultará tódalas notificacións de erros de CapyTube.
 
 Non se che notificará de ningún evento inesperado"</string>
   <string name="morphe_debug_export_logs_title">Exportar rexistros de depuración</string>
-  <string name="morphe_debug_export_logs_summary">Exportar rexistros de depuración de Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Exportar rexistros de depuración de CapyTube</string>
   <string name="morphe_debug_export_logs_success">Rexistros de depuración exportados con éxito</string>
   <string name="morphe_debug_export_logs_failed">Fallo ao exportar os rexistros de depuración</string>
   <string name="morphe_debug_logs_search_hint">Buscar nos rexistros de depuración…</string>
@@ -214,44 +214,44 @@ Parece que o comportamento da aplicación non está controlado por un sinalizado
 O comportamento desapareceu anteriormente na busca, polo que poden estar implicadas máis dunha bandeira ou unha das respostas era incorrecta"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Configura as opcións de MicroG</string>
+  <string name="morphe_gms_core_screen_summary">Configura as opcións de Capycro-G</string>
   <string name="microg_settings_ai_hint">Xerir o inicio de sesión da conta de Google, GmsCore e a configuración de notificacións push en segundo plano</string>
-  <string name="microg_settings_summary">Abrir os axustes de MicroG</string>
+  <string name="microg_settings_summary">Abrir os axustes de Capycro-G</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG non está instalado. Instálao</string>
+  <string name="gms_core_toast_not_installed_message">Capycro-G non está instalado. Instálao</string>
   <string name="gms_core_dialog_title">Acción necesaria</string>
-  <string name="gms_core_dialog_outdated_message">"A túa versión v%1$s de MicroG está obsoleta e pode causar problemas.
+  <string name="gms_core_dialog_outdated_message">"A túa versión v%1$s de Capycro-G está obsoleta e pode causar problemas.
 
-Actualiza MicroG á última versión v%2$s"</string>
+Actualiza Capycro-G á última versión v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Ignorar</string>
-  <string name="gms_core_dialog_conflict_message">"O MicroG instalado non está recomendado por Morphe:
+  <string name="gms_core_dialog_conflict_message">"O Capycro-G instalado non está recomendado por CapyTube:
 
 %s
 
-Toca para desinstalalo, e logo reabre esta aplicación e instala MicroG RE"</string>
+Toca para desinstalalo, e logo reabre esta aplicación e instala Capycro-G"</string>
   <string name="gms_core_dialog_uninstall_text">Desinstalar</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG non ten permiso para executarse en segundo plano.
+  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"Capycro-G non ten permiso para executarse en segundo plano.
 
-Segue a guía \"Don't kill my app\" para o teu teléfono e aplica as instrucións á túa instalación de MicroG.
+Segue a guía \"Don't kill my app\" para o teu teléfono e aplica as instrucións á túa instalación de Capycro-G.
 
 Isto é necesario para que a aplicación funcione"</string>
   <string name="gms_core_dialog_open_website_text">Abrir sitio web</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"As optimizacións de batería de MicroG deben desativarse para evitar problemas.
+  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"As optimizacións de batería de Capycro-G deben desativarse para evitar problemas.
 
-Desativar as optimizacións de batería para MicroG non afectará negativamente ao uso da batería.
+Desativar as optimizacións de batería para Capycro-G non afectará negativamente ao uso da batería.
 
 Toca o botón de continuar e permite os cambios de optimización"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Amosar o diálogo de optimización da batería de MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Desactivar isto ocultará o aviso de optimización da batería de MicroG.
+  <string name="morphe_gms_core_battery_optimization_dialog_title">Amosar o diálogo de optimización da batería de Capycro-G</string>
+  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Desactivar isto ocultará o aviso de optimización da batería de Capycro-G.
 
 Se non se cambian as optimizacións da batería, poderías experimentar:
 • A aplicación pode pecharse aleatoriamente
 • As notificacións poden non funcionar
 • A reprodución en segundo plano pode non funcionar"</string>
   <string name="morphe_gms_core_remote_auth_title">Iniciar sesión nas aplicacións de Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">Permite iniciar sesión noutras aplicacións de Google a través de MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Require actualizar á última versión de MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_summary">Permite iniciar sesión noutras aplicacións de Google a través de Capycro-G</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Require actualizar á última versión de Capycro-G</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Abrir a folla de compartido do sistema</string>
   <string name="morphe_open_system_share_sheet_summary">Abre a folla de compartido do sistema en vez da da aplicación ao compartir contido</string>
@@ -278,7 +278,7 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <string name="morphe_patches_update_notice_entry_stable">Lanzamentos estables</string>
   <string name="morphe_patches_update_notice_entry_dev">Lanzamentos estables e de desenvolvemento</string>
   <string name="morphe_patches_update_notice_dialog_title">Hai novos parches dispoñibles</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (actual: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">CapyTube Patches &lt;b&gt;%1$s&lt;/b&gt; (actual: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Novas funcións</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Correccións de erros</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Outros cambios</string>
@@ -351,7 +351,7 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <string name="morphe_settings_assistant_model_indexing">Preparando a busca de IA… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Fallou a descarga. Comprobe a súa conexión e tente de novo.</string>
   <string name="morphe_settings_assistant_model_no_space">Non hai almacenamento suficiente. A descarga precisa de %s libres.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe aínda non pode facer iso</string>
+  <string name="morphe_settings_assistant_no_match">CapyTube aínda non pode facer iso</string>
   <string name="morphe_settings_assistant_reason_match">Coincide con ¬%s«</string>
   <string name="morphe_settings_assistant_linked_reason">Mencionado por %s arriba</string>
   <string name="morphe_settings_assistant_more">Outros axustes que poden axudar</string>

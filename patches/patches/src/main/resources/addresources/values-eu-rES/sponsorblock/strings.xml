@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL baliogabea da</string>
   <string name="morphe_sb_api_url_changed">API URL aldatu da</string>
   <string name="morphe_sb_settings_ie_title">Konfigurazioa inportatu / esportatu</string>
-  <string name="morphe_sb_settings_ie_summary">Zure SponsorBlock JSON konfigurazioa, Morphera eta beste SponsorBlock plataformetara inportatu / esportatu daiteke</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Zure SponsorBlock JSON konfigurazioa, Morphera eta beste SponsorBlock plataformetara inportatu / esportatu daiteke
+  <string name="morphe_sb_settings_ie_summary">Zure SponsorBlock JSON konfigurazioa, CapyTubera eta beste SponsorBlock plataformetara inportatu / esportatu daiteke</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Zure SponsorBlock JSON konfigurazioa, CapyTubera eta beste SponsorBlock plataformetara inportatu / esportatu daiteke
 
 Honek zure erabiltzaile-ID pribatua dakar. Ziurtatu arduraz partekatzen duzula"</string>
   <string name="morphe_sb_settings_import_successful">Konfigurazioa ongi inportatu da</string>

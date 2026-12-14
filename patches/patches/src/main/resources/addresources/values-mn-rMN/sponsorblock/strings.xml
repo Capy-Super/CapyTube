@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL буруу байна</string>
   <string name="morphe_sb_api_url_changed">API URL өөрчлөгдсөн</string>
   <string name="morphe_sb_settings_ie_title">Тохиргоог импортлах / экспортлох</string>
-  <string name="morphe_sb_settings_ie_summary">Morphe болон бусад SponsorBlock платформууд руу импортлох / экспортлох боломжтой таны SponsorBlock JSON тохиргоо</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Morphe болон бусад SponsorBlock платформууд руу импортлох / экспортлох боломжтой таны SponsorBlock JSON тохиргоо
+  <string name="morphe_sb_settings_ie_summary">CapyTube болон бусад SponsorBlock платформууд руу импортлох / экспортлох боломжтой таны SponsorBlock JSON тохиргоо</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"CapyTube болон бусад SponsorBlock платформууд руу импортлох / экспортлох боломжтой таны SponsorBlock JSON тохиргоо
 
 Үүнд таны хувийн хэрэглэгчийн ID багтсан байгаа. Үүнийг болгоомжтой хуваалцаарай"</string>
   <string name="morphe_sb_settings_import_successful">Тохиргоог амжилттай импортлолоо</string>

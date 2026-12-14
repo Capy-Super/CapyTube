@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL on kehtetu</string>
   <string name="morphe_sb_api_url_changed">API URL on muutunud</string>
   <string name="morphe_sb_settings_ie_title">Seadete import / eksport</string>
-  <string name="morphe_sb_settings_ie_summary">Teie SponsorBlock JSON-konfiguratsioon, mida saab importida/eksportida Morphe\'i ja teistesse SponsorBlock platvormidesse</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Teie SponsorBlock JSON-konfiguratsioon, mida saab importida/eksportida Morphe'i ja teistesse SponsorBlock platvormidesse
+  <string name="morphe_sb_settings_ie_summary">Teie SponsorBlock JSON-konfiguratsioon, mida saab importida/eksportida CapyTube\'i ja teistesse SponsorBlock platvormidesse</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Teie SponsorBlock JSON-konfiguratsioon, mida saab importida/eksportida CapyTube'i ja teistesse SponsorBlock platvormidesse
 
 Selle hulgas on teie privaatne kasutaja ID. Jagage seda targalt"</string>
   <string name="morphe_sb_settings_import_successful">Seaded imporditi edukalt</string>

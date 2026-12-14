@@ -55,7 +55,7 @@ class LicensesDialog extends AboutWebViewDialog {
             new License("libass-jni", LicenseContent.GPL_3),
             new License("libunibreak", LicenseContent.LIBUNIBREAK),
             new License("LiteRT-LM", LicenseContent.APACHE_2),
-            new License("Morphe", List.of(LicenseContent.MORPHE_NOTICE, LicenseContent.GPL_3)),
+            new License("CapyTube", List.of(LicenseContent.MORPHE_NOTICE, LicenseContent.GPL_3)),
             new License("pinyin-pro-data", LicenseContent.PINYIN_PRO_DATA),
             new License("PyThaiNLP", List.of(LicenseContent.PYTHAINLP_NOTICE, LicenseContent.APACHE_2,
                     LicenseContent.CC0_1_0)),

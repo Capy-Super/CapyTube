@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">A URL da API non é válida</string>
   <string name="morphe_sb_api_url_changed">URL da API cambiada</string>
   <string name="morphe_sb_settings_ie_title">Importar / Exportar configuracións</string>
-  <string name="morphe_sb_settings_ie_summary">A túa configuración JSON de SponsorBlock que pode ser importada / exportada a Morphe e outras plataformas de SponsorBlock</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"A túa configuración JSON de SponsorBlock que pode ser importada / exportada a Morphe e outras plataformas de SponsorBlock
+  <string name="morphe_sb_settings_ie_summary">A túa configuración JSON de SponsorBlock que pode ser importada / exportada a CapyTube e outras plataformas de SponsorBlock</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"A túa configuración JSON de SponsorBlock que pode ser importada / exportada a CapyTube e outras plataformas de SponsorBlock
 
 Isto inclúe o teu ID de usuario privado. Asegúrate de compartilo con prudencia"</string>
   <string name="morphe_sb_settings_import_successful">Configuracións importadas con éxito</string>

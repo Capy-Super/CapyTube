@@ -200,7 +200,7 @@ private val settingsResourcePatch = patch {
 }
 
 val settingsPatch = patch(
-    description = "Adds settings for Morphe to YouTube."
+    description = "Adds settings for CapyTube to YouTube."
 ) {
     dependsOn(
         sharedExtensionPatch,

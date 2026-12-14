@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">Adresa URL rozhraní API není platná</string>
   <string name="morphe_sb_api_url_changed">Adresa URL rozhraní API změněna</string>
   <string name="morphe_sb_settings_ie_title">Importovat/Exportovat nastavení</string>
-  <string name="morphe_sb_settings_ie_summary">Vaše konfigurace SponsorBlock JSON, kterou lze importovat/exportovat do Morphe a dalších platforem SponsorBlock</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Vaše konfigurace SponsorBlock JSON, kterou lze importovat/exportovat do Morphe a dalších platforem SponsorBlock.
+  <string name="morphe_sb_settings_ie_summary">Vaše konfigurace SponsorBlock JSON, kterou lze importovat/exportovat do CapyTube a dalších platforem SponsorBlock</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Vaše konfigurace SponsorBlock JSON, kterou lze importovat/exportovat do CapyTube a dalších platforem SponsorBlock.
 Tato konfigurace zahrnuje i vaše soukromé uživatelské ID. Buďte opatrní při jejím sdílení"</string>
   <string name="morphe_sb_settings_import_successful">Nastavení bylo úspěšně importováno</string>
   <string name="morphe_sb_settings_import_failed">Nepodařilo se importovat: %s</string>

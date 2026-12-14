@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL ບໍ່ຖືກຕ້ອງ</string>
   <string name="morphe_sb_api_url_changed">API URL ຖືກປ່ຽນແລ້ວ</string>
   <string name="morphe_sb_settings_ie_title">ການຕັ້ງຄ່ານຳເຂົ້າ / ສົ່ງອອກ</string>
-  <string name="morphe_sb_settings_ie_summary">ການກຳນົດຄ່າ JSON ຂອງ SponsorBlock ຂອງທ່ານ ທີ່ສາມາດນຳເຂົ້າ / ສົ່ງອອກ ໄປຍັງ Morphe ແລະ ແພລັດຟອມ SponsorBlock ອື່ນໆ</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"ການກຳນົດຄ່າ JSON ຂອງ SponsorBlock ຂອງທ່ານ ທີ່ສາມາດນຳເຂົ້າ / ສົ່ງອອກ ໄປຍັງ Morphe ແລະ ແພລັດຟອມ SponsorBlock ອື່ນໆ
+  <string name="morphe_sb_settings_ie_summary">ການກຳນົດຄ່າ JSON ຂອງ SponsorBlock ຂອງທ່ານ ທີ່ສາມາດນຳເຂົ້າ / ສົ່ງອອກ ໄປຍັງ CapyTube ແລະ ແພລັດຟອມ SponsorBlock ອື່ນໆ</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"ການກຳນົດຄ່າ JSON ຂອງ SponsorBlock ຂອງທ່ານ ທີ່ສາມາດນຳເຂົ້າ / ສົ່ງອອກ ໄປຍັງ CapyTube ແລະ ແພລັດຟອມ SponsorBlock ອື່ນໆ
 
 ເຊິ່ງລວມມີ ID ຜູ້ໃຊ້ສ່ວນຕົວຂອງທ່ານ. ກະລຸນາແບ່ງປັນຂໍ້ມູນນີ້ຢ່າງລະມັດລະວັງ"</string>
   <string name="morphe_sb_settings_import_successful">ນຳເຂົ້າການຕັ້ງຄ່າສຳເລັດແລ້ວ</string>

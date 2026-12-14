@@ -25,7 +25,7 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val settingsInSidebarPatch = patch(
     name = "Settings in sidebar",
-    description = "Adds an option to show the Morphe settings at the top of the sidebar."
+    description = "Adds an option to show the CapyTube settings at the top of the sidebar."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 

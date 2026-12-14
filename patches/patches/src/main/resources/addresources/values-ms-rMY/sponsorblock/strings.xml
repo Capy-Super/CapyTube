@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">URL API tidak sah</string>
   <string name="morphe_sb_api_url_changed">URL API telah berubah</string>
   <string name="morphe_sb_settings_ie_title">Tetapan Import / Eksport</string>
-  <string name="morphe_sb_settings_ie_summary">Konfigurasi JSON SponsorBlock anda yang boleh diimport / dieksport ke Morphe dan platform SponsorBlock lain</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Konfigurasi JSON SponsorBlock anda yang boleh diimport / dieksport ke Morphe dan platform SponsorBlock lain
+  <string name="morphe_sb_settings_ie_summary">Konfigurasi JSON SponsorBlock anda yang boleh diimport / dieksport ke CapyTube dan platform SponsorBlock lain</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Konfigurasi JSON SponsorBlock anda yang boleh diimport / dieksport ke CapyTube dan platform SponsorBlock lain
 
 Ini termasuk ID pengguna peribadi anda. Pastikan anda berkongsi ini dengan bijak"</string>
   <string name="morphe_sb_settings_import_successful">Tetapan telah diimport dengan jayanya</string>

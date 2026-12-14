@@ -216,7 +216,7 @@ val cloneAppPatch = patch(
         return if (replacementPackageName != packageNameOption.default) {
             replacementPackageName
         } else {
-            "$originalPackageName.morphe"
+            "$originalPackageName.capytube"
         }
     }
 

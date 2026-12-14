@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">Ógild API-slóð</string>
   <string name="morphe_sb_api_url_changed">API-slóð breytt</string>
   <string name="morphe_sb_settings_ie_title">Flytja inn / út stillingar</string>
-  <string name="morphe_sb_settings_ie_summary">JSON-stillingar þínar fyrir SponsorBlock sem hægt er að flytja inn og út í Morphe og á öðrum SponsorBlock-vettvangi</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"JSON-stillingar þínar fyrir SponsorBlock sem hægt er að flytja inn og út í Morphe og á öðrum SponsorBlock-vettvangi.
+  <string name="morphe_sb_settings_ie_summary">JSON-stillingar þínar fyrir SponsorBlock sem hægt er að flytja inn og út í CapyTube og á öðrum SponsorBlock-vettvangi</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"JSON-stillingar þínar fyrir SponsorBlock sem hægt er að flytja inn og út í CapyTube og á öðrum SponsorBlock-vettvangi.
 
 Þetta inniheldur einkvæmt notendaauðkenni þitt. Deildu því með varúð"</string>
   <string name="morphe_sb_settings_import_successful">Stillingar fluttar inn</string>

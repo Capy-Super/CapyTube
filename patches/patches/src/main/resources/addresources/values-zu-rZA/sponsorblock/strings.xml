@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">I-API URL ayilungile</string>
   <string name="morphe_sb_api_url_changed">I-API URL ishintshile</string>
   <string name="morphe_sb_settings_ie_title">Imisebenzi yokungenisa / yokukhipha izilungiselelo</string>
-  <string name="morphe_sb_settings_ie_summary">Ukulungiswa kwe-SponsorBlock JSON okungeniseka / okukhipheka e-Morphe nakwezinye izinkundla ze-SponsorBlock</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Ukulungiswa kwe-SponsorBlock JSON okungeniseka / okukhipheka e-Morphe nakwezinye izinkundla ze-SponsorBlock
+  <string name="morphe_sb_settings_ie_summary">Ukulungiswa kwe-SponsorBlock JSON okungeniseka / okukhipheka e-CapyTube nakwezinye izinkundla ze-SponsorBlock</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Ukulungiswa kwe-SponsorBlock JSON okungeniseka / okukhipheka e-CapyTube nakwezinye izinkundla ze-SponsorBlock
 
 Lokhu kufaka i-user ID yakho eyimfihlo. Qiniseka ukuthi uyihlanganyela ngokuhlakanipha"</string>
   <string name="morphe_sb_settings_import_successful">Izilungiselelo zenziwe ngempumelelo</string>

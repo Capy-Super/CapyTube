@@ -22,7 +22,7 @@ internal val glowMorpheAnimationResourcePatch = patch {
 
     execute {
         // The Rive startup animation exists in 21.30+.
-        if (is_21_30_or_greater) {
+        if (false) { // CapyTube ships no glow animation.
             copyResources(
                 "custom-branding",
                 ResourceGroup(

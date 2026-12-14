@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL अवैध आहे</string>
   <string name="morphe_sb_api_url_changed">API URL बदलले</string>
   <string name="morphe_sb_settings_ie_title">Import / Export सेटिंग्ज</string>
-  <string name="morphe_sb_settings_ie_summary">तुमचे SponsorBlock JSON कॉन्फिगरेशन जे Morphe आणि इतर SponsorBlock प्लॅटफॉर्मवर आयात / निर्यात केले जाऊ शकते</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"तुमचे SponsorBlock JSON कॉन्फिगरेशन जे Morphe आणि इतर SponsorBlock प्लॅटफॉर्मवर आयात / निर्यात केले जाऊ शकते
+  <string name="morphe_sb_settings_ie_summary">तुमचे SponsorBlock JSON कॉन्फिगरेशन जे CapyTube आणि इतर SponsorBlock प्लॅटफॉर्मवर आयात / निर्यात केले जाऊ शकते</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"तुमचे SponsorBlock JSON कॉन्फिगरेशन जे CapyTube आणि इतर SponsorBlock प्लॅटफॉर्मवर आयात / निर्यात केले जाऊ शकते
 
 यात तुमच्या खाजगी वापरकर्ता ID चा समावेश आहे. हे विचारपूर्वक शेअर केल्याची खात्री करा"</string>
   <string name="morphe_sb_settings_import_successful">सेटिंग्ज यशस्वीरित्या इंपोर्ट केल्या</string>

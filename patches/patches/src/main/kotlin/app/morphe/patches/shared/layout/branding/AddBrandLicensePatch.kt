@@ -30,7 +30,7 @@ internal val addLicensePatch = patch {
                     "\n\n\n" +
                             "!!!\n" +
                             "!!!\n" +
-                            "!!! Provided APK is already modified with Morphe patches\n" +
+                            "!!! Provided APK is already modified with CapyTube patches\n" +
                             "!!! (File already exists in target app: $sourceFileName)\n" +
                             "!!!\n" +
                             "!!!\n\n"

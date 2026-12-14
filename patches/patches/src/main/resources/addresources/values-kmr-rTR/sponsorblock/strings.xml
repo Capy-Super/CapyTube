@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">URL-a API-yê nederbasdar e</string>
   <string name="morphe_sb_api_url_changed">URL-a API-yê hate guhertin</string>
   <string name="morphe_sb_settings_ie_title">Import / Export mîhengan</string>
-  <string name="morphe_sb_settings_ie_summary">Konfîgurasyona JSON ya SponsorBlock ku dikare bi Morphe û platformên din ên SponsorBlock re were importkirin / exportkirin</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Konfîgurasyona JSON ya SponsorBlock ku dikare bi Morphe û platformên din ên SponsorBlock re were importkirin / exportkirin
+  <string name="morphe_sb_settings_ie_summary">Konfîgurasyona JSON ya SponsorBlock ku dikare bi CapyTube û platformên din ên SponsorBlock re were importkirin / exportkirin</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Konfîgurasyona JSON ya SponsorBlock ku dikare bi CapyTube û platformên din ên SponsorBlock re were importkirin / exportkirin
 
 Ev ID-ya bikarhênerê we ya taybet dihewîne. Bi baldarî parve bike"</string>
   <string name="morphe_sb_settings_import_successful">Mîheng bi serkeftî hatin importkirin</string>

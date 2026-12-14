@@ -27,11 +27,11 @@ public final class DiscordRpcPatch {
      */
     public enum ActivityName {
         YOUTUBE("YouTube"),
-        YOUTUBE_MORPHE("YouTube Morphe"),
+        YOUTUBE_MORPHE("YouTube CapyTube"),
         YOUTUBE_MUSIC("YouTube Music"),
-        YOUTUBE_MUSIC_MORPHE("YouTube Music Morphe"),
+        YOUTUBE_MUSIC_MORPHE("YouTube Music CapyTube"),
         YT_MUSIC("YT Music"),
-        YT_MUSIC_MORPHE("YT Music Morphe"),
+        YT_MUSIC_MORPHE("YT Music CapyTube"),
         /**
          * Artist of the song, or channel of the video.
          */

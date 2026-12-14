@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">رابط API غير صالح</string>
   <string name="morphe_sb_api_url_changed">تم تغيير رابط API</string>
   <string name="morphe_sb_settings_ie_title">استيراد/تصدير الإعدادات</string>
-  <string name="morphe_sb_settings_ie_summary">تكوين SponsorBlock JSON الخاص بك والذي يمكن استيراده/تصديره إلى Morphe ومنصات SponsorBlock الأخرى</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"تكوين SponsorBlock الخاص بك كتنسيق JSON والذي يمكن استيراده / تصديره إلى Morphe وغيره من منصات SponsorBlock الأخرى
+  <string name="morphe_sb_settings_ie_summary">تكوين SponsorBlock JSON الخاص بك والذي يمكن استيراده/تصديره إلى CapyTube ومنصات SponsorBlock الأخرى</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"تكوين SponsorBlock الخاص بك كتنسيق JSON والذي يمكن استيراده / تصديره إلى CapyTube وغيره من منصات SponsorBlock الأخرى
 
 يتضمن هذا معرف المستخدم الفريد الخاص بك User ID.
 تأكد من مشاركته بحكمة"</string>

@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">URL API-ја је неважећи</string>
   <string name="morphe_sb_api_url_changed">URL API-ја је промењен</string>
   <string name="morphe_sb_settings_ie_title">Увоз/Извоз подешавања</string>
-  <string name="morphe_sb_settings_ie_summary">Ваша SponsorBlock JSON конфигурација која може да се увезе/извезе у Morphe и друге SponsorBlock платформе</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Ваша JSON конфигурација SponsorBlock-а која се може увезти/извести у Morphe и друге платформе SponsorBlock-а. Ово укључује ваш приватни кориснички ИД. Будите пажљиви при дељењу овога"</string>
+  <string name="morphe_sb_settings_ie_summary">Ваша SponsorBlock JSON конфигурација која може да се увезе/извезе у CapyTube и друге SponsorBlock платформе</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Ваша JSON конфигурација SponsorBlock-а која се може увезти/извести у CapyTube и друге платформе SponsorBlock-а. Ово укључује ваш приватни кориснички ИД. Будите пажљиви при дељењу овога"</string>
   <string name="morphe_sb_settings_import_successful">Подешавања су успешно увезена</string>
   <string name="morphe_sb_settings_import_failed">Неуспешан увоз: %s</string>
   <string name="morphe_sb_settings_import_partial">"Неке поставке нису могле бити увезене:

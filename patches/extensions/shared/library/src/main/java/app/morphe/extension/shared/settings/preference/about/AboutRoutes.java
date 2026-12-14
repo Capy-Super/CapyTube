@@ -35,7 +35,7 @@ class AboutRoutes {
      * Links to use if fetch links api call fails.
      */
     private static final List<MorpheAboutPreference.WebLink> NO_CONNECTION_STATIC_LINKS = List.of(
-            new MorpheAboutPreference.WebLink("Website", "https://morphe.software")
+            new MorpheAboutPreference.WebLink("GitHub", "https://github.com/CodeForFee/CapyTube")
     );
 
     private static final String API_URL = "https://api.morphe.software/v2";
@@ -45,8 +45,8 @@ class AboutRoutes {
     private static final String GITHUB_URL = "https://raw.githubusercontent.com";
     private static final Route.CompiledRoute GITHUB_ROUTE_PATCHES = new Route(Route.Method.GET,
             (Utils.isPreReleasePatches()
-                    ? "/MorpheApp/morphe-patches/refs/heads/dev/patches-bundle.json"
-                    : "/MorpheApp/morphe-patches/refs/heads/main/patches-bundle.json")
+                    ? "/CodeForFee/CapyTube/refs/heads/main/patches/patches-bundle.json"
+                    : "/CodeForFee/CapyTube/refs/heads/main/patches/patches-bundle.json")
     ).compile();
 
     @Nullable
@@ -110,6 +110,7 @@ class AboutRoutes {
 
     static List<MorpheAboutPreference.WebLink> fetchAboutLinks() {
         try {
+            if (true) return NO_CONNECTION_STATIC_LINKS; // CapyTube's links are fixed.
             if (hasFetchedLinks()) return fetchedLinks;
 
             // Check if there is no internet connection.

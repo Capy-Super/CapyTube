@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL 无效</string>
   <string name="morphe_sb_api_url_changed">已更改 API URL</string>
   <string name="morphe_sb_settings_ie_title">导入/导出设置</string>
-  <string name="morphe_sb_settings_ie_summary">您的 SponsorBlock JSON 配置可以导入到 Morphe 应用或其他 SponsorBlock 平台</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"您的 SponsorBlock JSON 配置可以导入到 Morphe 应用或其他 SponsorBlock 平台
+  <string name="morphe_sb_settings_ie_summary">您的 SponsorBlock JSON 配置可以导入到 CapyTube 应用或其他 SponsorBlock 平台</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"您的 SponsorBlock JSON 配置可以导入到 CapyTube 应用或其他 SponsorBlock 平台
 
 配置中包含您的私人用户 ID。请务必谨慎共享"</string>
   <string name="morphe_sb_settings_import_successful">设置导入成功</string>

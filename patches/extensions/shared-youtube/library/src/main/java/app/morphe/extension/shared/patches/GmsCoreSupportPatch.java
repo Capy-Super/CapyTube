@@ -95,14 +95,14 @@ public class GmsCoreSupportPatch {
      * instead of the GitHub API, which has a low rate limit for requests without a login.
      */
     private static final String MICROG_LATEST_RELEASE_URL =
-            "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/main/app-release.json";
+            "https://raw.githubusercontent.com/CodeForFee/CapyTube/main/capycro-g/app-release.json";
 
     /**
      * SHA-256 digest of the signing certificate used by official MicroG-RE releases.
      * Verified against the release APKs (e.g. 7.1.0 and 7.1.1).
      */
     private static final String OFFICIAL_MICROG_SIGNING_CERT_SHA256 =
-            "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7";
+            "f0ef0dbe75c03fab800c502d8e3fb4cb1886a3c88d15b737e52ca33768f4df37";
 
     /**
      * MicroG-RE settings activity. It checks for updates and shows its own update dialog
@@ -333,7 +333,7 @@ public class GmsCoreSupportPatch {
                 // opening another activity), then on some devices such as Pixel phone Android 10
                 // no toast will be shown and the app will continually relaunch
                 // with the appearance of a hung app.
-                open(context, "https://morphe.software");
+                open(context, "https://github.com/CodeForFee/CapyTube");
                 return;
             }
 
@@ -1016,7 +1016,7 @@ public class GmsCoreSupportPatch {
     private static String getGmsCoreDownload() {
         //noinspection SwitchStatementWithTooFewBranches
         return switch (getGmsCoreVendorGroupId()) {
-            case "app.revanced" -> "https://morphe.software/microg";
+            case "app.capytube" -> "https://github.com/CodeForFee/CapyTube/releases/latest";
             default -> getGmsCoreVendorGroupId() + ".android.gms";
         };
     }

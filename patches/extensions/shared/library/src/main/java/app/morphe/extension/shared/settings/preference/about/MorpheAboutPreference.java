@@ -94,10 +94,10 @@ public class MorpheAboutPreference extends Preference {
     }
 
     // Dummy urls. Tapping one opens the list of people it stands for rather than a page.
-    static final String CREDITS_LINK_PLACEHOLDER_URL = "https://morphe.software/credits/";
-    static final String SUPPORTERS_LINK_PLACEHOLDER_URL = "https://morphe.software/supporters/";
+    static final String CREDITS_LINK_PLACEHOLDER_URL = "https://capytube.invalid/credits/";
+    static final String SUPPORTERS_LINK_PLACEHOLDER_URL = "https://capytube.invalid/supporters/";
     // Opens Morphe itself, to patch the app again.
-    static final String MANAGER_LINK_PLACEHOLDER_URL = "https://morphe.software/manager/";
+    static final String MANAGER_LINK_PLACEHOLDER_URL = "https://capytube.invalid/manager/";
 
     private static String useNonBreakingHyphens(String text) {
         // Replace any dashes with non-breaking dashes, so the English text 'pre-release'
@@ -131,7 +131,7 @@ public class MorpheAboutPreference extends Preference {
         html.append("<div class=\"app-logo\">").append(AboutDialogStyle.LOGO).append("</div>");
 
         // Names which part of Morphe this is, as Morphe itself names the manager.
-        html.append("<div><div class=\"app-name\">Morphe</div><div class=\"app-component\">")
+        html.append("<div><div class=\"app-name\">CapyTube</div><div class=\"app-component\">")
                 .append(getString("morphe_settings_about_component"))
                 .append("</div></div></div>");
 
@@ -182,10 +182,8 @@ public class MorpheAboutPreference extends Preference {
         }
 
         // The people behind the project close the same grid the links are in.
-        appendTile(html, CREDITS_LINK_PLACEHOLDER_URL, getString("morphe_settings_about_contributors"),
-                AboutDialogStyle.linkIcon(CREDITS_LINK_PLACEHOLDER_URL), false);
-        appendTile(html, SUPPORTERS_LINK_PLACEHOLDER_URL, getString("morphe_settings_about_supporters"),
-                AboutDialogStyle.linkIcon(SUPPORTERS_LINK_PLACEHOLDER_URL), false);
+        appendTile(html, MorpheCreditsDialog.LICENSES_LINK_PLACEHOLDER_URL, getString("morphe_settings_about_links_licenses"),
+                AboutDialogStyle.linkIcon(MorpheCreditsDialog.LICENSES_LINK_PLACEHOLDER_URL), false);
         html.append("</div></div>")
                 .append(AboutDialogStyle.pageEnd(getString("morphe_settings_close"), null))
                 .append(AboutDialogStyle.DOCUMENT_END);

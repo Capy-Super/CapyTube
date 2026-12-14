@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL-ը անվավեր է</string>
   <string name="morphe_sb_api_url_changed">API URL-ը փոխվել է</string>
   <string name="morphe_sb_settings_ie_title">Կարգավորումների ներմուծում / արտահանում</string>
-  <string name="morphe_sb_settings_ie_summary">Ձեր SponsorBlock JSON կոնֆիգուրացիան, որը կարելի է ներմուծել / արտահանել Morphe և SponsorBlock-ի այլ հարթակներ</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Ձեր SponsorBlock JSON կոնֆիգուրացիան, որը կարելի է ներմուծել / արտահանել Morphe և SponsorBlock-ի այլ հարթակներ
+  <string name="morphe_sb_settings_ie_summary">Ձեր SponsorBlock JSON կոնֆիգուրացիան, որը կարելի է ներմուծել / արտահանել CapyTube և SponsorBlock-ի այլ հարթակներ</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Ձեր SponsorBlock JSON կոնֆիգուրացիան, որը կարելի է ներմուծել / արտահանել CapyTube և SponsorBlock-ի այլ հարթակներ
 
 Սա ներառում է ձեր անձնական օգտատիրոջ ID-ն: Համոզվեք, որ կիսվում եք դրանով խոհեմությամբ"</string>
   <string name="morphe_sb_settings_import_successful">Կարգավորումները հաջողությամբ ներմուծվեցին</string>

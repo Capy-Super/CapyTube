@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">የAPI URL ትክክል አይደለም</string>
   <string name="morphe_sb_api_url_changed">የAPI URL ተለውጧል</string>
   <string name="morphe_sb_settings_ie_title">ቅንብሮችን አስገባ / ላክ</string>
-  <string name="morphe_sb_settings_ie_summary">ወደ Morphe እና ሌሎች SponsorBlock ፕላትፎርሞች ማስገባት / ማውጣት የሚቻል የSponsorBlock JSON ውቅርዎ</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"ወደ Morphe እና ሌሎች SponsorBlock ፕላትፎርሞች ማስገባት / ማውጣት የሚቻል የSponsorBlock JSON ውቅርዎ
+  <string name="morphe_sb_settings_ie_summary">ወደ CapyTube እና ሌሎች SponsorBlock ፕላትፎርሞች ማስገባት / ማውጣት የሚቻል የSponsorBlock JSON ውቅርዎ</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"ወደ CapyTube እና ሌሎች SponsorBlock ፕላትፎርሞች ማስገባት / ማውጣት የሚቻል የSponsorBlock JSON ውቅርዎ
 
 ይህ የግል ተጠቃሚ መታወቂያዎን ያካትታል። ይህንን በጥንቃቄ ያጋሩ"</string>
   <string name="morphe_sb_settings_import_successful">ቅንብሮች በተሳካ ሁኔታ ገብተዋል</string>

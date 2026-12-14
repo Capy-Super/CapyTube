@@ -46,7 +46,7 @@ private const val EXTENSION_LOCAL_QUEUE_CLASS =
 
 val addToQueuePatch = patch(
     name = "Add to queue",
-    description = "Adds a video queue to the feed flyout menu, using either the Morphe queue " +
+    description = "Adds a video queue to the feed flyout menu, using either the CapyTube queue " +
             "or a native queue that uses YouTube's playlist interface."
 ) {
     dependsOn(

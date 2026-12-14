@@ -445,7 +445,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Скрыть кнопку \"Подписка\"</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Показать кнопку \"Скачанные\"</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Когда эта опция включена, касание открывает настройки Morphe, а длительное нажатие - настройки YouTube Music; выключите, чтобы поменять их местами</string>
+  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Когда эта опция включена, касание открывает настройки CapyTube, а длительное нажатие - настройки YouTube Music; выключите, чтобы поменять их местами</string>
   <string name="morphe_music_navigation_bar_glass_summary">Отображает панель навигации в виде плавающей закругленной полупрозрачной капсулы</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Размер и стиль стеклянной панели навигации</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Настройте высоту, ширину, расстояние между кнопками, прозрачность и яркость кромки стеклянной панели навигации с предварительным просмотром. Кнопки, которые не помещаются по ширине экрана, скрываются</string>
@@ -758,7 +758,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: недействительный sp_dc - проверьте и повторите попытку</string>
   <string name="morphe_music_apple_token_optional_hint">Токен Apple Music необязателен. Без него в качестве резервного варианта будет использоваться Lyrically</string>
   <string name="morphe_music_spicylyrics_key_title">Ключ клиента Spicy Lyrics</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Добавьте Morphe из каталога приложений Spicy Lyrics, затем вставьте полученный ключ клиента.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Добавьте CapyTube из каталога приложений Spicy Lyrics, затем вставьте полученный ключ клиента.
 
 Используйте публикуемый ключ (sl_pk_...). Никогда не вводите секретный ключ (sl_sk_...) — секретные ключи должны храниться на сервере."</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: ключ клиента сохранен</string>
@@ -1129,7 +1129,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Кредиты QuickLRC исчерпаны для этого трека</string>
   <string name="morphe_music_lyrics_about_summary">"Тексты песен сопоставляются по названию и исполнителю; при наличии необычных метаданных может ничего не быть найдено или будет найдена неверная версия. Используйте обновление, чтобы переключать версии. Для поставщиков, отмеченных знаком *, требуется токен. Включённые провайдеры не всегда запрашиваются в заданном вами порядке: используется тот, кто ответит быстрее.
 
-Тексты песен взяты из сторонних сервисов, которые не связаны с Morphe, не спонсируются и не одобряются компанией Morphe. Каждый из них используется в том виде, в каком он есть: права на тексты песен, их доступность и условия лицензирования принадлежат данным сервисам и их лицензиарам, а их использование может регулироваться условиями предоставления услуг этих сервисов. К включенному сервису поступает только запрошенная вами информация - название, исполнитель и, если это необходимо данному сервису, ID видео. Дополнительная конечная точка ИИ и расшифровка QuickLRC запускаются только после их настройки и получают текст песни или URL видео трека."</string>
+Тексты песен взяты из сторонних сервисов, которые не связаны с CapyTube, не спонсируются и не одобряются компанией CapyTube. Каждый из них используется в том виде, в каком он есть: права на тексты песен, их доступность и условия лицензирования принадлежат данным сервисам и их лицензиарам, а их использование может регулироваться условиями предоставления услуг этих сервисов. К включенному сервису поступает только запрошенная вами информация - название, исполнитель и, если это необходимо данному сервису, ID видео. Дополнительная конечная точка ИИ и расшифровка QuickLRC запускаются только после их настройки и получают текст песни или URL видео трека."</string>
   <string name="morphe_music_lyrics_source_advice_summary">Включайте только тех провайдеров, которыми вы пользуетесь, или оставьте настройки по умолчанию - постоянные запросы могут перегружать небольшие сайты текстов песен сообщества</string>
   <string name="morphe_music_lyrics_hide_info_title">Скрыть строку с указанием авторства</string>
   <string name="morphe_music_lyrics_hide_info_summary">Скрывать строку с указанием авторства под текстом</string>

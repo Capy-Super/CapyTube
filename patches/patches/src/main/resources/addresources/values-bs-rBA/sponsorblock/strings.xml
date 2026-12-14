@@ -73,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_invalid">API URL je nevažeći</string>
   <string name="morphe_sb_api_url_changed">API URL je promijenjen</string>
   <string name="morphe_sb_settings_ie_title">Postavke uvoza / izvoza</string>
-  <string name="morphe_sb_settings_ie_summary">Vaša SponsorBlock JSON konfiguracija koja se može uvesti / izvesti u Morphe i druge SponsorBlock platforme</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Vaša SponsorBlock JSON konfiguracija koja se može uvesti / izvesti u Morphe i druge SponsorBlock platforme
+  <string name="morphe_sb_settings_ie_summary">Vaša SponsorBlock JSON konfiguracija koja se može uvesti / izvesti u CapyTube i druge SponsorBlock platforme</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Vaša SponsorBlock JSON konfiguracija koja se može uvesti / izvesti u CapyTube i druge SponsorBlock platforme
 
 Ovo uključuje vaš privatni korisnički ID. Budite oprezni s dijeljenjem ovih informacija"</string>
   <string name="morphe_sb_settings_import_successful">Postavke su uspješno uvezene</string>
