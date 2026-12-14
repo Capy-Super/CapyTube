@@ -163,20 +163,7 @@ internal fun SectionsLayout(
     }
 
     PinnedHeaderPage(
-        header = {
-            HomeHeader(
-                apps = apps,
-                search = search,
-                alerts = alerts,
-                sortEnabled = !state.isEditing,
-                sortOpen = state.isListOptionsOpen,
-                onSortClick = { state.isListOptionsOpen = !state.isListOptionsOpen },
-                onPatchFileClick = chromeActions.onOtherAppsClick,
-                wordmarkDecoration = wordmarkDecoration,
-                reorder = footerBar.content?.listReorder(),
-                tour = onboardingState
-            )
-        },
+        header = { app.capytube.manager.CapyHeader() },
         scrollState = state.listState,
         bottomBar = {
             HomeFooterBarDock(
@@ -187,25 +174,7 @@ internal fun SectionsLayout(
         onHeaderHeightChange = onHeaderHeightChange,
         underHeader = alertsFocus
     ) { insets ->
-        MainAppsSection(
-            apps = apps,
-            appActions = appActions,
-            state = state,
-            search = search,
-            onOpenSources = chromeActions.onOpenSources,
-            onHideMoreAppsCard = chromeActions.onHideMoreAppsCard,
-            footerBar = footerBar,
-            insets = insets,
-            bottomBarHeight = bottomBarHeight,
-            itemSpacing = windowSize.itemSpacing,
-            onboardingState = onboardingState,
-            showFadeOverlay = !isLandscape(),
-            header = {
-                app.capytube.manager.CapyTubeCard(apps.visible + apps.hidden, appActions.onAppClick, appActions.onUpdateApp)
-                greeting?.invoke()
-            },
-            alertsHeight = alertsHeight
-        )
+        app.capytube.manager.CapyHome(apps.visible + apps.hidden, appActions.onAppClick, appActions.onUpdateApp, insets)
     }
 }
 

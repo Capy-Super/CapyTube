@@ -88,9 +88,12 @@ public class ForegroundServiceContext extends ContextWrapper {
 
     @RequiresApi(26)
     private static Notification buildForegroundNotification(Context context, String serviceName) {
-        // Notification channel (high importance, mirrors MicroG RE)
+        // Capycro-G: the lowest importance, so the notification Android requires while Capycro-G is
+        // not exempt from battery optimizations shows no icon and never pops up. A new channel, as
+        // Android keeps the importance of an existing one.
         String channelName = context.getString(R.string.foreground_service_notification_title);
-        NotificationChannel channel = new NotificationChannel("foreground-service", channelName, NotificationManager.IMPORTANCE_HIGH);
+        context.getSystemService(NotificationManager.class).deleteNotificationChannel("foreground-service");
+        NotificationChannel channel = new NotificationChannel("foreground-service-quiet", channelName, NotificationManager.IMPORTANCE_MIN);
         channel.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
         channel.setShowBadge(false);
         context.getSystemService(NotificationManager.class).createNotificationChannel(channel);
@@ -110,7 +113,7 @@ public class ForegroundServiceContext extends ContextWrapper {
         // Open notification settings in foreground service category
         Intent notificationCategoryIntent = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, context.getPackageName())
-                .putExtra(Settings.EXTRA_CHANNEL_ID, "foreground-service");
+                .putExtra(Settings.EXTRA_CHANNEL_ID, "foreground-service-quiet");
         PendingIntent notificationCategoryPendingIntent = PendingIntent.getActivity(
                 context, 1, notificationCategoryIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );

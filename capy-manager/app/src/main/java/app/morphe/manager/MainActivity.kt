@@ -535,7 +535,7 @@ private fun MorpheManager(vm: MainViewModel) {
     val startOnboardingTour: () -> Unit = {
         // The tour points at app cards, which a saved filter could leave out of the list
         homeAppButtonPrefs.setFilterMode(null)
-        showOnboarding = true
+        showOnboarding = false // Capy Manager has no tour
     }
     // Finishing and skipping both end the tour back on the apps
     val finishOnboardingTour: () -> Unit = {

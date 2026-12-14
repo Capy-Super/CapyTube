@@ -88,11 +88,11 @@ fun MainPagerScaffold(
     }
     ReturnToAppsOnBack(current = current, onReturn = { select(MainPage.APPS) })
 
-    val items = MainPage.entries.map { target ->
+    val items = MainPage.entries.filter { it != MainPage.SOURCES }.map { target ->
         MainNavItem(
             page = target,
             icon = if (target == MainPage.SETTINGS) settingsIcon else target.icon,
-            label = stringResource(target.titleRes),
+            label = if (target == MainPage.APPS) "CapyTube" else stringResource(target.titleRes),
             contentDescription = settingsDescription.takeIf { target == MainPage.SETTINGS },
             modifier = onItemPositioned?.let { onPositioned ->
                 Modifier.onGloballyPositioned { onPositioned(target, it.boundsInWindow()) }
@@ -106,7 +106,7 @@ fun MainPagerScaffold(
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier.fillMaxSize(),
-                userScrollEnabled = swipeEnabled && !navigationCovered(),
+                userScrollEnabled = false, // the tabs turn the pages: no swiping onto the hidden one
                 key = { index -> MainPage.entries[index] }
             ) { index ->
                 Box(modifier = Modifier.fillMaxSize().then(pageFocus)) { page(MainPage.entries[index], bottomBarHeight) }

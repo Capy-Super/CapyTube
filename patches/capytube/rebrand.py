@@ -112,6 +112,13 @@ CODE = [
      '"Morphe music" : "Morphe videos"', '"CapyTube music" : "CapyTube videos"'),
     (EXT + "youtube/src/main/java/app/morphe/extension/youtube/cast/CastStreamServer.java",
      '"Morphe cast server"', '"CapyTube cast server"'),
+    # CapyTube's look out of the box: the floating glass navigation bar, glass menus and glass
+    # badges on thumbnails (all can be turned off in the settings).
+    (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_navigation_bar_style", NavigationBarStyle.DEFAULT,', '("morphe_navigation_bar_style", NavigationBarStyle.TRANSLUCENT,'),
+    (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_navigation_bar_glass", FALSE,', '("morphe_navigation_bar_glass", TRUE,'),
+    (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_navigation_bar_glass_round", FALSE,', '("morphe_navigation_bar_glass_round", TRUE,'),
+    (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_feed_glass_badges", FALSE,', '("morphe_feed_glass_badges", TRUE,'),
+    (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java", '("morphe_glass_menus", FALSE,', '("morphe_glass_menus", TRUE,'),
 ]
 
 # Larger blocks, replaced by pattern: (file, regex, replacement or function of the match).

@@ -19,7 +19,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -142,13 +146,22 @@ object CapycroG {
  */
 @Composable
 fun CapyTubeCard(apps: List<HomeAppItem>, onPatch: (HomeAppItem) -> Unit, onUpdate: (HomeAppItem) -> Unit) {
-    val youtube = apps.firstOrNull { it.packageName == YOUTUBE } ?: return
+    val youtube = apps.firstOrNull { it.packageName == YOUTUBE }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    val installed = youtube.installedApp != null
+    val installed = youtube?.installedApp != null
     val colors = MaterialTheme.colorScheme
+
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        val there = runCatching { context.packageManager.getPackageInfo(CAPYCRO_G, 0) }.isSuccess
+        if (there && CapycroG.needsInstall(context)) {
+            busy = context.text("Đang cập nhật Capycro-G…", "Updating Capycro-G…")
+            runCatching { CapycroG.install(context) }
+            busy = null
+        }
+    }
 
     Column(
         Modifier.fillMaxWidth().padding(16.dp, 8.dp).clip(RoundedCornerShape(28.dp))
@@ -160,33 +173,76 @@ fun CapyTubeCard(apps: List<HomeAppItem>, onPatch: (HomeAppItem) -> Unit, onUpda
         Text("CapyTube", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
         Text(
             when {
-                installed -> context.text("Đã cài, Capy Manager tự cập nhật trong nền", "Installed, kept up to date in the background")
+                installed && youtube?.hasUpdate == true -> context.text("Có bản mới của CapyTube", "A new CapyTube is ready")
+                installed -> context.text("Đã là bản mới nhất", "Up to date")
                 else -> context.text("Một lần bấm: tải YouTube, vá và cài", "One tap: downloads YouTube, patches and installs it")
             },
             style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = colors.onPrimaryContainer
         )
         error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.error, textAlign = TextAlign.Center) }
-        Button(
-            enabled = busy == null,
-            onClick = {
-                error = null
-                scope.launch {
-                    try {
-                        if (CapycroG.needsInstall(context)) {
-                            busy = context.text("Đang cài Capycro-G…", "Installing Capycro-G…")
-                            CapycroG.install(context)
-                        }
-                    } catch (e: Exception) {
-                        error = context.text("Chưa cài được Capycro-G: ${e.message}", "Capycro-G was not installed: ${e.message}")
-                    } finally {
-                        busy = null
+
+        // Installs or updates the bundled Capycro-G first when needed, then runs [then].
+        fun withCapycroG(then: () -> Unit) {
+            error = null
+            scope.launch {
+                try {
+                    if (CapycroG.needsInstall(context)) {
+                        busy = context.text("Đang cài Capycro-G…", "Installing Capycro-G…")
+                        CapycroG.install(context)
                     }
-                    if (installed) onUpdate(youtube) else onPatch(youtube)
+                } catch (e: Exception) {
+                    error = context.text("Chưa cài được Capycro-G: ${e.message}", "Capycro-G was not installed: ${e.message}")
+                } finally {
+                    busy = null
                 }
+                then()
             }
-        ) {
-            Text(if (installed) context.text("Vá lại CapyTube", "Patch CapyTube again") else context.text("Cài CapyTube", "Install CapyTube"))
         }
+
+        val patched = youtube?.installedApp?.currentPackageName
+        when {
+            youtube == null -> Button(onClick = {}, enabled = false) { Text(context.text("Đang chuẩn bị…", "Getting ready…")) }
+            !installed -> Button(onClick = { withCapycroG { onPatch(youtube) } }, enabled = busy == null) {
+                Text(context.text("Cài CapyTube", "Install CapyTube"))
+            }
+            youtube.hasUpdate -> Button(onClick = { withCapycroG { onUpdate(youtube) } }, enabled = busy == null) {
+                Text(context.text("Cập nhật CapyTube", "Update CapyTube"))
+            }
+            else -> {
+                Button(onClick = {
+                    patched?.let { context.packageManager.getLaunchIntentForPackage(it) }
+                        ?.let { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                }, enabled = busy == null) { Text(context.text("Mở CapyTube", "Open CapyTube")) }
+            }
+        }
+    }
+}
+
+/** The top of the home screen: the Capy Manager wordmark, and nothing to fiddle with. */
+@Composable
+fun CapyHeader() {
+    app.morphe.manager.ui.screen.shared.HeaderBar(title = {
+        app.morphe.manager.ui.screen.shared.MorpheWordmark(Modifier.height(26.dp))
+    })
+}
+
+/**
+ * The whole home screen of Capy Manager: the CapyTube card, centred. People come to install and
+ * update CapyTube, so that is all there is.
+ */
+@Composable
+fun CapyHome(
+    apps: List<HomeAppItem>,
+    onPatch: (HomeAppItem) -> Unit,
+    onUpdate: (HomeAppItem) -> Unit,
+    insets: app.morphe.manager.ui.screen.shared.PageInsets,
+) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            .padding(top = insets.top, bottom = insets.bottom, start = insets.horizontal, end = insets.horizontal),
+        Arrangement.Center, Alignment.CenterHorizontally
+    ) {
+        CapyTubeCard(apps, onPatch, onUpdate)
     }
 }
 

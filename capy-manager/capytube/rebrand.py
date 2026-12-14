@@ -94,15 +94,19 @@ CODE = [
      "val autoStatus = flow.autoDownloadStatus\n"
      "        if (autoStatus != null) app.capytube.manager.CapyRing(flow.autoDownloadProgress, autoStatus)\n"
      "        else PulsingLogoWithCaption(caption = stringResource(R.string.processing_apk))"),
-    # CapyTube first on the home screen: one card, one button.
-    (JAVA + "ui/screen/home/HomeSectionsLayout.kt", "            header = greeting,\n",
-     "            header = {\n"
-     "                app.capytube.manager.CapyTubeCard(apps.visible + apps.hidden, appActions.onAppClick, appActions.onUpdateApp)\n"
-     "                greeting?.invoke()\n"
-     "            },\n"),
     # The card that leads to the upstream community patches website stays away.
     (JAVA + "domain/manager/PreferencesManager.kt", 'booleanPreference("show_more_apps_card", true)',
      'booleanPreference("show_more_apps_card", false)'),
+    # Two tabs: CapyTube and Settings. The source is fixed, so there is no Sources tab to visit.
+    (JAVA + "ui/screen/shared/MainNavigation.kt", "    val items = MainPage.entries.map { target ->",
+     "    val items = MainPage.entries.filter { it != MainPage.SOURCES }.map { target ->"),
+    (JAVA + "ui/screen/shared/MainNavigation.kt", "            label = stringResource(target.titleRes),",
+     '            label = if (target == MainPage.APPS) "CapyTube" else stringResource(target.titleRes),'),
+    (JAVA + "ui/screen/shared/MainNavigation.kt", "                userScrollEnabled = swipeEnabled && !navigationCovered(),",
+     "                userScrollEnabled = false, // the tabs turn the pages: no swiping onto the hidden one"),
+    # No tour of buttons that are not there.
+    (JAVA + "MainActivity.kt", "        homeAppButtonPrefs.setFilterMode(null)\n        showOnboarding = true\n",
+     "        homeAppButtonPrefs.setFilterMode(null)\n        showOnboarding = false // Capy Manager has no tour\n"),
     # The patched app is installed right after patching, without a second tap.
     (JAVA + "domain/manager/PreferencesManager.kt", 'enumPreference("after_patching", AfterPatching.MANUAL)',
      'enumPreference("after_patching", AfterPatching.INSTALL)'),
@@ -110,6 +114,15 @@ CODE = [
      'fetchChangelogFromRepo(managerConfig, branch, "capy-manager/capytube/CHANGELOG.md")'),
     (JAVA + "network/api/ReleaseAPI.kt", "fetchChangelogFromRepo(patchesConfig, branch, stopAfterFirstStable = stopAfterFirstStable)",
      'fetchChangelogFromRepo(patchesConfig, branch, "patches/capytube/CHANGELOG.md", stopAfterFirstStable = stopAfterFirstStable)'),
+]
+
+# Larger blocks, by pattern: (file under app/, regex, replacement).
+REGEX = [
+    # Home is the CapyTube card and the wordmark: no app list, sorting, search or file picking.
+    (JAVA + "ui/screen/home/HomeSectionsLayout.kt", r"        header = \{\s*HomeHeader\(.*?\n            \)\n        \},",
+     "        header = { app.capytube.manager.CapyHeader() },"),
+    (JAVA + "ui/screen/home/HomeSectionsLayout.kt", r"\) \{ insets ->\s*MainAppsSection\(.*?\n        \)\n    \}\n\}",
+     ") { insets ->\n        app.capytube.manager.CapyHome(apps.visible + apps.hidden, appActions.onAppClick, appActions.onUpdateApp, insets)\n    }\n}"),
 ]
 
 TEXT_SUBS = [
@@ -168,6 +181,14 @@ def main():
                 errors.append(f"{rel}: {old!r} not found (upstream changed it?)")
             continue
         write(p, t.replace(old, new), t)
+
+    for rel, pattern, repl in REGEX:
+        p = APP / rel
+        t = p.read_bytes().decode("utf-8").replace("\r\n", "\n")
+        nt, n = re.subn(pattern, repl, t, count=1, flags=re.S)
+        if n == 0 and repl not in t:
+            errors.append(f"{rel}: pattern {pattern!r} not found")
+        write(p, nt, p.read_bytes().decode("utf-8"))
 
     for p in APP.glob("src/*/res/**/*.xml"):
         if p.parent.name.startswith("values"):
