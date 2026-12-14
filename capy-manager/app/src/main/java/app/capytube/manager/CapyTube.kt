@@ -62,6 +62,7 @@ import kotlin.math.sin
 
 const val YOUTUBE = "com.google.android.youtube"
 const val CAPYCRO_G = "app.capytube.android.gms"
+const val CAPYTUBE = "app.capytube.android.youtube"
 private const val CAPYCRO_G_ASSET = "capycro-g.apk"
 
 private fun Context.vi() = resources.configuration.locales[0].language == "vi"
@@ -151,7 +152,9 @@ fun CapyTubeCard(apps: List<HomeAppItem>, onPatch: (HomeAppItem) -> Unit, onUpda
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    val installed = youtube?.installedApp != null
+    // CapyTube on the phone counts, whether or not Capy Manager kept a record of patching it.
+    val onPhone = remember(youtube) { runCatching { context.packageManager.getPackageInfo(CAPYTUBE, 0) }.isSuccess }
+    val installed = youtube?.installedApp != null || onPhone
     val colors = MaterialTheme.colorScheme
 
     androidx.compose.runtime.LaunchedEffect(Unit) {
@@ -199,7 +202,7 @@ fun CapyTubeCard(apps: List<HomeAppItem>, onPatch: (HomeAppItem) -> Unit, onUpda
             }
         }
 
-        val patched = youtube?.installedApp?.currentPackageName
+        val patched = youtube?.installedApp?.currentPackageName ?: CAPYTUBE
         when {
             youtube == null -> Button(onClick = {}, enabled = false) { Text(context.text("Đang chuẩn bị…", "Getting ready…")) }
             !installed -> Button(onClick = { withCapycroG { onPatch(youtube) } }, enabled = busy == null) {
@@ -210,7 +213,7 @@ fun CapyTubeCard(apps: List<HomeAppItem>, onPatch: (HomeAppItem) -> Unit, onUpda
             }
             else -> {
                 Button(onClick = {
-                    patched?.let { context.packageManager.getLaunchIntentForPackage(it) }
+                    context.packageManager.getLaunchIntentForPackage(patched)
                         ?.let { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 }, enabled = busy == null) { Text(context.text("Mở CapyTube", "Open CapyTube")) }
             }
