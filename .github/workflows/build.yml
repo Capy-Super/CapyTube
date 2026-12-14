@@ -184,3 +184,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add patches/capytube capy-manager/capytube
           git commit -m "Feeds for ${{ github.ref_name }}" && git push origin main || echo "Nothing to update"
+
+      # Capy Manager 2.0.0 and 2.0.1 look for their own updates only in app-release.json on the dev
+      # branch, so that branch holds a copy of it and nothing else.
+      - name: Tell Capy Manager 2.0.0 and 2.0.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          SHA=$(gh api "repos/$REPO/contents/app-release.json?ref=dev" -q .sha)
+          gh api -X PUT "repos/$REPO/contents/app-release.json" -f branch=dev -f sha="$SHA" \
+            -f message="Capy Manager feed for $TAG" \
+            -f content="$(base64 -w0 capy-manager/capytube/app-release.json)"

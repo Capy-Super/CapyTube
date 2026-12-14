@@ -47,7 +47,11 @@ CODE = [
      f'SOURCE_SIGNING_KEY = "{PATCHES_PUBLIC_KEY}"'),
     (CONST, '$MORPHE_GITHUB_ORG/morphe-manager/refs/heads"', '$MORPHE_GITHUB_ORG/CapyTube/refs/heads"'),
     (CONST, '"$MANAGER_RAW_URL/main/app-release.json"', '"$MANAGER_RAW_URL/main/capy-manager/capytube/app-release.json"'),
-    (CONST, '"$MANAGER_RAW_URL/dev/app-release.json"', '"$MANAGER_RAW_URL/main/capy-manager/capytube/app-release.json"'),
+    # One channel: the prerelease feed is the release feed. Its own text, as the rule above already
+    # leaves the main path in the file and a rule whose new text is there counts as applied.
+    # Capy Manager 2.0.0 and 2.0.1 still read refs/heads/dev/app-release.json: the release job keeps
+    # that file on the dev branch.
+    (CONST, 'MANAGER_PRERELEASE_JSON_URL = "$MANAGER_RAW_URL/dev/app-release.json"', 'MANAGER_PRERELEASE_JSON_URL = MANAGER_RELEASE_JSON_URL'),
     (CONST, 'BRANCH_DEV = "dev"', 'BRANCH_DEV = "main"'),
     (CONST, 'DEFAULT_BUNDLE_FILE = "patches-bundle.json"', 'DEFAULT_BUNDLE_FILE = "patches/capytube/patches-bundle.json"'),
     (CONST, 'MORPHE_WEBSITE_URL = "https://$MORPHE_WEBSITE_HOST"', 'MORPHE_WEBSITE_URL = "https://github.com/CodeForFee/CapyTube"'),

@@ -55,7 +55,7 @@ private const val MANAGER_RAW_URL = "https://$GITHUB_RAW_HOST/$MORPHE_GITHUB_ORG
 const val MANAGER_RELEASE_JSON_URL = "$MANAGER_RAW_URL/main/capy-manager/capytube/app-release.json"
 
 /** Raw GitHub URL for the pre-release manager release JSON (dev branch). */
-const val MANAGER_PRERELEASE_JSON_URL = "$MANAGER_RAW_URL/dev/app-release.json"
+const val MANAGER_PRERELEASE_JSON_URL = MANAGER_RELEASE_JSON_URL
 
 /**
  * Controls whether manager updates are fetched directly from JSON files in the repository instead
