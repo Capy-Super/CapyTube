@@ -114,7 +114,7 @@ class PreferencesManager(
     val experimentalVersionsConfirmed = stringSetPreference("experimental_versions_confirmed", emptySet())
 
     /**  Whether to send Android system notifications when updates are available in the background. */
-    val backgroundUpdateNotifications = booleanPreference("background_update_notifications", false)
+    val backgroundUpdateNotifications = booleanPreference("background_update_notifications", true)
 
     /**  How often the background update check should run. */
     val updateCheckInterval = enumPreference("update_check_interval", ScheduleInterval.DAILY)

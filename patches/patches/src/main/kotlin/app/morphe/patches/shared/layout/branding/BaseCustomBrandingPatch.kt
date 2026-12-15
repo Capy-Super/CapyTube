@@ -377,7 +377,7 @@ internal fun baseCustomBrandingPatch(
                         }
                     }
 
-                    val enabledNameIndex = if (useCustomName) numberOfPresetAppNames else 1 // 1 indexing
+                    val enabledNameIndex = if (useCustomName) numberOfPresetAppNames else 2 // 1 indexing, 2 is CapyTube
                     val enabledIconStyle = resolveIconStyle(appIconStyle, customIcon)
 
                     // The application icon ('static' icon) is used wherever a launch alias is not,

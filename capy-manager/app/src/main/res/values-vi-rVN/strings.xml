@@ -985,7 +985,7 @@ Các bản vá không bị ảnh hưởng: bật các bản vá trước khi ph�
     <string name="external_batch_patch_trust_caller">Luôn cho phép ứng dụng này</string>
     <string name="external_batch_patch_unknown_caller">Ứng dụng không xác định</string>
     <!-- Notification content -->
-    <string name="notification_bundle_update_title">Đã có bản vá mới</string>
+    <string name="notification_bundle_update_title">Có bản CapyTube mới</string>
     <string name="notification_update_text">Phiên bản %s đã sẵn sàng để tải xuống</string>
     <string name="notification_bundle_update_text_unversioned">Bấm để mở Capy Manager và cập nhật</string>
     <string name="notification_permission_dialog_title">Cho phép nhận thông báo</string>

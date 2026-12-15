@@ -1048,7 +1048,7 @@ Patches are not affected: enable pre-release patches for each source in the patc
     <string name="external_batch_patch_unknown_caller">An unknown app</string>
 
     <!-- Notification content -->
-    <string name="notification_bundle_update_title">New patches available</string>
+    <string name="notification_bundle_update_title">A new CapyTube is ready</string>
     <string name="notification_update_text">Version %s is ready to download</string>
     <string name="notification_bundle_update_text_unversioned">Tap to open Capy Manager and update</string>
     <string name="notification_permission_dialog_title">Allow notifications</string>

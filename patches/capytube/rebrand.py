@@ -36,6 +36,13 @@ CODE = [
      'DEFAULT_ICON_STYLE_NAME = "black"', 'DEFAULT_ICON_STYLE_NAME = "light"'),
     ("kotlin/app/morphe/patches/shared/layout/branding/BaseCustomBrandingPatch.kt",
      "and otherwise 'Black'.", "and otherwise 'Light'."),
+    # The launcher shows "CapyTube" (preset name 2) out of the box, not YouTube's own name (1).
+    ("kotlin/app/morphe/patches/shared/layout/branding/BaseCustomBrandingPatch.kt",
+     "val enabledNameIndex = if (useCustomName) numberOfPresetAppNames else 1 // 1 indexing",
+     "val enabledNameIndex = if (useCustomName) numberOfPresetAppNames else 2 // 1 indexing, 2 is CapyTube"),
+    (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/CustomBrandingPatch.java",
+     "                ? numberOfPresetAppNames()\n                : 1;",
+     "                ? numberOfPresetAppNames()\n                : 2; // CapyTube"),
     # The Rive glow splash styles animate Morphe's logo: make_splash.py deletes them, and the
     # CapyTube animation (Lottie) becomes the default splash.
     ("kotlin/app/morphe/patches/youtube/layout/theme/SplashAnimationPatch.kt",

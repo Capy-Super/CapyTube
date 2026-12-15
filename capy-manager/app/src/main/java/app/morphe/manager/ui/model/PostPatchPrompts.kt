@@ -45,8 +45,9 @@ class PostPatchPrompts(
     fun trigger() {
         if (pending?.isActive == true) return
         pending = scope.launch {
+            // Update checks are on from the start; only Android 13+ needs the permission to show them
             val needsNotification = !prefs.notificationPermissionRequested.get() &&
-                    !prefs.backgroundUpdateNotifications.get()
+                    android.os.Build.VERSION.SDK_INT >= 33
             val needsTour = prefs.firstLaunch.get()
 
             if (needsNotification) _notification.value = true

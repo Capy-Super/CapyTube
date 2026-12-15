@@ -134,8 +134,10 @@ jobs:
               printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE" ;;
           esac
           # arm64 for phones, x86_64 for emulators and x86 devices: a patched app loads Capycro-G's
-          # native code for its own processor.
-          ./gradlew --no-daemon :play-services-core:assembleDefaultRelease -Pabi=arm64-v8a,x86_64
+          # native code for its own processor. No launcher icon, like Google's services: it is opened
+          # from its App info page (and Android adds no stand-in icon, the launcher entry is off in
+          # the manifest).
+          ./gradlew --no-daemon :play-services-core:assembleDefaultRelease -Pabi=arm64-v8a,x86_64 -PnoIcon=true
           mkdir -p ../dist
           APK=$(ls play-services-core/build/outputs/apk/default/release/*.apk)
           VERSION=$("$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/aapt2" dump badging "$APK" | sed -nE "s/.*versionName='([^']+)'.*/\1/p")
