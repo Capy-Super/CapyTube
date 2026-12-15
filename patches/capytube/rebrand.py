@@ -17,6 +17,7 @@ EXT = "../../../extensions/"
 SHARED = EXT + "shared/library/src/main/java/app/morphe/extension/shared/"
 ABOUT = SHARED + "settings/preference/about/"
 GMS = EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/GmsCoreSupportPatch.java"
+GLASS = EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/glassmenus/"
 
 # Exact edits in code: (file, old, new). A missing `old` is fine once applied, so check `new` too.
 CODE = [
@@ -175,6 +176,38 @@ CODE = [
     ("resources/addresources/values-vi-rVN/youtube/strings.xml",
      '<string name="morphe_swipe_seek_sensitivity_summary">Khoảng cách thanh tìm kiếm di chuyển cho mỗi lần vuốt</string>',
      '<string name="morphe_swipe_seek_sensitivity_summary">Thanh tua di chuyển bao xa mỗi lần vuốt</string>'),
+    # Glass menus on Android 11: no blur effect there, so the menu blurs a picture of the app behind it
+    # (overlay/.../glassmenus/CapyBackdrop.java) instead of the render node it blurs on Android 12+.
+    (GLASS + "GlassMenusPatch.java",
+     "        public boolean isAvailable() {\n            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;",
+     "        public boolean isAvailable() {\n            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R; // CapyTube"),
+    (GLASS + "GlassMenusPatch.java",
+     "return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SharedYouTubeSettings.GLASS_MENUS.get();",
+     "return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && SharedYouTubeSettings.GLASS_MENUS.get();"),
+    (GLASS + "GlassMenusPatch.java",
+     "                blur = BlurRegion.create(view);",
+     "                blur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? BlurRegion.create(view) : null;"),
+    (GLASS + "AppBackdropDrawable.java",
+     "        if (blurRadius > 0) {\n            node.setRenderEffect",
+     "        if (blurRadius > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {\n            node.setRenderEffect"),
+    (GLASS + "AppBackdropDrawable.java",
+     "            app = null;\n            return;",
+     "            app = null;\n            CapyBackdrop.release(menu);\n            return;"),
+    (GLASS + "AppBackdropDrawable.java",
+     "            app.getViewTreeObserver().addOnDrawListener(appDrawListener);\n",
+     "            app.getViewTreeObserver().addOnDrawListener(appDrawListener);\n"
+     "            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) CapyBackdrop.capture(menu, app, blurRadius);\n"),
+    (GLASS + "AppBackdropDrawable.java",
+     "        app.getLocationOnScreen(appLocation);\n",
+     "        app.getLocationOnScreen(appLocation);\n"
+     "        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) { // CapyTube: Android 11\n"
+     "            final int saveCount = canvas.save();\n"
+     "            canvas.clipRect(bounds);\n"
+     "            CapyBackdrop.draw(canvas, menu, app, appLocation[0] - drawnLocation[0], appLocation[1] - drawnLocation[1]);\n"
+     "            canvas.drawColor(Color.argb(windowDimAmount(), 0f, 0f, 0f));\n"
+     "            canvas.restoreToCount(saveCount);\n"
+     "            return;\n"
+     "        }\n"),
 ]
 
 # Larger blocks, replaced by pattern: (file, regex, replacement or function of the match).
@@ -258,6 +291,15 @@ def write_if_changed(path: pathlib.Path, new: str, old: str, changed: list):
 
 def main():
     changed, errors = [], []
+
+    # CapyTube's own files, kept in overlay/ with the paths they have in patches/.
+    overlay = pathlib.Path(__file__).resolve().parent / "overlay"
+    for src in overlay.rglob("*"):
+        if src.is_file():
+            dst = ROOT / src.relative_to(overlay)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            new_text = src.read_text(encoding="utf-8")
+            write_if_changed(dst, new_text, dst.read_text(encoding="utf-8") if dst.exists() else "", changed)
 
     for rel, old, new in CODE:
         p = SRC / rel

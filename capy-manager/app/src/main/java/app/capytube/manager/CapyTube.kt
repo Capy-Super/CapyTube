@@ -152,9 +152,9 @@ fun CapyTubeCard(apps: List<HomeAppItem>, onPatch: (HomeAppItem) -> Unit, onUpda
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    // CapyTube on the phone counts, whether or not Capy Manager kept a record of patching it.
-    val onPhone = remember(youtube) { runCatching { context.packageManager.getPackageInfo(CAPYTUBE, 0) }.isSuccess }
-    val installed = youtube?.installedApp != null || onPhone
+    val patched = youtube?.installedApp?.currentPackageName ?: CAPYTUBE
+    // Only CapyTube on the phone counts: the record of patching it stays after it is uninstalled.
+    val installed = runCatching { context.packageManager.getPackageInfo(patched, 0) }.isSuccess
     val colors = MaterialTheme.colorScheme
 
     androidx.compose.runtime.LaunchedEffect(Unit) {
@@ -202,7 +202,6 @@ fun CapyTubeCard(apps: List<HomeAppItem>, onPatch: (HomeAppItem) -> Unit, onUpda
             }
         }
 
-        val patched = youtube?.installedApp?.currentPackageName ?: CAPYTUBE
         when {
             youtube == null -> Button(onClick = {}, enabled = false) { Text(context.text("Đang chuẩn bị…", "Getting ready…")) }
             !installed -> Button(onClick = { withCapycroG { onPatch(youtube) } }, enabled = busy == null) {

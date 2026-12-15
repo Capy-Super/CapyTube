@@ -178,14 +178,14 @@ public final class GlassMenusPatch {
         @Override
         @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
         public boolean isAvailable() {
-            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R; // CapyTube
         }
     }
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isEnabled() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SharedYouTubeSettings.GLASS_MENUS.get();
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && SharedYouTubeSettings.GLASS_MENUS.get();
     }
 
     private static int opacityPercent() {
@@ -630,7 +630,7 @@ public final class GlassMenusPatch {
                 // The blur belongs to the window the view is attached to.
                 WindowManager manager = view.getContext().getSystemService(WindowManager.class);
                 windowManager = manager;
-                blur = BlurRegion.create(view);
+                blur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? BlurRegion.create(view) : null;
                 if (blur != null) {
                     setBackgroundLayers();
                     if (BlurRegion.isSamsungWindowBlurSupported()) {

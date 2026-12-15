@@ -69,7 +69,7 @@ final class AppBackdropDrawable extends Drawable {
     }
 
     private void setRenderEffect() {
-        if (blurRadius > 0) {
+        if (blurRadius > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             node.setRenderEffect(RenderEffect.createBlurEffect(blurRadius, blurRadius, Shader.TileMode.CLAMP));
         }
     }
@@ -90,12 +90,14 @@ final class AppBackdropDrawable extends Drawable {
         if (app != null) {
             app.getViewTreeObserver().removeOnDrawListener(appDrawListener);
             app = null;
+            CapyBackdrop.release(menu);
             return;
         }
 
         app = windowBehind(menu);
         if (app != null) {
             app.getViewTreeObserver().addOnDrawListener(appDrawListener);
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) CapyBackdrop.capture(menu, app, blurRadius);
             shownTime = SystemClock.uptimeMillis();
         }
     }
@@ -128,6 +130,14 @@ final class AppBackdropDrawable extends Drawable {
         Rect bounds = getBounds();
         menu.getLocationOnScreen(drawnLocation);
         app.getLocationOnScreen(appLocation);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) { // CapyTube: Android 11
+            final int saveCount = canvas.save();
+            canvas.clipRect(bounds);
+            CapyBackdrop.draw(canvas, menu, app, appLocation[0] - drawnLocation[0], appLocation[1] - drawnLocation[1]);
+            canvas.drawColor(Color.argb(windowDimAmount(), 0f, 0f, 0f));
+            canvas.restoreToCount(saveCount);
+            return;
+        }
         node.setPosition(bounds);
         RecordingCanvas recording = node.beginRecording();
         try {
