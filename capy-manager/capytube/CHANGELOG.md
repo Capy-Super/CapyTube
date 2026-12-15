@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.0.2](https://github.com/CodeForFee/CapyTube/releases/tag/v1.0.2) (2026-12-15)
+
+CapyTube 1.0.2 bật sẵn cử chỉ vuốt khi xem video toàn màn hình:
+
+- Vuốt lên/xuống ở nửa bên trái để chỉnh độ sáng
+- Vuốt lên/xuống ở nửa bên phải để chỉnh âm lượng
+- Vuốt ngang để kéo thanh tua, thả ra để tua đến đó
+- Tuỳ chỉnh hoặc tắt trong **Cài đặt → CapyTube → Cử chỉ → Cử chỉ vuốt**
+- Capy Manager 2.0.2 tìm bản cập nhật của chính nó đúng chỗ (Capy Manager 2.0.0 và 2.0.1 vẫn tự cập nhật lên được)
+- CapyTube không còn cần Capycro-G chạy ngầm: không còn thông báo "Active in background", không còn nhắc tối ưu pin, không cần cho Capycro-G vào đa nhiệm hay tự khởi động. Khi cần, CapyTube tự đánh thức Capycro-G (Capycro-G 7.6.1.4)
+- Đổi lại, CapyTube không nhận thông báo đẩy của YouTube (ví dụ kênh vừa đăng video); bật lại được trong Capycro-G → Cloud Messaging
+
+---
+
+CapyTube 1.0.2 turns on swipe gestures in the fullscreen player:
+
+- Swipe up or down on the left half to change the brightness
+- Swipe up or down on the right half to change the volume
+- Swipe across to move the seekbar, and release to seek
+- Change or turn them off under **Settings → CapyTube → Gestures → Swipe gestures**
+- Capy Manager 2.0.2 looks for its own updates in the right place (Capy Manager 2.0.0 and 2.0.1 still update themselves)
+- CapyTube no longer needs Capycro-G running in the background: no "Active in background" notification, no battery optimization reminders, no need to keep Capycro-G in recents or let it autostart. CapyTube wakes Capycro-G when it needs it (Capycro-G 7.6.1.4)
+- In exchange, CapyTube gets no YouTube push notifications (such as a channel's new video); turn them back on in Capycro-G → Cloud Messaging
+
 ## [2.0.1](https://github.com/CodeForFee/CapyTube/releases/tag/v1.0.1) (2026-12-14)
 
 CapyTube 1.0.1 ẩn thanh điều hướng trong Shorts và sửa Capy Manager (2.0.1): nếu CapyTube đã có trên điện thoại, Capy Manager nhận ra ngay và hiện **Mở CapyTube** hoặc **Cập nhật CapyTube**, thay vì mời cài lại từ đầu.
