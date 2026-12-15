@@ -1,10 +1,11 @@
 """CapyTube's startup animation (Lottie), drawn from the capybara of ic_capy.xml.
 
-The capybara fades in and settles with a small overshoot, then the play mark pops. 432x432 at 60 fps,
-the size of the launcher foreground, so it lands where Android's own splash icon was.
-Run by rebrand.py.
+The splash CapyTube had as its own app (app/src/main/java/app/capytube/ui/Splash.kt, gone since
+2026-12-14), baked frame by frame: the same spring, easings and paint. 432x432 at 60 fps; the app
+draws it full width, so the paint reaches the sides of the screen. Run by rebrand.py.
 """
 import json
+import math
 import pathlib
 import re
 
@@ -117,24 +118,104 @@ def capy_shapes(tint: str | None):
     return groups
 
 
+def spring(t: float, damping: float = 0.45, stiffness: float = 260) -> float:
+    """Compose's spring(0.45, 260) from 0 to 1, at t seconds."""
+    w = math.sqrt(stiffness)
+    wd = w * math.sqrt(1 - damping * damping)
+    return 1 - math.exp(-damping * w * t) * (math.cos(wd * t) + damping * w / wd * math.sin(wd * t))
+
+
+def fast_out_slow_in(p: float) -> float:
+    """Compose's FastOutSlowInEasing, cubic-bezier(0.4, 0, 0.2, 1)."""
+    p = min(max(p, 0.0), 1.0)
+    bx = lambda u: 3 * (1 - u) ** 2 * u * 0.4 + 3 * (1 - u) * u * u * 0.2 + u ** 3
+    by = lambda u: 3 * (1 - u) * u * u + u ** 3
+    lo, hi = 0.0, 1.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if bx(mid) < p else (lo, mid)
+    return by((lo + hi) / 2)
+
+
+FPS, STEP = 60, 2  # a keyframe every other frame, eased linearly in between
+SWIRL_MS, LEAVE_MS = 1500, 380
+END = round((SWIRL_MS + LEAVE_MS) * FPS / 1000)
+SIDE = 432
+C = SIDE / 2
+REACH = 223  # the paint's outer edge (0.968 x REACH) stays inside the square, so nothing is cut
+CAPY_SCALE = 256  # the head is 64 % of the launcher foreground, as on the old splash
+BLOBS = ["#F7B06C", "#E78E48", "#F2B27A", "#D17F3C"]
+
+
+def state(frame: int) -> dict:
+    """The old splash at one frame: the values its Compose code animated."""
+    ms = frame * 1000 / FPS
+    spread = fast_out_slow_in(ms / 1100)
+    swirl = min(ms / SWIRL_MS, 1.0)
+    leave = fast_out_slow_in((ms - SWIRL_MS) / LEAVE_MS) if ms > SWIRL_MS else 0.0
+    return {"pop": spring(ms / 1000), "spread": spread, "swirl": swirl, "leave": leave}
+
+
+def track(values):
+    """[(frame, value list)] as linear keyframes."""
+    return keys([(f, [round(x, 2) for x in v]) for f, v in values], ease=(0, 0, 1, 1))
+
+
 def animation(tint: str | None = None, play_cut: str | None = None) -> dict:
-    """tint: one colour for the whole capybara. play_cut: the colour of the play mark then."""
+    """The splash of CapyTube before it became patches (2026-12-13): the head pops up with a
+    springy turn while tangerine paint swirls out from it in soft blobs and a ring of light runs
+    out, then the paint fades. The head stays, so the app's own hand-over finds it there.
+    tint: one colour for the whole capybara. play_cut: the colour of the play mark then."""
     parts = capy_shapes(tint)
-    play_shape, play_fill, _ = parts[-1]
     if play_cut:
-        play_fill = fill_of(f'android:fillColor="{play_cut}"')
-    # The play mark pops from its centre after the capybara has landed.
-    pop = keys([(14, [0, 0]), (28, [118, 118]), (38, [100, 100])])
-    play = {"ty": "gr", "nm": "play", "it": [play_shape, play_fill, transform((56.5, 65.8), (56.5, 65.8), pop)]}
-    body = [{"ty": "gr", "nm": f"part {n}", "it": [s, f, transform()]} for n, (s, f, _) in enumerate(parts[:-1])]
-    capy = {"ty": "gr", "nm": "capybara", "it": [play, *reversed(body),
-            transform((54, 56.5), (216, 226), keys([(0, [280, 280]), (16, [412, 412]), (28, [392, 392]), (36, [400, 400])]))]}
-    layer = {"ddd": 0, "ind": 1, "ty": 4, "nm": "capybara", "sr": 1, "ao": 0, "ip": 0, "op": 60, "st": 0, "bm": 0,
-             "ks": {"o": keys([(0, [0]), (10, [100])]), "r": static(0), "p": static([0, 0, 0]),
+        parts[-1] = (parts[-1][0], fill_of(f'android:fillColor="{play_cut}"'), parts[-1][2])
+    frames = list(range(0, END, STEP)) + [END]
+    states = [(f, state(f)) for f in frames]
+
+    head = [(f, s["pop"]) for f, s in states]
+    body = [{"ty": "gr", "nm": f"part {n}", "it": [sh, fl, transform()]} for n, (sh, fl, _) in enumerate(parts)]
+    capy = {"ty": "gr", "nm": "capybara", "it": [*reversed(body), {
+        **transform((54, 54), (C, C),
+                    track([(f, [CAPY_SCALE * (0.4 + 0.6 * p)] * 2) for f, p in head]),
+                    track([(f, [100 * min(max(p, 0), 1)]) for f, p in head])),
+        "r": track([(f, [(1 - p) * -18]) for f, p in head])}]}
+
+    # A ring of light that runs out from the head, out to the edge of the square.
+    ring_color = color(BLOBS[0])
+    ring = {"ty": "gr", "nm": "ring", "it": [
+        {"ty": "el", "d": 1, "p": static([C, C]),
+         "s": track([(f, [2 * C * (0.2 + 0.9 * s["spread"]) / 1.1] * 2) for f, s in states])},
+        {"ty": "st", "c": static([*ring_color, 1]), "lc": 2, "lj": 2, "ml": 4,
+         "o": track([(f, [35 * (1 - s["spread"])]) for f, s in states]),
+         "w": track([(f, [11 * (1 - s["spread"])]) for f, s in states])},
+        transform()]}
+
+    # Blobs of paint drift round the head and spread outwards, thinning as they go. Each is a
+    # radial gradient of radius 100 at the origin, moved and sized by its group.
+    blobs = []
+    for i, hex_ in enumerate(BLOBS):
+        rgb = color(hex_)
+        pos, size, alpha = [], [], []
+        for f, s in states:
+            angle = (s["swirl"] * 1.4 + i / 4) * 2 * math.pi
+            distance = REACH * 0.32 * s["spread"]
+            radius = REACH * (0.28 + 0.32 * s["spread"]) * (1 + 0.08 * math.sin((s["swirl"] * 6 + i) * math.pi))
+            assert distance + radius <= C, "paint would be cut at the edge of the square"
+            pos.append((f, [C + math.cos(angle) * distance, C + math.sin(angle) * distance]))
+            size.append((f, [radius] * 2))
+            alpha.append((f, [100 * 0.55 * (1.1 - s["spread"] * 0.6) * (1 - s["leave"])]))
+        blobs.append({"ty": "gr", "nm": f"paint {i}", "it": [
+            {"ty": "el", "d": 1, "p": static([0, 0]), "s": static([200, 200])},
+            {"ty": "gf", "o": track(alpha), "r": 1, "t": 2, "s": static([0, 0]), "e": static([100, 0]),
+             "h": static(0), "a": static(0), "g": {"p": 2, "k": static([0, *rgb, 1, *rgb, 0, 1, 1, 0])}},
+            transform(pos=(0, 0), scale=track(size)) | {"p": track(pos)}]})
+
+    layer = {"ddd": 0, "ind": 1, "ty": 4, "nm": "splash", "sr": 1, "ao": 0, "ip": 0, "op": END, "st": 0, "bm": 0,
+             "ks": {"o": static(100), "r": static(0), "p": static([0, 0, 0]),
                     "a": static([0, 0, 0]), "s": static([100, 100, 100])},
-             "shapes": [capy]}
+             "shapes": [capy, ring, *reversed(blobs)]}
     return {"meta": {"a": "CapyTube", "d": "CapyTube startup animation, made by patches/capytube/make_splash.py"},
-            "v": "5.12.1", "fr": 60, "ip": 0, "op": 60, "w": 432, "h": 432, "nm": "capytube_startup_animation",
+            "v": "5.12.1", "fr": FPS, "ip": 0, "op": END, "w": SIDE, "h": SIDE, "nm": "capytube_startup_animation",
             "ddd": 0, "assets": [], "layers": [layer]}
 
 
