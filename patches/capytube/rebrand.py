@@ -176,6 +176,33 @@ CODE = [
     ("resources/addresources/values-vi-rVN/youtube/strings.xml",
      '<string name="morphe_swipe_seek_sensitivity_summary">Khoảng cách thanh tìm kiếm di chuyển cho mỗi lần vuốt</string>',
      '<string name="morphe_swipe_seek_sensitivity_summary">Thanh tua di chuyển bao xa mỗi lần vuốt</string>'),
+    # On Android 11 nothing is blurred behind the glass bar, so in the light theme its fill is nearly
+    # opaque: at the default 20% the icons and labels were lost over the thumbnails behind them.
+    (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/glass/GlassCapsuleDrawable.java",
+     "        fillPaint.setColor(fillOverBlur && tintColor == 0 ? Color.TRANSPARENT : fillColor);\n",
+     "        int color = fillOverBlur && tintColor == 0 ? Color.TRANSPARENT : fillColor;\n"
+     "        if (!fillOverBlur && style == STYLE_LIGHT\n"
+     "                && android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) { // CapyTube\n"
+     "            color = withAlpha(color, Math.max(Color.alpha(color) / 255f, 0.82f));\n"
+     "        }\n"
+     "        fillPaint.setColor(color);\n"),
+    # The selected button of a glass bar is an orange rim with a glow inside (overlay/.../CapyIndicator.java),
+    # not a faint gray pill that was hard to find on the glass.
+    (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/glass/GlassCapsuleDrawable.java",
+     "        canvas.drawRoundRect(scratch, radius, radius, indicatorPaint);\n",
+     "        CapyIndicator.draw(canvas, scratch, radius, style != STYLE_LIGHT); // CapyTube\n"),
+    # Turning on the launch alias that is already on restarted CapyTube on its first start after patching,
+    # which then showed no startup animation.
+    (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/CustomBrandingPatch.java",
+     "            pm.setComponentEnabledSetting(componentToEnable,\n"
+     "                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED, 0);",
+     "            final int state = pm.getComponentEnabledSetting(componentToEnable); // CapyTube\n"
+     "            if (state != PackageManager.COMPONENT_ENABLED_STATE_ENABLED\n"
+     "                    && !(state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && pm.getActivityInfo(\n"
+     "                    componentToEnable, PackageManager.MATCH_DISABLED_COMPONENTS).enabled)) {\n"
+     "                pm.setComponentEnabledSetting(componentToEnable,\n"
+     "                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED, 0);\n"
+     "            }"),
     # Glass menus on Android 11: no blur effect there, so the menu blurs a picture of the app behind it
     # (overlay/.../glassmenus/CapyBackdrop.java) instead of the render node it blurs on Android 12+.
     (GLASS + "GlassMenusPatch.java",

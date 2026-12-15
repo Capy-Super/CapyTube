@@ -548,7 +548,12 @@ public final class GlassCapsuleDrawable extends Drawable {
 
     private void updateFillPaint() {
         // The blurred background of the app is already tinted, unless the glass has a tint of its own.
-        fillPaint.setColor(fillOverBlur && tintColor == 0 ? Color.TRANSPARENT : fillColor);
+        int color = fillOverBlur && tintColor == 0 ? Color.TRANSPARENT : fillColor;
+        if (!fillOverBlur && style == STYLE_LIGHT
+                && android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) { // CapyTube
+            color = withAlpha(color, Math.max(Color.alpha(color) / 255f, 0.82f));
+        }
+        fillPaint.setColor(color);
     }
 
     @Override
@@ -668,7 +673,7 @@ public final class GlassCapsuleDrawable extends Drawable {
 
         scratch.set(left, scratch.top, right, scratch.bottom);
         if (scratch.height() <= 0) return;
-        canvas.drawRoundRect(scratch, radius, radius, indicatorPaint);
+        CapyIndicator.draw(canvas, scratch, radius, style != STYLE_LIGHT); // CapyTube
 
         lastIndicatorLeft = left;
         lastIndicatorRight = right;

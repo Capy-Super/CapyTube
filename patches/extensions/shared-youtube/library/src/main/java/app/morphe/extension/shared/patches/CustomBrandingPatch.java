@@ -566,8 +566,13 @@ public class CustomBrandingPatch {
             ComponentName componentToEnableFinal = componentToEnable;
             Logger.printInfo(() -> "Enabling:  " + componentToEnableFinal.getClassName());
 
-            pm.setComponentEnabledSetting(componentToEnable,
-                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED, 0);
+            final int state = pm.getComponentEnabledSetting(componentToEnable); // CapyTube
+            if (state != PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                    && !(state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && pm.getActivityInfo(
+                    componentToEnable, PackageManager.MATCH_DISABLED_COMPONENTS).enabled)) {
+                pm.setComponentEnabledSetting(componentToEnable,
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED, 0);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "setBranding failure", ex);
         }
