@@ -139,7 +139,7 @@ public final class GlassCapsuleDrawable extends Drawable {
 
     private static final int SHADOW_LAYERS = 3;
 
-    private static final long INDICATOR_ANIMATION_MILLISECONDS = 200;
+    private static final long INDICATOR_ANIMATION_MILLISECONDS = 460; // CapyTube
 
     private static final int INDICATOR_INSET = Dim.dp4;
     private static final int INDICATOR_MAX_WIDTH = Dim.dp(96);
@@ -309,7 +309,7 @@ public final class GlassCapsuleDrawable extends Drawable {
         indicatorPaint.setStyle(Paint.Style.FILL);
 
         indicatorAnimator.setDuration(INDICATOR_ANIMATION_MILLISECONDS);
-        indicatorAnimator.setInterpolator(new DecelerateInterpolator());
+        indicatorAnimator.setInterpolator(new android.view.animation.LinearInterpolator()); // CapyTube: see draw
         indicatorAnimator.addUpdateListener(animation -> invalidateSelf());
 
         updateStyle();
@@ -666,8 +666,11 @@ public final class GlassCapsuleDrawable extends Drawable {
         float right = targetRight;
         if (animationFromValid && indicatorAnimator.isRunning()) {
             final float fraction = (float) indicatorAnimator.getAnimatedValue();
-            left = animationFromLeft + (targetLeft - animationFromLeft) * fraction;
-            right = animationFromRight + (targetRight - animationFromRight) * fraction;
+            final boolean toRight = targetLeft > animationFromLeft; // CapyTube
+            final float lead = CapyIndicator.ease(fraction * 1.3f);
+            final float trail = CapyIndicator.ease((fraction - 0.2f) / 0.8f);
+            left = animationFromLeft + (targetLeft - animationFromLeft) * (toRight ? trail : lead);
+            right = animationFromRight + (targetRight - animationFromRight) * (toRight ? lead : trail);
         }
         if (right - left <= 0) return;
 

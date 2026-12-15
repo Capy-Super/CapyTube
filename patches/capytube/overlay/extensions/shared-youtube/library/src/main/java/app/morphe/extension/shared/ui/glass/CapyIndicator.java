@@ -71,6 +71,15 @@ final class CapyIndicator {
         canvas.drawRoundRect(inset, radius - RIM_WIDTH / 2, radius - RIM_WIDTH / 2, rim);
     }
 
+    /**
+     * Eases out with a small overshoot, for x from 0 to 1 (clamped): the selection settles with a little bounce.
+     */
+    static float ease(float x) {
+        x = Math.max(0, Math.min(1, x));
+        final float c1 = 1.4f, c3 = c1 + 1, t = x - 1;
+        return 1 + c3 * t * t * t + c1 * t * t;
+    }
+
     private static int withAlpha(int color, float alpha) {
         return (color & 0x00FFFFFF) | (Math.round(alpha * 255) << 24);
     }

@@ -191,6 +191,21 @@ CODE = [
     (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/glass/GlassCapsuleDrawable.java",
      "        canvas.drawRoundRect(scratch, radius, radius, indicatorPaint);\n",
      "        CapyIndicator.draw(canvas, scratch, radius, style != STYLE_LIGHT); // CapyTube\n"),
+    # The selection moves like a drop of liquid: the edge in front leads, the one behind follows, and both
+    # settle with a small overshoot, instead of a short slide that looked stiff.
+    (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/glass/GlassCapsuleDrawable.java",
+     "INDICATOR_ANIMATION_MILLISECONDS = 200;", "INDICATOR_ANIMATION_MILLISECONDS = 460; // CapyTube"),
+    (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/glass/GlassCapsuleDrawable.java",
+     "indicatorAnimator.setInterpolator(new DecelerateInterpolator());",
+     "indicatorAnimator.setInterpolator(new android.view.animation.LinearInterpolator()); // CapyTube: see draw"),
+    (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/glass/GlassCapsuleDrawable.java",
+     "            left = animationFromLeft + (targetLeft - animationFromLeft) * fraction;\n"
+     "            right = animationFromRight + (targetRight - animationFromRight) * fraction;\n",
+     "            final boolean toRight = targetLeft > animationFromLeft; // CapyTube\n"
+     "            final float lead = CapyIndicator.ease(fraction * 1.3f);\n"
+     "            final float trail = CapyIndicator.ease((fraction - 0.2f) / 0.8f);\n"
+     "            left = animationFromLeft + (targetLeft - animationFromLeft) * (toRight ? trail : lead);\n"
+     "            right = animationFromRight + (targetRight - animationFromRight) * (toRight ? lead : trail);\n"),
     # Turning on the launch alias that is already on restarted CapyTube on its first start after patching,
     # which then showed no startup animation.
     (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/CustomBrandingPatch.java",
