@@ -1,5 +1,31 @@
 # Changelog
 
+## [2.0.3](https://github.com/CodeForFee/CapyTube/releases/tag/v1.0.3) (2026-12-15)
+
+CapyTube 1.0.3 gọn và dễ nhìn hơn:
+
+- Vá xong, ứng dụng tên **CapyTube** trên màn hình chính, không còn là "YouTube"
+- Capycro-G là dịch vụ chạy ẩn, không còn biểu tượng ngoài màn hình chính (mở từ Cài đặt → Ứng dụng → Capycro-G khi cần; Capycro-G 7.6.1.5)
+- Menu kính dùng được trên Android 11, với nền phía sau được làm mờ
+- Thanh điều hướng kính dễ đọc hơn ở giao diện sáng; mục đang chọn có viền cam phát sáng và trượt mềm như giọt nước khi chuyển tab
+- Hiệu ứng khởi động capybara của CapyTube trở lại
+- CapyTube không còn tự khởi động lại ở lần mở đầu tiên sau khi vá
+- Capy Manager 2.0.3 tự kiểm tra bản mới mỗi ngày và báo bằng thông báo, không cần bật gì; trên Android 13 trở lên chỉ hỏi quyền thông báo một lần
+- Gỡ CapyTube rồi vẫn cài lại được từ Capy Manager (trước đây nút chỉ ghi "Mở CapyTube")
+
+---
+
+CapyTube 1.0.3 is cleaner and easier to read:
+
+- The patched app is called **CapyTube** on the home screen, not "YouTube"
+- Capycro-G is a hidden service with no home screen icon (open it from Settings → Apps → Capycro-G when needed; Capycro-G 7.6.1.5)
+- Glass menus work on Android 11, with the content behind them blurred
+- The glass navigation bar is easier to read in the light theme; the selected tab has a glowing orange rim and moves like a drop of liquid between tabs
+- CapyTube's capybara startup animation is back
+- CapyTube no longer restarts on its first start after patching
+- Capy Manager 2.0.3 checks for updates every day and tells you with a notification, with nothing to turn on; on Android 13 and later it asks for the notification permission once
+- CapyTube can be installed again from Capy Manager after it was uninstalled (the button used to say "Open CapyTube" only)
+
 ## [2.0.2](https://github.com/CodeForFee/CapyTube/releases/tag/v1.0.2) (2026-12-15)
 
 CapyTube 1.0.2 bật sẵn cử chỉ vuốt khi xem video toàn màn hình:
