@@ -1748,12 +1748,29 @@
             </intent-filter>
         </service>
 
+        <!-- Capycro-G: opened by CapyTube to start Capycro-G when it is not running. -->
+        <activity
+            android:name="org.microg.gms.ui.CapyWakeActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="${basePackageName}.android.gms.WAKE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <meta-data
             android:name="org.microg.gms.settings.checkin_enable_service"
             android:value="true" />
+        <!-- Capycro-G: Cloud Messaging off by default. It is the one part that keeps running in the
+             background, which makes Android show a notification and ask for a battery exemption;
+             signing in and everything CapyTube needs start Capycro-G when they are used. -->
         <meta-data
             android:name="org.microg.gms.settings.gcm_enable_mcs_service"
-            android:value="true" />
+            android:value="false" />
     </application>
 
 </manifest>

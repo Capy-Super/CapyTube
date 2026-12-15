@@ -218,8 +218,10 @@ fun CapyTubeCard(apps: List<HomeAppItem>, onPatch: (HomeAppItem) -> Unit, onUpda
                 }, enabled = busy == null) { Text(context.text("Mở CapyTube", "Open CapyTube")) }
             }
         }
+
     }
 }
+
 
 /** The top of the home screen: the Capy Manager wordmark, and nothing to fiddle with. */
 @Composable

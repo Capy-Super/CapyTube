@@ -119,6 +119,32 @@ CODE = [
     (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_navigation_bar_glass_round", FALSE,', '("morphe_navigation_bar_glass_round", TRUE,'),
     (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_feed_glass_badges", FALSE,', '("morphe_feed_glass_badges", TRUE,'),
     (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java", '("morphe_glass_menus", FALSE,', '("morphe_glass_menus", TRUE,'),
+    # Capycro-G does not need to run, or be allowed to autostart: when CapyTube cannot reach it,
+    # it opens Capycro-G's invisible wake screen, which starts it (some phones block binding to an
+    # app that is not running, but not opening its screen).
+    (GMS, "    public static void checkGmsCore(Activity context) {\n",
+     "    /** Starts Capycro-G when it is not running, see CapyWakeActivity in Capycro-G. */\n"
+     "    private static void wakeGmsCore(Activity context) {\n"
+     "        try (var client = context.getContentResolver().acquireContentProviderClient(GMS_CORE_PROVIDER)) {\n"
+     "            if (client != null) return;\n"
+     "        } catch (Exception ignored) {\n"
+     "        }\n"
+     "        try {\n"
+     "            context.startActivity(new Intent(GMS_CORE_PACKAGE_NAME + \".WAKE\").setPackage(GMS_CORE_PACKAGE_NAME)\n"
+     "                    .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));\n"
+     "            Logger.printInfo(() -> \"Woke GmsCore\");\n"
+     "        } catch (Exception ex) {\n"
+     "            Logger.printInfo(() -> \"Could not wake GmsCore\", ex);\n"
+     "        }\n"
+     "    }\n\n"
+     "    public static void checkGmsCore(Activity context) {\n"),
+    (GMS, "            // Find every MicroG install and verify the installed MicroG-RE is signed by the\n",
+     "            wakeGmsCore(context);\n\n"
+     "            // Find every MicroG install and verify the installed MicroG-RE is signed by the\n"),
+    # Capycro-G does not need to run in the background for CapyTube (its Cloud Messaging is off),
+    # so CapyTube does not ask for a battery exemption or warn that it is not running.
+    (SHARED + "settings/SharedSettings.java", '("morphe_gms_core_battery_optimization_dialog", TRUE,',
+     '("morphe_gms_core_battery_optimization_dialog", FALSE,'),
     # The floating bar covers the title and buttons of a Short, so the Shorts player goes without it
     # (back leaves the Shorts).
     (EXT + "youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java", '("morphe_hide_shorts_navigation_bar", FALSE,', '("morphe_hide_shorts_navigation_bar", TRUE,'),

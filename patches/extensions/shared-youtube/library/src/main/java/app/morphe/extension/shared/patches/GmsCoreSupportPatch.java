@@ -315,6 +315,21 @@ public class GmsCoreSupportPatch {
     /**
      * Injection point.
      */
+    /** Starts Capycro-G when it is not running, see CapyWakeActivity in Capycro-G. */
+    private static void wakeGmsCore(Activity context) {
+        try (var client = context.getContentResolver().acquireContentProviderClient(GMS_CORE_PROVIDER)) {
+            if (client != null) return;
+        } catch (Exception ignored) {
+        }
+        try {
+            context.startActivity(new Intent(GMS_CORE_PACKAGE_NAME + ".WAKE").setPackage(GMS_CORE_PACKAGE_NAME)
+                    .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));
+            Logger.printInfo(() -> "Woke GmsCore");
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not wake GmsCore", ex);
+        }
+    }
+
     public static void checkGmsCore(Activity context) {
         try {
             // Verify the user has not included GmsCore for a root installation.
@@ -336,6 +351,8 @@ public class GmsCoreSupportPatch {
                 open(context, "https://github.com/CodeForFee/CapyTube");
                 return;
             }
+
+            wakeGmsCore(context);
 
             // Find every MicroG install and verify the installed MicroG-RE is signed by the
             // official key, since an installation signed by another key cannot be updated.
