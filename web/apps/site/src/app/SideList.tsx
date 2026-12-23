@@ -1,20 +1,23 @@
 import { Link } from '@tanstack/react-router'
-import { useQuery } from '@tanstack/react-query'
+import { AnimatePresence, motion } from 'motion/react'
 import { useState, type ReactNode } from 'react'
-import { guideChannels } from '@capytube/youtube'
+import type { Profile } from '@capytube/core'
 import { useT } from '../i18n'
 import { TOPICS, type Topic } from '../features/home'
 import { Icon, type IconName } from '../ui/Icon'
 import { useLibrary } from '../library/store'
-import { useAccount, useYouTube } from '../shared/youtube'
+import { useSettings, type SideGroup } from '../settings/store'
+import { useAccount, useAccountChannels } from '../shared/youtube'
 
 const item = 'group flex h-8 shrink-0 items-center gap-2.5 rounded-md px-2.5 text-[13.5px] text-fg/85 hover:bg-fill data-[status=active]:bg-fill data-[status=active]:font-semibold data-[status=active]:text-fg'
+const square = 'group grid size-8 shrink-0 place-items-center rounded-md hover:bg-fill data-[status=active]:bg-fill'
 const glyph = (name: IconName) => <Icon name={name} size={18} className="shrink-0 text-muted group-data-[status=active]:text-accent" />
 
 /**
- * The side list, in YouTube's order: the main pages; "You" (your channel, history, playlists,
- * watch later, liked videos); the subscribed channels (the account's, else this computer's);
- * Explore. The account and Settings stay at its foot while the rest scrolls.
+ * The side list, short as YouTube's: Home, Shorts, then three groups that open and close (and
+ * stay so): "You", the subscribed channels (the account's, else this computer's) and Explore.
+ * Nothing is listed twice: liked videos are among the playlists, your channel is behind your name.
+ * The account and Settings share one row at its foot while the rest scrolls.
  */
 export function SideList({ reloadHome }: { reloadHome(): void }) {
   const t = useT()
@@ -24,53 +27,82 @@ export function SideList({ reloadHome }: { reloadHome(): void }) {
       <div className="quiet-scroll flex min-h-0 flex-1 flex-col gap-px overflow-y-auto pb-3 pl-2.5 pt-2.5">
         <Link to="/" activeOptions={{ exact: true }} onClick={reloadHome} className={item}>{glyph('home')}{t('home')}</Link>
         <Link to="/shorts" className={item}>{glyph('shorts')}{t('shorts')}</Link>
-        <Link to="/subscriptions" className={item}>{glyph('subscriptions')}{t('subscriptions')}</Link>
 
-        <Section title={t('you')} to="/library">
-          {profile?.channelId && <Link to="/channel/$id" params={{ id: profile.channelId }} className={item}>{glyph('user')}{t('yourChannel')}</Link>}
+        {/* Signed in, the group's own page is what is kept on this computer; signed out, Watch later leads there. */}
+        <Group name="you" icon="user" title={t('you')} to={profile ? '/library' : undefined}>
           <Link to="/history" className={item}>{glyph('history')}{t('history')}</Link>
           {profile && <Link to="/playlists" className={item}>{glyph('playlist')}{t('playlists')}</Link>}
           {profile
             ? <Link to="/playlist" search={{ list: 'WL' }} className={item}>{glyph('clock')}{t('watchLater')}</Link>
             : <Link to="/library" className={item}>{glyph('clock')}{t('watchLater')}</Link>}
-          {profile && <Link to="/playlist" search={{ list: 'LL' }} className={item}>{glyph('like')}{t('likedVideos')}</Link>}
-        </Section>
+        </Group>
 
         <Channels />
 
-        <Section title={t('explore')}>
+        <Group name="explore" icon="sparkle" title={t('explore')}>
           {(Object.keys(TOPICS) as Topic[]).map((topic) => (
             <Link key={topic} to="/explore/$topic" params={{ topic }} className={item}>{glyph(TOPICS[topic].icon)}{t(TOPICS[topic].label)}</Link>
           ))}
-        </Section>
+        </Group>
       </div>
 
-      <div className="flex flex-col gap-px border-t border-line p-2.5">
-        {available && !loading && (profile ? (
-          <Link to="/settings" className={`${item} h-11`} title={profile.handle ?? profile.name}>
-            {profile.photo ? <img src={profile.photo} alt="" className="size-7 rounded-full bg-fill" /> : glyph('user')}
-            <span className="min-w-0 leading-tight">
-              <span className="block truncate font-semibold text-fg">{profile.name}</span>
-              {profile.handle && <span className="block truncate text-[12px]">{profile.handle}</span>}
-            </span>
-          </Link>
-        ) : (
-          <button onClick={signIn} className="btn mb-1.5">
+      <div className="flex items-center gap-1 border-t border-line p-2.5">
+        {available && !loading && (profile ? <Me profile={profile} /> : (
+          <button onClick={signIn} className="btn min-w-0 flex-1">
             <Icon name="user" size={16} />{t('signIn')}
           </button>
         ))}
-        <Link to="/settings" className={item}>{glyph('settings')}{t('settings')}</Link>
+        {available
+          ? <Link to="/settings" aria-label={t('settings')} title={t('settings')} className={`${square} ml-auto`}>{glyph('settings')}</Link>
+          : <Link to="/settings" className={`${item} flex-1`}>{glyph('settings')}{t('settings')}</Link>}
       </div>
     </nav>
   )
 }
 
-function Section({ title, to, children }: { title: string; to?: '/library' | '/subscriptions'; children: ReactNode }) {
-  const heading = 'flex h-6 items-center gap-0.5 px-2.5 text-[11.5px] font-semibold text-muted'
+/** Who is signed in; leads to their own channel. */
+function Me({ profile }: { profile: Profile }) {
+  const t = useT()
+  const inside = (
+    <>
+      {profile.photo ? <img src={profile.photo} alt="" className="size-7 shrink-0 rounded-full bg-fill" /> : glyph('user')}
+      <span className="min-w-0 leading-tight">
+        <span className="block truncate font-semibold text-fg">{profile.name}</span>
+        {profile.handle && <span className="block truncate text-[12px] font-normal text-muted">{profile.handle}</span>}
+      </span>
+    </>
+  )
+  const row = `${item} h-11 min-w-0 flex-1 px-1.5`
+  return profile.channelId ? <Link to="/channel/$id" params={{ id: profile.channelId }} title={t('yourChannel')} className={row}>{inside}</Link> : <Link to="/settings" className={row}>{inside}</Link>
+}
+
+/** A row that opens and closes the rows under it, joined to them by a thin line. With [to], the row is a page too and only its arrow opens. */
+function Group({ name, icon, title, to, children }: { name: SideGroup; icon: IconName; title: string; to?: '/library' | '/subscriptions'; children: ReactNode }) {
+  const t = useT()
+  const closed = useSettings((s) => s.closedGroups)
+  const update = useSettings((s) => s.update)
+  const open = !closed.includes(name)
+  const toggle = () => update({ closedGroups: open ? [...closed, name] : closed.filter((g) => g !== name) })
+  const arrow = <Icon name="chevronDown" size={16} className={`shrink-0 text-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
   return (
-    <div className="mt-4 flex flex-col gap-px">
-      {to ? <Link to={to} className={`${heading} w-fit rounded-md hover:text-fg`}>{title}<Icon name="chevronRight" size={12} /></Link> : <h2 className={heading}>{title}</h2>}
-      {children}
+    <div className="mt-1 flex shrink-0 flex-col">
+      {to ? (
+        <div className="flex items-center gap-px">
+          <Link to={to} className={`${item} min-w-0 flex-1`}>{glyph(icon)}{title}</Link>
+          <button onClick={toggle} aria-expanded={open} aria-label={t(open ? 'closeGroup' : 'openGroup', title)} className={square}>{arrow}</button>
+        </div>
+      ) : (
+        <button onClick={toggle} aria-expanded={open} className={`${item} pr-2`}>{glyph(icon)}<span className="flex-1 text-left">{title}</span>{arrow}</button>
+      )}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+            className="relative overflow-hidden">
+            <span aria-hidden="true" className="absolute bottom-4 left-[18px] top-0 w-2 rounded-bl-lg border-b border-l border-line" />
+            <div className="flex flex-col gap-px pl-7 pt-px">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
@@ -80,15 +112,14 @@ const SHOWN = 7
 /** Subscribed channels: the account's (with a dot for new videos), else the ones kept on this computer. */
 function Channels() {
   const t = useT()
-  const yt = useYouTube()
   const { profile } = useAccount()
   const local = useLibrary((s) => s.subscriptions)
-  const fromAccount = useQuery({ queryKey: ['guide-channels'], queryFn: () => guideChannels(yt), enabled: Boolean(profile), staleTime: 10 * 60_000 })
+  const fromAccount = useAccountChannels()
   const channels = profile ? fromAccount.data ?? [] : local
   const [all, setAll] = useState(false)
-  if (channels.length === 0) return null
+  if (channels.length === 0) return <Link to="/subscriptions" className={`${item} mt-1`}>{glyph('subscriptions')}{t('subscriptions')}</Link>
   return (
-    <Section title={t('subscriptions')} to="/subscriptions">
+    <Group name="subscriptions" icon="subscriptions" title={t('subscriptions')} to="/subscriptions">
       {(all ? channels : channels.slice(0, SHOWN)).map((c) => (
         <Link key={c.id} to="/channel/$id" params={{ id: c.id }} className={item}>
           {c.avatar ? <img src={c.avatar} alt="" loading="lazy" className="size-5 shrink-0 rounded-full bg-fill" />
@@ -102,6 +133,6 @@ function Channels() {
           <Icon name="chevronDown" size={18} className={`shrink-0 transition-transform ${all ? 'rotate-180' : ''}`} />{t(all ? 'showFewer' : 'showMore')}
         </button>
       )}
-    </Section>
+    </Group>
   )
 }

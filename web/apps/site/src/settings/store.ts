@@ -4,6 +4,8 @@ import { SKIPPED_BY_DEFAULT, type SegmentCategory } from '@capytube/youtube'
 
 export type Theme = 'auto' | 'light' | 'dark'
 export type Language = 'auto' | 'en' | 'vi'
+/** The groups of the side list that open and close. */
+export type SideGroup = 'you' | 'subscriptions' | 'explore'
 
 /** Every choice the viewer can make; the same switches as the Android app's Settings.kt. */
 export interface Prefs {
@@ -34,6 +36,7 @@ export interface Prefs {
   blockedWords: string[]
   /** Newest first. */
   searches: string[]
+  closedGroups: SideGroup[]
 }
 
 interface Settings extends Prefs {
@@ -49,7 +52,7 @@ export const DEFAULTS: Prefs = {
   theme: 'auto', language: 'auto', audioOnly: false, autoplay: true, quality: 0, speed: 1, seekStep: 10,
   captionsAlways: false, incognito: false, sponsorBlock: true, sponsorCategories: SKIPPED_BY_DEFAULT, dislikes: true,
   exitFullscreenAtEnd: false, hideShorts: false, hideWatched: false, hideComments: false, hideRelated: false,
-  pureBlack: false, blockedChannels: [], blockedWords: [], searches: [],
+  pureBlack: false, blockedChannels: [], blockedWords: [], searches: [], closedGroups: ['explore'],
 }
 
 /** The viewer's choices, kept in this browser. */

@@ -1,5 +1,5 @@
 import type { FeedItem, GuideChannel, Page, Profile } from '@capytube/core'
-import { find, isNode, picture, text } from './nodes'
+import { field, find, isNode, picture, text } from './nodes'
 import type { YouTube } from './client'
 import { toItems } from './mappers'
 import { pageOf } from './pages'
@@ -69,6 +69,27 @@ export async function guideChannels(yt: YouTube): Promise<GuideChannel[]> {
   }
   walk(guide.contents)
   return [...found.values()]
+}
+
+/** Every channel the account is subscribed to, by id: the side list above stops at 100. */
+export async function subscribedIds(yt: YouTube): Promise<string[]> {
+  const ids: string[] = []
+  type Channels = Continuable & { channels: Iterable<unknown> }
+  let page = (await (await yt.innertube()).getChannelsFeed()) as unknown as Channels
+  for (;;) {
+    for (const channel of page.channels) {
+      const id = field(channel, 'id') ?? field(channel, 'author', 'id')
+      if (typeof id === 'string') ids.push(id)
+    }
+    if (!page.has_continuation) return ids
+    page = (await page.getContinuation()) as Channels
+  }
+}
+
+/** Subscribes the signed-in account to a channel on YouTube, or ends it. Fails when YouTube refuses. */
+export async function setSubscribed(yt: YouTube, channelId: string, subscribed: boolean): Promise<void> {
+  const { interact } = await yt.innertube()
+  await (subscribed ? interact.subscribe(channelId) : interact.unsubscribe(channelId))
 }
 
 /** The account's playlists (Watch later and Liked videos among them). */

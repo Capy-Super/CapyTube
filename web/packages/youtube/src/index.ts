@@ -1,6 +1,6 @@
 export type { Transport } from './transport'
 export { YouTube } from './client'
-export { home, search, suggestions, related, profile, subscriptionsFeed, watchHistory, guideChannels, accountPlaylists, type SearchKind } from './feeds'
+export { home, search, suggestions, related, profile, subscriptionsFeed, watchHistory, guideChannels, subscribedIds, setSubscribed, accountPlaylists, type SearchKind } from './feeds'
 export { details } from './watch'
 export { channelPage, channelTab, exploreTopic, type ChannelTab } from './channel'
 export { playlistPage } from './playlist'
