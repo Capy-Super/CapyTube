@@ -1,6 +1,6 @@
 [package]
 name = "capytube-desktop"
-version = "0.2.5"
+version = "0.2.6"
 description = "CapyTube for computers"
 edition = "2021"
 
