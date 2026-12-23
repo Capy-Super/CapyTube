@@ -18,7 +18,7 @@ const glyph = (name: IconName) => <Icon name={name} size={18} className="shrink-
  */
 export function SideList({ reloadHome }: { reloadHome(): void }) {
   const t = useT()
-  const { available, profile, signIn } = useAccount()
+  const { available, profile, loading, signIn } = useAccount()
   return (
     <nav className="glass-bar fixed bottom-2.5 left-2.5 top-[68px] z-30 flex w-[228px] flex-col rounded-3xl" aria-label="CapyTube">
       <div className="quiet-scroll flex min-h-0 flex-1 flex-col gap-px overflow-y-auto pb-3 pl-2.5 pt-2.5">
@@ -46,7 +46,7 @@ export function SideList({ reloadHome }: { reloadHome(): void }) {
       </div>
 
       <div className="flex flex-col gap-px border-t border-line p-2.5">
-        {available && (profile ? (
+        {available && !loading && (profile ? (
           <Link to="/settings" className={`${item} h-11`} title={profile.handle ?? profile.name}>
             {profile.photo ? <img src={profile.photo} alt="" className="size-7 rounded-full bg-fill" /> : glyph('user')}
             <span className="min-w-0 leading-tight">

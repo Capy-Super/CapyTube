@@ -127,13 +127,13 @@ export const desktopTransport: Transport = {
   fetch: api,
   media: api,
   mint,
-  // Kept by the app itself (src-tauri: account file), handed only to this window.
+  // From the web views' own cookie store (src-tauri), handed only to this window.
   cookie: () => invoke<string | null>('account_cookie'),
 }
 
 /**
- * Signing in to YouTube: Google's own page in a window of the app; the app keeps the YouTube
- * cookies it ends with. [onChange] hears when the account comes or goes.
+ * Signing in to YouTube: Google's own page in a window of the app; the YouTube cookies it ends
+ * with stay in the web views' store. [onChange] hears when the account comes or goes.
  */
 export const desktopAccount = {
   signIn: () => invoke<void>('sign_in'),

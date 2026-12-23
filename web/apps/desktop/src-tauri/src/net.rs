@@ -12,12 +12,12 @@ use std::{
 
 use futures_util::FutureExt;
 use reqwest::{
-    header::{HeaderMap, HeaderName, HeaderValue},
+    header::{HeaderMap, HeaderName, HeaderValue, COOKIE, SET_COOKIE},
     redirect::Policy,
     Client, Method, Response, Url,
 };
 use serde::Serialize;
-use tauri::{ipc, State, Window};
+use tauri::{ipc, webview::Cookie, State, WebviewWindow, Window};
 use tokio::sync::{Mutex as AsyncMutex, Notify};
 
 /// The only places the page may reach through the app; a redirect elsewhere is not followed.
@@ -40,6 +40,26 @@ fn allowed(url: &Url) -> bool {
                 host == *allowed || host.strip_suffix(allowed).is_some_and(|rest| rest.ends_with('.'))
             })
         })
+}
+
+/// The cookies a YouTube answer sets, ready for the web views' store. Those it takes away are left
+/// out: an answer to a call sent just before the cookies changed must not sign the account out
+/// (when YouTube really ends the sign-in, the hidden youtube.com window hears it too).
+fn renewed(headers: &HeaderMap, host: &str) -> Vec<Cookie<'static>> {
+    let now = std::time::SystemTime::now();
+    headers
+        .get_all(SET_COOKIE)
+        .iter()
+        .filter_map(|line| Cookie::parse(line.to_str().ok()?.to_owned()).ok())
+        .filter(|c| !c.value().is_empty() && c.max_age().is_none_or(|age| age.is_positive()) && c.expires_datetime().is_none_or(|at| at > now))
+        .map(|mut cookie| {
+            if cookie.domain().is_some() {
+                return crate::whole_domain(cookie);
+            }
+            cookie.set_domain(host.to_owned());
+            cookie
+        })
+        .collect()
 }
 
 fn client() -> Client {
@@ -115,7 +135,7 @@ const CLOSED: &str = "Request cancelled";
 /// Sends a request and answers with its status and headers; the body waits for [net_read].
 #[tauri::command]
 pub async fn net_open(
-    window: Window,
+    window: WebviewWindow,
     net: State<'_, Net>,
     id: u32,
     url: String,
@@ -136,6 +156,16 @@ pub async fn net_open(
         let name = HeaderName::from_bytes(name.as_bytes()).map_err(|e| e.to_string())?;
         map.append(name, HeaderValue::from_str(&value).map_err(|e| e.to_string())?);
     }
+    // A call for the account goes as a browser's would: with the cookies of this moment, and the
+    // new ones YouTube answers with are kept (the page's session holds those it began with).
+    let host = url.host_str().unwrap_or_default().to_owned();
+    let as_account = (host == "youtube.com" || host.ends_with(".youtube.com"))
+        && map.get(COOKIE).is_some_and(|c| c.to_str().is_ok_and(|c| c.contains("SAPISID=")));
+    if as_account {
+        if let Some(cookies) = crate::account_cookies(&window) {
+            map.insert(COOKIE, HeaderValue::from_str(&cookies).map_err(|e| e.to_string())?);
+        }
+    }
 
     let call = Arc::new(Call { closed: Notify::new(), response: AsyncMutex::new(None) });
     net.calls.lock().unwrap().insert(id, call.clone());
@@ -155,6 +185,11 @@ pub async fn net_open(
             return Err(error);
         }
     };
+    if as_account {
+        for cookie in renewed(response.headers(), &host) {
+            let _ = window.set_cookie(cookie);
+        }
+    }
     let head = Head {
         status: response.status().as_u16(),
         status_text: response.status().canonical_reason().unwrap_or_default().into(),
@@ -214,6 +249,24 @@ pub fn net_close(net: State<'_, Net>, id: u32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keeps_new_cookies_only() {
+        let mut headers = HeaderMap::new();
+        for line in [
+            "__Secure-1PSIDTS=new; Domain=.youtube.com; Path=/; Max-Age=31536000; Secure; HttpOnly",
+            "YSC=own; Path=/",
+            "SID=gone; Domain=.youtube.com; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT",
+            "HSID=gone; Domain=.youtube.com; Path=/; Max-Age=0",
+            "SSID=; Domain=.youtube.com; Path=/",
+        ] {
+            headers.append(SET_COOKIE, HeaderValue::from_static(line));
+        }
+        let kept = renewed(&headers, "www.youtube.com");
+        let seen: Vec<_> = kept.iter().map(|c| (c.name(), c.value(), c.domain().unwrap())).collect();
+        // What domain() gives is what WebView2 gets: the dot must still be there.
+        assert_eq!(seen, [("__Secure-1PSIDTS", "new", ".youtube.com"), ("YSC", "own", "www.youtube.com")]);
+    }
 
     #[test]
     fn only_youtubes_places() {

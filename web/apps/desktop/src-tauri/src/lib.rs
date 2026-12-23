@@ -1,7 +1,6 @@
 mod net;
 
-use std::{fs, path::PathBuf, sync::Mutex};
-use tauri::{webview::PageLoadEvent, AppHandle, Emitter, Manager, Url, WebviewUrl, WebviewWindowBuilder, Window, WindowEvent};
+use tauri::{webview::{Cookie, PageLoadEvent}, AppHandle, Emitter, Manager, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 
 /// Built from apps/desktop/minter by `pnpm minter`: makes proof-of-origin tokens with BotGuard.
 const MINTER: &str = include_str!("../minter/minter.js");
@@ -20,20 +19,36 @@ const BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreen
 
 const SIGN_OUT: &str = "https://accounts.google.com/Logout?continue=https%3A%2F%2Fwww.youtube.com%2F";
 
-/// The YouTube cookies of the signed-in account; on disk in the app's own folder, never in the page's storage.
-struct Account(Mutex<Option<String>>);
+const YOUTUBE: &str = "https://www.youtube.com/";
 
-fn account_file(app: &AppHandle) -> Option<PathBuf> {
-    app.path().app_data_dir().ok().map(|dir| dir.join("account"))
+/// The signed-in account's YouTube cookies as the web views hold them now (they share one store, on
+/// disk), or None for nobody. Always read anew: YouTube replaces some of them every ten minutes and
+/// soon refuses the old ones, so a copy kept aside signs the account out.
+/// Waits on the window's own thread: never call it from a synchronous command or a window's handler.
+pub(crate) fn account_cookies(window: &WebviewWindow) -> Option<String> {
+    let cookies = window.cookies_for_url(Url::parse(YOUTUBE).unwrap()).ok()?;
+    if !cookies.iter().any(|c| c.name() == "SAPISID" || c.name() == "__Secure-3PAPISID") {
+        return None;
+    }
+    Some(cookies.iter().map(|c| format!("{}={}", c.name(), c.value())).collect::<Vec<_>>().join("; "))
+}
+
+/// The cookie for the whole of [domain], not one host. The cookie crate takes one leading dot off
+/// before wry hands the domain to WebView2, which needs it: hence two.
+pub(crate) fn whole_domain(mut cookie: Cookie<'static>) -> Cookie<'static> {
+    if let Some(domain) = cookie.domain().map(|domain| format!("..{domain}")) {
+        cookie.set_domain(domain);
+    }
+    cookie
 }
 
 /// The cookies YouTube needs for the signed-in account, for the main window only.
 #[tauri::command]
-fn account_cookie(window: Window, account: tauri::State<Account>) -> Option<String> {
+async fn account_cookie(window: WebviewWindow) -> Option<String> {
     if window.label() != "main" {
         return None;
     }
-    account.0.lock().ok()?.clone()
+    account_cookies(&window)
 }
 
 /// Loads the hidden youtube.com window again when it did not answer: its page may have failed to
@@ -44,8 +59,8 @@ async fn reload_minter(app: AppHandle) -> Result<(), String> {
     minter.navigate(MINTER_URL.parse::<Url>().map_err(|e| e.to_string())?).map_err(|e| e.to_string())
 }
 
-/// Opens Google's sign-in in a window of its own. Back on youtube.com, the window reads YouTube's
-/// cookies, keeps them, tells the main window and closes.
+/// Opens Google's sign-in in a window of its own. Back on youtube.com with the account's cookies,
+/// the window tells the main window and closes.
 // async: on Windows a window made inside a synchronous command never loads (it waits on the same thread).
 #[tauri::command]
 async fn sign_in(app: AppHandle) -> Result<(), String> {
@@ -65,17 +80,8 @@ async fn sign_in(app: AppHandle) -> Result<(), String> {
             let app = done.clone();
             // Reading cookies waits on the window's own thread, so not from this handler (it would hang on Windows).
             std::thread::spawn(move || {
-                let Ok(cookies) = webview.cookies_for_url(Url::parse("https://www.youtube.com/").unwrap()) else { return };
-                if !cookies.iter().any(|c| c.name() == "SAPISID" || c.name() == "__Secure-3PAPISID") {
+                if account_cookies(&webview).is_none() {
                     return; // Not signed in yet (Google may still be asking).
-                }
-                let line = cookies.iter().map(|c| format!("{}={}", c.name(), c.value())).collect::<Vec<_>>().join("; ");
-                if let Some(file) = account_file(&app) {
-                    let _ = fs::create_dir_all(file.parent().unwrap());
-                    let _ = fs::write(&file, &line);
-                }
-                if let Ok(mut held) = app.state::<Account>().0.lock() {
-                    *held = Some(line);
                 }
                 let _ = app.emit_to("main", "account", true);
                 let _ = webview.close();
@@ -86,16 +92,13 @@ async fn sign_in(app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
-/// Forgets the account: the kept cookies, and Google's own sign-in in the web views (a hidden
+/// Forgets the account: YouTube's cookies, and Google's own sign-in in the web views (a hidden
 /// window opens Google's sign-out page). Clearing all browsing data instead would also wipe the
 /// page's own storage: the local subscriptions, history and settings.
 #[tauri::command]
-async fn sign_out(app: AppHandle, account: tauri::State<'_, Account>) -> Result<(), String> {
-    if let Ok(mut held) = account.0.lock() {
-        *held = None;
-    }
-    if let Some(file) = account_file(&app) {
-        let _ = fs::remove_file(file);
+async fn sign_out(app: AppHandle, window: WebviewWindow) -> Result<(), String> {
+    for cookie in window.cookies_for_url(Url::parse(YOUTUBE).unwrap()).map_err(|e| e.to_string())? {
+        window.delete_cookie(whole_domain(cookie)).map_err(|e| e.to_string())?;
     }
     let _ = app.emit_to("main", "account", false);
     if app.get_webview_window("signout").is_none() {
@@ -126,8 +129,10 @@ pub fn run() {
         .plugin(tauri_plugin_process::init())
         .invoke_handler(tauri::generate_handler![account_cookie, sign_in, sign_out, reload_minter, net::net_open, net::net_read, net::net_close])
         .setup(|app| {
-            let kept = account_file(app.handle()).and_then(|file| fs::read_to_string(file).ok());
-            app.manage(Account(Mutex::new(kept)));
+            // Up to 0.2.2 a copy of the account's cookies was kept here; it is not to lie around.
+            if let Ok(dir) = app.path().app_data_dir() {
+                let _ = std::fs::remove_file(dir.join("account"));
+            }
             WebviewWindowBuilder::new(app, "minter", WebviewUrl::External(MINTER_URL.parse()?))
                 .visible(false)
                 .skip_taskbar(true)

@@ -32,6 +32,7 @@ export function useYouTube(): YouTube {
 /** The signed-in YouTube account (null for nobody), and the ways in and out; [available] is false on the web. */
 export function useAccount() {
   const yt = useYouTube()
-  const me = useQuery({ queryKey: ['profile'], queryFn: () => profile(yt), enabled: Boolean(account), staleTime: Infinity, retry: false })
+  // Asked again for half a minute: a network not up yet when the app opens is not a signed-out account.
+  const me = useQuery({ queryKey: ['profile'], queryFn: () => profile(yt), enabled: Boolean(account), staleTime: Infinity, retry: 5 })
   return { available: Boolean(account), profile: me.data ?? null, loading: me.isPending && Boolean(account), signIn: () => void account?.signIn(), signOut: () => void account?.signOut() }
 }
