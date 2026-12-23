@@ -49,16 +49,30 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
     polyfilled = true
   }
   const { signal } = options
-  const innertube = await unless(signal, yt.guest())
+  let innertube = await unless(signal, yt.guest())
+  let as = 'VISIONOS'
   const request = (reload?: unknown) => innertube.actions.execute('/player', {
-    videoId, contentCheckOk: true, racyCheckOk: true, client: 'VISIONOS',
+    videoId, contentCheckOk: true, racyCheckOk: true, client: as,
     playbackContext: {
       contentPlaybackContext: { signatureTimestamp: innertube.session.player?.signature_timestamp },
       ...(reload ? { reloadPlaybackContext: reload } : {}),
     },
   })
   const cpn = Utils.generateRandomString(16)
-  const info = new YT.VideoInfo([await unless(signal, request())], innertube.actions, cpn)
+  const ask = async () => new YT.VideoInfo([await unless(signal, request())], innertube.actions, cpn)
+  let info = await ask()
+  // YouTube wants to know who is watching ("confirm you're not a bot", an age limit): the viewer's
+  // own account, when there is one, as youtube.com would use.
+  if (info.playability_status?.status === 'LOGIN_REQUIRED') {
+    const account = await unless(signal, yt.innertube())
+    if (account.session.logged_in) {
+      innertube = account
+      // VISIONOS takes no account (400).
+      as = 'WEB'
+      info = await ask()
+      options.onNote?.(`with the account: ${info.playability_status?.status}, streams ${Boolean(info.streaming_data?.server_abr_streaming_url)}`)
+    }
+  }
   const status = info.playability_status
   if (status?.status !== 'OK' || !info.streaming_data) throw new PlaybackError(status?.status ?? 'UNPLAYABLE', status?.reason)
 
@@ -152,8 +166,15 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
 
     const streaming = info.streaming_data
     if (info.basic_info.is_live) {
-      await player.load(streaming.dash_manifest_url ? `${streaming.dash_manifest_url}/mpd_version/7` : streaming.hls_manifest_url!)
+      let live = streaming.dash_manifest_url ? `${streaming.dash_manifest_url}/mpd_version/7` : streaming.hls_manifest_url!
+      // As WEB, a live stream's address has the scrambled "n" in its path, where decipher() does not look.
+      const n = as === 'WEB' && /\/n\/([^/]+)/.exec(live)?.[1]
+      if (n) live = live.replace(`/n/${n}`, `/n/${new URL(await innertube.session.player!.decipher(`https://www.youtube.com/?n=${n}`)).searchParams.get('n')}`)
+      await player.load(live)
     } else {
+      // An account is offered each sound three times under one id: as made, with even loudness, with
+      // louder voices. Taken for one another, the sound counts as already sent and never comes.
+      streaming.adaptive_formats = streaming.adaptive_formats.filter((format) => !format.is_drc && !format.is_vb)
       adapter.setStreamingURL(await innertube.session.player!.decipher(streaming.server_abr_streaming_url))
       adapter.setUstreamerConfig(info.player_config?.media_common_config.media_ustreamer_request_config?.video_playback_ustreamer_config)
       adapter.setServerAbrFormats(streaming.adaptive_formats.map(buildSabrFormat))

@@ -36,8 +36,8 @@ export class YouTube {
   }
 
   /**
-   * A session with no account, for playback: the player client CapyTube uses is proven without
-   * cookies. ponytail: signed-in playback (members-only videos) would need its own testing first.
+   * A session with no account, tried first for playback: it starts at once, where YouTube makes an
+   * account without Premium wait some seconds. The account follows when YouTube asks for one (play()).
    */
   guest(): Promise<Innertube> {
     this.guestSession ??= Innertube.create({ fetch: this.transport.fetch, lang: this._language, cache: new UniversalCache(true) }).catch((error: unknown) => {

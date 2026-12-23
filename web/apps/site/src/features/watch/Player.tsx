@@ -9,6 +9,7 @@ import { Controls } from './Controls'
 import { useMedia } from './useMedia'
 import { useMediaSession } from './useMediaSession'
 import { usePlayback } from './usePlayback'
+import { useAccount } from '../../shared/youtube'
 import { captions, control } from './video'
 import { useSettings } from '../../settings/store'
 import { usePositions } from '../../library/positions'
@@ -46,6 +47,7 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
   // The element as state too, for the controls: refs are not read while rendering.
   const [video, setVideo] = useState<HTMLVideoElement | null>(null)
   const { playback, failure, loading, retry } = usePlayback(element, videoId, start)
+  const { available, profile, signIn } = useAccount()
   const audioOnly = useSettings((s) => s.audioOnly)
   const sponsorBlock = useSettings((s) => s.sponsorBlock)
   const sponsorCategories = useSettings((s) => s.sponsorCategories)
@@ -266,7 +268,10 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
       {failure && (
         <div role="alert" className="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center text-[15px] text-white/85">
           <p>{failure.reason ? t('playErrorReason', failure.reason) : t(failure.lost ? 'playLost' : 'playError')}</p>
-          <button data-retry onClick={retry} className="btn bg-white text-black hover:bg-white/85">{t('retry')}</button>
+          <div className="flex gap-2">
+            {failure.signIn && available && !profile && <button onClick={signIn} className="btn btn-main">{t('signIn')}</button>}
+            <button data-retry onClick={retry} className="btn bg-white text-black hover:bg-white/85">{t('retry')}</button>
+          </div>
         </div>
       )}
       {notice && <p role="status" className="glass-video pop-in absolute left-3 top-3 rounded-lg px-3 py-1.5 text-[13px] font-semibold">{notice}</p>}

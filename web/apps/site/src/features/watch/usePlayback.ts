@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { Playback } from '@capytube/youtube/playback'
 import { useYouTube } from '../../shared/youtube'
+import { account } from '../../platform'
 import { note } from '../../shared/diagnostics'
 import { useSettings } from '../../settings/store'
 
-/** Why a video does not play: YouTube's own [reason], or the connection was [lost]. */
-export interface Failure { reason?: string; lost?: boolean }
+/** Why a video does not play: YouTube's own [reason] ([signIn]: it asks for an account), or the connection was [lost]. */
+export interface Failure { reason?: string; signIn?: boolean; lost?: boolean }
 
 /** Seconds before each new start when playback is lost; after the last one the viewer is asked. */
 const RESTARTS = [0, 3]
@@ -81,7 +82,7 @@ export function usePlayback(element: RefObject<HTMLVideoElement | null>, videoId
         const { reason, status, code, message } = (e ?? {}) as { reason?: string; status?: string; code?: number; message?: string }
         note(`could not start: ${status ?? code ?? message}`)
         // YouTube's own answer stays the same however often it is asked; anything else may pass.
-        if (status) { setLoading(false); setFailure({ reason }) } else lost('no start')
+        if (status) { setLoading(false); setFailure({ reason, signIn: status === 'LOGIN_REQUIRED' }) } else lost('no start')
       }
     })
     return () => {
@@ -111,6 +112,13 @@ export function usePlayback(element: RefObject<HTMLVideoElement | null>, videoId
     window.addEventListener('online', retry)
     return () => window.removeEventListener('online', retry)
   }, [lost, retry])
+  // Signed in because the video asked for it: it goes on by itself.
+  const signIn = Boolean(failure?.signIn)
+  useEffect(() => {
+    if (!signIn) return
+    const off = account?.onChange((signedIn) => { if (signedIn) retry() })
+    return () => void off?.then((stop) => stop())
+  }, [signIn, retry])
 
   return { playback, failure, loading: loading && !failure, retry }
 }
