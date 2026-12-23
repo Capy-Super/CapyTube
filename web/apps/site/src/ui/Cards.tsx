@@ -155,9 +155,30 @@ function VideoMenuRows({ video }: { video: Video }) {
   )
 }
 
-export function ChannelCard({ channel, layout = 'grid' }: { channel: Channel; layout?: Layout }) {
+/** A Short standing up, as it was filmed. */
+export function ShortCard({ video }: { video: Video }) {
+  const views = useViews()(video.views)
+  return (
+    <a href={links.short(video.id)} className="card flex flex-col gap-2.5">
+      <div className="thumb relative aspect-[9/16] overflow-hidden rounded-xl bg-fill">
+        <img src={video.thumbnail} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+      </div>
+      <div>
+        <h3 className="line-clamp-2 text-[14px] font-semibold leading-[1.35]">{video.title}</h3>
+        {views && <p className="mt-0.5 truncate text-[13px] text-muted">{views}</p>}
+      </div>
+    </a>
+  )
+}
+
+/** "270K" becomes "270K subscribers"; text YouTube already worded stays as it is. */
+export function useSubscribers() {
   const t = useT()
-  const subscribers = channel.subscribers && (/\d/.test(channel.subscribers) && !/sub|đăng/i.test(channel.subscribers) ? t('subscribers', channel.subscribers) : channel.subscribers)
+  return (count?: string) => (count && /\d/.test(count) && !/sub|đăng|video/i.test(count) ? t('subscribers', count) : count)
+}
+
+export function ChannelCard({ channel, layout = 'grid' }: { channel: Channel; layout?: Layout }) {
+  const subscribers = useSubscribers()(channel.subscribers)
   if (layout === 'rows') {
     return (
       <a href={links.channel(channel.id)} className="card flex items-center gap-4">
@@ -203,7 +224,7 @@ export function FeedCard({ item, layout, list }: { item: FeedItem; layout?: Layo
 
 const NONE: Video[] = []
 
-const keyOf = (item: FeedItem) => `${item.kind}:${item.id}`
+export const keyOf = (item: FeedItem) => `${item.kind}:${item.id}`
 
 /** YouTube sometimes lists the same video twice (often across pages); each shows once. */
 const unique = (items: FeedItem[]) => {
@@ -234,9 +255,19 @@ export function useFiltered(items: FeedItem[], browsing = false) {
   }, [items, browsing, blockedChannels, blockedWords, hideShorts, hideWatched, history])
 }
 
+/** Nothing but Shorts: they are shown standing. */
+export const allShorts = (items: FeedItem[]): items is Video[] => items.length > 0 && items.every((item) => item.kind === 'video' && item.isShort)
+
 /** Videos, channels and playlists in a grid that fills the width. */
 export function FeedGrid({ items, browsing }: { items: FeedItem[]; browsing?: boolean }) {
   const shown = useFiltered(items, browsing)
+  if (allShorts(shown)) {
+    return (
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-x-4 gap-y-7">
+        {shown.map((video) => <div key={video.id} className="lazy [contain-intrinsic-size:auto_390px]"><ShortCard video={video} /></div>)}
+      </div>
+    )
+  }
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-5 gap-y-9">
       {shown.map((item) => <div key={keyOf(item)} className="lazy [contain-intrinsic-size:auto_270px]"><FeedCard item={item} /></div>)}

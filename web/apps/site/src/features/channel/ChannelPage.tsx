@@ -1,57 +1,80 @@
 import { useQuery } from '@tanstack/react-query'
-import { useParams } from '@tanstack/react-router'
-import { channelPage, channelTab, type ChannelTab } from '@capytube/youtube'
-import { useState } from 'react'
+import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
+import { channelPage, channelSearch, channelTab } from '@capytube/youtube'
+import type { ChannelTab, FeedItem, Page } from '@capytube/core'
 import { Segmented } from '../../ui/Segmented'
 import { useYouTube } from '../../shared/youtube'
 import { useFeed } from '../../shared/useFeed'
-import { useT } from '../../i18n'
+import { useT, type Key } from '../../i18n'
 import { FeedGrid } from '../../ui/Cards'
 import { FeedEnd } from '../../ui/FeedEnd'
+import { Icon } from '../../ui/Icon'
 import { Message } from '../../ui/Message'
 import { VideoGridSkeleton } from '../../ui/Skeleton'
-import { SubscribeButton } from '../../ui/SubscribeButton'
+import { ChannelHeader } from './ChannelHeader'
+import { ChannelHome } from './ChannelHome'
+import { Posts } from './Posts'
 
-/** A channel: banner, who they are, subscribe, and their videos newest first. */
+const LABELS: Record<ChannelTab, Key> = {
+  home: 'home', videos: 'videos', shorts: 'shorts', streams: 'live', releases: 'releases', podcasts: 'podcasts', playlists: 'playlists', posts: 'posts',
+}
+
+/** A channel, laid out as on YouTube: who they are, then the tabs they have, Home first. */
 export function ChannelPage() {
   const t = useT()
   const yt = useYouTube()
+  const navigate = useNavigate()
   const { id } = useParams({ from: '/channel/$id' })
+  // In the address, so Back from a video finds the same tab.
+  const { tab: asked, q } = useSearch({ from: '/channel/$id' })
   const info = useQuery({ queryKey: ['channel', id], queryFn: () => channelPage(yt, id), staleTime: Infinity })
-  const [tab, setTab] = useState<ChannelTab>('videos')
-  // Kept as long as the page above, whose first videos and way to the next ones it uses.
-  const videos = useFeed({
-    queryKey: ['channel-videos', id, tab, info.dataUpdatedAt],
-    first: () => (tab === 'videos' ? Promise.resolve(info.data!.videos) : channelTab(yt, id, tab)),
-    enabled: info.isSuccess,
-    staleTime: Infinity,
-    gcTime: 60 * 60_000,
-  })
-
   if (info.isError) return <Message text={t('loadError')} onRetry={() => void info.refetch()} />
   const d = info.data
+  const tab = asked && d?.tabs.includes(asked) ? asked : d?.tabs[0]
+  const show = (search: { tab?: ChannelTab; q?: string }) => void navigate({ to: '/channel/$id', params: { id }, search, replace: true, resetScroll: false })
+
   return (
     <section className="mx-auto flex max-w-[1500px] flex-col gap-6">
-      {d?.banner ? <img src={d.banner} alt="" className="aspect-[6/1] w-full rounded-2xl bg-fill object-cover" /> : !d && <div className="skeleton aspect-[6/1] rounded-2xl" />}
-      <header className="flex items-center gap-6">
-        {d ? <img src={d.channel.avatar} alt="" className="size-32 rounded-full bg-fill" /> : <div className="skeleton size-32 rounded-full" />}
-        <div className="flex min-w-0 flex-col gap-2">
-          {d ? <h1 className="font-display text-[28px] font-bold leading-tight tracking-tight">{d.channel.name}</h1> : <div className="skeleton h-9 w-72 rounded-full" />}
-          {d && <p className="text-[14px] text-muted">{[d.handle, d.channel.subscribers, d.videoCount].filter(Boolean).join(' · ')}</p>}
-          {d?.description && <p className="line-clamp-2 max-w-3xl text-[14px] text-muted">{d.description}</p>}
-          {d && <div className="mt-1"><SubscribeButton channel={{ id, name: d.channel.name, avatar: d.channel.avatar }} /></div>}
-        </div>
-      </header>
-      <div>
-        <Segmented<ChannelTab> label={t('videos')} value={tab} onChange={setTab}
-          options={[{ value: 'videos', label: t('videos') }, { value: 'shorts', label: t('shorts') }, { value: 'streams', label: t('live') }, { value: 'playlists', label: t('kindPlaylists') }]} />
-      </div>
-      {videos.failed ? <Message text={t('loadError')} onRetry={() => void videos.refetch()} /> : videos.isPending ? <VideoGridSkeleton /> : videos.items.length === 0 ? <Message text={t('nothingHere')} /> : (
-        <div>
-          <FeedGrid items={videos.items} browsing />
-          <FeedEnd feed={videos} skeleton={<VideoGridSkeleton count={4} />} />
+      <ChannelHeader id={id} details={d} />
+      {d && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Segmented<ChannelTab> label={d.channel.name} value={q ? undefined : tab} onChange={(tab) => show({ tab })} options={d.tabs.map((value) => ({ value, label: t(LABELS[value]) }))} />
+          {d.canSearch && <SearchBox key={`${id} ${q ?? ''}`} q={q} onSearch={(q) => show({ tab: asked, q })} />}
         </div>
       )}
+      {!d ? <VideoGridSkeleton />
+        : q ? <ChannelFeed key={q} name={q} load={() => channelSearch(yt, id, q)} id={id} empty={t('noResults', q)} />
+        : tab === 'home' ? <ChannelHome details={d} onTab={(tab) => show({ tab })} />
+        : tab === 'posts' ? <Posts id={id} />
+        : tab ? <ChannelFeed key={tab} name={`tab:${tab}`} load={() => channelTab(yt, id, tab)} id={id} empty={t('nothingHere')} />
+        : <Message text={t('nothingHere')} />}
     </section>
+  )
+}
+
+function SearchBox({ q, onSearch }: { q?: string; onSearch(q?: string): void }) {
+  const t = useT()
+  return (
+    <form role="search" className="flex h-8 w-60 items-center gap-2 rounded-lg bg-fill px-2.5 focus-within:shadow-[0_0_0_1px_var(--accent)]"
+      onSubmit={(e) => { e.preventDefault(); onSearch(String(new FormData(e.currentTarget).get('q')).trim() || undefined) }}>
+      <Icon name="search" size={15} className="shrink-0 text-muted" />
+      <input name="q" defaultValue={q} aria-label={t('searchChannel')} placeholder={t('searchChannel')} autoComplete="off" className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted" />
+      {q && <button type="button" aria-label={t('clear')} onClick={() => onSearch(undefined)} className="press text-muted hover:text-fg"><Icon name="close" size={14} /></button>}
+    </form>
+  )
+}
+
+/** A tab's videos or playlists, or what a search found; more as the page scrolls. */
+function ChannelFeed({ id, name, load, empty }: { id: string; name: string; load(): Promise<Page<FeedItem>>; empty: string }) {
+  const t = useT()
+  const feed = useFeed({ queryKey: ['channel-feed', id, name], first: load, staleTime: Infinity, gcTime: 60 * 60_000 })
+  if (feed.failed) return <Message text={t('loadError')} onRetry={() => void feed.refetch()} />
+  if (feed.isPending) return <VideoGridSkeleton />
+  if (feed.items.length === 0) return <Message text={empty} />
+  return (
+    <div>
+      <FeedGrid items={feed.items} browsing />
+      <FeedEnd feed={feed} skeleton={<VideoGridSkeleton count={4} />} />
+    </div>
   )
 }

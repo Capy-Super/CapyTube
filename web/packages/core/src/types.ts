@@ -64,7 +64,44 @@ export interface ChannelDetails {
   description?: string
   banner?: string
   videoCount?: string
-  videos: Page<FeedItem>
+  verified?: boolean
+  /** The tabs the channel has, in YouTube's order. */
+  tabs: ChannelTab[]
+  canSearch?: boolean
+  /** What its Home tab opens with, and the rows below it. */
+  featured?: Video
+  shelves: Shelf[]
+}
+
+export type ChannelTab = 'home' | 'videos' | 'shorts' | 'streams' | 'releases' | 'podcasts' | 'playlists' | 'posts'
+
+/** One row of a channel's Home; its title leads to a playlist ([list]) or one of the tabs. */
+export interface Shelf {
+  title: string
+  items: FeedItem[]
+  list?: string
+  tab?: ChannelTab
+}
+
+/** What a channel tells about itself, asked for only when someone wants to read it. */
+export interface ChannelAbout {
+  description?: string
+  links: { title: string; url: string }[]
+  /** As YouTube wrote them: "Joined 15 Feb 2012", "109,366,495 views", "Vietnam". */
+  facts: string[]
+}
+
+/** A post on a channel's Posts tab. */
+export interface Post {
+  id: string
+  text: string
+  published?: string
+  likes?: string
+  comments?: string
+  images: string[]
+  /** A video or playlist the post shows. */
+  item?: FeedItem
+  poll?: { choices: string[]; votes?: string }
 }
 
 export interface Chapter {

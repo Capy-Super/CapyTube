@@ -9,7 +9,7 @@ import { FeedEnd } from '../../ui/FeedEnd'
 import { Icon } from '../../ui/Icon'
 import { Segmented } from '../../ui/Segmented'
 import { links } from '../../ui/links'
-import { RichText } from './RichText'
+import { RichText } from '../../ui/RichText'
 
 /** A video's comments, top or newest first, more as the column scrolls, replies on demand. */
 export function Comments({ videoId }: { videoId: string }) {

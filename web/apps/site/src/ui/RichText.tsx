@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import { seconds } from '@capytube/core'
-import { links } from '../../ui/links'
+import { links } from './links'
 
 const PIECES = /(https?:\/\/[^\s]+|\b(?:\d{1,2}:)?\d{1,2}:\d{2}\b|#[\p{L}\d_]+)/gu
 
@@ -21,8 +21,8 @@ function inside(url: string): string | undefined {
   return undefined
 }
 
-/** Text from YouTube with its times, links and hashtags made live, as on YouTube. */
-export function RichText({ text }: { text: string }) {
+/** Text from YouTube with its links, hashtags and, beside a video, its [times] made live, as on YouTube. */
+export function RichText({ text, times = true }: { text: string; times?: boolean }) {
   return text.split(PIECES).map((piece, i) => {
     if (i % 2 === 0) return <Fragment key={i}>{piece}</Fragment>
     const live = 'font-medium text-accent hover:underline'
@@ -31,6 +31,7 @@ export function RichText({ text }: { text: string }) {
       const own = inside(piece)
       return <a key={i} href={own ?? piece} target={own ? undefined : '_blank'} rel="noreferrer" className={`${live} break-all`}>{piece}</a>
     }
+    if (!times) return <Fragment key={i}>{piece}</Fragment>
     return <button key={i} onClick={() => seekTo(seconds(piece))} className={live}>{piece}</button>
   })
 }

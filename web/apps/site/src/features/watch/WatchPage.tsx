@@ -16,7 +16,7 @@ import { resumeAt, usePositions } from '../../library/positions'
 import { useSettings } from '../../settings/store'
 import { SubscribeButton } from '../../ui/SubscribeButton'
 import { Comments } from './Comments'
-import { RichText, seekTo } from './RichText'
+import { RichText, seekTo } from '../../ui/RichText'
 
 /**
  * The watch page. Side by side, the player column stays put while the list on the right scrolls

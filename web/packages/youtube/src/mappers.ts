@@ -123,7 +123,7 @@ function channel(node: Node): Channel | undefined {
     kind: 'channel', id,
     name: (author?.name as string | undefined) ?? text(node.title) ?? '',
     avatar: picture(author?.thumbnails ?? node.thumbnails),
-    subscribers: text(node.subscriber_count) ?? text(node.video_count),
+    subscribers: text(node.subscriber_count) ?? text(node.subscribers) ?? text(node.video_count),
   }
 }
 

@@ -8,6 +8,7 @@ import { PlaylistPage } from '../features/playlist'
 
 import { PageError } from '../ui/Message'
 import { ChannelPage } from '../features/channel'
+import type { ChannelTab } from '@capytube/core'
 import { HistoryPage, LibraryPage, PlaylistsPage, SubscriptionsPage } from '../features/library'
 import type { SearchKind } from '@capytube/youtube'
 
@@ -50,7 +51,16 @@ const shorts = createRoute({
   validateSearch: (s: Record<string, unknown>): { v?: string } => ({ v: typeof s.v === 'string' ? s.v : undefined }),
   component: ShortsPage,
 })
-const channel = createRoute({ getParentRoute: () => root, path: '/channel/$id', component: ChannelPage })
+const channel = createRoute({
+  getParentRoute: () => root,
+  path: '/channel/$id',
+  validateSearch: (s: Record<string, unknown>): { tab?: ChannelTab; q?: string } => ({
+    tab: typeof s.tab === 'string' ? (s.tab as ChannelTab) : undefined,
+    // A number typed into the search comes back from the address as one.
+    q: s.q === undefined || s.q === '' ? undefined : String(s.q),
+  }),
+  component: ChannelPage,
+})
 const subscriptions = createRoute({ getParentRoute: () => root, path: '/subscriptions', component: SubscriptionsPage })
 const explore = createRoute({ getParentRoute: () => root, path: '/explore/$topic', component: ExplorePage })
 const history = createRoute({ getParentRoute: () => root, path: '/history', component: HistoryPage })
