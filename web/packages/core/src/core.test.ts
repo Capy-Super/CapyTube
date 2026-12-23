@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allows, clock, isMix, mixSeed, NO_FILTER, plain, seconds, type Video } from './index'
+import { allows, clock, frameAt, isMix, mixSeed, NO_FILTER, plain, seconds, type Video } from './index'
 
 const video = (over: Partial<Video> = {}): Video => ({
   kind: 'video', id: 'abcdefghijk', title: 'Nhạc chill', channel: { id: 'UC1', name: 'Capy' }, thumbnail: '', duration: 60, ...over,
@@ -41,5 +41,17 @@ describe('filter', () => {
     expect(allows(filter, video({ isShort: true }))).toBe(false)
     expect(allows(filter, video({ isShort: true }), true)).toBe(true)
     expect(allows(filter, video({ id: 'seen1234567' }))).toBe(false)
+  })
+})
+
+describe('seek pictures', () => {
+  const board = { url: 'https://i/$M.jpg', width: 320, height: 180, count: 128, every: 5, columns: 3, rows: 3 }
+  it('finds the sheet and the place on it', () => {
+    expect(frameAt(board, 0)).toEqual({ sheet: 'https://i/0.jpg', x: 0, y: 0 })
+    expect(frameAt(board, 24)).toEqual({ sheet: 'https://i/0.jpg', x: 320, y: 180 })
+    expect(frameAt(board, 45)).toEqual({ sheet: 'https://i/1.jpg', x: 0, y: 0 })
+  })
+  it('stays on the last picture past the end', () => {
+    expect(frameAt(board, 9999)).toEqual({ sheet: 'https://i/14.jpg', x: 320, y: 0 })
   })
 })

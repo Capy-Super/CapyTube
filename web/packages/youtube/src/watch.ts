@@ -1,5 +1,5 @@
 import { YTNodes } from 'youtubei.js/web'
-import { seconds, type Chapter, type Queue, type Video, type VideoDetails } from '@capytube/core'
+import { seconds, type Storyboard, type Chapter, type Queue, type Video, type VideoDetails } from '@capytube/core'
 import type { YouTube } from './client'
 import { toItems } from './mappers'
 import { field, find, isNode, picture, text } from './nodes'
@@ -37,6 +37,7 @@ export async function details(yt: YouTube, videoId: string, list?: string): Prom
     related: toItems(info.watch_next_feed),
     queue: queueOf(info.playlist),
     autoplay: info.autoplay_video_endpoint?.payload?.videoId as string | undefined,
+    storyboard: storyboard(info.storyboards),
   }
 }
 
@@ -50,6 +51,16 @@ function queueOf(playlist: unknown): Queue | undefined {
     videos,
     index: Number(playlist.current_index ?? 0),
   }
+}
+
+/** The sharpest set of seek pictures (live streams have none that fit). */
+function storyboard(node: unknown): Storyboard | undefined {
+  const boards = field(node, 'boards')
+  const best: unknown = Array.isArray(boards) ? boards.at(-1) : undefined
+  const read = (key: string) => Number(field(best, key))
+  const url = field(best, 'template_url')
+  const board = { url: String(url), width: read('thumbnail_width'), height: read('thumbnail_height'), count: read('thumbnail_count'), every: read('interval') / 1000, columns: read('columns'), rows: read('rows') }
+  return typeof url === 'string' && [board.width, board.height, board.count, board.every, board.columns, board.rows].every((n) => n > 0) ? board : undefined
 }
 
 /** Chapters from the player bar, when the video has them. */

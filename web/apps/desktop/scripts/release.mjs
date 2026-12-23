@@ -44,7 +44,8 @@ copyFileSync(built, path.join(out, 'CapyTube-Desktop-setup.exe'))
 const url = `https://github.com/CodeForFee/CapyTube/releases/download/${tag}/${name}`
 const latest = {
   version,
-  notes: readFileSync(notesFile, 'utf8').split(/\n---/)[0].trim(),
+  // The app shows three plain lines: the opening paragraph, before any headings and lists.
+  notes: readFileSync(notesFile, 'utf8').trim().split(/\r?\n\r?\n/)[0],
   pub_date: new Date().toISOString(),
   platforms: { 'windows-x86_64': { signature: readFileSync(`${built}.sig`, 'utf8').trim(), url } },
 }

@@ -49,6 +49,8 @@ export class YouTube {
 
   /** After signing in or out, or a language change. */
   reset(language?: string) {
+    // The same language again (the page just opened): nothing to make anew.
+    if (language === this._language) return
     this.session = null
     this.guestSession = null
     if (language) this._language = language

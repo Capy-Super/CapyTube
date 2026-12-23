@@ -8,7 +8,7 @@ export function InstallBridge({ checking, onCheck }: { checking: boolean; onChec
   const t = useT()
   return (
     <main className="grid min-h-dvh place-items-center p-6">
-      <div className="glass flex max-w-lg flex-col items-center gap-5 rounded-[32px] p-8 text-center">
+      <div className="glass-bar flex max-w-lg flex-col items-center gap-5 rounded-[32px] p-8 text-center">
         <Logo size={72} />
         <h1 className="font-display text-[28px] font-bold tracking-tight">{t('bridgeTitle')}</h1>
         <p className="text-[15px] leading-relaxed text-muted">{t('bridgeBody')}</p>

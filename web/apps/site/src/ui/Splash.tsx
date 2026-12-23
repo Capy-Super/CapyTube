@@ -1,15 +1,27 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { motion } from 'motion/react'
 import { useEffect } from 'react'
 
-/** CapyTube's head pops up while tangerine paint spreads out from it; once per visit. */
+/** Milliseconds: long enough for the logo to land, and no longer than this however slow Home is. */
+const SHORTEST = 600, LONGEST = 1500
+
+/** CapyTube's head pops up while tangerine paint spreads out from it, until Home is there; once per visit. */
 export function Splash({ onDone }: { onDone(): void }) {
+  const queries = useQueryClient().getQueryCache()
   useEffect(() => {
-    const timer = setTimeout(onDone, 1500)
-    return () => clearTimeout(timer)
-  }, [onDone])
+    const began = performance.now()
+    let timer = setTimeout(onDone, LONGEST)
+    const stop = queries.subscribe(() => {
+      if (!queries.findAll({ queryKey: ['home'] }).some((q) => q.state.status !== 'pending')) return
+      stop()
+      clearTimeout(timer)
+      timer = setTimeout(onDone, Math.max(0, SHORTEST - (performance.now() - began)))
+    })
+    return () => { stop(); clearTimeout(timer) }
+  }, [onDone, queries])
   const blobs = ['#F7B06C', '#E78E48', '#F2B27A', '#D17F3C']
   return (
-    <motion.div className="fixed inset-0 z-50 grid place-items-center overflow-hidden bg-bg" exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
+    <motion.div className="fixed inset-0 z-50 grid place-items-center overflow-hidden bg-bg" exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
       {blobs.map((color, i) => (
         <motion.div key={color} className="absolute size-72 rounded-full blur-3xl"
           style={{ background: color }}

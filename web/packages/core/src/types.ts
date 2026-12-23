@@ -1,3 +1,5 @@
+import type { Storyboard } from './storyboard'
+
 /** What CapyTube shows, independent of how YouTube happens to describe it this year. */
 
 export interface Thumbnail {
@@ -91,6 +93,8 @@ export interface VideoDetails {
   queue?: Queue
   /** What YouTube would play next by itself. */
   autoplay?: string
+  /** Pictures for the seek bar, when YouTube has them. */
+  storyboard?: Storyboard
 }
 
 export interface Comment {

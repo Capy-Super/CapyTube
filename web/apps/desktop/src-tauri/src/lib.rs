@@ -1,3 +1,5 @@
+mod net;
+
 use std::{fs, path::PathBuf, sync::Mutex};
 use tauri::{webview::PageLoadEvent, AppHandle, Emitter, Manager, Url, WebviewUrl, WebviewWindowBuilder, Window, WindowEvent};
 
@@ -118,11 +120,11 @@ async fn sign_out(app: AppHandle, account: tauri::State<'_, Account>) -> Result<
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_http::init())
+        .manage(net::Net::new())
         // Updates: latest.json on the "desktop-latest" release, signed with CapyTube's updater key.
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
-        .invoke_handler(tauri::generate_handler![account_cookie, sign_in, sign_out, reload_minter])
+        .invoke_handler(tauri::generate_handler![account_cookie, sign_in, sign_out, reload_minter, net::net_open, net::net_read, net::net_close])
         .setup(|app| {
             let kept = account_file(app.handle()).and_then(|file| fs::read_to_string(file).ok());
             app.manage(Account(Mutex::new(kept)));

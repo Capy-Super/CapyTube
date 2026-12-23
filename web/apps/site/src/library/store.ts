@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { ChannelRef, Video } from '@capytube/core'
+import { usePositions } from './positions'
 
 export type SavedChannel = Required<Pick<ChannelRef, 'id' | 'name'>> & { avatar?: string }
 export type Watched = Video & { watchedAt: number }
@@ -42,7 +43,10 @@ export const useLibrary = create<Library>()(
       watched: (video) => set(({ history }) => ({
         history: [{ ...video, watchedAt: Date.now() }, ...history.filter((v) => v.id !== video.id)].slice(0, HISTORY_LIMIT),
       })),
-      clearHistory: () => set({ history: [] }),
+      clearHistory: () => {
+        set({ history: [] })
+        usePositions.getState().clear()
+      },
       toggleWatchLater: (video) => set(({ watchLater }) => ({
         watchLater: watchLater.some((v) => v.id === video.id) ? watchLater.filter((v) => v.id !== video.id) : [video, ...watchLater],
       })),

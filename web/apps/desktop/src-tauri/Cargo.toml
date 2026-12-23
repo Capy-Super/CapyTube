@@ -1,6 +1,6 @@
 [package]
 name = "capytube-desktop"
-version = "0.1.3"
+version = "0.2.0"
 description = "CapyTube for computers"
 edition = "2021"
 
@@ -13,8 +13,12 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
-# unsafe-headers: calls to YouTube must say they come from youtube.com (Origin, Referer).
-tauri-plugin-http = { version = "2", features = ["unsafe-headers"] }
+# One client for all calls and video (src/net.rs). Trusts what Windows trusts, as a browser does
+# (an antivirus or office proxy adds its own certificate there), besides the usual web roots.
+reqwest = { version = "0.12", default-features = false, features = ["http2", "gzip", "brotli", "system-proxy", "rustls-tls-native-roots", "rustls-tls-webpki-roots"] }
+futures-util = { version = "0.3", default-features = false }
+tokio = { version = "1", features = ["sync", "macros"] }
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tauri-plugin-updater = "2"
 tauri-plugin-process = "2"

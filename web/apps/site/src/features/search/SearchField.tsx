@@ -10,7 +10,7 @@ import { Icon } from '../../ui/Icon'
 import { useSettings } from '../../settings/store'
 
 /**
- * Search as in the CapyTube app: a quiet pill in the top bar; pressed (or "/"), the page blurs
+ * Search as in the CapyTube app: a quiet field in the top bar, its words in the middle as in Safari; pressed (or "/"), the page blurs
  * behind liquid glass and the field opens over it, with recent searches and YouTube's suggestions.
  */
 export function SearchButton({ query = '' }: { query?: string }) {
@@ -29,10 +29,10 @@ export function SearchButton({ query = '' }: { query?: string }) {
   return (
     <>
       <button onClick={() => setOpen(true)} aria-label={t('search')} aria-haspopup="dialog"
-        className="press flex h-10 w-full max-w-[560px] items-center gap-2.5 rounded-full border border-line bg-card pl-4 pr-2 text-left text-[14.5px] text-muted transition-colors hover:border-accent/40 hover:text-fg">
-        <Icon name="search" size={18} className="shrink-0" />
-        <span className={`min-w-0 flex-1 truncate ${query ? 'text-fg' : ''}`}>{query || t('searchHint')}</span>
-        <kbd className="rounded-md border border-line px-1.5 text-[11px] font-medium">/</kbd>
+        className="search-field group relative flex h-9 w-[min(440px,40vw)] items-center justify-center gap-2 rounded-2xl px-9 text-[13.5px] text-muted">
+        <Icon name="search" size={15} className="shrink-0" />
+        <span className={`min-w-0 truncate ${query ? 'font-medium text-fg' : ''}`}>{query || t('searchHint')}</span>
+        <kbd className="absolute right-3.5 font-sans text-[12.5px] opacity-0 transition-opacity duration-150 group-hover:opacity-80">/</kbd>
       </button>
       {/* On <body>: the top bar's own blur would otherwise hold the layer inside the bar. */}
       {createPortal(<AnimatePresence>{open && <SearchOverlay key="search" initial={query} onClose={() => setOpen(false)} />}</AnimatePresence>, document.body)}
@@ -79,37 +79,37 @@ function SearchOverlay({ initial, onClose }: { initial: string; onClose(): void 
       }}>
       {/* The page stays where it was, blurred and dimmed under the glass. */}
       <div className="search-veil pointer-events-none absolute inset-0" />
-      <motion.form role="search" className="relative flex h-fit w-full max-w-[680px] flex-col gap-3"
+      <motion.form role="search" className="relative flex h-fit w-full max-w-[620px] flex-col gap-3"
         initial={{ y: -18, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: -12, scale: 0.98 }} transition={{ type: 'spring', stiffness: 420, damping: 34 }}
         onSubmit={(e) => { e.preventDefault(); submit(picked >= 0 ? rows[picked]!.text : text) }}>
-        <label className="glass-strong flex h-16 items-center gap-3 rounded-[22px] pl-5 pr-2.5">
-          <Icon name="search" size={22} className="shrink-0 text-accent" />
+        <label className="glass-float flex h-14 items-center gap-3 rounded-3xl pl-4 pr-2.5">
+          <Icon name="search" size={20} className="shrink-0 text-muted" />
           <input autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder={t('searchHint')} aria-label={t('search')} enterKeyHint="search"
             onFocus={(e) => e.currentTarget.select()}
             className="min-w-0 flex-1 bg-transparent text-[19px] font-medium outline-none placeholder:font-normal placeholder:text-muted focus-visible:outline-none" />
           {text && (
-            <button type="button" onClick={() => setText('')} aria-label={t('clear')} className="press grid size-10 place-items-center rounded-full text-muted hover:bg-fill hover:text-fg">
+            <button type="button" onClick={() => setText('')} aria-label={t('clear')} className="press grid size-8 place-items-center rounded-md text-muted hover:bg-fill hover:text-fg">
               <Icon name="close" size={18} />
             </button>
           )}
           <kbd className="mr-1.5 rounded-md border border-line px-1.5 py-0.5 text-[11px] font-medium text-muted">Esc</kbd>
         </label>
         {rows.length > 0 && (
-          <motion.ul layout className="glass-strong overflow-hidden rounded-[22px] py-2" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}>
+          <motion.ul layout className="glass-float overflow-hidden rounded-3xl p-1.5" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}>
             {rows.map((row, i) => (
-              <li key={`${row.recent}:${row.text}`} className={`group flex items-center ${picked === i ? 'bg-fill' : 'hover:bg-fill'}`}>
-                <button type="button" onClick={() => submit(row.text)} className="flex min-w-0 flex-1 items-center gap-3.5 px-5 py-2.5 text-left text-[15.5px]">
-                  <Icon name={row.recent ? 'history' : 'search'} size={18} className="shrink-0 text-muted" />
-                  <span className={`truncate ${row.recent ? 'text-accent' : ''}`}>{row.text}</span>
+              <li key={`${row.recent}:${row.text}`} className={`group flex items-center rounded-md ${picked === i ? 'bg-fill' : 'hover:bg-fill'}`}>
+                <button type="button" onClick={() => submit(row.text)} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left text-[14.5px]">
+                  <Icon name={row.recent ? 'history' : 'search'} size={16} className="shrink-0 text-muted" />
+                  <span className="truncate">{row.text}</span>
                 </button>
                 {row.recent && (
                   <button type="button" onClick={() => removeSearch(row.text)} aria-label={t('remove')}
-                    className="mr-3 grid size-8 place-items-center rounded-full text-muted opacity-0 hover:bg-[var(--line)] hover:text-fg group-hover:opacity-100">
+                    className="mr-1.5 grid size-7 place-items-center rounded-md text-muted opacity-0 hover:bg-[var(--line)] hover:text-fg group-hover:opacity-100">
                     <Icon name="close" size={15} />
                   </button>
                 )}
                 <button type="button" onClick={() => setText(row.text)} aria-label={t('fillIn')}
-                  className="mr-3 grid size-8 place-items-center rounded-full text-muted opacity-0 hover:bg-[var(--line)] hover:text-fg group-hover:opacity-100">
+                  className="mr-1.5 grid size-7 place-items-center rounded-md text-muted opacity-0 hover:bg-[var(--line)] hover:text-fg group-hover:opacity-100">
                   <Icon name="up" size={15} className="-rotate-45" />
                 </button>
               </li>

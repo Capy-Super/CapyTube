@@ -22,7 +22,7 @@ export function UpdateNotice() {
   const busy = status === 'downloading' || status === 'restarting'
   if (!update || (dismissed && !busy) || !['available', 'downloading', 'restarting', 'failed'].includes(status)) return null
   return (
-    <div role="status" className="pop-in glass-strong fixed bottom-6 right-6 z-40 flex w-[360px] flex-col gap-3 rounded-3xl p-4">
+    <div role="status" className="pop-in glass-float fixed bottom-6 right-6 z-40 flex w-[360px] flex-col gap-3 rounded-3xl p-4">
       <div className="flex items-center gap-3">
         <Logo size={40} spinning={busy} />
         <div className="min-w-0">
@@ -35,8 +35,8 @@ export function UpdateNotice() {
         <div className="h-1.5 overflow-hidden rounded-full bg-fill"><div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${Math.max(4, progress * 100)}%` }} /></div>
       ) : (
         <div className="flex gap-2">
-          <button onClick={dismiss} className="press h-9 flex-1 rounded-full bg-fill text-[13.5px] font-semibold hover:bg-[var(--line)]">{t('later')}</button>
-          <button onClick={() => void install()} className="press h-9 flex-1 rounded-full bg-accent text-[13.5px] font-semibold text-white">{t('updateNow')}</button>
+          <button onClick={dismiss} className="btn flex-1">{t('later')}</button>
+          <button onClick={() => void install()} className="btn btn-main flex-1">{t('updateNow')}</button>
         </div>
       )}
     </div>

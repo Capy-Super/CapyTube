@@ -1,12 +1,12 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import type { FeedItem, Page } from '@capytube/core'
-import { accountPlaylists, nextPage, watchHistory } from '@capytube/youtube'
+import { useQuery } from '@tanstack/react-query'
+import { accountPlaylists, watchHistory } from '@capytube/youtube'
 import { useAccount, useYouTube } from '../../shared/youtube'
-import { useLoadMore } from '../../shared/useLoadMore'
+import { useFeed } from '../../shared/useFeed'
 import { useLibrary } from '../../library/store'
 import { useT } from '../../i18n'
 import { FeedGrid } from '../../ui/Cards'
-import { Icon } from '../../ui/Icon'
+import { ClearHistory } from '../../ui/ClearHistory'
+import { FeedEnd } from '../../ui/FeedEnd'
 import { Message } from '../../ui/Message'
 import { VideoGridSkeleton } from '../../ui/Skeleton'
 
@@ -19,13 +19,10 @@ export function HistoryPage() {
   const t = useT()
   const { profile } = useAccount()
   const local = useLibrary((s) => s.history)
-  const clear = useLibrary((s) => s.clearHistory)
   if (profile) return <AccountHistory />
   return (
     <section className="flex flex-col gap-6">
-      <Title action={local.length > 0 && (
-        <button onClick={clear} className="press flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-muted hover:bg-fill hover:text-fg"><Icon name="trash" size={16} />{t('clearHistory')}</button>
-      )}>{t('history')}</Title>
+      <Title action={local.length > 0 && <ClearHistory />}>{t('history')}</Title>
       {local.length === 0 ? <Message text={t('noHistory')} /> : <FeedGrid items={local} browsing />}
     </section>
   )
@@ -34,19 +31,16 @@ export function HistoryPage() {
 function AccountHistory() {
   const t = useT()
   const yt = useYouTube()
-  const feed = useInfiniteQuery({
-    queryKey: ['account-history'],
-    initialPageParam: undefined as string | undefined,
-    queryFn: ({ pageParam }): Promise<Page<FeedItem>> => (pageParam ? nextPage(pageParam) : watchHistory(yt)),
-    getNextPageParam: (last) => last.next,
-  })
-  const sentinel = useLoadMore(() => void feed.fetchNextPage(), feed.hasNextPage && !feed.isFetchingNextPage)
+  const feed = useFeed({ queryKey: ['account-history'], first: () => watchHistory(yt) })
   return (
     <section className="flex flex-col gap-6">
       <Title>{t('history')}</Title>
-      {feed.isPending ? <VideoGridSkeleton /> : feed.isError ? <Message text={t('loadError')} onRetry={() => void feed.refetch()} /> : <FeedGrid items={feed.data.pages.flatMap((p) => p.items)} browsing />}
-      <div ref={sentinel} />
-      {feed.isFetchingNextPage && <VideoGridSkeleton count={4} />}
+      {feed.failed ? <Message text={t('loadError')} onRetry={() => void feed.refetch()} /> : feed.isPending ? <VideoGridSkeleton /> : feed.items.length === 0 ? <Message text={t('noHistory')} /> : (
+        <div>
+          <FeedGrid items={feed.items} browsing />
+          <FeedEnd feed={feed} skeleton={<VideoGridSkeleton count={4} />} />
+        </div>
+      )}
     </section>
   )
 }

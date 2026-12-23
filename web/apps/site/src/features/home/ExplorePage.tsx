@@ -28,8 +28,8 @@ export function ExplorePage() {
   const feed = useQuery({ queryKey: ['explore', entry.id], queryFn: () => exploreTopic(yt, entry.id, t(entry.label)), staleTime: 10 * 60_000 })
   return (
     <section className="flex flex-col gap-6">
-      <h1 className="flex items-center gap-3 font-display text-[24px] font-bold tracking-tight">
-        <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-on-accent-soft"><Icon name={entry.icon} size={24} /></span>{t(entry.label)}
+      <h1 className="flex items-center gap-2.5 font-display text-[22px] font-bold tracking-tight">
+        <Icon name={entry.icon} size={24} className="text-accent" />{t(entry.label)}
       </h1>
       {feed.isPending ? <VideoGridSkeleton /> : feed.isError ? <Message text={t('loadError')} onRetry={() => void feed.refetch()} />
         : feed.data.length === 0 ? <Message text={t('nothingHere')} /> : <FeedGrid items={feed.data} />}

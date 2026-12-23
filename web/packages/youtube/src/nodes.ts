@@ -28,11 +28,12 @@ export function text(value: unknown): string | undefined {
   return undefined
 }
 
-/** The largest picture of a thumbnail list, made absolute. */
-export function picture(value: unknown): string | undefined {
+/** A picture from a thumbnail list, made absolute: the smallest at least [wanted] wide, else the largest. */
+export function picture(value: unknown, wanted = Infinity): string | undefined {
   const list = Array.isArray(value) ? value : isNode(value) && Array.isArray(value.image) ? value.image : undefined
   if (!list?.length) return undefined
-  const best = [...list].filter(isNode).sort((a, b) => Number(b.width ?? 0) - Number(a.width ?? 0))[0]
+  const largestFirst = [...list].filter(isNode).sort((a, b) => Number(b.width ?? 0) - Number(a.width ?? 0))
+  const best = largestFirst.findLast((p) => Number(p.width ?? 0) >= wanted) ?? largestFirst[0]
   const url = typeof best?.url === 'string' ? best.url : undefined
   return url?.startsWith('//') ? `https:${url}` : url
 }

@@ -1,10 +1,11 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import type { Comment, Page } from '@capytube/core'
 import { comments, nextPage, type CommentSort } from '@capytube/youtube'
 import { useYouTube } from '../../shared/youtube'
-import { useLoadMore } from '../../shared/useLoadMore'
+import { useFeed } from '../../shared/useFeed'
 import { useT } from '../../i18n'
+import { FeedEnd } from '../../ui/FeedEnd'
 import { Icon } from '../../ui/Icon'
 import { Segmented } from '../../ui/Segmented'
 import { links } from '../../ui/links'
@@ -15,29 +16,24 @@ export function Comments({ videoId }: { videoId: string }) {
   const t = useT()
   const yt = useYouTube()
   const [sort, setSort] = useState<CommentSort>('top')
-  const list = useInfiniteQuery({
-    queryKey: ['comments', videoId, sort],
-    initialPageParam: undefined as string | undefined,
-    queryFn: ({ pageParam }): Promise<Page<Comment> & { count?: string }> => (pageParam ? nextPage(pageParam) : comments(yt, videoId, sort)),
-    getNextPageParam: (last) => last.next,
-  })
-  const sentinel = useLoadMore(() => void list.fetchNextPage(), list.hasNextPage && !list.isFetchingNextPage)
-  const count = list.data?.pages[0]?.count
-  const items = list.data?.pages.flatMap((p) => p.items) ?? []
+  const list = useFeed<Comment, Page<Comment> & { count?: string }>({ queryKey: ['comments', videoId, sort], first: () => comments(yt, videoId, sort) })
+  const count = list.first?.count
 
   return (
     <section className="flex flex-col gap-5 pt-2" aria-label={t('comments')}>
       <header className="flex items-center gap-4">
-        <h2 className="flex items-center gap-2 text-[17px] font-bold"><Icon name="comment" size={20} className="text-accent" />{t('comments')}{count && <span className="font-medium text-muted">{count}</span>}</h2>
+        <h2 className="flex items-center gap-2 text-[17px] font-bold">{t('comments')}{count && <span className="font-medium text-muted">{count}</span>}</h2>
         <Segmented<CommentSort> label={t('sortBy')} value={sort} onChange={setSort} options={[{ value: 'top', label: t('topComments') }, { value: 'newest', label: t('newestFirst') }]} />
       </header>
-      {list.isPending ? <CommentsSkeleton /> : list.isError ? <p className="text-[14px] text-muted">{t('commentsOff')}</p> : (
-        <ul className="flex flex-col gap-5">
-          {items.map((c) => <li key={c.id}><CommentRow comment={c} /></li>)}
-        </ul>
-      )}
-      <div ref={sentinel} />
-      {list.isFetchingNextPage && <CommentsSkeleton count={2} />}
+      {list.failed ? <p className="flex items-center gap-3 text-[14px] text-muted">{t('commentsOff')}<button className="btn" onClick={() => void list.refetch()}>{t('retry')}</button></p>
+        : list.isPending ? <CommentsSkeleton /> : (
+          <div>
+            <ul className="flex flex-col gap-5">
+              {list.items.map((c) => <li key={c.id}><CommentRow comment={c} /></li>)}
+            </ul>
+            <FeedEnd feed={list} skeleton={<CommentsSkeleton count={2} />} />
+          </div>
+        )}
     </section>
   )
 }
@@ -56,7 +52,7 @@ function CommentRow({ comment: c, reply = false }: { comment: Comment; reply?: b
       <div className="min-w-0 flex-1">
         {c.pinned && <p className="mb-0.5 flex items-center gap-1 text-[12px] text-muted"><Icon name="pin" size={13} />{t('pinned')}</p>}
         <p className="flex items-baseline gap-2 text-[13px]">
-          <span className={`font-semibold ${c.byOwner ? 'rounded-full bg-fill px-2 py-px' : ''}`}>{c.author.name}</span>
+          <span className={`font-semibold ${c.byOwner ? 'rounded-md bg-fill px-1.5 py-px' : ''}`}>{c.author.name}</span>
           {c.published && <span className="text-muted">{c.published}</span>}
         </p>
         <p className="mt-0.5 whitespace-pre-line break-words text-[14px] leading-relaxed"><RichText text={c.text} /></p>
@@ -65,13 +61,15 @@ function CommentRow({ comment: c, reply = false }: { comment: Comment; reply?: b
           {c.hearted && <Icon name="heart" size={15} solid className="text-red-500" />}
         </div>
         {c.replies && !reply && (
-          <button onClick={() => setOpen(!open)} className="press mt-1.5 flex h-8 items-center gap-1.5 rounded-full px-3 -ml-3 text-[13.5px] font-semibold text-accent hover:bg-accent-soft">
+          <button onClick={() => setOpen(!open)} className="press mt-1 flex h-7 items-center gap-1 rounded-md px-2 -ml-2 text-[13px] font-semibold text-muted hover:bg-fill hover:text-fg">
             <Icon name="chevronDown" size={16} className={`transition-transform ${open ? 'rotate-180' : ''}`} />{t('replies', c.replyCount ?? '')}
           </button>
         )}
         {open && (
           <div className="mt-3 flex flex-col gap-4">
-            {replies.isPending ? <CommentsSkeleton count={1} /> : replies.data?.items.map((r) => <CommentRow key={r.id} comment={r} reply />)}
+            {replies.isPending ? <CommentsSkeleton count={1} /> : replies.isError ? (
+              <p role="alert" className="flex items-center gap-3 text-[13px] text-muted">{t('moreError')}<button className="btn" onClick={() => void replies.refetch()}>{t('retry')}</button></p>
+            ) : replies.data?.items.map((r) => <CommentRow key={r.id} comment={r} reply />)}
           </div>
         )}
       </div>

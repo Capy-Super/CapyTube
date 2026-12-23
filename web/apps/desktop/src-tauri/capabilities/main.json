@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "main",
-  "description": "The CapyTube window: its own title bar buttons, events, and HTTP to YouTube only.",
+  "description": "The CapyTube window: its own title bar buttons and events. HTTP to YouTube goes through src/net.rs, which holds the list of places it may reach.",
   "windows": [
     "main"
   ],
@@ -13,29 +13,6 @@
     "core:window:allow-start-dragging",
     "core:event:allow-emit-to",
     "updater:default",
-    "process:allow-restart",
-    {
-      "identifier": "http:default",
-      "allow": [
-        {
-          "url": "https://*.youtube.com/*"
-        },
-        {
-          "url": "https://*.googlevideo.com/*"
-        },
-        {
-          "url": "https://*.googleapis.com/*"
-        },
-        {
-          "url": "https://*.google.com/*"
-        },
-        {
-          "url": "https://sponsor.ajay.app/*"
-        },
-        {
-          "url": "https://returnyoutubedislikeapi.com/*"
-        }
-      ]
-    }
+    "process:allow-restart"
   ]
 }

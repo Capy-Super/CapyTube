@@ -5,6 +5,7 @@ import { buildSabrFormat } from 'googlevideo/utils'
 import { createColdStartToken } from 'bgutils-js/webpo'
 import type { YouTube } from '../client'
 import { ShakaPlayerAdapter } from './ShakaPlayerAdapter'
+import { retryAfter, StallWatch } from './recovery'
 
 /**
  * Plays a video the way YouTube's own player does: SABR streaming with the VisionOS client, a
@@ -21,7 +22,23 @@ export interface PlaybackOptions {
   start?: number
   /** Sound only, no picture (as Piped's "listen"): only audio is fetched. Not for live streams. */
   audioOnly?: boolean
+  /** The easiest picture to decode, H.264: for when playback got stuck with another. */
+  safe?: boolean
+  /** Stops the start, and everything it began, at once: the viewer went elsewhere. */
+  signal?: AbortSignal
   onError?(error: unknown): void
+  /** The player tried again and could not go on: only starting over can help. Said once. */
+  onLost?(why: string): void
+  /** One line on what the player is doing, for the diagnostics. */
+  onNote?(line: string): void
+  /** The network's speed when last measured, in bits a second: the first picture is sharp sooner. */
+  bandwidth?: number
+}
+
+/** Fetches ahead what the first video needs, so pressing one does not wait for it. */
+export function prepare(yt: YouTube) {
+  void yt.guest().catch(() => undefined)
+  void hardwareCodec()
 }
 
 let polyfilled = false
@@ -31,7 +48,8 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
     shaka.polyfill.installAll()
     polyfilled = true
   }
-  const innertube = await yt.guest()
+  const { signal } = options
+  const innertube = await unless(signal, yt.guest())
   const request = (reload?: unknown) => innertube.actions.execute('/player', {
     videoId, contentCheckOk: true, racyCheckOk: true, client: 'VISIONOS',
     playbackContext: {
@@ -40,27 +58,16 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
     },
   })
   const cpn = Utils.generateRandomString(16)
-  const info = new YT.VideoInfo([await request()], innertube.actions, cpn)
+  const info = new YT.VideoInfo([await unless(signal, request())], innertube.actions, cpn)
   const status = info.playability_status
   if (status?.status !== 'OK' || !info.streaming_data) throw new PlaybackError(status?.status ?? 'UNPLAYABLE', status?.reason)
 
-  const player = new shaka.Player()
-  player.configure({
-    // No sharper than the player shows (full screen raises it), as YouTube does: no 4K for a small window.
-    abr: { enabled: true, restrictToElementSize: true },
-    streaming: { bufferingGoal: 120, rebufferingGoal: 2 },
-    // A codec this computer decodes in hardware, as YouTube's own player does. Left to itself
-    // Shaka takes the smallest stream (AV1), which most PCs decode only on the CPU: dropped
-    // frames, seeking that never ends. (Shaka's preferredDecodingAttributes would do this, but
-    // it breaks on streams without video: sound only, some Mixes.)
-    preferredVideo: [{ codec: await hardwareCodec(), label: '', role: '', language: '', hdrLevel: '', layout: '' }],
-  })
-  await player.attach(element)
-  player.addEventListener('error', (event) => options.onError?.((event as unknown as { detail: unknown }).detail))
-
+  const codec = options.safe ? 'avc1' : await hardwareCodec()
+  options.onNote?.(`codec ${codec}`)
+  const media = new ShakaPlayerAdapter(yt.transport.fetch, yt.transport.media)
   const client = innertube.session.context.client
   const adapter = new SabrStreamingAdapter({
-    playerAdapter: new ShakaPlayerAdapter(yt.transport.fetch, yt.transport.media),
+    playerAdapter: media,
     clientInfo: {
       osName: client.osName,
       osVersion: client.osVersion,
@@ -68,40 +75,110 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
       clientVersion: client.clientVersion,
     },
   })
-  let token: string | undefined
-  let minting = false
-  adapter.onMintPoToken(async () => {
-    if (!token && !minting) {
-      minting = true
-      yt.transport.mint([videoId]).then(([made]) => (token = made), options.onError).finally(() => (minting = false))
+  const player = new shaka.Player()
+
+  let over: Promise<void> | undefined
+  let timer: ReturnType<typeof setInterval> | undefined
+  const destroy = () => (over ??= (async () => {
+    clearInterval(timer)
+    signal?.removeEventListener('abort', destroy)
+    adapter.dispose()
+    await player.destroy()
+  })())
+  signal?.addEventListener('abort', destroy)
+  const lost = (why: string) => {
+    if (over || !timer) return
+    clearInterval(timer)
+    timer = undefined
+    options.onLost?.(why)
+  }
+
+  try {
+    let failures = 0
+    player.configure({
+      // No sharper than the player shows (full screen raises it), as YouTube does: no 4K for a small window.
+      abr: { enabled: true, restrictToElementSize: true, ...(options.bandwidth ? { defaultBandwidthEstimate: options.bandwidth } : {}) },
+      streaming: {
+        bufferingGoal: 120,
+        // Little is enough to begin; after that, two seconds, so a slow line does not stutter.
+        rebufferingGoal: 0.8,
+        retryParameters: { maxAttempts: 2, baseDelay: 400, backoffFactor: 2, fuzzFactor: 0.5, timeout: 30_000, stallTimeout: 0, connectionTimeout: 0 },
+        // Left alone, Shaka stops for good at the first piece of a recorded video that fails.
+        failureCallback: (error: shaka.util.Error) => {
+          const wait = retryAfter(failures++, error.code === shaka.util.Error.Code.BAD_HTTP_STATUS ? (error.data[1] as number) : undefined)
+          options.onNote?.(`piece failed (${error.code}), ${wait === null ? 'giving up' : `again in ${wait} s`}`)
+          if (wait === null) lost(`error ${error.code}`)
+          else player.retryStreaming(wait)
+        },
+      },
+      // A codec this computer decodes in hardware, as YouTube's own player does. Left to itself
+      // Shaka takes the smallest stream (AV1), which most PCs decode only on the CPU: dropped
+      // frames, seeking that never ends. (Shaka's preferredDecodingAttributes would do this, but
+      // it breaks on streams without video: sound only, some Mixes.)
+      preferredVideo: [{ codec, label: '', role: '', language: '', hdrLevel: '', layout: '' }],
+    })
+    await player.attach(element)
+    player.addEventListener('error', (event) => options.onError?.((event as unknown as { detail: unknown }).detail))
+
+    let token: string | undefined
+    let minting = false
+    adapter.onMintPoToken(async () => {
+      if (!token && !minting) {
+        minting = true
+        yt.transport.mint([videoId]).then(([made]) => { token = made; options.onNote?.('token made') }, (error: unknown) => {
+          options.onNote?.(`token failed: ${error instanceof Error ? error.message : String(error)}`)
+          options.onError?.(error)
+        }).finally(() => (minting = false))
+      }
+      return token ?? createColdStartToken(videoId)
+    })
+    adapter.onReloadPlayerResponse(async (context) => {
+      options.onNote?.('YouTube asked for a reload')
+      const again = new YT.VideoInfo([await request(context)], innertube.actions, cpn)
+      adapter.setStreamingURL(await innertube.session.player!.decipher(again.streaming_data?.server_abr_streaming_url))
+      adapter.setUstreamerConfig(again.player_config?.media_common_config.media_ustreamer_request_config?.video_playback_ustreamer_config)
+    })
+    adapter.attach(player)
+
+    // Every second: is it moving? Runs while loading too, since the first pieces can also hang.
+    const watch = new StallWatch()
+    let loading = true
+    let at = element.currentTime
+    timer = setInterval(() => {
+      if (element.currentTime !== at && element.readyState >= 3) failures = 0
+      at = element.currentTime
+      if (watch.stuck(performance.now(), { wanted: loading || (!element.paused && !element.ended), at, bytes: media.received })) lost('stood still')
+    }, 1000)
+
+    const streaming = info.streaming_data
+    if (info.basic_info.is_live) {
+      await player.load(streaming.dash_manifest_url ? `${streaming.dash_manifest_url}/mpd_version/7` : streaming.hls_manifest_url!)
+    } else {
+      adapter.setStreamingURL(await innertube.session.player!.decipher(streaming.server_abr_streaming_url))
+      adapter.setUstreamerConfig(info.player_config?.media_common_config.media_ustreamer_request_config?.video_playback_ustreamer_config)
+      adapter.setServerAbrFormats(streaming.adaptive_formats.map(buildSabrFormat))
+      const manifest = await info.toDash({ manifest_options: { is_sabr: true, captions_format: 'vtt', include_thumbnails: false } })
+      await player.load(`data:application/dash+xml;base64,${toBase64(options.audioOnly ? withoutVideo(manifest) : manifest)}`, options.start)
     }
-    return token ?? createColdStartToken(videoId)
-  })
-  adapter.onReloadPlayerResponse(async (context) => {
-    const again = new YT.VideoInfo([await request(context)], innertube.actions, cpn)
-    adapter.setStreamingURL(await innertube.session.player!.decipher(again.streaming_data?.server_abr_streaming_url))
-    adapter.setUstreamerConfig(again.player_config?.media_common_config.media_ustreamer_request_config?.video_playback_ustreamer_config)
-  })
-  adapter.attach(player)
-
-  const streaming = info.streaming_data
-  if (info.basic_info.is_live) {
-    await player.load(streaming.dash_manifest_url ? `${streaming.dash_manifest_url}/mpd_version/7` : streaming.hls_manifest_url!)
-  } else {
-    adapter.setStreamingURL(await innertube.session.player!.decipher(streaming.server_abr_streaming_url))
-    adapter.setUstreamerConfig(info.player_config?.media_common_config.media_ustreamer_request_config?.video_playback_ustreamer_config)
-    adapter.setServerAbrFormats(streaming.adaptive_formats.map(buildSabrFormat))
-    const manifest = await info.toDash({ manifest_options: { is_sabr: true, captions_format: 'vtt', include_thumbnails: false } })
-    await player.load(`data:application/dash+xml;base64,${toBase64(options.audioOnly ? withoutVideo(manifest) : manifest)}`, options.start)
+    signal?.throwIfAborted()
+    loading = false
+    element.addEventListener('playing', () => { if (!over) player.configure('streaming.rebufferingGoal', 2) }, { once: true })
+    return { player, destroy }
+  } catch (error) {
+    // Nothing may be left holding the video element: the next player needs it.
+    await destroy()
+    throw signal?.aborted ? signal.reason : error
   }
+}
 
-  return {
-    player,
-    async destroy() {
-      adapter.dispose()
-      await player.destroy()
-    },
-  }
+/** [work], or an abort as soon as [signal] says so: the caller does not wait for a slow answer it no longer wants. */
+function unless<T>(signal: AbortSignal | undefined, work: Promise<T>): Promise<T> {
+  if (!signal) return work
+  signal.throwIfAborted()
+  return new Promise((resolve, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason as Error), { once: true })
+    work.then(resolve, reject)
+  })
 }
 
 let hardware: Promise<string> | undefined

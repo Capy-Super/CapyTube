@@ -14,9 +14,11 @@ export function pageOf<T>(items: T[], more?: () => Promise<Page<T>>): Page<T> {
   return { items, next: key }
 }
 
-export function nextPage<T>(key: string): Promise<Page<T>> {
+/** The page behind [key]. A key works until its page has loaded, so one that failed can be asked for again. */
+export async function nextPage<T>(key: string): Promise<Page<T>> {
   const more = continuations.get(key)
-  if (!more) return Promise.reject(new Error('That page has expired'))
+  if (!more) throw new Error('That page has expired')
+  const page = await more()
   continuations.delete(key)
-  return more() as Promise<Page<T>>
+  return page as Page<T>
 }

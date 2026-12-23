@@ -51,8 +51,30 @@ function isGoogleVideoURL(url: string): boolean {
   return false;
 }
 
+/**
+ * Reads the few bytes left after a segment, so its connection can carry the next one: aborting
+ * closes it, and the next segment pays for a new one. Gives up if more than a tail follows.
+ */
+async function finishQuietly(reader: ReadableStreamDefaultReader<Uint8Array>, controller: AbortController) {
+  const timer = setTimeout(() => controller.abort(), 1000);
+  try {
+    for (let left = 128 * 1024; left > 0;) {
+      const { value, done } = await reader.read();
+      if (done) return;
+      left -= value.byteLength;
+    }
+    controller.abort();
+  } catch { /* aborted, or the connection broke: nothing here is needed any more */
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export class ShakaPlayerAdapter implements SabrPlayerAdapter {
   protected player: shaka.Player | null = null;
+
+  /** Bytes of video received so far: whether the network still answers. */
+  received = 0;
 
   /** [apiFetch] reaches YouTube's API; [mediaFetch] reaches googlevideo for the segments. */
   constructor(private readonly apiFetch: typeof fetch, private readonly mediaFetch: typeof fetch = fetch) {}
@@ -258,6 +280,7 @@ export class ShakaPlayerAdapter implements SabrPlayerAdapter {
             throw createRecoverableError('Empty response with no redirect information', requestMetadata);
           }
 
+          this.received += value.byteLength;
           const result = await sabrUmpReader.processChunk(value);
 
           const segmentInfo = sabrUmpReader.getSegmentInfo();
@@ -293,7 +316,7 @@ export class ShakaPlayerAdapter implements SabrPlayerAdapter {
           }
 
           if (result) {
-            abortController.abort();
+            void finishQuietly(reader, abortController);
             return this.createShakaResponse({ uri, request, requestType, response, arrayBuffer: result.data });
           }
         }
@@ -344,6 +367,7 @@ export class ShakaPlayerAdapter implements SabrPlayerAdapter {
       const arrayBuffer = await response.arrayBuffer();
       const currentTime = Date.now();
 
+      this.received += arrayBuffer.byteLength;
       progressUpdated(currentTime - lastTime, arrayBuffer.byteLength, 0);
 
       return this.createShakaResponse({

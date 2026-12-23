@@ -1,16 +1,17 @@
 import { createHashHistory, createRootRoute, createRoute, createRouter } from '@tanstack/react-router'
-import { Shell } from './Shell'
+import { BrokenShell, Shell } from './Shell'
 import { ExplorePage, HomePage } from '../features/home'
 import { SearchPage } from '../features/search'
 import { ShortsPage, WatchPage } from '../features/watch'
 import { CapySettingsPage, SettingsPage } from '../features/settings'
 import { PlaylistPage } from '../features/playlist'
 
+import { PageError } from '../ui/Message'
 import { ChannelPage } from '../features/channel'
 import { HistoryPage, LibraryPage, PlaylistsPage, SubscriptionsPage } from '../features/library'
 import type { SearchKind } from '@capytube/youtube'
 
-const root = createRootRoute({ component: Shell })
+const root = createRootRoute({ component: Shell, errorComponent: BrokenShell })
 
 const home = createRoute({ getParentRoute: () => root, path: '/', component: HomePage })
 
@@ -60,6 +61,7 @@ export const router = createRouter({
   routeTree: root.addChildren([home, search, watch, settings, capySettings, playlist, shorts, channel, subscriptions, library, history, playlists, explore]),
   history: createHashHistory(),
   scrollRestoration: true,
+  defaultErrorComponent: PageError,
 })
 
 declare module '@tanstack/react-router' {

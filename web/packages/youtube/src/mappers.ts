@@ -1,6 +1,9 @@
 import { mixSeed, seconds, type Channel, type FeedItem, type Playlist, type Video } from '@capytube/core'
 import { field, find, isNode, picture, text, type Node } from './nodes'
 
+/** Wide enough for a card on a sharp screen; larger ones only cost time and memory. */
+const CARD = 480
+
 const channelId = (node: unknown) => find(node, 'browse_id', (v) => typeof v === 'string' && v.startsWith('UC')) as string | undefined
   ?? find(node, 'browseId', (v) => typeof v === 'string' && v.startsWith('UC')) as string | undefined
 
@@ -61,7 +64,7 @@ function video(node: Node): Video | undefined {
     id,
     title: text(node.title) ?? '',
     channel: { id: (author?.id as string | undefined) ?? channelId(node), name: (author?.name as string | undefined) ?? text(node.short_byline_text) ?? '', avatar: picture(author?.thumbnails) },
-    thumbnail: picture(node.thumbnails) ?? picture(node.thumbnail) ?? thumbnailOf(id),
+    thumbnail: picture(node.thumbnails, CARD) ?? picture(node.thumbnail, CARD) ?? thumbnailOf(id),
     duration: seconds(length),
     views: text(node.short_view_count) ?? text(node.view_count),
     published: text(node.published),
@@ -77,7 +80,7 @@ function lockup(node: Node): FeedItem | undefined {
   const badge = find(node.content_image, 'text', (v) => typeof v === 'string' && /^\d+(:\d{2})+$/.test(v)) as string | undefined
   const title = text(field(node, 'metadata', 'title')) ?? ''
   const avatar = picture(field(node, 'metadata', 'image', 'avatar', 'image'))
-  const image = picture(field(node, 'content_image', 'image')) ?? picture(field(node, 'content_image', 'primary_thumbnail', 'image'))
+  const image = picture(field(node, 'content_image', 'image'), CARD) ?? picture(field(node, 'content_image', 'primary_thumbnail', 'image'), CARD)
   // Two rows: [owner], [views, date]. On a channel's own tabs only one: [views, date].
   const stats = parts.length === 1 ? parts[0] : parts[1]
   const ownerName = parts.length === 1 ? '' : parts[0]?.[0] ?? ''
@@ -106,7 +109,7 @@ function short(node: Node): Video | undefined {
     kind: 'video', id, isShort: true,
     title: text(field(node, 'overlay_metadata', 'primary_text')) ?? text(node.title) ?? text(node.accessibility_text) ?? '',
     channel: { name: '' },
-    thumbnail: picture(node.thumbnail) ?? picture(field(node, 'thumbnail', 'sources')) ?? thumbnailOf(id),
+    thumbnail: picture(node.thumbnail, CARD) ?? picture(field(node, 'thumbnail', 'sources'), CARD) ?? thumbnailOf(id),
     duration: 0,
     views: text(field(node, 'overlay_metadata', 'secondary_text')) ?? text(node.views),
   }
@@ -131,7 +134,7 @@ function playlist(node: Node): Playlist | undefined {
   return {
     kind: 'playlist', id,
     title: text(node.title) ?? '',
-    thumbnail: picture(node.thumbnails) ?? picture(field(node, 'thumbnail_renderer', 'thumbnail')),
+    thumbnail: picture(node.thumbnails, CARD) ?? picture(field(node, 'thumbnail_renderer', 'thumbnail')),
     channel: author ? { id: author.id as string | undefined, name: (author.name as string | undefined) ?? '' } : undefined,
     count: text(node.video_count) ?? text(node.video_count_short),
     seed: mixSeed(id),

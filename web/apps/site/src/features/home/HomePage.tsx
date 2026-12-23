@@ -1,54 +1,54 @@
-import { useInfiniteQuery } from '@tanstack/react-query'
-import { home, nextPage, search } from '@capytube/youtube'
+import { useEffect } from 'react'
+import { home, search } from '@capytube/youtube'
 import type { FeedItem, Page } from '@capytube/core'
 import { useYouTube } from '../../shared/youtube'
-import { useLoadMore } from '../../shared/useLoadMore'
+import { useFeed } from '../../shared/useFeed'
 import { useLanguage, useT } from '../../i18n'
 import { FeedGrid } from '../../ui/Cards'
+import { FeedEnd } from '../../ui/FeedEnd'
 import { Message } from '../../ui/Message'
 import { VideoGridSkeleton } from '../../ui/Skeleton'
 
 type HomePage = Page<FeedItem> & { discover?: boolean }
 
 /**
- * Home, fresh every time it is opened, as on YouTube: the skeleton shows until new videos are in.
- * Without an account YouTube's Home is empty, so popular videos stand in.
+ * Home, fresh when the app opens and whenever the logo or Home is pressed (Shell.tsx resets it);
+ * going Back finds the same list where it was left. Without an account YouTube's Home is empty, so
+ * popular videos stand in.
  */
 export function HomePage() {
   const t = useT()
   const yt = useYouTube()
   const language = useLanguage()
-  const feed = useInfiniteQuery({
+  const feed = useFeed<FeedItem, HomePage>({
     queryKey: ['home', language],
-    initialPageParam: undefined as string | undefined,
-    queryFn: async ({ pageParam }): Promise<HomePage> => {
-      if (pageParam) return nextPage(pageParam)
+    first: async () => {
       const own = await home(yt)
       if (own.items.length > 0) return own
       return { ...(await search(yt, language === 'vi' ? 'thịnh hành' : 'trending', 'video')), discover: true }
     },
-    getNextPageParam: (last) => last.next,
-    staleTime: 0,
-    refetchOnMount: 'always',
-    gcTime: 0,
+    staleTime: Infinity,
+    gcTime: 30 * 60_000,
   })
-  const sentinel = useLoadMore(() => void feed.fetchNextPage(), feed.hasNextPage && !feed.isFetchingNextPage)
+  // Home is up and the line is free: get ready for the first video.
+  const ready = Boolean(feed.first)
+  useEffect(() => {
+    if (ready) void import('@capytube/youtube/playback').then(({ prepare }) => prepare(yt), () => undefined)
+  }, [ready, yt])
 
-  if (feed.isPending) return <VideoGridSkeleton />
-  if (feed.isError) return <Message text={t('loadError')} onRetry={() => void feed.refetch()} />
-  const items = feed.data.pages.flatMap((p) => p.items)
-  if (items.length === 0) return <Message text={t('nothingHere')} />
+  if (feed.failed) return <Message text={t('loadError')} onRetry={() => void feed.refetch()} />
+  if (!feed.first) return <VideoGridSkeleton />
+  if (feed.items.length === 0) return <Message text={t('nothingHere')} />
   return (
     <section>
-      {feed.data.pages[0]?.discover && (
+      {feed.first.discover && (
         <header className="mb-6 flex items-baseline gap-3">
           <h1 className="font-display text-[22px] font-bold tracking-tight">{t('homeDiscover')}</h1>
           <p className="text-[13px] text-muted">{t('homeSignedOutHint')}</p>
         </header>
       )}
-      <FeedGrid items={items} />
-      <div ref={sentinel} />
-      {feed.isFetchingNextPage && <div className="mt-8"><VideoGridSkeleton count={4} /></div>}
+      <FeedGrid items={feed.items} />
+      <FeedEnd feed={feed} skeleton={<VideoGridSkeleton count={4} />} />
     </section>
   )
 }

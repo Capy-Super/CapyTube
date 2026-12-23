@@ -1,29 +1,34 @@
 import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { SearchButton } from '../features/search'
 import { SideList } from './SideList'
 import { UpdateNotice } from './UpdateNotice'
 import { useT } from '../i18n'
 import { Icon } from '../ui/Icon'
 import { Logo } from '../ui/Logo'
+import { PageError } from '../ui/Message'
 import { isDesktop, windowAction } from '../platform'
-
-
 
 /**
  * The frame around every page, made for a computer screen (the site needs the bridge extension,
- * so it is never used on a phone): a quiet top bar with the logo and search, and a side list of
- * pages with Settings at its foot (the owner wants nothing in the top right but the window). The watch page gets the whole width. Home again, or the logo, loads Home anew.
- * In CapyTube Desktop the top bar is also the window's title bar: drag it, and its own buttons.
+ * so it is never used on a phone): the logo in the corner, search and the window's three buttons
+ * along the top (and Back, while watching) with no bar or box behind them; under the logo a glass side panel with the
+ * pages, Settings at its foot. The watch page gets the whole width, without the panel. Home again,
+ * or the logo, loads Home anew.
+ * In CapyTube Desktop the empty parts of the top are also the window's title bar: drag them.
  */
 export function Shell() {
   const t = useT()
+  // Read again on every move. The router's own count misses plain links (#/watch?v=…), the browser's does not.
+  useRouterState({ select: (s) => s.location.href })
+  const canGoBack = (window as { navigation?: { canGoBack: boolean } }).navigation?.canGoBack ?? true
   const path = useRouterState({ select: (s) => s.location.pathname })
   const query = useRouterState({ select: (s) => (s.location.search as { q?: string }).q ?? '' })
   const client = useQueryClient()
   const loadingHome = client.isFetching({ queryKey: ['home'] }) > 0
-  const reloadHome = () => path === '/' && void client.resetQueries({ queryKey: ['home'] })
+  const reloadHome = () => void client.resetQueries({ queryKey: ['home'] })
   // The watch page takes the whole width; Shorts keep the side list, as the owner asked.
   const watching = path === '/watch'
   // Both fill the window's height exactly, so no space under them.
@@ -31,27 +36,32 @@ export function Shell() {
 
   return (
     <div className="min-h-dvh">
-      <header data-tauri-drag-region className={`bar fixed inset-x-0 top-0 z-20 grid h-16 grid-cols-[232px_minmax(0,1fr)_232px] items-center pl-5 ${isDesktop ? 'pr-2' : 'pr-5'}`}>
-        <Link to="/" onClick={reloadHome} aria-label={t('reload')} className="press flex w-fit items-center gap-2.5 rounded-xl">
-          <Logo size={30} spinning={loadingHome} />
-          <span className="font-display text-[19px] font-bold tracking-tight">CapyTube</span>
-        </Link>
-        <div data-tauri-drag-region className="flex justify-center">
-          <SearchButton query={path === '/search' ? query : ''} />
-        </div>
-        <div data-tauri-drag-region className="flex items-center justify-end">
-          {isDesktop && <WindowButtons />}
-        </div>
+      {!watching && <SideList reloadHome={reloadHome} />}
+
+      <div className="fade-top pointer-events-none fixed inset-x-0 top-0 z-10 h-[84px]" />
+      <header data-tauri-drag-region className={`fixed right-0 top-0 z-20 flex h-[68px] items-center justify-center ${watching ? 'left-0' : 'left-[244px]'}`}>
+        {watching && (
+          <button onClick={() => window.history.back()} disabled={!canGoBack} aria-label={t('back')} title={t('back')}
+            className="press absolute left-[152px] grid size-9 place-items-center rounded-lg hover:bg-fill disabled:opacity-35">
+            <Icon name="back" size={18} />
+          </button>
+        )}
+        <SearchButton query={path === '/search' ? query : ''} />
+        {isDesktop && <WindowButtons />}
       </header>
 
-      {!watching && (
-        <SideList reloadHome={reloadHome} />
-      )}
+      {/* On its own in the corner, at the same place on every page. */}
+      <div data-tauri-drag-region className="fixed left-0 top-0 z-30 flex h-[68px] items-center pl-6">
+        <Link to="/" onClick={reloadHome} aria-label={t('reload')} className="press flex items-center gap-2">
+          <Logo size={26} spinning={loadingHome} />
+          <span className="font-display text-[16px] font-bold tracking-tight">CapyTube</span>
+        </Link>
+      </div>
 
       <UpdateNotice />
-      <main className={`pt-[88px] ${watching ? 'px-8' : 'pl-[256px] pr-8'} ${fitted ? '' : 'pb-16'}`}>
-        {/* Each page rises in softly; going from one video to the next keeps the player in place. */}
-        <motion.div key={path} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}>
+      <main className={`pt-[76px] ${watching ? 'px-6' : 'pl-[256px] pr-6'} ${fitted ? '' : 'pb-16'}`}>
+        {/* Each page fades in; going from one video to the next keeps the player in place. */}
+        <motion.div key={path} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}>
           <Outlet />
         </motion.div>
       </main>
@@ -59,14 +69,46 @@ export function Shell() {
   )
 }
 
-/** Minimize, maximize and close, drawn by CapyTube Desktop itself. */
-function WindowButtons() {
-  const button = 'grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-fill hover:text-fg'
+/** When the frame itself breaks: the window can still be moved and closed. */
+export function BrokenShell({ reset }: { reset(): void }) {
   return (
-    <div className="flex items-center gap-0.5">
-      <button aria-label="Minimize" className={button} onClick={() => void windowAction('minimize')}><Icon name="minimize" size={16} /></button>
-      <button aria-label="Maximize" className={button} onClick={() => void windowAction('maximize')}><Icon name="maximize" size={14} /></button>
-      <button aria-label="Close" className={`${button} hover:bg-red-500 hover:text-white`} onClick={() => void windowAction('close')}><Icon name="close" size={16} /></button>
+    <>
+      <header data-tauri-drag-region className="fixed inset-x-0 top-0 flex h-[68px] items-center">{isDesktop && <WindowButtons />}</header>
+      <PageError reset={reset} />
+    </>
+  )
+}
+
+const LIGHTS = [
+  { label: 'windowMinimize', does: 'minimize', color: '#febc2e', glyph: 'M4.4 7.5h6.2' },
+  { label: 'windowMaximize', does: 'maximize', color: '#28c840', glyph: 'M5 5h5v5H5z' },
+  { label: 'windowClose', does: 'close', color: '#ff5f57', glyph: 'M5 5l5 5M10 5l-5 5' },
+] as const
+
+/**
+ * Minimize, maximize and close: a Mac's dots where Windows keeps its buttons, Close in the corner.
+ * Their signs are always drawn, with a name under the pointer, since not everyone knows the dots
+ * by colour. Paler while another window is in front.
+ */
+function WindowButtons() {
+  const t = useT()
+  const [front, setFront] = useState(true)
+  useEffect(() => {
+    const change = () => setFront(document.hasFocus())
+    window.addEventListener('focus', change)
+    window.addEventListener('blur', change)
+    return () => { window.removeEventListener('focus', change); window.removeEventListener('blur', change) }
+  }, [])
+  return (
+    <div className={`absolute right-3 flex transition-opacity hover:opacity-100 ${front ? '' : 'opacity-50'}`}>
+      {LIGHTS.map(({ label, does, color, glyph }) => (
+        <button key={does} aria-label={t(label)} title={t(label)} onClick={() => void windowAction(does)} className="press grid size-8 place-items-center rounded-lg hover:bg-fill">
+          <svg width={16} height={16} viewBox="0 0 15 15" aria-hidden="true" fill="none" stroke="rgb(0 0 0 / 0.68)" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round"
+            className="rounded-full shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.22)]" style={{ background: color }}>
+            <path d={glyph} />
+          </svg>
+        </button>
+      ))}
     </div>
   )
 }

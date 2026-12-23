@@ -9,6 +9,14 @@ export const en = {
   search: 'Search',
   searchHint: 'Search YouTube',
   clear: 'Clear',
+  back: 'Back',
+  windowClose: 'Close',
+  windowMinimize: 'Minimize',
+  windowMaximize: 'Maximize or restore',
+  moreError: 'The rest could not be loaded.',
+  resumed: 'Continuing from {0}',
+  volumeIs: 'Volume {0}%',
+  pageError: 'This page ran into a problem.',
   retry: 'Try again',
   loadError: 'Something went wrong loading from YouTube.',
   nothingHere: 'Nothing here yet.',
@@ -27,6 +35,7 @@ export const en = {
   related: 'Up next',
   chapters: 'Chapters',
   playError: 'This video can’t be played here.',
+  playLost: 'The connection to YouTube was lost.',
   playErrorReason: 'YouTube says: {0}',
   homeDiscover: 'Popular now',
   homeSignedOutHint: 'Sign in or watch a few videos, and Home learns what you like.',
@@ -181,6 +190,10 @@ export const en = {
   updateChecking: "Looking for updates…",
   updateLatest: "You have the newest version.",
   checkUpdates: "Check for updates",
+  diagnostics: "Video keeps loading?",
+  diagnosticsAbout: "Copies what the player and network did lately. No videos, account or history in it.",
+  copyDiagnostics: "Copy diagnostics",
+  copiedShort: "Copied",
 } as const
 
 export type Key = keyof typeof en

@@ -1,9 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { SegmentCategory } from '@capytube/youtube'
+import { report } from '../../shared/diagnostics'
 import { useSettings, type Language, type Prefs, type Theme } from '../../settings/store'
-import { useLibrary } from '../../library/store'
 import { useT, type Key } from '../../i18n'
+import { ClearHistory } from '../../ui/ClearHistory'
 import { Segmented } from '../../ui/Segmented'
 import { Icon, type IconName } from '../../ui/Icon'
 import { Logo } from '../../ui/Logo'
@@ -15,11 +16,9 @@ import { updates } from '../../platform'
 export function SettingsPage() {
   const t = useT()
   const s = useSettings()
-  const clearHistory = useLibrary((l) => l.clearHistory)
-  const historyCount = useLibrary((l) => l.history.length)
   return (
     <section className="mx-auto flex w-full max-w-[1280px] flex-col gap-7">
-      <h1 className="font-display text-[26px] font-bold tracking-tight">{t('settings')}</h1>
+      <h1 className="font-display text-[22px] font-bold tracking-tight">{t('settings')}</h1>
       <Columns>
         <div className="flex flex-col gap-7">
           <AccountGroup />
@@ -82,9 +81,7 @@ export function SettingsPage() {
               </Action>
             </Row>
             <Row icon="trash" label={t('clearHistory')}>
-              <Action danger disabled={historyCount === 0} onClick={() => window.confirm(t('clearHistoryAsk')) && clearHistory()}>
-                {t('clear')}
-              </Action>
+              <ClearHistory />
             </Row>
           </Group>
           <AboutGroup />
@@ -122,12 +119,10 @@ export function CapySettingsPage() {
   return (
     <section className="mx-auto flex w-full max-w-[1280px] flex-col gap-7">
       <header className="flex items-center gap-3">
-        <Link to="/settings" aria-label={t('settings')} className="press grid size-10 place-items-center rounded-full hover:bg-fill">
-          <Icon name="back" />
-        </Link>
+        <Link to="/settings" aria-label={t('settings')} className="press -ml-2 grid size-9 place-items-center rounded-lg hover:bg-fill"><Icon name="back" size={18} /></Link>
         <Logo size={34} />
         <div>
-          <h1 className="font-display text-[26px] font-bold leading-tight tracking-tight">{t('capySettings')}</h1>
+          <h1 className="font-display text-[22px] font-bold leading-tight tracking-tight">{t('capySettings')}</h1>
           <p className="text-[13px] text-muted">{t('capySettingsAbout')}</p>
         </div>
       </header>
@@ -144,9 +139,9 @@ export function CapySettingsPage() {
                       key={c.value}
                       aria-pressed={on}
                       onClick={() => s.update({ sponsorCategories: on ? s.sponsorCategories.filter((x) => x !== c.value) : [...s.sponsorCategories, c.value] })}
-                      className={`press flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium first-letter:uppercase ${on ? 'bg-accent-soft text-on-accent-soft' : 'bg-fill text-muted hover:text-fg'}`}
+                      className={`btn h-7 px-2.5 ${on ? '' : 'text-muted'}`}
                     >
-                      {on && <Icon name="check" size={14} />}
+                      {on && <Icon name="check" size={14} className="text-accent" />}
                       <span className="first-letter:uppercase">{t(c.label)}</span>
                     </button>
                   )
@@ -183,8 +178,8 @@ function Blocked() {
     if (w && !blockedWords.includes(w)) update({ blockedWords: [...blockedWords, w] })
     setWord('')
   }
-  const chip = 'flex h-8 items-center gap-1.5 rounded-full bg-fill pl-3 pr-1 text-[13px] font-medium'
-  const remove = 'grid size-6 place-items-center rounded-full text-muted hover:bg-[var(--line)] hover:text-fg'
+  const chip = 'flex h-7 items-center gap-1.5 rounded-md bg-fill pl-2.5 pr-0.5 text-[13px] font-medium'
+  const remove = 'grid size-6 place-items-center rounded-md text-muted hover:bg-[var(--line)] hover:text-fg'
   return (
     <Group title={t('blocked')}>
       <div className="flex flex-col gap-3 px-4 py-4">
@@ -200,9 +195,9 @@ function Blocked() {
             value={word}
             onChange={(e) => setWord(e.target.value)}
             placeholder={t('blockWord')}
-            className="h-9 flex-1 rounded-full border border-line bg-transparent px-4 text-[14px] outline-none focus:border-accent/50"
+            className="h-8 min-w-0 flex-1 rounded-lg border border-line bg-transparent px-3 text-[13.5px] outline-none focus:border-accent"
           />
-          <button disabled={!word.trim()} className="press h-9 rounded-full bg-fg px-4 text-[13.5px] font-semibold text-[var(--bg)] disabled:opacity-40">
+          <button disabled={!word.trim()} className="btn">
             {t('add')}
           </button>
         </form>
@@ -220,7 +215,7 @@ function Blocked() {
         )}
         {blockedChannels.length > 0 && (
           <>
-            <h3 className="mt-2 text-[12px] font-semibold uppercase tracking-wide text-muted">{t('channels')}</h3>
+            <h3 className="mt-2 text-[12.5px] font-semibold text-muted">{t('channels')}</h3>
             <div className="flex flex-wrap gap-2">
               {blockedChannels.map((c) => (
                 <span key={c.id} className={chip}>
@@ -246,8 +241,8 @@ function Toggle({ icon, label, detail, name }: { icon: IconName; label: string; 
   const update = useSettings((s) => s.update)
   return (
     <Row icon={icon} label={label} detail={detail} onClick={() => update({ [name]: !on })}>
-      <span role="switch" aria-checked={on} aria-label={label} className={`relative h-[26px] w-[44px] shrink-0 rounded-full transition-colors duration-200 ${on ? 'bg-accent' : 'bg-[var(--line)]'}`}>
-        <span className={`absolute top-[3px] size-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-[left] duration-200 ${on ? 'left-[21px]' : 'left-[3px]'}`} />
+      <span role="switch" aria-checked={on} aria-label={label} className={`relative h-[22px] w-[38px] shrink-0 rounded-full transition-colors duration-200 ${on ? 'bg-accent' : 'bg-[var(--line)]'}`}>
+        <span className={`absolute top-0.5 size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-[left] duration-200 ${on ? 'left-[18px]' : 'left-0.5'}`} />
       </span>
     </Row>
   )
@@ -259,7 +254,7 @@ function Pick<T extends number>({ value, onChange, options, label }: { value: T;
       value={value}
       aria-label={label}
       onChange={(e) => onChange(Number(e.target.value) as T)}
-      className="h-9 rounded-full border border-line bg-card px-3 text-[13.5px] font-medium outline-none focus:border-accent/50"
+      className="btn pick"
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>
@@ -270,22 +265,15 @@ function Pick<T extends number>({ value, onChange, options, label }: { value: T;
   )
 }
 
-function Action({ children, onClick, disabled, danger }: { children: ReactNode; onClick(): void; disabled?: boolean; danger?: boolean }) {
-  return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      className={`press h-9 rounded-full px-4 text-[13.5px] font-semibold disabled:opacity-40 ${danger ? 'bg-red-500/10 text-red-600 hover:bg-red-500/20 dark:text-red-400' : 'bg-fill hover:bg-[var(--line)]'}`}
-    >
-      {children}
-    </button>
-  )
+function Action({ children, onClick, disabled }: { children: ReactNode; onClick(): void; disabled?: boolean }) {
+  return <button onClick={onClick} disabled={disabled} className="btn">{children}</button>
 }
 
 /** The version of CapyTube Desktop, and a way to look for a newer one now. */
 function AboutGroup() {
   const t = useT()
   const [version, setVersion] = useState('')
+  const [copied, setCopied] = useState(false)
   const { status, update, check, install } = useUpdater()
   useEffect(() => void updates?.version().then(setVersion), [])
   if (!updates) return null
@@ -300,9 +288,12 @@ function AboutGroup() {
           <span className="block truncate text-[12.5px] text-muted">{line}</span>
         </span>
         {update && status === 'available'
-          ? <button onClick={() => void install()} className="press h-9 rounded-full bg-accent px-4 text-[13.5px] font-semibold text-white">{t('updateNow')}</button>
+          ? <button onClick={() => void install()} className="btn btn-main">{t('updateNow')}</button>
           : <Action disabled={status === 'checking' || status === 'downloading'} onClick={() => void check()}>{t('checkUpdates')}</Action>}
       </div>
+      <Row label={t('diagnostics')} detail={t('diagnosticsAbout')}>
+        <Action onClick={() => void report(version).then((text) => navigator.clipboard.writeText(text)).then(() => setCopied(true))}>{t(copied ? 'copiedShort' : 'copyDiagnostics')}</Action>
+      </Row>
     </Group>
   )
 }
@@ -321,7 +312,7 @@ function AccountGroup() {
           <span className="block truncate text-[12.5px] text-muted">{profile ? profile.handle : t('signInAbout')}</span>
         </span>
         {profile ? <Action onClick={signOut}><span className="flex items-center gap-1.5"><Icon name="logout" size={16} />{t('signOut')}</span></Action>
-          : <button onClick={signIn} className="press h-9 rounded-full bg-fg px-4 text-[13.5px] font-semibold text-[var(--bg)]">{t('signIn')}</button>}
+          : <button onClick={signIn} className="btn btn-main">{t('signIn')}</button>}
       </div>
     </Group>
   )
@@ -335,8 +326,8 @@ function Columns({ children }: { children: ReactNode }) {
 function Group({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <div>
-      {title && <h2 className="mb-2 px-1 text-[12px] font-semibold uppercase tracking-wide text-muted">{title}</h2>}
-      <div className="divide-y divide-[var(--line)] overflow-hidden rounded-2xl border border-line bg-card">{children}</div>
+      {title && <h2 className="mb-2 px-1 text-[13px] font-semibold">{title}</h2>}
+      <div className="divide-y divide-[var(--line)] overflow-hidden rounded-3xl border border-line bg-card">{children}</div>
     </div>
   )
 }
@@ -344,9 +335,9 @@ function Group({ title, children }: { title?: string; children: ReactNode }) {
 function Row({ icon, label, detail, children, onClick }: { icon?: IconName; label: string; detail?: string; children: ReactNode; onClick?(): void }) {
   const Tag = onClick ? 'button' : 'div'
   return (
-    <Tag onClick={onClick} className={`flex min-h-14 w-full items-center justify-between gap-6 px-4 py-2.5 text-left ${onClick ? 'hover:bg-fill' : ''}`}>
+    <Tag onClick={onClick} className={`flex min-h-12 w-full items-center justify-between gap-6 px-4 py-2 text-left ${onClick ? 'hover:bg-fill' : ''}`}>
       <span className="flex min-w-0 items-center gap-3.5">
-        {icon && <Icon name={icon} size={20} className="shrink-0 text-muted" />}
+        {icon && <Icon name={icon} size={18} className="shrink-0 text-muted" />}
         <span className="min-w-0">
           <span className="block text-[14px] font-medium">{label}</span>
           {detail && <span className="block text-[12.5px] text-muted">{detail}</span>}

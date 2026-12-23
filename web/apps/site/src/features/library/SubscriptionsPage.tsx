@@ -1,12 +1,13 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { useRef, useState } from 'react'
-import { latestFrom, nextPage, subscriptionsFeed } from '@capytube/youtube'
-import type { FeedItem, Page, Video } from '@capytube/core'
-import { useLoadMore } from '../../shared/useLoadMore'
+import { useQuery } from '@tanstack/react-query'
+import { useMemo, useRef, useState } from 'react'
+import { latestFrom, subscriptionsFeed } from '@capytube/youtube'
+import type { FeedItem, Video } from '@capytube/core'
+import { useFeed } from '../../shared/useFeed'
 import { useAccount, useYouTube } from '../../shared/youtube'
 import { readSubscriptions, useLibrary } from '../../library/store'
 import { useT } from '../../i18n'
 import { FeedGrid } from '../../ui/Cards'
+import { FeedEnd } from '../../ui/FeedEnd'
 import { Icon } from '../../ui/Icon'
 import { Message } from '../../ui/Message'
 import { VideoGridSkeleton } from '../../ui/Skeleton'
@@ -25,29 +26,24 @@ export function SubscriptionsPage() {
 function AccountSubscriptions() {
   const t = useT()
   const yt = useYouTube()
-  const feed = useInfiniteQuery({
-    queryKey: ['account-subscriptions'],
-    initialPageParam: undefined as string | undefined,
-    queryFn: ({ pageParam }): Promise<Page<FeedItem>> => (pageParam ? nextPage(pageParam) : subscriptionsFeed(yt)),
-    getNextPageParam: (last) => last.next,
-  })
-  const sentinel = useLoadMore(() => void feed.fetchNextPage(), feed.hasNextPage && !feed.isFetchingNextPage)
+  const feed = useFeed({ queryKey: ['account-subscriptions'], first: () => subscriptionsFeed(yt) })
+  // As on YouTube: the Shorts on a shelf of their own, the videos in the grid below.
+  const [shorts, videos] = useMemo(() => {
+    const isShort = (item: FeedItem): item is Video => item.kind === 'video' && Boolean(item.isShort)
+    return [feed.items.filter(isShort), feed.items.filter((item) => !isShort(item))]
+  }, [feed.items])
   return (
     <section className="flex flex-col gap-6">
       <h1 className="font-display text-[22px] font-bold tracking-tight">{t('subscriptions')}</h1>
-      {feed.isPending ? <VideoGridSkeleton /> : feed.isError ? <Message text={t('loadError')} onRetry={() => void feed.refetch()} /> : (() => {
-        // As on YouTube: the Shorts on a shelf of their own, the videos in the grid below.
-        const items = feed.data.pages.flatMap((p) => p.items)
-        const shorts = items.filter((item): item is Video => item.kind === 'video' && Boolean(item.isShort))
-        return (
-          <>
-            {shorts.length > 0 && <ShortsShelf shorts={shorts} />}
-            <FeedGrid items={items.filter((item) => !(item.kind === 'video' && item.isShort))} />
-          </>
-        )
-      })()}
-      <div ref={sentinel} />
-      {feed.isFetchingNextPage && <VideoGridSkeleton count={4} />}
+      {feed.failed ? <Message text={t('loadError')} onRetry={() => void feed.refetch()} /> : feed.isPending ? <VideoGridSkeleton /> : (
+        <>
+          {shorts.length > 0 && <ShortsShelf shorts={shorts} />}
+          <div>
+            <FeedGrid items={videos} />
+            <FeedEnd feed={feed} skeleton={<VideoGridSkeleton count={4} />} />
+          </div>
+        </>
+      )}
     </section>
   )
 }
@@ -126,8 +122,8 @@ function ImportButton() {
       <input ref={input} type="file" accept=".csv,.json,text/csv,application/json" hidden
         onChange={(e) => { const file = e.target.files?.[0]; if (file) void read(file); e.target.value = '' }} />
       <button onClick={() => input.current?.click()} title={t('importHint')}
-        className="press flex h-9 items-center gap-2 rounded-full bg-fill px-4 text-[13.5px] font-semibold hover:bg-[var(--line)]">
-        <Icon name="upload" size={17} />{t('importSubscriptions')}
+        className="btn">
+        <Icon name="upload" size={16} />{t('importSubscriptions')}
       </button>
     </div>
   )

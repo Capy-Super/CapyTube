@@ -1,0 +1,36 @@
+// The player's controls leave when nobody uses them. Needs the app with a debug port:
+//   CAPY_CDP=9333 node tests/desktop-controls.mjs
+import { chromium } from '@playwright/test'
+import assert from 'node:assert/strict'
+
+const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.CAPY_CDP ?? 9333}`)
+const page = browser.contexts().flatMap((c) => c.pages()).find((p) => !p.url().includes('youtube.com'))
+const wait = (ms) => page.waitForTimeout(ms)
+const shown = () => page.locator('[role=slider][aria-valuetext]').evaluate((el) => getComputedStyle(el).visibility === 'visible')
+const paused = () => page.locator('video').evaluate((v) => v.paused)
+
+await page.mouse.move(5, 5)
+await page.evaluate(() => { location.hash = '#/watch?v=aqz-KE-bpKQ' })
+await page.waitForFunction(() => document.querySelector('video')?.currentTime > 0.1, null, { timeout: 30_000 })
+await wait(3200)
+assert.equal(await shown(), false, 'still there although the pointer never moved')
+const box = await page.locator('video').boundingBox()
+const over = async (dx) => page.mouse.move(box.x + 200 + dx, box.y + 150)
+await over(0); await over(5); await wait(400)
+assert.equal(await shown(), true, 'not there when the pointer moves')
+await wait(3000)
+assert.equal(await shown(), false, 'still there after the pointer rested')
+await over(10); await wait(300)
+await page.mouse.move(box.x + box.width + 60, box.y + 150); await wait(500)
+assert.equal(await shown(), false, 'still there after the pointer left')
+await over(0); await over(5); await wait(300)
+await page.locator('button[aria-expanded]:has(svg)').first().click()
+await wait(3200)
+assert.equal(await shown(), true, 'left while the settings panel was open')
+await over(20); await page.mouse.down(); await page.mouse.up(); await wait(300)
+assert.equal(await page.getByRole('menu').count(), 0, 'the panel stayed open')
+assert.equal(await paused(), false, 'closing the panel paused the video')
+await wait(3000)
+assert.equal(await shown(), false, 'still there after the panel closed')
+console.log('controls ok')
+await browser.close()

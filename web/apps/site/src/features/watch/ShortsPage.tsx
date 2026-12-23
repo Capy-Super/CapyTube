@@ -1,9 +1,10 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { FeedItem, Page, Video } from '@capytube/core'
-import { details, nextPage, search } from '@capytube/youtube'
+import type { Video } from '@capytube/core'
+import { details, search } from '@capytube/youtube'
 import { useYouTube } from '../../shared/youtube'
+import { useFeed } from '../../shared/useFeed'
 import { useLanguage, useT } from '../../i18n'
 import { Icon } from '../../ui/Icon'
 import { links } from '../../ui/links'
@@ -25,15 +26,8 @@ export function ShortsPage() {
   const navigate = useNavigate()
   const language = useLanguage()
   const { v } = useSearch({ from: '/shorts' })
-  const feed = useInfiniteQuery({
-    queryKey: ['shorts', language],
-    initialPageParam: undefined as string | undefined,
-    queryFn: ({ pageParam }): Promise<Page<FeedItem>> => (pageParam ? nextPage(pageParam) : search(yt, language === 'vi' ? '#shorts việt nam' : '#shorts')),
-    getNextPageParam: (last) => last.next,
-    staleTime: 10 * 60_000,
-  })
-  const all = useMemo(() => feed.data?.pages.flatMap((p) => p.items) ?? [], [feed.data])
-  const found = useFiltered(all, true)
+  const feed = useFeed({ queryKey: ['shorts', language], first: () => search(yt, language === 'vi' ? '#shorts việt nam' : '#shorts'), staleTime: 10 * 60_000 })
+  const found = useFiltered(feed.items, true)
   const ids = useMemo(() => {
     const shorts = found.filter((item): item is Video => item.kind === 'video' && Boolean(item.isShort)).map((s) => s.id)
     return v && !shorts.includes(v) ? [v, ...shorts] : shorts
@@ -64,7 +58,7 @@ export function ShortsPage() {
     go(e.deltaY > 0 ? 1 : -1)
   }
 
-  if (feed.isError && !current) return <Message text={t('loadError')} onRetry={() => void feed.refetch()} />
+  if (feed.failed && !current) return <Message text={t('loadError')} onRetry={() => void feed.refetch()} />
   if (!current) return <div className="skeleton mx-auto aspect-[9/16] h-[calc(100dvh-104px)] rounded-2xl" />
   return (
     // Three columns, the outer two equal, so the Short sits in the very middle of the window.
@@ -76,8 +70,8 @@ export function ShortsPage() {
       </div>
       <div className="flex min-h-0 w-full max-w-[380px] flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <button onClick={() => go(-1)} disabled={index === 0} aria-label={t('previous')} className="press grid size-12 place-items-center rounded-full bg-fill hover:bg-[var(--line)] disabled:opacity-35"><Icon name="up" /></button>
-          <button onClick={() => go(1)} disabled={index >= ids.length - 1} aria-label={t('nextVideo')} className="press grid size-12 place-items-center rounded-full bg-fill hover:bg-[var(--line)] disabled:opacity-35"><Icon name="up" className="rotate-180" /></button>
+          <button onClick={() => go(-1)} disabled={index === 0} aria-label={t('previous')} className="glass-bar press grid size-10 place-items-center rounded-lg disabled:opacity-35"><Icon name="up" /></button>
+          <button onClick={() => go(1)} disabled={index >= ids.length - 1} aria-label={t('nextVideo')} className="glass-bar press grid size-10 place-items-center rounded-lg disabled:opacity-35"><Icon name="up" className="rotate-180" /></button>
         </div>
         <ShortInfo id={current} comments={showComments} onComments={() => setShowComments(!showComments)} />
       </div>
@@ -106,9 +100,9 @@ function ShortInfo({ id, comments, onComments }: { id: string; comments: boolean
         {d.video.channel.id && <SubscribeButton channel={{ id: d.video.channel.id, name: d.video.channel.name, avatar: d.video.channel.avatar }} />}
       </div>
       <div className="flex gap-2">
-        {d.likes && <span className="flex h-9 items-center gap-2 rounded-full bg-fill px-4 text-[13.5px] font-semibold"><Icon name="like" size={18} />{new Intl.NumberFormat(language, { notation: 'compact' }).format(Number(d.likes))}</span>}
-        <button onClick={onComments} aria-pressed={comments} className={`press flex h-9 items-center gap-2 rounded-full px-4 text-[13.5px] font-semibold ${comments ? 'bg-accent-soft text-on-accent-soft' : 'bg-fill hover:bg-[var(--line)]'}`}>
-          <Icon name="comment" size={18} />{t('comments')}
+        {d.likes && <span className="btn hover:bg-[var(--control)] active:scale-100"><Icon name="like" size={16} />{new Intl.NumberFormat(language, { notation: 'compact' }).format(Number(d.likes))}</span>}
+        <button onClick={onComments} aria-pressed={comments} className="btn">
+          <Icon name="comment" size={16} className={comments ? 'text-accent' : ''} />{t('comments')}
         </button>
       </div>
       {comments && <div className="quiet-scroll -mr-2 min-h-0 flex-1 overflow-y-auto pr-2"><Comments key={id} videoId={id} /></div>}

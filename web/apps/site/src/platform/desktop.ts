@@ -1,25 +1,83 @@
-import { fetch as appFetch } from '@tauri-apps/plugin-http'
 import { emitTo, listen } from '@tauri-apps/api/event'
 import { invoke } from '@tauri-apps/api/core'
 import type { Transport } from '@capytube/youtube'
+import { piece } from '../shared/diagnostics'
 
 const FROM_YOUTUBE = /(^|\.)(youtube\.com|googleapis\.com)$/
+const VIDEO = /(^|\.)googlevideo\.com$/
+
+interface Head { status: number; statusText: string; url: string; headers: [string, string][] }
+let calls = 0
 
 /**
- * The app's own HTTP (Rust, not the web view): no browser rules in between, and calls to YouTube
- * say they come from youtube.com, as CapyTube Bridge makes them say on the web.
+ * The app's own HTTP (src-tauri/src/net.rs, not the web view): no browser rules in between, and
+ * calls to YouTube say they come from youtube.com, as CapyTube Bridge makes them say on the web.
  */
-const api: typeof fetch = (input, init) => {
-  const url = input instanceof Request ? input.url : String(input)
-  // Plain Headers keep Origin, Referer and User-Agent, which a Request would drop.
-  const headers = new Headers(input instanceof Request ? input.headers : undefined)
+const api: typeof fetch = async (input, init) => {
+  const request = new Request(input, init)
+  const { hostname } = new URL(request.url)
+  // Read from what was passed: a Request drops Origin, Referer and User-Agent.
+  const headers = new Headers(request.headers)
+  if (input instanceof Request) input.headers.forEach((value, key) => headers.set(key, value))
   new Headers(init?.headers).forEach((value, key) => headers.set(key, value))
-  if (FROM_YOUTUBE.test(new URL(url).hostname)) {
+  if (FROM_YOUTUBE.test(hostname)) {
     headers.set('Origin', 'https://www.youtube.com')
     headers.set('Referer', 'https://www.youtube.com/')
   }
   headers.set('User-Agent', navigator.userAgent)
-  return appFetch(input, { ...init, headers })
+  const video = VIDEO.test(hostname)
+  if (video) headers.set('Accept-Encoding', 'identity')
+  const body = request.body ? Array.from(new Uint8Array(await request.arrayBuffer())) : null
+
+  const { signal } = request
+  signal.throwIfAborted()
+  const id = ++calls
+  const close = () => void invoke('net_close', { id }).catch(() => {})
+  signal.addEventListener('abort', close, { once: true })
+  const from = performance.now()
+  let head: Head
+  try {
+    head = await invoke<Head>('net_open', { id, url: request.url, method: request.method, headers: [...headers], body })
+  } catch (error) {
+    signal.removeEventListener('abort', close)
+    throw signal.aborted ? signal.reason : new TypeError(String(error))
+  }
+  // Aborted while it was being opened: the close may have come before there was a call to close.
+  if (signal.aborted) {
+    close()
+    throw signal.reason
+  }
+  const first = performance.now() - from
+  let bytes = 0
+  const done = () => {
+    signal.removeEventListener('abort', close)
+    if (video && bytes) piece(first, performance.now() - from, bytes)
+  }
+  const stream = new ReadableStream<Uint8Array<ArrayBuffer>>({
+    async pull(controller) {
+      try {
+        const chunk = new Uint8Array(await invoke<ArrayBuffer>('net_read', { id }))
+        if (chunk.byteLength) {
+          bytes += chunk.byteLength
+          return controller.enqueue(chunk)
+        }
+        done()
+        controller.close()
+      } catch (error) {
+        done()
+        controller.error(signal.aborted ? signal.reason : new TypeError(String(error)))
+      }
+    },
+    cancel() {
+      done()
+      close()
+    },
+  }, { highWaterMark: 0 })
+  const empty = [204, 205, 304].includes(head.status) || request.method === 'HEAD'
+  if (empty) { done(); close() }
+  const response = new Response(empty ? null : stream, { status: head.status, statusText: head.statusText, headers: head.headers })
+  Object.defineProperty(response, 'url', { value: head.url })
+  return response
 }
 
 interface Minted { id: string; ok: boolean; tokens?: string[]; error?: string }

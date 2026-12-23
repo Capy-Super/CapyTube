@@ -1,15 +1,19 @@
 import { useQuery } from '@tanstack/react-query'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Chapter, Video } from '@capytube/core'
+import { clock, type Chapter, type Storyboard, type Video } from '@capytube/core'
+import type { Playback } from '@capytube/youtube/playback'
 import { segments as sponsorSegments, type Segment, type SegmentCategory } from '@capytube/youtube'
 import { useT, type Key } from '../../i18n'
 import { Icon } from '../../ui/Icon'
 import { Controls } from './Controls'
 import { useMedia } from './useMedia'
+import { useMediaSession } from './useMediaSession'
 import { usePlayback } from './usePlayback'
 import { captions, control } from './video'
 import { useSettings } from '../../settings/store'
+import { usePositions } from '../../library/positions'
 
+const NONE: Segment[] = []
 const CATEGORY: Record<SegmentCategory, Key> = {
   sponsor: 'catSponsor', selfpromo: 'catSelfpromo', interaction: 'catInteraction', intro: 'catIntro',
   outro: 'catOutro', preview: 'catPreview', music_offtopic: 'catMusic', filler: 'catFiller',
@@ -19,9 +23,14 @@ const CATEGORY: Record<SegmentCategory, Key> = {
  * The video with CapyTube's controls: SABR playback, sponsor segments skipped, YouTube's keyboard
  * shortcuts, controls that step aside while the video plays.
  */
-export function Player({ videoId, start, chapters, theatre, onTheatre, next, onNext, short = false }: {
+export function Player({ videoId, about, start, resumed = false, storyboard, chapters, theatre, onTheatre, next, onNext, short = false }: {
   videoId: string
+  /** Its title and channel, once known, for Windows' media panel. */
+  about?: Video
   start?: number
+  /** [start] is where it was left last time; the viewer is told. */
+  resumed?: boolean
+  storyboard?: Storyboard
   chapters: Chapter[]
   theatre: boolean
   onTheatre(): void
@@ -36,10 +45,14 @@ export function Player({ videoId, start, chapters, theatre, onTheatre, next, onN
   const element = useRef<HTMLVideoElement>(null)
   // The element as state too, for the controls: refs are not read while rendering.
   const [video, setVideo] = useState<HTMLVideoElement | null>(null)
-  const { playback, failure } = usePlayback(element, videoId, start)
+  const { playback, failure, loading, retry } = usePlayback(element, videoId, start)
   const audioOnly = useSettings((s) => s.audioOnly)
-  const { sponsorBlock, sponsorCategories, speed, quality, captionsAlways, exitFullscreenAtEnd, seekStep } = useSettings()
-  const media = useMedia(element)
+  const sponsorBlock = useSettings((s) => s.sponsorBlock)
+  const sponsorCategories = useSettings((s) => s.sponsorCategories)
+  const exitFullscreenAtEnd = useSettings((s) => s.exitFullscreenAtEnd)
+  const seekStep = useSettings((s) => s.seekStep)
+  const seen = useMedia(element)
+  const media = { ...seen, waiting: seen.waiting || loading }
   const [loop, setLoop] = useState(false)
   /** When to pause: a time (ms since 1970), "end" of this video, or never. */
   const [sleep, setSleep] = useState<number | 'end' | null>(null)
@@ -49,7 +62,7 @@ export function Player({ videoId, start, chapters, theatre, onTheatre, next, onN
   const [notice, setNotice] = useState<string | null>(null)
   const idle = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  const { data: segments = [] } = useQuery({
+  const { data: segments = NONE } = useQuery({
     queryKey: ['sponsor', videoId, sponsorCategories],
     queryFn: () => sponsorSegments(videoId, sponsorCategories),
     enabled: sponsorBlock && sponsorCategories.length > 0,
@@ -62,13 +75,42 @@ export function Player({ videoId, start, chapters, theatre, onTheatre, next, onN
     const video = element.current
     const player = playback?.player
     if (!video || !player) return
+    const { speed, quality, captionsAlways } = useSettings.getState()
     video.playbackRate = speed
     if (quality > 0) {
       const fit = player.getVariantTracks().filter((v) => (v.height ?? 0) <= quality).sort((a, b) => (b.height ?? 0) - (a.height ?? 0) || b.bandwidth - a.bandwidth)[0]
       if (fit) { player.configure({ abr: { enabled: false } }); player.selectVariantTrack(fit, true) }
     }
     if (captionsAlways) captions.show(player, captions.preferred(player))
-  }, [playback]) // eslint-disable-line react-hooks/exhaustive-deps -- only when a new video starts
+  }, [playback])
+
+  useMediaSession(video, about, seekStep, onNext)
+
+  // The volume is the viewer's, not the video's: it stays from one to the next and after closing the app.
+  useEffect(() => {
+    const video = element.current
+    if (!video) return
+    const [level, muted] = JSON.parse(localStorage.getItem('capytube-volume') ?? '[1,false]') as [number, boolean]
+    video.volume = level
+    video.muted = muted
+    const save = () => localStorage.setItem('capytube-volume', JSON.stringify([video.volume, video.muted]))
+    video.addEventListener('volumechange', save)
+    return () => video.removeEventListener('volumechange', save)
+  }, [])
+
+  // Where it was left, every few seconds and on leaving; not for Shorts, live streams or a paused history.
+  useEffect(() => {
+    if (!video || !playback || short) return
+    let last = 0
+    const save = () => {
+      if (Math.abs(video.currentTime - last) < 5 || !Number.isFinite(video.duration) || playback.player.isLive() || useSettings.getState().incognito) return
+      last = video.currentTime
+      usePositions.getState().save(videoId, last, video.duration)
+    }
+    const events = ['timeupdate', 'pause', 'ended'] as const
+    events.forEach((name) => video.addEventListener(name, save))
+    return () => events.forEach((name) => video.removeEventListener(name, save))
+  }, [video, playback, videoId, short])
 
   // A timestamp pressed in the description or a comment.
   useEffect(() => {
@@ -104,13 +146,23 @@ export function Player({ videoId, start, chapters, theatre, onTheatre, next, onN
   useEffect(() => skipped.current.clear(), [videoId])
   useEffect(() => {
     const video = element.current
-    if (!video || !media.playing) return
-    const segment = segments.find((s: Segment) => media.time >= s.start && media.time < s.end - 0.5 && !skipped.current.has(s.start))
-    if (!segment) return
-    skipped.current.add(segment.start)
-    control.seek(video, segment.end)
-    setNotice(t('skipped', t(CATEGORY[segment.category])))
-  }, [media.time, media.playing, segments, t])
+    if (!video || segments.length === 0) return
+    const look = () => {
+      const now = video.currentTime
+      const segment = video.paused ? undefined : segments.find((s) => now >= s.start && now < s.end - 0.5 && !skipped.current.has(s.start))
+      if (!segment) return
+      skipped.current.add(segment.start)
+      control.seek(video, segment.end)
+      setNotice(t('skipped', t(CATEGORY[segment.category])))
+    }
+    video.addEventListener('timeupdate', look)
+    return () => video.removeEventListener('timeupdate', look)
+  }, [segments, t])
+  const [told, setTold] = useState<Playback | null>(null)
+  if (playback && playback !== told) {
+    setTold(playback)
+    if (resumed && start && !told) setNotice(t('resumed', clock(start)))
+  }
   useEffect(() => {
     if (!notice) return
     const timer = setTimeout(() => setNotice(null), 3000)
@@ -122,7 +174,15 @@ export function Player({ videoId, start, chapters, theatre, onTheatre, next, onN
     clearTimeout(idle.current)
     idle.current = setTimeout(() => setActive(false), 2500)
   }, [])
-  useEffect(() => () => clearTimeout(idle.current), [])
+  // Counts from the start of playing too: the pointer may never move over a video just opened.
+  useEffect(() => {
+    if (media.playing) idle.current = setTimeout(() => setActive(false), 2500)
+    return () => clearTimeout(idle.current)
+  }, [media.playing])
+  const leave = () => {
+    clearTimeout(idle.current)
+    setActive(false)
+  }
 
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen()
@@ -153,6 +213,12 @@ export function Player({ videoId, start, chapters, theatre, onTheatre, next, onN
         case 'l': case 'L': by(seekStep); break
         case 'ArrowLeft': if (target.closest('[role=slider]')) return; by(-5); break
         case 'ArrowRight': if (target.closest('[role=slider]')) return; by(5); break
+        case 'ArrowUp': case 'ArrowDown': {
+          if (short) return
+          control.volume(video, Math.min(1, Math.max(0, Math.round((video.muted ? 0 : video.volume) * 20 + (e.key === 'ArrowUp' ? 1 : -1)) / 20)))
+          setNotice(t('volumeIs', Math.round(video.volume * 100)))
+          break
+        }
         case 'f': case 'F': toggleFullscreen(); break
         case 'm': case 'M': control.mute(video); break
         case 't': case 'T': onTheatre(); break
@@ -163,6 +229,7 @@ export function Player({ videoId, start, chapters, theatre, onTheatre, next, onN
           captions.show(player, captions.shown(player) ? null : captions.preferred(player))
           break
         }
+        case 'Tab': wake(); return
         default:
           if (/^[0-9]$/.test(e.key) && video.duration) control.seek(video, (Number(e.key) / 10) * video.duration)
           else return
@@ -172,35 +239,38 @@ export function Player({ videoId, start, chapters, theatre, onTheatre, next, onN
     }
     window.addEventListener('keydown', keys)
     return () => window.removeEventListener('keydown', keys)
-  }, [playback, toggleFullscreen, onTheatre, wake, seekStep])
+  }, [playback, toggleFullscreen, onTheatre, wake, seekStep, short, t])
 
   const showControls = active || !media.playing || menuOpen
   return (
-    <div ref={box} onPointerMove={wake} onPointerDown={wake} onAnimationEnd={(e) => e.target === e.currentTarget && setSettle('')}
-      className={`${settle} group/player relative w-full overflow-hidden bg-black ${fullscreen ? 'h-dvh' : short ? 'aspect-[9/16] rounded-2xl' : 'aspect-video rounded-xl'} transition-[border-radius] duration-300 ${showControls ? '' : 'cursor-none'}`}>
+    <div ref={box} onPointerMove={wake} onPointerDown={wake} onPointerLeave={leave} onAnimationEnd={(e) => e.target === e.currentTarget && setSettle('')}
+      className={`${settle} group/player relative w-full overflow-hidden bg-black ${fullscreen ? 'h-dvh' : short ? 'aspect-[9/16] rounded-3xl' : 'aspect-video rounded-3xl'} transition-[border-radius] duration-300 ${showControls ? '' : 'cursor-none'}`}>
       <video ref={(el) => { element.current = el; setVideo(el) }} playsInline className="capy-video size-full" onClick={() => video && control.toggle(video)}
         onDoubleClick={toggleFullscreen} />
+      {/* The picture of the video until it moves, instead of black. */}
+      {loading && !failure && !audioOnly && <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" className="pointer-events-none absolute inset-0 size-full object-cover" />}
       {audioOnly && !failure && <AudioOnly videoId={videoId} playing={media.playing} label={t('audioOnly')} />}
       {media.waiting && !failure && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center">
-          <div className="size-12 animate-spin rounded-full border-[3px] border-white/25 border-t-[var(--tangerine)]" />
+          <div className="size-12 animate-spin rounded-full border-[3px] border-white/20 border-t-white/90" />
         </div>
       )}
       <Captions video={video} lifted={showControls} />
       {counting && next && onNext && <UpNext video={next} onPlay={onNext} label={t('upNext')} cancel={t('cancel')} />}
       {!media.playing && !media.waiting && !failure && !counting && (
         <button onClick={() => void element.current?.play()} aria-label={t('play')}
-          className="press absolute left-1/2 top-1/2 grid size-18 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black/35 text-white backdrop-blur-xl">
-          <Icon name="play" solid size={34} />
+          className="glass-video press absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl">
+          <Icon name="play" solid size={32} />
         </button>
       )}
       {failure && (
-        <p className="absolute inset-0 grid place-items-center p-6 text-center text-[15px] text-white/85">
-          {failure.reason ? t('playErrorReason', failure.reason) : t('playError')}
-        </p>
+        <div role="alert" className="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center text-[15px] text-white/85">
+          <p>{failure.reason ? t('playErrorReason', failure.reason) : t(failure.lost ? 'playLost' : 'playError')}</p>
+          <button data-retry onClick={retry} className="btn bg-white text-black hover:bg-white/85">{t('retry')}</button>
+        </div>
       )}
-      {notice && <p role="status" className="absolute left-4 top-4 rounded-full bg-black/55 px-4 py-2 text-[13px] font-semibold text-white backdrop-blur-xl">{notice}</p>}
-      <Controls video={video} playback={playback} media={media} chapters={chapters} segments={segments}
+      {notice && <p role="status" className="glass-video pop-in absolute left-3 top-3 rounded-lg px-3 py-1.5 text-[13px] font-semibold">{notice}</p>}
+      <Controls video={video} playback={playback} media={media} chapters={chapters} segments={segments} storyboard={storyboard}
         fullscreen={fullscreen} theatre={theatre} visible={showControls && !counting} onFullscreen={toggleFullscreen} onTheatre={onTheatre} onMenu={setMenuOpen}
         loop={loop} onLoop={() => setLoop(!loop)} sleep={sleep} onSleep={setSleep} short={short} onNext={next && onNext} />
     </div>
@@ -231,7 +301,7 @@ function Captions({ video, lifted }: { video: HTMLVideoElement | null; lifted: b
   }, [video])
   if (!text) return null
   return (
-    <div className={`pointer-events-none absolute inset-x-0 flex justify-center px-[8%] transition-[bottom] duration-300 ${lifted ? 'bottom-24' : 'bottom-[6%]'}`}>
+    <div className={`pointer-events-none absolute inset-x-0 flex justify-center px-[8%] transition-[bottom] duration-300 ${lifted ? 'bottom-28' : 'bottom-[6%]'}`}>
       <p className="whitespace-pre-line rounded-lg bg-black/70 px-3 py-1 text-center text-[clamp(15px,2vw,30px)] font-semibold leading-snug text-white">{text}</p>
     </div>
   )
@@ -249,8 +319,8 @@ function UpNext({ video, onPlay, label, cancel }: { video: Video; onPlay(): void
   }, [left, stopped, onPlay])
   if (stopped) return null
   return (
-    <div className="absolute inset-0 grid place-items-center bg-black/55 backdrop-blur-md">
-      <div className="flex w-[380px] flex-col gap-3 text-white">
+    <div className="absolute inset-0 grid place-items-center bg-black/45">
+      <div className="glass-video pop-in flex w-[400px] flex-col gap-3 rounded-3xl p-4">
         <p className="text-[13px] font-semibold text-white/70">{label} · {left}</p>
         <button onClick={onPlay} className="press flex gap-3 rounded-2xl text-left">
           <span className="relative w-40 shrink-0 overflow-hidden rounded-xl">
@@ -263,8 +333,8 @@ function UpNext({ video, onPlay, label, cancel }: { video: Video; onPlay(): void
           </span>
         </button>
         <div className="flex gap-2">
-          <button onClick={() => setStopped(true)} className="press h-9 flex-1 rounded-full bg-white/15 text-[13.5px] font-semibold hover:bg-white/25">{cancel}</button>
-          <button onClick={onPlay} className="press h-9 flex-1 rounded-full bg-white text-[13.5px] font-semibold text-black">{label}</button>
+          <button onClick={() => setStopped(true)} className="btn flex-1 bg-white/15 hover:bg-white/25">{cancel}</button>
+          <button onClick={onPlay} className="btn flex-1 bg-white text-black hover:bg-white/85">{label}</button>
         </div>
       </div>
     </div>
@@ -294,7 +364,7 @@ function AudioOnly({ videoId, playing, label }: { videoId: string; playing: bool
           <div className="vinyl-sheen absolute inset-0 rounded-full" />
         </div>
       </div>
-      <div className="absolute top-[6%] flex items-center gap-2.5 rounded-full bg-black/40 px-4 py-2 text-[13px] font-semibold text-white backdrop-blur-xl">
+      <div className="glass-video absolute top-[6%] flex items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] font-semibold">
         <Icon name="headphones" size={16} className="text-[var(--tangerine)]" />{label}
       </div>
     </div>
