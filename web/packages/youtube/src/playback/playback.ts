@@ -5,6 +5,7 @@ import { buildSabrFormat } from 'googlevideo/utils'
 import { createColdStartToken } from 'bgutils-js/webpo'
 import type { YouTube } from '../client'
 import { ShakaPlayerAdapter } from './ShakaPlayerAdapter'
+import { ownSound } from './formats'
 import { retryAfter, StallWatch } from './recovery'
 
 /**
@@ -172,9 +173,7 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
       if (n) live = live.replace(`/n/${n}`, `/n/${new URL(await innertube.session.player!.decipher(`https://www.youtube.com/?n=${n}`)).searchParams.get('n')}`)
       await player.load(live)
     } else {
-      // An account is offered each sound three times under one id: as made, with even loudness, with
-      // louder voices. Taken for one another, the sound counts as already sent and never comes.
-      streaming.adaptive_formats = streaming.adaptive_formats.filter((format) => !format.is_drc && !format.is_vb)
+      streaming.adaptive_formats = ownSound(streaming.adaptive_formats)
       adapter.setStreamingURL(await innertube.session.player!.decipher(streaming.server_abr_streaming_url))
       adapter.setUstreamerConfig(info.player_config?.media_common_config.media_ustreamer_request_config?.video_playback_ustreamer_config)
       adapter.setServerAbrFormats(streaming.adaptive_formats.map(buildSabrFormat))
