@@ -3,306 +3,202 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CapyTube — xem YouTube yên tĩnh, không quảng cáo</title>
+  <title>CapyTube · xem YouTube yên tĩnh, không quảng cáo</title>
   <meta name="description" content="CapyTube: ứng dụng xem YouTube không quảng cáo cho Windows và Android. Tự bỏ qua đoạn tài trợ, chỉ nghe với đĩa nhạc xoay, đăng nhập tài khoản của bạn. Miễn phí, mã nguồn mở.">
-  <meta property="og:title" content="CapyTube — YouTube, phiên bản yên tĩnh">
+  <meta property="og:title" content="CapyTube · YouTube, phiên bản yên tĩnh">
   <meta property="og:description" content="Không quảng cáo, không đoạn tài trợ. Cho Windows và Android. Miễn phí, mã nguồn mở.">
-  <meta property="og:image" content="logo.svg">
-  <meta name="theme-color" content="#faf7f4">
+  <meta property="og:image" content="https://capy-super.github.io/CapyTube/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7b98a">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'</script>
 </head>
 <body>
   <a class="skip" href="#download" data-en="Skip to download">Đi tới phần tải về</a>
 
   <header class="top">
-    <a class="brand" href="#" aria-label="CapyTube">
-      <img src="logo.svg" alt="" width="34" height="34">
-      <span>CapyTube</span>
-    </a>
+    <a class="brand" href="#" aria-label="CapyTube"><img src="logo.svg" alt="" width="32" height="32"><span>CapyTube</span></a>
     <nav aria-label="Trang" data-en-label="Page">
       <a href="#features" data-en="Features">Tính năng</a>
       <a href="#download" data-en="Download">Tải về</a>
-      <a href="#guide" data-en="Install guide">Hướng dẫn</a>
-      <a href="#faq" data-en="Questions">Hỏi đáp</a>
+      <a href="#guide" data-en="Install">Cách cài</a>
+      <a href="changelog.html" data-en="Changelog">Có gì mới</a>
     </nav>
-    <div class="top-end">
-      <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-set-lang="vi" lang="vi">VI</button><button type="button" data-set-lang="en" lang="en">EN</button></div>
-      <a class="gh" href="https://github.com/Capy-Super/CapyTube" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-      </a>
-    </div>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-set-lang="vi" lang="vi">VI</button><button type="button" data-set-lang="en" lang="en">EN</button></div>
   </header>
 
   <main>
-    <!-- Hero: the promise on the left, the app itself on the right. -->
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow" data-en="For Windows and Android · free · open source">Cho Windows và Android · miễn phí · mã nguồn mở</p>
-        <h1 data-en-html="YouTube,<br><em>the quiet way.</em>">YouTube,<br><em>phiên bản<br>yên tĩnh.</em></h1>
-        <p class="lede" data-en="No ads, no sponsor segments, no noise. Just the videos you came for, in a calm window that feels made for your computer.">Không quảng cáo, không đoạn tài trợ, không ồn ào. Chỉ còn video bạn muốn xem, trong một cửa sổ êm dịu như được làm riêng cho máy của bạn.</p>
-        <div class="cta">
-          <a class="btn primary" data-dl="windows" href="https://github.com/Capy-Super/CapyTube/releases/download/desktop-latest/CapyTube-Desktop-setup.exe">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg>
-            <span><b data-en="Download for Windows">Tải cho Windows</b><small data-meta="windows" data-en="Windows 10 / 11 · 64-bit">Windows 10 / 11 · 64-bit</small></span>
+    <!-- The hot spring: a 3D scene behind the first two screens (scene.js). Scrolling goes under water. -->
+    <div class="pool">
+      <div class="pool-stage" aria-hidden="true"><canvas></canvas><img class="pool-still" src="capy.svg" alt=""></div>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <h1 data-en-html="<span><i>YouTube,</i></span> <span><i>the quiet</i></span> <span><i>way.</i></span>"><span><i>YouTube,</i></span> <span><i>phiên bản</i></span> <span><i>yên tĩnh.</i></span></h1>
+          <p class="lede" data-en="No ads, no sponsor segments. Just the videos you came for, as calm as a soak in a hot spring.">Không quảng cáo, không đoạn tài trợ. Chỉ còn video bạn muốn xem, thư thái như ngâm mình trong suối nước nóng.</p>
+          <div class="cta">
+            <a class="btn main" data-dl="windows" href="https://github.com/Capy-Super/CapyTube/releases/download/desktop-latest/CapyTube-Desktop-setup.exe">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg>
+              <span><b data-en="Download for Windows">Tải cho Windows</b><small data-meta="windows">Windows 10 / 11 · 64-bit</small></span>
+            </a>
+            <a class="btn" data-dl="android" href="https://github.com/Capy-Super/CapyTube/releases/latest">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+              <span><b data-en="Get it for Android">Tải cho Android</b><small data-meta="android">Android 11+</small></span>
+            </a>
+          </div>
+        </div>
+        <!-- The app's own seek bar, moving the sun instead of a video. -->
+        <div class="seek">
+          <output data-now>17:32</output>
+          <div class="seek-bar"><span class="seek-wave"></span><input type="range" min="0" max="1000" value="660" aria-label="Giờ trong ngày" data-en-label="Time of day"></div>
+          <span data-en="drag to change the time of day">kéo để đổi giờ trong ngày</span>
+        </div>
+      </section>
+
+      <section class="gone" aria-labelledby="gone-title">
+        <h2 id="gone-title" data-en="Left on the shore">Để lại trên bờ</h2>
+        <ul>
+          <li><s data-en="Ads">Quảng cáo</s></li>
+          <li><s data-en="Sponsor segments">Đoạn tài trợ</s></li>
+          <li><s data-en="“Don't forget to subscribe!”">“Nhớ đăng ký kênh!”</s></li>
+          <li><s data-en="Clickbait">Từ khóa câu view</s></li>
+          <li><s>Shorts</s> <small data-en="if you like">nếu bạn muốn</small></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="shore">
+      <!-- The app, drawn: nobody else's videos in it. -->
+      <section class="app" aria-labelledby="app-title">
+        <h2 id="app-title" data-en-html="A window as still<br>as the water.">Một cửa sổ<br>lặng như mặt hồ.</h2>
+        <p class="aside" data-en="Your Home, your topics, your channels. Rest the pointer on a picture and its video plays, without a sound.">Trang chủ, chủ đề và kênh của riêng bạn. Dừng chuột trên ảnh là video tự phát, không một tiếng động.</p>
+        <div class="tilt" aria-hidden="true">
+          <div class="window">
+            <div class="w-side">
+              <p class="w-brand"><img src="logo.svg" alt="">CapyTube</p>
+              <p class="on" data-en="Home">Trang chủ</p><p>Shorts</p><p data-en="History">Lịch sử</p><p data-en="Playlists">Danh sách phát</p><p data-en="Watch later">Xem sau</p>
+              <p class="w-head" data-en="Subscriptions">Kênh đăng ký</p><p><i style="--c:#e9a05d"></i>Vườn Quýt</p><p><i style="--c:#5aa391"></i>Phin Chậm</p><p><i style="--c:#7a78c4"></i>Tàu Đêm</p><p><i style="--c:#d86d58"></i>Bếp Mưa</p>
+            </div>
+            <div class="w-main">
+              <div class="w-top"><span data-en="Search YouTube">Tìm trên YouTube</span><b><i></i><i></i><i></i></b></div>
+              <div class="w-tabs"><span data-en="All">Tất cả</span><span data-en="Music">Âm nhạc</span><span data-en="Live">Trực tiếp</span><span data-en="Cooking">Nấu ăn</span><span data-en="Travel">Du lịch</span><u></u></div>
+              <div class="w-grid"></div>
+              <svg class="w-cursor" viewBox="0 0 24 24" width="26" height="26"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z" fill="#fff" stroke="#10272a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features" aria-labelledby="features-title">
+        <h2 id="features-title" class="hidden" data-en="Features">Tính năng</h2>
+
+        <div class="feat hop">
+          <div><h3 data-en-html="Hops over<br>the sponsors.">Nhảy qua<br>đoạn tài trợ.</h3>
+            <p data-en="Parts marked by the SponsorBlock community are stepped over for you: sponsors, intros, reminders. You choose which.">Đoạn nào được cộng đồng SponsorBlock đánh dấu thì CapyTube tự nhảy qua: tài trợ, mở đầu, lời nhắc. Bạn chọn loại cần bỏ.</p></div>
+          <div class="track" aria-hidden="true"><span class="t-line"></span><span class="t-ad" data-en="sponsor">tài trợ</span><span class="t-ad two" data-en="reminder">lời nhắc</span><img src="capy.svg" alt=""></div>
+        </div>
+
+        <div class="feat spin">
+          <button type="button" class="deck" aria-pressed="true" aria-label="Dừng hoặc quay đĩa nhạc" data-en-label="Stop or turn the record"><span class="plate"><span class="ring" data-bars="60"></span><span class="disc"><img src="capy.svg" alt=""></span></span></button>
+          <div><h3 data-en-html="Picture off,<br>music on.">Tắt hình,<br>giữ nhạc.</h3>
+            <p data-en="Sound only saves most of your data, and a record turns with the music. Press it to stop.">Chỉ nghe giúp tiết kiệm phần lớn dữ liệu, còn đĩa nhạc thì xoay theo. Bấm vào đĩa để dừng.</p></div>
+        </div>
+
+        <div class="feat yours">
+          <div><h3 data-en="Your account, if you want.">Tài khoản của bạn, nếu muốn.</h3>
+            <p data-en="Sign in with Google for your own Home, subscriptions, history and playlists; like, comment and reply right in the app.">Đăng nhập Google để có Trang chủ, kênh đăng ký, lịch sử và danh sách phát của riêng bạn; thích, bình luận và trả lời ngay trong app.</p></div>
+          <div><h3 data-en="Nobody in between.">Không có ai ở giữa.</h3>
+            <p data-en="Videos come straight from YouTube to you. There is no CapyTube server: settings and sign-in stay on your device.">Video đi thẳng từ YouTube tới bạn. Không có máy chủ CapyTube nào: cài đặt và đăng nhập nằm trên máy bạn.</p></div>
+          <div><h3 data-en="Keys you already know.">Phím tắt bạn đã quen.</h3>
+            <p class="keys"><span class="k"><kbd>/</kbd><span data-en="search">tìm</span></span><span class="k"><kbd>K</kbd><span data-en="pause">dừng</span></span><span class="k"><kbd>J</kbd><kbd>L</kbd><span data-en="seek">tua</span></span><span class="k"><kbd>F</kbd><span data-en="full screen">toàn màn hình</span></span><span class="k"><kbd>T</kbd><span data-en="theatre">rạp hát</span></span><span class="k"><kbd>M</kbd><span data-en="mute">tắt tiếng</span></span><span class="k"><kbd>C</kbd><span data-en="subtitles">phụ đề</span></span></p></div>
+        </div>
+      </section>
+
+      <!-- Tickets to the bath. The newest files, read live from GitHub. -->
+      <section id="download" class="download" aria-labelledby="download-title">
+        <h2 id="download-title" data-en="Pick your ticket.">Chọn vé vào hồ.</h2>
+        <div class="tickets">
+          <a class="ticket" data-dl="windows" data-platform="windows" href="https://github.com/Capy-Super/CapyTube/releases/download/desktop-latest/CapyTube-Desktop-setup.exe">
+            <span class="t-body"><b>Windows</b><span data-en="Windows 10 and 11, 64-bit. Installs in seconds without administrator rights, then updates itself.">Windows 10 và 11, 64-bit. Cài trong vài giây, không cần quyền quản trị, rồi tự cập nhật.</span></span>
+            <span class="t-stub"><small data-meta="windows" data-en=".exe installer">Bộ cài .exe</small><strong data-en="Download">Tải về</strong></span>
           </a>
-          <a class="btn ghost" data-dl="android" href="https://github.com/Capy-Super/CapyTube/releases/latest">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-            <span><b data-en="Get it for Android">Tải cho Android</b><small data-meta="android" data-en="Android 11+ · via Capy Manager">Android 11+ · qua Capy Manager</small></span>
+          <a class="ticket green" data-dl="android" data-platform="android" href="https://github.com/Capy-Super/CapyTube/releases/latest">
+            <span class="t-body"><b>Android</b><span data-en="Android 11 and later. Get Capy Manager; it installs CapyTube and keeps it up to date.">Android 11 trở lên. Tải Capy Manager, app này cài CapyTube và lo phần cập nhật.</span></span>
+            <span class="t-stub"><small data-meta="android" data-en=".apk file">Tệp .apk</small><strong data-en="Download">Tải về</strong></span>
           </a>
         </div>
-        <p class="fine" data-en="No account needed. Sign in with Google only if you want your own Home and subscriptions.">Không cần tài khoản. Chỉ đăng nhập Google khi bạn muốn Trang chủ và kênh đăng ký của riêng mình.</p>
-      </div>
+        <p class="aside" data-en="Free and open source. No account needed.">Miễn phí, mã nguồn mở. Không cần tài khoản.</p>
+      </section>
 
-      <!-- The desktop app, drawn in CSS: nobody else's videos in it. -->
-      <div class="stage" aria-hidden="true">
-        <div class="window">
-          <div class="win-bar">
-            <span class="win-brand"><img src="logo.svg" alt="" width="18" height="18">CapyTube</span>
-            <span class="win-search"><i></i><span data-en="Search YouTube">Tìm trên YouTube</span></span>
-            <span class="win-buttons"><i></i><i></i><i></i></span>
-          </div>
-          <div class="win-body">
-            <div class="win-main">
-              <div class="player">
-                <div class="art"><span class="sun"></span><span class="hill h1"></span><span class="hill h2"></span></div>
-                <div class="caption" data-captions>phiên bản yên tĩnh</div>
-                <div class="controls">
-                  <span class="track"><span class="played"></span></span>
-                  <div class="ctl-row"><i class="pause"></i><i></i><i></i><span class="time" data-clock>1:24 / 3:48</span><span class="sp"></span><i></i><i class="gear"></i><i></i></div>
-                </div>
-                <div class="skip-chip" data-en="Skipped: sponsor">Đã bỏ qua: tài trợ</div>
-              </div>
-              <div class="lines"><span></span><span class="short"></span></div>
-            </div>
-            <div class="win-list">
-              <div class="row"><span class="thumb t1"></span><span class="txt"><i></i><i class="s"></i></span></div>
-              <div class="row"><span class="thumb t2"></span><span class="txt"><i></i><i class="s"></i></span></div>
-              <div class="row"><span class="thumb t3"></span><span class="txt"><i></i><i class="s"></i></span></div>
-              <div class="row"><span class="thumb t4"></span><span class="txt"><i></i><i class="s"></i></span></div>
-            </div>
+      <section id="guide" class="guide" aria-labelledby="guide-title">
+        <div class="guide-head">
+          <h2 id="guide-title" data-en-html="Two minutes<br>to install.">Hai phút<br>là cài xong.</h2>
+          <div class="tabs" role="tablist" aria-label="Nền tảng" data-en-label="Platform">
+            <button role="tab" id="tab-windows" aria-controls="guide-windows" aria-selected="true">Windows</button>
+            <button role="tab" id="tab-android" aria-controls="guide-android" aria-selected="false" tabindex="-1">Android</button>
           </div>
         </div>
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="vinyl-wrap phone-record">
-              <div class="ring" data-bars="48"></div>
-              <div class="vinyl"><div class="grooves"><img src="logo.svg" alt=""></div><div class="sheen"></div></div>
-            </div>
-            <p class="phone-label"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4.5 16v-3.5a7.5 7.5 0 0 1 15 0V16M4.5 14.5h2.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1zM19.5 14.5H17a1 1 0 0 0-1 1V19a1 1 0 0 0 1 1h1.5a1 1 0 0 0 1-1z"/></svg><span data-en="Sound only">Chỉ nghe</span></p>
-          </div>
+
+        <ol class="steps" id="guide-windows" role="tabpanel" aria-labelledby="tab-windows">
+          <li><h3 data-en="Download the installer">Tải bộ cài</h3>
+            <p data-en-html="Press <b>Download for Windows</b>. You get <code>CapyTube-Desktop-…-setup.exe</code>.">Bấm <b>Tải cho Windows</b>. Bạn sẽ nhận tệp <code>CapyTube-Desktop-…-setup.exe</code>.</p></li>
+          <li><h3 data-en="Let Windows run it">Cho phép Windows chạy</h3>
+            <p data-en-html="CapyTube is new, so Windows may show a blue box. Press <b>More info</b>, then <b>Run anyway</b>.">CapyTube còn mới nên Windows có thể hiện hộp xanh. Bấm <b>Thông tin thêm</b>, rồi <b>Vẫn chạy</b>.</p>
+            <div class="smartscreen" aria-hidden="true">
+              <p class="ss-title" data-en="Windows protected your PC">Windows đã bảo vệ PC của bạn</p>
+              <p class="ss-text" data-en="Microsoft Defender SmartScreen prevented an unrecognized app from starting.">Microsoft Defender SmartScreen đã ngăn một ứng dụng chưa được nhận diện khởi động.</p>
+              <span class="ss-link"><span data-en="More info">Thông tin thêm</span><em>1</em></span>
+              <span class="ss-buttons"><span class="ss-run"><span data-en="Run anyway">Vẫn chạy</span><em>2</em></span><span data-en="Don't run">Không chạy</span></span>
+            </div></li>
+          <li><h3 data-en="Open it">Mở lên là dùng</h3>
+            <p data-en="The installer finishes on its own and opens CapyTube. No administrator password is asked.">Bộ cài tự chạy xong và mở CapyTube. Không cần mật khẩu quản trị.</p></li>
+          <li><h3 data-en="Sign in, if you want">Đăng nhập, nếu muốn</h3>
+            <p data-en-html="Press <b>Sign in</b> at the bottom of the side list. Google's own page opens, and closes by itself when you are done.">Bấm <b>Đăng nhập</b> ở cuối thanh bên trái. Trang của chính Google mở ra, xong thì tự đóng.</p></li>
+          <li><h3 data-en="Updates come to you">Bản mới tự đến</h3>
+            <p data-en-html="A card appears in the corner: press <b>Update now</b>. You can also look in <b>Settings → About</b>.">Một thẻ nhỏ hiện ở góc: bấm <b>Cập nhật ngay</b>. Hoặc vào <b>Cài đặt → Giới thiệu</b>.</p></li>
+        </ol>
+
+        <ol class="steps" id="guide-android" role="tabpanel" aria-labelledby="tab-android" hidden>
+          <li><h3 data-en="Download Capy Manager">Tải Capy Manager</h3>
+            <p data-en-html="On your phone, open this page and press <b>Get it for Android</b>. It needs Android 11 or newer.">Mở trang này trên điện thoại và bấm <b>Tải cho Android</b>. Cần Android 11 trở lên.</p></li>
+          <li><h3 data-en="Allow the install">Cho phép cài đặt</h3>
+            <p data-en-html="Open the file. If Android asks, allow your browser to <b>install unknown apps</b>, go back and press <b>Install</b>.">Mở tệp vừa tải. Nếu Android hỏi, cho phép trình duyệt <b>cài ứng dụng không rõ nguồn</b>, rồi quay lại bấm <b>Cài đặt</b>.</p></li>
+          <li><h3 data-en="Press Install CapyTube">Bấm Cài CapyTube</h3>
+            <p data-en-html="Open Capy Manager and press <b>Install CapyTube</b>. It gets YouTube, patches it on your phone and installs it, with Capycro-G for signing in.">Mở Capy Manager và bấm <b>Cài CapyTube</b>. App tự tải YouTube, vá ngay trên điện thoại rồi cài, kèm Capycro-G để đăng nhập.</p></li>
+          <li><h3 data-en="Sign in with care">Đăng nhập cẩn thận</h3>
+            <p data-en="Signing in on Android is still experimental, so a spare Google account is the safer choice.">Đăng nhập trên Android vẫn đang thử nghiệm, nên dùng tài khoản Google phụ sẽ an toàn hơn.</p></li>
+        </ol>
+      </section>
+
+      <section id="faq" class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-en="Questions">Hỏi đáp</h2>
+        <div class="qa">
+          <details><summary data-en="Is CapyTube free?">CapyTube có miễn phí không?</summary>
+            <p data-en="Yes, completely. It is open source under the GPL-3.0 licence: anyone can read and check its code on GitHub.">Có, hoàn toàn miễn phí. Mã nguồn mở theo giấy phép GPL-3.0: ai cũng có thể đọc và kiểm tra trên GitHub.</p></details>
+          <details><summary data-en="Is it made by YouTube or Google?">Có phải ứng dụng của YouTube hay Google không?</summary>
+            <p data-en="No. CapyTube is an independent project, not affiliated with or endorsed by YouTube or Google.">Không. CapyTube là dự án độc lập, không liên kết hay được YouTube, Google bảo trợ.</p></details>
+          <details><summary data-en="Why does Windows warn me?">Sao Windows lại cảnh báo?</summary>
+            <p data-en="Windows warns about any app that is new and not yet known to it. The installer is the one published on CapyTube's GitHub; press More info, then Run anyway.">Windows cảnh báo mọi ứng dụng còn mới, chưa được nó biết đến. Bộ cài là tệp được phát hành trên GitHub của CapyTube; bấm Thông tin thêm rồi Vẫn chạy.</p></details>
+          <details><summary data-en="Where does my data go?">Dữ liệu của tôi đi đâu?</summary>
+            <p data-en="Videos come straight from YouTube to you. When you sign in, your sign-in is kept by the app on your computer and used only with YouTube.">Video đi thẳng từ YouTube tới bạn. Khi đăng nhập, phiên đăng nhập được app giữ trên máy bạn và chỉ dùng với YouTube.</p></details>
+          <details><summary data-en="How do I update?">Làm sao để cập nhật?</summary>
+            <p data-en="On Windows, CapyTube offers new versions itself. On Android, Capy Manager does it.">Trên Windows, CapyTube tự báo bản mới. Trên Android, Capy Manager lo việc đó.</p></details>
         </div>
-      </div>
-    </section>
-
-    <!-- What goes away. -->
-    <section class="gone reveal" aria-labelledby="gone-title">
-      <h2 id="gone-title" data-en="What CapyTube leaves out">Những thứ CapyTube bỏ đi</h2>
-      <ul>
-        <li data-en="Ads before and during videos">Quảng cáo trước và giữa video</li>
-        <li data-en="Sponsor segments">Đoạn quảng cáo tài trợ</li>
-        <li data-en="“Subscribe!” reminders">Lời nhắc “đăng ký kênh”</li>
-        <li data-en="Shorts, if you like">Shorts, nếu bạn muốn</li>
-        <li data-en="Channels you never want to see">Kênh bạn không muốn thấy</li>
-        <li data-en="Clickbait keywords">Từ khóa câu view</li>
-      </ul>
-    </section>
-
-    <!-- Features: one large, the rest around it. -->
-    <section id="features" class="features" aria-labelledby="features-title">
-      <header class="section-head reveal">
-        <p class="eyebrow" data-en="Made with care">Làm kỹ từng chi tiết</p>
-        <h2 id="features-title" data-en="Everything YouTube does, minus what gets in the way">Đủ mọi thứ của YouTube, trừ những gì làm phiền</h2>
-      </header>
-      <div class="bento">
-        <article class="tile tile-vinyl reveal">
-          <div class="vinyl-wrap" aria-hidden="true">
-            <div class="ring" data-bars="64"></div>
-            <div class="vinyl"><div class="grooves"><img src="logo.svg" alt=""></div><div class="sheen"></div></div>
-          </div>
-          <div>
-            <h3 data-en="Sound only, with a turning record">Chỉ nghe, với đĩa nhạc xoay</h3>
-            <p data-en="Turn the picture off and keep the music: it saves most of your data, and the record turns while it plays.">Tắt hình, giữ lại âm nhạc: tiết kiệm phần lớn dữ liệu, và đĩa nhạc xoay theo từng nhịp phát.</p>
-          </div>
-        </article>
-        <article class="tile reveal">
-          <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 7l5.5 5L13 17zM5.5 7 11 12l-5.5 5"/></svg></span>
-          <h3 data-en="Sponsors skipped">Tự bỏ qua đoạn tài trợ</h3>
-          <p data-en="Parts marked by the SponsorBlock community are stepped over for you. You choose which kinds.">Những đoạn được cộng đồng SponsorBlock đánh dấu sẽ tự được bỏ qua. Bạn chọn loại nào cần bỏ.</p>
-        </article>
-        <article class="tile reveal">
-          <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM5 19.5c.8-3.3 3.6-5.5 7-5.5s6.2 2.2 7 5.5"/></svg></span>
-          <h3 data-en="Your account, if you want">Tài khoản của bạn, nếu muốn</h3>
-          <p data-en="Sign in with Google for your Home, subscriptions, history, playlists, Watch later and liked videos.">Đăng nhập Google để có Trang chủ, kênh đăng ký, lịch sử, danh sách phát, Xem sau và video đã thích.</p>
-        </article>
-        <article class="tile tile-wide reveal">
-          <div class="mini-watch" aria-hidden="true"><span class="mw-player"></span><span class="mw-list"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <div>
-            <h3 data-en="The video stays put">Video đứng yên, danh sách lăn</h3>
-            <p data-en="Scroll the list beside the player and the video stays where it is. Theatre mode and full screen glide into place.">Lăn danh sách bên cạnh, video vẫn đứng yên. Chế độ rạp hát và toàn màn hình chuyển mượt mà.</p>
-          </div>
-        </article>
-        <article class="tile reveal">
-          <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 20 20"/></svg></span>
-          <h3 data-en="Search on glass">Tìm kiếm trên kính mờ</h3>
-          <p data-en="Press / and the page blurs behind a calm search field with your recent searches.">Bấm / là trang mờ đi sau ô tìm kiếm, kèm những gì bạn vừa tìm.</p>
-        </article>
-        <article class="tile reveal">
-          <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/></svg></span>
-          <h3 data-en="Updates itself">Tự cập nhật</h3>
-          <p data-en="When a new version is out, CapyTube tells you and installs it in a moment, right in the app.">Có bản mới, CapyTube báo ngay và cài trong chốc lát, ngay trong app.</p>
-        </article>
-        <article class="tile reveal">
-          <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.7 7 9 4-1.3 7-4.7 7-9V6zM9 12l2 2 4-4"/></svg></span>
-          <h3 data-en="Stays on your device">Riêng tư trên máy bạn</h3>
-          <p data-en="History, subscriptions and settings live on your device. No CapyTube server in between.">Lịch sử, kênh đăng ký và cài đặt nằm trên máy bạn. Không có máy chủ CapyTube nào ở giữa.</p>
-        </article>
-        <article class="tile reveal">
-          <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span>
-          <h3 data-en="Little things">Những điều nhỏ</h3>
-          <p data-en="Comments, dislikes, subtitles, sleep timer, loop, picture in picture, pure black, and keyboard shortcuts like YouTube's.">Bình luận, lượt không thích, phụ đề, hẹn giờ tắt, lặp lại, hình trong hình, nền đen tuyền, phím tắt như YouTube.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Download: the newest files, read live from GitHub. -->
-    <section id="download" class="download" aria-labelledby="download-title">
-      <header class="section-head reveal">
-        <p class="eyebrow" data-en="Always the newest version">Luôn là bản mới nhất</p>
-        <h2 id="download-title" data-en="Download CapyTube">Tải CapyTube</h2>
-      </header>
-      <div class="platforms">
-        <article class="platform reveal" data-platform="windows">
-          <div class="platform-head">
-            <span class="platform-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg></span>
-            <div><h3>CapyTube Desktop</h3><p class="version" data-version="windows" data-en="Windows 10 / 11 · 64-bit">Windows 10 / 11 · 64-bit</p></div>
-          </div>
-          <ul class="checks">
-            <li data-en="Installs in seconds, no administrator rights">Cài trong vài giây, không cần quyền quản trị</li>
-            <li data-en="Updates itself from inside the app">Tự cập nhật ngay trong app</li>
-            <li data-en="Sign in with Google (optional)">Đăng nhập Google (tùy chọn)</li>
-          </ul>
-          <a class="btn primary wide" data-dl="windows" href="https://github.com/Capy-Super/CapyTube/releases/download/desktop-latest/CapyTube-Desktop-setup.exe"><svg class="dl-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg><span><b data-en="Download for Windows">Tải cho Windows</b><small data-meta="windows" data-en=".exe installer">Bộ cài .exe</small></span></a>
-        </article>
-        <article class="platform reveal" data-platform="android">
-          <div class="platform-head">
-            <span class="platform-icon green"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></span>
-            <div><h3>CapyTube Android</h3><p class="version" data-version="android" data-en="Android 11+ · arm64">Android 11+ · arm64</p></div>
-          </div>
-          <ul class="checks">
-            <li data-en="Start with Capy Manager: it installs and updates the rest">Bắt đầu bằng Capy Manager: app này cài và cập nhật phần còn lại</li>
-            <li data-en="CapyTube, plus Capycro-G for signing in">CapyTube, cùng Capycro-G để đăng nhập</li>
-            <li data-en="Background play, picture in picture, gestures">Phát nền, hình trong hình, cử chỉ vuốt</li>
-          </ul>
-          <a class="btn primary wide" data-dl="android" href="https://github.com/Capy-Super/CapyTube/releases/latest"><svg class="dl-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg><span><b data-en="Download Capy Manager">Tải Capy Manager</b><small data-meta="android" data-en=".apk file">Tệp .apk</small></span></a>
-        </article>
-      </div>
-    </section>
-
-    <!-- Guide: step by step, with the one screen people get stuck on drawn out. -->
-    <section id="guide" class="guide" aria-labelledby="guide-title">
-      <header class="section-head reveal">
-        <p class="eyebrow" data-en="Two minutes">Chỉ hai phút</p>
-        <h2 id="guide-title" data-en="How to install">Cách cài đặt</h2>
-      </header>
-      <div class="tabs reveal" role="tablist" aria-label="Nền tảng" data-en-label="Platform">
-        <button role="tab" id="tab-windows" aria-controls="guide-windows" aria-selected="true">Windows</button>
-        <button role="tab" id="tab-android" aria-controls="guide-android" aria-selected="false" tabindex="-1">Android</button>
-      </div>
-
-      <ol class="steps" id="guide-windows" role="tabpanel" aria-labelledby="tab-windows">
-        <li class="reveal">
-          <h3 data-en="Download the installer">Tải bộ cài</h3>
-          <p data-en-html="Press <b>Download for Windows</b> above. You get <code>CapyTube-Desktop-…-setup.exe</code>.">Bấm <b>Tải cho Windows</b> ở trên. Bạn sẽ nhận tệp <code>CapyTube-Desktop-…-setup.exe</code>.</p>
-        </li>
-        <li class="reveal">
-          <h3 data-en="Let Windows run it">Cho phép Windows chạy</h3>
-          <p data-en-html="CapyTube is new, so Windows may show a blue <b>“Windows protected your PC”</b> box. Press <b>More info</b>, then <b>Run anyway</b>.">CapyTube còn mới nên Windows có thể hiện hộp xanh <b>“Windows đã bảo vệ PC của bạn”</b>. Bấm <b>Thông tin thêm</b>, rồi <b>Vẫn chạy</b>.</p>
-          <div class="smartscreen" aria-hidden="true">
-            <p class="ss-title" data-en="Windows protected your PC">Windows đã bảo vệ PC của bạn</p>
-            <p class="ss-text" data-en="Microsoft Defender SmartScreen prevented an unrecognized app from starting.">Microsoft Defender SmartScreen đã ngăn một ứng dụng chưa được nhận diện khởi động.</p>
-            <span class="ss-link"><span data-en="More info">Thông tin thêm</span><em>1</em></span>
-            <span class="ss-buttons"><span class="ss-run"><span data-en="Run anyway">Vẫn chạy</span><em>2</em></span><span data-en="Don't run">Không chạy</span></span>
-          </div>
-        </li>
-        <li class="reveal">
-          <h3 data-en="Install and open">Cài và mở</h3>
-          <p data-en="The installer finishes on its own and opens CapyTube. No administrator password is asked.">Bộ cài tự chạy xong và mở CapyTube. Không cần mật khẩu quản trị.</p>
-          <div class="mock installer" aria-hidden="true">
-            <div class="mock-bar"><img src="logo.svg" alt=""><span data-en="CapyTube Setup">Cài đặt CapyTube</span></div>
-            <p class="mock-line" data-en="Installing CapyTube…">Đang cài CapyTube…</p>
-            <div class="progress"><span></span></div>
-          </div>
-        </li>
-        <li class="reveal">
-          <h3 data-en="Sign in, if you want">Đăng nhập, nếu muốn</h3>
-          <p data-en-html="Press <b>Sign in</b> at the bottom of the side list. Google's own page opens; after you sign in it closes by itself.">Bấm <b>Đăng nhập</b> ở cuối thanh bên trái. Trang đăng nhập của chính Google mở ra; đăng nhập xong nó tự đóng.</p>
-        </li>
-        <li class="reveal">
-          <h3 data-en="Updates come to you">Cập nhật tự đến</h3>
-          <p data-en-html="When a new version is out, a card appears in the corner: press <b>Update now</b>. You can also look in <b>Settings → About</b>.">Có bản mới, một thẻ nhỏ hiện ở góc: bấm <b>Cập nhật ngay</b>. Bạn cũng có thể vào <b>Cài đặt → Giới thiệu</b>.</p>
-          <div class="mock update" aria-hidden="true">
-            <img src="logo.svg" alt="">
-            <div><b data-en="CapyTube 0.2.0 is out">Đã có CapyTube 0.2.0</b><span data-en="New features and fixes, installed in a moment.">Tính năng mới và bản sửa lỗi, cài trong chốc lát.</span></div>
-            <span class="mock-btn" data-en="Update now">Cập nhật ngay</span>
-          </div>
-        </li>
-      </ol>
-
-      <ol class="steps" id="guide-android" role="tabpanel" aria-labelledby="tab-android" hidden>
-        <li class="reveal">
-          <h3 data-en="Download Capy Manager">Tải Capy Manager</h3>
-          <p data-en-html="On your phone, open this page and press <b>Download Capy Manager</b>. It needs Android 11 or newer.">Mở trang này trên điện thoại và bấm <b>Tải Capy Manager</b>. Cần Android 11 trở lên.</p>
-        </li>
-        <li class="reveal">
-          <h3 data-en="Allow the install">Cho phép cài đặt</h3>
-          <p data-en-html="Open the downloaded file. If Android asks, allow your browser to <b>install unknown apps</b>, then go back and press <b>Install</b>.">Mở tệp vừa tải. Nếu Android hỏi, cho phép trình duyệt <b>cài ứng dụng không rõ nguồn</b>, rồi quay lại bấm <b>Cài đặt</b>.</p>
-          <div class="mock android-setting" aria-hidden="true">
-            <p class="mock-title" data-en="Install unknown apps">Cài ứng dụng không rõ nguồn</p>
-            <div class="mock-row"><span class="app-dot"></span><span data-en="Your browser">Trình duyệt của bạn</span></div>
-            <div class="mock-row"><span data-en="Allow from this source">Cho phép từ nguồn này</span><span class="switch on"></span></div>
-          </div>
-        </li>
-        <li class="reveal">
-          <h3 data-en="Install the rest from Capy Manager">Cài phần còn lại từ Capy Manager</h3>
-          <p data-en-html="Open Capy Manager and install <b>CapyTube</b>. To sign in, install <b>Capycro-G</b> too. Every update comes through Capy Manager.">Mở Capy Manager và cài <b>CapyTube</b>. Muốn đăng nhập thì cài thêm <b>Capycro-G</b>. Mọi bản cập nhật đều đến qua Capy Manager.</p>
-          <div class="mock manager" aria-hidden="true">
-            <p class="mock-title">Capy Manager</p>
-            <div class="mock-row"><img src="logo.svg" alt=""><span><b>CapyTube</b><small data-en="Watch YouTube, quietly">Xem YouTube yên tĩnh</small></span><span class="mock-btn" data-en="Install">Cài đặt</span></div>
-            <div class="mock-row"><span class="app-dot g"></span><span><b>Capycro-G</b><small data-en="For signing in">Để đăng nhập</small></span><span class="mock-btn ghost" data-en="Install">Cài đặt</span></div>
-          </div>
-        </li>
-        <li class="reveal">
-          <h3 data-en="Sign in (still experimental)">Đăng nhập (vẫn đang thử nghiệm)</h3>
-          <p data-en="Signing in on Android goes through Capycro-G. It is still experimental, so a spare Google account is the safer choice.">Đăng nhập trên Android đi qua Capycro-G. Phần này vẫn đang thử nghiệm, nên dùng một tài khoản Google phụ sẽ an toàn hơn.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section id="faq" class="faq" aria-labelledby="faq-title">
-      <header class="section-head reveal"><h2 id="faq-title" data-en="Questions">Hỏi đáp</h2></header>
-      <div class="qa">
-        <details class="reveal"><summary data-en="Is CapyTube free?">CapyTube có miễn phí không?</summary>
-          <p data-en="Yes, completely. It is open source under the GPL-3.0 licence: anyone can read and check its code on GitHub.">Có, hoàn toàn miễn phí. Mã nguồn mở theo giấy phép GPL-3.0: ai cũng có thể đọc và kiểm tra trên GitHub.</p></details>
-        <details class="reveal"><summary data-en="Is it made by YouTube or Google?">Có phải ứng dụng của YouTube hay Google không?</summary>
-          <p data-en="No. CapyTube is an independent project, not affiliated with or endorsed by YouTube or Google.">Không. CapyTube là dự án độc lập, không liên kết hay được YouTube, Google bảo trợ.</p></details>
-        <details class="reveal"><summary data-en="Why does Windows warn me?">Sao Windows lại cảnh báo?</summary>
-          <p data-en="Windows warns about any app that is new and not yet known to it. The installer is the one published on CapyTube's GitHub; press More info, then Run anyway.">Windows cảnh báo mọi ứng dụng còn mới, chưa được nó biết đến. Bộ cài là tệp được phát hành trên GitHub của CapyTube; bấm Thông tin thêm rồi Vẫn chạy.</p></details>
-        <details class="reveal"><summary data-en="Where does my data go?">Dữ liệu của tôi đi đâu?</summary>
-          <p data-en="Videos come straight from YouTube to you. Your history, subscriptions and settings stay on your device. When you sign in, your sign-in is kept by the app on your computer, never sent anywhere else.">Video đi thẳng từ YouTube tới bạn. Lịch sử, kênh đăng ký và cài đặt nằm trên thiết bị của bạn. Khi đăng nhập, phiên đăng nhập được app giữ trên máy của bạn, không gửi đi đâu khác.</p></details>
-        <details class="reveal"><summary data-en="How do I update?">Làm sao để cập nhật?</summary>
-          <p data-en="On Windows, CapyTube offers new versions itself. On Android, Capy Manager does it for all the Capy apps.">Trên Windows, CapyTube tự báo bản mới. Trên Android, Capy Manager cập nhật cho mọi app Capy.</p></details>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="foot">
-    <div class="foot-brand"><img src="logo.svg" alt="" width="28" height="28"><span>CapyTube</span></div>
-    <p data-en="CapyTube is an independent, open source project. It is not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.">CapyTube là dự án độc lập, mã nguồn mở, không liên kết với YouTube hay Google. YouTube là thương hiệu của Google LLC.</p>
-    <p><a href="https://github.com/Capy-Super/CapyTube">GitHub</a> · <a href="https://github.com/Capy-Super/CapyTube/blob/main/LICENSE">GPL-3.0</a></p>
+    <div class="foot-capy" aria-hidden="true"><img src="capy.svg" alt=""></div>
+    <div class="foot-water">
+      <p class="foot-name">CapyTube</p>
+      <p data-en="An independent, open source project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.">Dự án độc lập, mã nguồn mở, không liên kết với YouTube hay Google. YouTube là thương hiệu của Google LLC.</p>
+      <p><a href="https://github.com/Capy-Super/CapyTube">GitHub</a><a href="changelog.html" data-en="Changelog">Nhật ký thay đổi</a><a href="https://github.com/Capy-Super/CapyTube/blob/main/LICENSE">GPL-3.0</a></p>
+    </div>
   </footer>
 
   <div class="toast" role="status" aria-live="polite">

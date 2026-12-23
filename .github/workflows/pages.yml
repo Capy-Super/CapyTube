@@ -1,10 +1,11 @@
 name: Website
 
-# CapyTube's website (landing/): plain files, published to GitHub Pages as they are.
+# CapyTube's website (landing/): plain files, published to GitHub Pages. Its changelog page is made
+# from docs/releases, so new release notes publish the site again.
 on:
   push:
     branches: [main]
-    paths: ["landing/**", ".github/workflows/pages.yml"]
+    paths: ["landing/**", "docs/releases/**", ".github/scripts/changelog.mjs", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +25,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # the changelog's dates come from the history
+          filter: blob:none
+      - run: node .github/scripts/changelog.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

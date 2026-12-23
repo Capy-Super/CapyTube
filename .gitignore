@@ -24,3 +24,4 @@ web/apps/desktop/src-tauri/minter/
 web/apps/desktop/release/
 patches/morphe-signing.key
 capy-manager/app/src/main/assets/capycro-g.apk
+landing/changelog.json

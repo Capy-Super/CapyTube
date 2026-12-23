@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CapyTube · nhật ký thay đổi</title>
+  <meta name="description" content="Mọi bản phát hành của CapyTube cho Windows và Android: có gì mới, đã sửa gì.">
+  <meta property="og:title" content="CapyTube · nhật ký thay đổi">
+  <meta property="og:image" content="https://capy-super.github.io/CapyTube/og.jpg">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'</script>
+</head>
+<body class="log-page">
+  <a class="skip" href="#log" data-en="Skip to the changelog">Đi tới nhật ký</a>
+  <header class="top">
+    <a class="brand" href="./" aria-label="CapyTube"><img src="logo.svg" alt="" width="32" height="32"><span>CapyTube</span></a>
+    <nav aria-label="Trang" data-en-label="Page">
+      <a href="./#features" data-en="Features">Tính năng</a>
+      <a href="./#download" data-en="Download">Tải về</a>
+      <a href="./#guide" data-en="Install">Cách cài</a>
+      <a href="changelog.html" aria-current="page" data-en="Changelog">Có gì mới</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-set-lang="vi" lang="vi">VI</button><button type="button" data-set-lang="en" lang="en">EN</button></div>
+  </header>
+  <main class="shore">
+    <section class="log-head">
+      <h1 data-en-html="Changelog">Nhật ký<br>thay đổi</h1>
+      <div class="tabs filter" role="group" aria-label="Nền tảng" data-en-label="Platform"><button type="button" data-only="" aria-pressed="true" data-en="All">Tất cả</button><button type="button" data-only="windows" aria-pressed="false">Windows</button><button type="button" data-only="android" aria-pressed="false">Android</button></div>
+    </section>
+    <div id="log"><p><a href="https://github.com/Capy-Super/CapyTube/releases" data-en="See the releases on GitHub">Xem các bản phát hành trên GitHub</a></p></div>
+  </main>
+  <footer class="foot">
+    <div class="foot-capy" aria-hidden="true"><img src="capy.svg" alt=""></div>
+    <div class="foot-water">
+      <p class="foot-name">CapyTube</p>
+      <p><a href="./" data-en="Home">Trang chủ</a><a href="https://github.com/Capy-Super/CapyTube">GitHub</a><a href="https://github.com/Capy-Super/CapyTube/blob/main/LICENSE">GPL-3.0</a></p>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
