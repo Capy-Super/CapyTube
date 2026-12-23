@@ -14,6 +14,7 @@ import { useFiltered } from '../../ui/Cards'
 import { useLibrary } from '../../library/store'
 import { useSettings } from '../../settings/store'
 import { Comments } from './Comments'
+import { VideoRating } from './Rating'
 import { Player } from './Player'
 
 /**
@@ -82,7 +83,6 @@ export function ShortsPage() {
 function ShortInfo({ id, comments, onComments }: { id: string; comments: boolean; onComments(): void }) {
   const t = useT()
   const yt = useYouTube()
-  const language = useLanguage()
   const incognito = useSettings((s) => s.incognito)
   const watched = useLibrary((s) => s.watched)
   const info = useQuery({ queryKey: ['video', id, undefined], queryFn: () => details(yt, id) })
@@ -100,7 +100,7 @@ function ShortInfo({ id, comments, onComments }: { id: string; comments: boolean
         {d.video.channel.id && <SubscribeButton channel={{ id: d.video.channel.id, name: d.video.channel.name, avatar: d.video.channel.avatar }} />}
       </div>
       <div className="flex gap-2">
-        {d.likes && <span className="btn hover:bg-[var(--control)] active:scale-100"><Icon name="like" size={16} />{new Intl.NumberFormat(language, { notation: 'compact' }).format(Number(d.likes))}</span>}
+        <VideoRating details={d} />
         <button onClick={onComments} aria-pressed={comments} className="btn">
           <Icon name="comment" size={16} className={comments ? 'text-accent' : ''} />{t('comments')}
         </button>

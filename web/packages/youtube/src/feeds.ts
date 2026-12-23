@@ -1,8 +1,9 @@
-import type { FeedItem, GuideChannel, Page, Profile } from '@capytube/core'
+import { YT, type Innertube } from 'youtubei.js/web'
+import type { FeedItem, GuideChannel, HomePage, Page, Profile } from '@capytube/core'
 import { field, find, isNode, picture, text } from './nodes'
 import type { YouTube } from './client'
-import { toItems } from './mappers'
-import { pageOf } from './pages'
+import { toItem, toItems } from './mappers'
+import { nextPage, pageOf } from './pages'
 
 interface Continuable {
   has_continuation?: boolean
@@ -14,10 +15,104 @@ function paged(source: Continuable, items: (source: Continuable) => unknown): Pa
   return pageOf(found, source.has_continuation ? async () => paged(await source.getContinuation(), items) : undefined)
 }
 
-/** YouTube's own Home. Empty when nobody is signed in: YouTube asks those visitors to search first. */
-export async function home(yt: YouTube): Promise<Page<FeedItem>> {
-  const feed = await (await yt.innertube()).getHomeFeed()
-  return paged(feed as unknown as Continuable, (f) => (f as unknown as { contents?: { contents?: unknown } }).contents?.contents)
+interface HomeFeed extends Continuable {
+  filter_nodes?: { primary_filters?: Iterable<unknown> }
+  applyFilter(topic: string): Promise<HomeFeed>
+}
+
+/** The Home each session opened last: its topics lead on from there. */
+const opened = new WeakMap<object, HomeFeed>()
+
+/** The topics above Home, "All" first; what stands before it (making a feed with AI) is not a topic. */
+function topicsOf(feed: HomeFeed | undefined): string[] {
+  const chips = [...(feed?.filter_nodes?.primary_filters ?? [])]
+  return chips.slice(Math.max(0, chips.findIndex((chip) => field(chip, 'is_selected')))).flatMap((chip) => text(field(chip, 'text')) ?? [])
+}
+
+function homePage(feed: HomeFeed, topics: string[] = []): HomePage {
+  const grid = field(feed, 'contents')
+  const actions = field(feed, 'page', 'on_response_received_actions')
+  // A topic and every later page come as changes to the page: the topic's in two parts, chips and list.
+  const nodes = field(grid, 'type') === 'RichGrid' || !Array.isArray(actions) ? field(grid, 'contents') : actions.flatMap((action) => field(action, 'contents') ?? [])
+  const items: FeedItem[] = []
+  const shelves: HomePage['shelves'] = []
+  for (const node of Array.isArray(nodes) ? nodes : []) {
+    const shelf = field(node, 'content', 'type') === 'RichShelf' ? toItems(field(node, 'content', 'contents')) : []
+    if (shelf.length) shelves.push({ at: items.length, title: text(field(node, 'content', 'title')) ?? '', items: shelf })
+    // Anything else (advertisements, notices) is not a video.
+    else items.push(...[toItem(node)].flatMap((item) => item ?? []))
+  }
+  return { ...pageOf(items, feed.has_continuation ? async () => homePage((await feed.getContinuation()) as HomeFeed) : undefined), shelves, topics }
+}
+
+/**
+ * Home as youtube.com itself opens it, for the signed-in account: always with its rows of Shorts,
+ * which YouTube's API often leaves out. The API answers when the page cannot be read.
+ */
+async function openHome(yt: YouTube, tube: Innertube): Promise<HomeFeed> {
+  const cookie = tube.session?.logged_in ? await yt.transport.cookie?.() : undefined
+  if (cookie) {
+    try {
+      // persist_hl=0: the account's own language on YouTube stays as it is.
+      const page = await yt.transport.fetch(`https://www.youtube.com/?hl=${yt.language}&persist_hl=0`, { headers: { cookie, 'accept-language': yt.language } })
+      const data = /ytInitialData\s*=\s*(\{.+?\});<\/script>/s.exec(await page.text())?.[1]
+      const feed = data && (new YT.HomeFeed(tube.actions, { success: true, status_code: 200, data: JSON.parse(data) }) as unknown as HomeFeed)
+      if (feed && (field(feed, 'contents', 'contents', 'length') as number) > 1) return feed
+    } catch { /* The API is asked instead. */ }
+  }
+  return (await tube.getHomeFeed()) as unknown as HomeFeed
+}
+
+/** What Home has shown in each session. */
+const shown = new WeakMap<object, Set<string>>()
+
+/**
+ * YouTube repeats its answer for a while, so Home opened again would look the same. What was not
+ * shown yet comes first, from the pages after it when the first has too little that is new.
+ */
+async function fresh(session: object, first: HomePage): Promise<HomePage> {
+  let seen = shown.get(session) ?? new Set<string>()
+  const pages = [first]
+  const items = () => pages.flatMap((page) => page.items)
+  const unseen = (item: FeedItem) => !seen.has(item.id)
+  while (seen.size && pages.length < 4 && pages.at(-1)!.next && items().filter(unseen).length < 12) {
+    const more = await nextPage<FeedItem>(pages.at(-1)!.next!).catch(() => undefined)
+    if (!more) break
+    pages.push(more as HomePage)
+  }
+  const newFirst = (list: FeedItem[]) => [...list.filter(unseen), ...list.filter((item) => !unseen(item))]
+  let before = 0
+  const shelves = pages.flatMap((page) => {
+    const rows = page.shelves.map((shelf) => ({ ...shelf, at: before + shelf.at, items: newFirst(shelf.items) }))
+    before += page.items.length
+    return rows
+  })
+  const list = newFirst(items())
+  // Everything was seen: start over.
+  if (!list.some(unseen)) seen = new Set()
+  shown.set(session, seen)
+  const mark = <P extends { items: FeedItem[]; next?: string; shelves: HomePage['shelves'] }>(page: P): P => {
+    for (const item of [...page.items, ...page.shelves.flatMap((shelf) => shelf.items)]) seen.add(item.id)
+    const { next } = page
+    return next ? { ...page, ...pageOf(page.items, async () => mark((await nextPage<FeedItem>(next)) as HomePage)) } : page
+  }
+  return mark({ ...first, items: list, shelves, next: pages.at(-1)!.next })
+}
+
+/**
+ * YouTube's own Home, all of it or one [topic]; opened again, it starts with what it has not shown. Empty when nobody is signed in: YouTube asks those
+ * visitors to search first.
+ */
+export async function home(yt: YouTube, topic?: string): Promise<HomePage> {
+  const tube = await yt.innertube()
+  const known = topic ? opened.get(tube) : undefined
+  // The way to a topic grows old with the page it came from; then Home is opened again for it.
+  const again = known && topicsOf(known).includes(topic!) ? await known.applyFilter(topic!).catch(() => undefined) : undefined
+  if (again) return homePage(again, topicsOf(known))
+  const feed = await openHome(yt, tube)
+  opened.set(tube, feed)
+  const topics = topicsOf(feed)
+  return topic && topics.includes(topic) ? homePage(await feed.applyFilter(topic), topics) : fresh(tube, homePage(feed, topics))
 }
 
 export type SearchKind = 'all' | 'video' | 'channel' | 'playlist'

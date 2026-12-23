@@ -8,6 +8,7 @@ import { useSubscribers } from '../../ui/Cards'
 import { Icon } from '../../ui/Icon'
 import { RichText } from '../../ui/RichText'
 import { SubscribeButton } from '../../ui/SubscribeButton'
+import { Verified } from '../../ui/Verified'
 
 /** Banner, picture, name, counts and the start of the description, which opens in full. */
 export function ChannelHeader({ id, details: d }: { id: string; details?: ChannelDetails }) {
@@ -31,7 +32,7 @@ export function ChannelHeader({ id, details: d }: { id: string; details?: Channe
         <div className="flex min-w-0 flex-col items-start gap-1.5">
           <h1 className="flex items-center gap-2.5 font-display text-[30px] font-bold leading-tight tracking-tight">
             {d.channel.name}
-            {d.verified && <span role="img" aria-label={t('verified')} title={t('verified')} className="grid size-[18px] shrink-0 place-items-center rounded-full bg-muted text-bg"><Icon name="check" size={13} strokeWidth={3.2} /></span>}
+            {d.verified && <Verified size={18} />}
           </h1>
           <p className="text-[14px] text-muted">{d.handle && <span className="font-semibold text-fg">{d.handle}</span>}{d.handle && facts && ' · '}{facts}</p>
           <About id={id} name={d.channel.name} preview={d.description} />

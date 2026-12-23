@@ -5,7 +5,7 @@ import { clock, type Chapter, type Queue, type Video, type VideoDetails } from '
 import { details, dislikes } from '@capytube/youtube'
 import { useYouTube } from '../../shared/youtube'
 import { links } from '../../ui/links'
-import { useLanguage, useT } from '../../i18n'
+import { useT } from '../../i18n'
 import { FeedList, useViews } from '../../ui/Cards'
 import { motion } from 'motion/react'
 import { VideoListSkeleton } from '../../ui/Skeleton'
@@ -16,6 +16,7 @@ import { resumeAt, usePositions } from '../../library/positions'
 import { useSettings } from '../../settings/store'
 import { SubscribeButton } from '../../ui/SubscribeButton'
 import { Comments } from './Comments'
+import { VideoRating } from './Rating'
 import { RichText, seekTo } from '../../ui/RichText'
 
 /**
@@ -134,7 +135,6 @@ function QueuePanel({ queue, current }: { queue: Queue; current: string }) {
 
 function About({ details: d }: { details: VideoDetails }) {
   const t = useT()
-  const language = useLanguage()
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const views = useViews()
@@ -146,7 +146,6 @@ function About({ details: d }: { details: VideoDetails }) {
     setCopied(true)
     setTimeout(() => setCopied(false), 1800)
   })
-  const count = (n: number) => new Intl.NumberFormat(language, { notation: 'compact', maximumFractionDigits: 1 }).format(n)
   const meta = [views(d.video.views), d.video.published].filter(Boolean).join(' · ')
   const pill = 'btn'
   return (
@@ -162,12 +161,7 @@ function About({ details: d }: { details: VideoDetails }) {
         </a>
         {d.video.channel.id && <SubscribeButton channel={{ id: d.video.channel.id, name: d.video.channel.name, avatar: d.video.channel.avatar }} />}
         <div className="ml-auto flex shrink-0 gap-2">
-          {(d.likes || against !== undefined) && (
-            <span className="btn pointer-events-auto gap-0 px-0 hover:bg-[var(--control)] active:scale-100" title={showDislikes ? t('dislikesAbout') : undefined}>
-              {d.likes && <span className="flex items-center gap-1.5 px-3"><Icon name="like" size={16} />{count(Number(d.likes))}</span>}
-              {showDislikes && against !== undefined && <span className="flex items-center gap-2 border-l border-line px-3"><Icon name="dislike" size={16} />{count(against)}</span>}
-            </span>
-          )}
+          <VideoRating details={d} dislikes={showDislikes ? against : undefined} title={showDislikes ? t('dislikesAbout') : undefined} />
           <button onClick={share} className={pill}><Icon name={copied ? 'check' : 'share'} size={16} />{t(copied ? 'copied' : 'share')}</button>
           <button onClick={() => toggleSaved(d.video)} aria-pressed={saved} className={pill}>
             <Icon name="bookmark" size={16} solid={saved} className={saved ? 'text-accent' : ''} />{t(saved ? 'saved' : 'save')}

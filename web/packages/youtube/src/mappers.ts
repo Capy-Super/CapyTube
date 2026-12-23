@@ -79,16 +79,20 @@ function lockup(node: Node): FeedItem | undefined {
   const parts = rows.map((row) => ((row.metadata_parts as Node[] | undefined) ?? []).map((part) => text(part.text) ?? ''))
   const badge = find(node.content_image, 'text', (v) => typeof v === 'string' && /^\d+(:\d{2})+$/.test(v)) as string | undefined
   const title = text(field(node, 'metadata', 'title')) ?? ''
-  const avatar = picture(field(node, 'metadata', 'image', 'avatar', 'image'))
+  const faces = field(node, 'metadata', 'image')
+  const [avatar, partner] = Array.isArray(field(faces, 'avatars')) ? (field(faces, 'avatars') as unknown[]).map((face) => picture(field(face, 'image'))) : [picture(field(faces, 'avatar', 'image'))]
   const image = picture(field(node, 'content_image', 'image'), CARD) ?? picture(field(node, 'content_image', 'primary_thumbnail', 'image'), CARD)
-  // Two rows: [owner], [views, date]. On a channel's own tabs only one: [views, date].
-  const stats = parts.length === 1 ? parts[0] : parts[1]
-  const ownerName = parts.length === 1 ? '' : parts[0]?.[0] ?? ''
+  // Two rows, [owner] and [views, date], or all in one: [owner, views, date], and [owner, "and another", views, date]
+  // for a video made together. A channel's own tabs show no faces and only [views, date].
+  const owners = parts.length !== 1 ? parts[0]?.length ?? 0 : !faces ? 0 : partner ? 2 : 1
+  const stats = parts.length === 1 ? parts[0]!.slice(owners) : parts[1]
+  const ownerName = parts[0]?.slice(0, parts.length === 1 ? owners : 1).join(' ') ?? ''
+  const verified = ['CHECK_CIRCLE_FILLED', 'AUDIO_BADGE'].includes(String(field(rows, 0, 'metadata_parts', 0, 'icon'))) || undefined
   switch (node.content_type) {
     case 'VIDEO':
       return {
         kind: 'video', id, title,
-        channel: { id: channelId(node.metadata), name: ownerName, avatar },
+        channel: { id: channelId(node.metadata), name: ownerName, avatar, partner, verified },
         thumbnail: image ?? thumbnailOf(id),
         duration: seconds(badge),
         views: stats?.[0], published: stats?.[1],
@@ -96,7 +100,8 @@ function lockup(node: Node): FeedItem | undefined {
       }
     case 'PLAYLIST':
     case 'PODCAST':
-      return { kind: 'playlist', id, title, thumbnail: image, channel: { name: ownerName }, count: find(node.content_image, 'text') as string | undefined, seed: mixSeed(id) }
+      return { kind: 'playlist', id, title, thumbnail: image, // A Mix names its artists beside the word "Playlist".
+        channel: { name: ownerName || (mixSeed(id) ? parts[0]?.join(' · ') ?? '' : '') }, count: find(node.content_image, 'text') as string | undefined, seed: mixSeed(id) }
     default:
       return undefined
   }
@@ -109,7 +114,7 @@ function short(node: Node): Video | undefined {
     kind: 'video', id, isShort: true,
     title: text(field(node, 'overlay_metadata', 'primary_text')) ?? text(node.title) ?? text(node.accessibility_text) ?? '',
     channel: { name: '' },
-    thumbnail: picture(node.thumbnail, CARD) ?? picture(field(node, 'thumbnail', 'sources'), CARD) ?? thumbnailOf(id),
+    thumbnail: picture(field(node, 'thumbnail_view_model', 'image'), 360) ?? picture(node.thumbnail, CARD) ?? picture(field(node, 'thumbnail', 'sources'), CARD) ?? thumbnailOf(id),
     duration: 0,
     views: text(field(node, 'overlay_metadata', 'secondary_text')) ?? text(node.views),
   }

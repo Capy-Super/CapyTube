@@ -50,6 +50,7 @@ export function SettingsPage() {
           </Group>
           <Group title={t('playback')}>
             <Toggle icon="next" label={t('autoplay')} name="autoplay" />
+            <Toggle icon="play" label={t('previews')} detail={t('previewsAbout')} name="previews" />
             <Row icon="settings" label={t('defaultQuality')} detail={t('defaultQualityAbout')}>
               <Pick
                 value={s.quality}

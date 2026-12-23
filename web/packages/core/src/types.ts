@@ -12,6 +12,9 @@ export interface ChannelRef {
   id?: string
   name: string
   avatar?: string
+  /** The picture of the channel a video was made with. */
+  partner?: string
+  verified?: boolean
 }
 
 export interface Video {
@@ -55,6 +58,12 @@ export type FeedItem = Video | Channel | Playlist
 export interface Page<T> {
   items: T[]
   next?: string
+}
+
+/** A page of Home: its videos, the rows that stand between them ([at]: after how many), and the topics above. */
+export interface HomePage extends Page<FeedItem> {
+  shelves: { at: number; title: string; items: FeedItem[] }[]
+  topics: string[]
 }
 
 /** A channel's own page: who they are, and their videos newest first. */
@@ -119,10 +128,14 @@ export interface Queue {
   index: number
 }
 
+/** What the account thinks of a video or a comment. */
+export type Rating = 'like' | 'dislike'
+
 export interface VideoDetails {
   video: Video
   description: string
   likes?: string
+  rating?: Rating
   subscribers?: string
   chapters: Chapter[]
   related: FeedItem[]
@@ -139,7 +152,12 @@ export interface Comment {
   author: ChannelRef
   text: string
   published?: string
+  /** Without the account's own like; [likesWithMine] counts it. */
   likes?: string
+  likesWithMine?: string
+  rating?: Rating
+  /** The account may rate and answer it. */
+  open?: boolean
   pinned?: boolean
   byOwner?: boolean
   hearted?: boolean

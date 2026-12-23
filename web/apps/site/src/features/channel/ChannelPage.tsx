@@ -12,6 +12,7 @@ import { FeedEnd } from '../../ui/FeedEnd'
 import { Icon } from '../../ui/Icon'
 import { Message } from '../../ui/Message'
 import { VideoGridSkeleton } from '../../ui/Skeleton'
+import { Tabs } from '../../ui/Tabs'
 import { ChannelHeader } from './ChannelHeader'
 import { ChannelHome } from './ChannelHome'
 import { Posts } from './Posts'
@@ -46,7 +47,7 @@ export function ChannelPage() {
       <ChannelHeader id={id} details={d} />
       {d && (
         <div className="flex items-end justify-between gap-6 border-b border-line">
-          <Tabs label={d.channel.name} tabs={d.tabs} value={q ? undefined : tab} onChange={open} />
+          <Tabs label={d.channel.name} tabs={d.tabs.map((value) => ({ value, label: t(LABELS[value]) }))} value={q ? undefined : tab} onChange={open} />
           {d.canSearch && <SearchBox key={id} q={q} onSearch={(q) => { setFrom(0); show({ tab: asked, q }) }} />}
         </div>
       )}
@@ -61,22 +62,6 @@ export function ChannelPage() {
       )}
     </section>
     </MotionConfig>
-  )
-}
-
-/** The tabs as plain words on a hairline; a short line glides to the one that is open. */
-function Tabs({ label, tabs, value, onChange }: { label: string; tabs: ChannelTab[]; value?: ChannelTab; onChange(tab: ChannelTab): void }) {
-  const t = useT()
-  return (
-    <nav aria-label={label} className="-mb-px flex min-w-0 gap-6 overflow-x-auto [scrollbar-width:none]">
-      {tabs.map((tab) => (
-        <button key={tab} aria-current={tab === value ? 'page' : undefined} onClick={() => onChange(tab)}
-          className={`relative h-11 shrink-0 text-[14.5px] font-semibold transition-colors duration-200 focus-visible:outline-offset-[-2px] ${tab === value ? 'text-fg' : 'text-muted hover:text-fg'}`}>
-          {t(LABELS[tab])}
-          {tab === value && <motion.span layoutId="channel-tab" className="absolute inset-x-0 bottom-0 h-[2.5px] bg-accent" style={{ borderRadius: 2 }} transition={{ type: 'spring', visualDuration: 0.32, bounce: 0.18 }} />}
-        </button>
-      ))}
-    </nav>
   )
 }
 

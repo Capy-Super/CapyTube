@@ -1,5 +1,5 @@
 import { YTNodes } from 'youtubei.js/web'
-import { seconds, type Storyboard, type Chapter, type Queue, type Video, type VideoDetails } from '@capytube/core'
+import { seconds, type Rating, type Storyboard, type Chapter, type Queue, type Video, type VideoDetails } from '@capytube/core'
 import type { YouTube } from './client'
 import { toItems } from './mappers'
 import { field, find, isNode, picture, text } from './nodes'
@@ -32,6 +32,7 @@ export async function details(yt: YouTube, videoId: string, list?: string): Prom
     },
     description: text(field(info.secondary_info, 'description')) ?? basic.short_description ?? '',
     likes: basic.like_count !== undefined ? String(basic.like_count) : undefined,
+    rating: basic.is_liked ? 'like' : basic.is_disliked ? 'dislike' : undefined,
     subscribers: text(field(info.secondary_info, 'owner', 'subscriber_count')),
     chapters: chapters(info.player_overlays),
     related: toItems(info.watch_next_feed),
@@ -39,6 +40,11 @@ export async function details(yt: YouTube, videoId: string, list?: string): Prom
     autoplay: info.autoplay_video_endpoint?.payload?.videoId as string | undefined,
     storyboard: storyboard(info.storyboards),
   }
+}
+
+/** Likes or dislikes a video for the signed-in account, or takes that back. Fails when YouTube refuses. */
+export async function rateVideo(yt: YouTube, videoId: string, rating: Rating | undefined): Promise<void> {
+  await (await yt.innertube()).actions.execute(`like/${rating ?? 'removelike'}`, { target: { videoId } })
 }
 
 function queueOf(playlist: unknown): Queue | undefined {

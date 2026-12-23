@@ -14,6 +14,8 @@ export interface Prefs {
   /** Sound only, no picture: saves most of the data. */
   audioOnly: boolean
   autoplay: boolean
+  /** A video plays, silent, while the pointer rests on its card. */
+  previews: boolean
   /** Largest picture to start with, by height; 0 leaves it to the player. */
   quality: number
   /** Speed every video starts at. */
@@ -49,7 +51,7 @@ interface Settings extends Prefs {
 }
 
 export const DEFAULTS: Prefs = {
-  theme: 'auto', language: 'auto', audioOnly: false, autoplay: true, quality: 0, speed: 1, seekStep: 10,
+  theme: 'auto', language: 'auto', audioOnly: false, autoplay: true, previews: true, quality: 0, speed: 1, seekStep: 10,
   captionsAlways: false, incognito: false, sponsorBlock: true, sponsorCategories: SKIPPED_BY_DEFAULT, dislikes: true,
   exitFullscreenAtEnd: false, hideShorts: false, hideWatched: false, hideComments: false, hideRelated: false,
   pureBlack: false, blockedChannels: [], blockedWords: [], searches: [], closedGroups: ['explore'],

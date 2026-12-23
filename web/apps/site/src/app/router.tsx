@@ -14,7 +14,7 @@ import type { SearchKind } from '@capytube/youtube'
 
 const root = createRootRoute({ component: Shell, errorComponent: BrokenShell })
 
-const home = createRoute({ getParentRoute: () => root, path: '/', component: HomePage })
+const home = createRoute({ getParentRoute: () => root, path: '/', component: HomePage, validateSearch: (s: Record<string, unknown>): { topic?: string } => ({ topic: typeof s.topic === 'string' ? s.topic : undefined }) })
 
 const search = createRoute({
   getParentRoute: () => root,

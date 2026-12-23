@@ -1,4 +1,4 @@
-import { Innertube, Platform, UniversalCache, type Types } from 'youtubei.js/web'
+import { Innertube, Parser, Platform, UniversalCache, YTNodes, type Types } from 'youtubei.js/web'
 import type { Transport } from './transport'
 
 // YouTube's player script is evaluated to unscramble stream addresses. Only page code may do this,
@@ -9,6 +9,27 @@ Platform.shim.eval = (data: Types.BuildScriptResult, env: Record<string, Types.V
   if (env.sig) properties.push(`sig: exportedVars.sigFunction(${JSON.stringify(env.sig)})`)
   return new Function(`${data.output}\nreturn { ${properties.join(', ')} }`)()
 }
+
+// youtubei.js drops the little picture after a name in a card's text: the verified tick.
+class ContentMetadataView extends YTNodes.ContentMetadataView {
+  static override type = 'ContentMetadataView'
+  constructor(data: { metadataRows?: { metadataParts?: { icon?: { name?: string } }[] }[] }) {
+    super(data)
+    this.metadata_rows.forEach((row, i) => row.metadata_parts?.forEach((part, j) => Object.assign(part, { icon: data.metadataRows?.[i]?.metadataParts?.[j]?.icon?.name })))
+  }
+}
+Parser.addRuntimeParser('ContentMetadataView', ContentMetadataView)
+
+// Nor does it know the new place of a Short's views: a second row under the title.
+class ShortsLockupView extends YTNodes.ShortsLockupView {
+  static override type = 'ShortsLockupView'
+  constructor(data: { overlayMetadata: { secondRow?: { metadataParts?: { text?: { content?: string } }[] } } }) {
+    super(data)
+    const views = data.overlayMetadata.secondRow?.metadataParts?.[0]?.text?.content
+    if (views) Object.assign(this.overlay_metadata, { secondary_text: { text: views } })
+  }
+}
+Parser.addRuntimeParser('ShortsLockupView', ShortsLockupView)
 
 /** One YouTube session for the whole site, made on first use. */
 export class YouTube {

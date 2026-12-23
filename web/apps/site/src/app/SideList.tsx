@@ -25,7 +25,7 @@ export function SideList({ reloadHome }: { reloadHome(): void }) {
   return (
     <nav className="glass-bar fixed bottom-2.5 left-2.5 top-[68px] z-30 flex w-[228px] flex-col rounded-3xl" aria-label="CapyTube">
       <div className="quiet-scroll flex min-h-0 flex-1 flex-col gap-px overflow-y-auto pb-3 pl-2.5 pt-2.5">
-        <Link to="/" activeOptions={{ exact: true }} onClick={reloadHome} className={item}>{glyph('home')}{t('home')}</Link>
+        <Link to="/" activeOptions={{ exact: true, includeSearch: false }} onClick={reloadHome} className={item}>{glyph('home')}{t('home')}</Link>
         <Link to="/shorts" className={item}>{glyph('shorts')}{t('shorts')}</Link>
 
         {/* Signed in, the group's own page is what is kept on this computer; signed out, Watch later leads there. */}

@@ -23,6 +23,8 @@ export interface PlaybackOptions {
   start?: number
   /** Sound only, no picture (as Piped's "listen"): only audio is fetched. Not for live streams. */
   audioOnly?: boolean
+  /** Only a look, perhaps a short one: fetches a few seconds ahead, not two minutes. */
+  preview?: boolean
   /** The easiest picture to decode, H.264: for when playback got stuck with another. */
   safe?: boolean
   /** Stops the start, and everything it began, at once: the viewer went elsewhere. */
@@ -114,7 +116,7 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
       // No sharper than the player shows (full screen raises it), as YouTube does: no 4K for a small window.
       abr: { enabled: true, restrictToElementSize: true, ...(options.bandwidth ? { defaultBandwidthEstimate: options.bandwidth } : {}) },
       streaming: {
-        bufferingGoal: 120,
+        bufferingGoal: options.preview ? 10 : 120,
         // Little is enough to begin; after that, two seconds, so a slow line does not stutter.
         rebufferingGoal: 0.8,
         retryParameters: { maxAttempts: 2, baseDelay: 400, backoffFactor: 2, fuzzFactor: 0.5, timeout: 30_000, stallTimeout: 0, connectionTimeout: 0 },

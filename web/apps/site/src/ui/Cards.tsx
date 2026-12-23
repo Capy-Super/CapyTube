@@ -1,8 +1,11 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { allows, clock, plain, type Channel, type FeedItem, type Playlist, type Video } from '@capytube/core'
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { allows, clock, plain, type Channel, type FeedItem, type HomePage, type Playlist, type Video } from '@capytube/core'
 import { links } from './links'
 import { useT } from '../i18n'
 import { Icon } from './Icon'
+import { Preview, useResting } from './Preview'
+import { Slider } from './Slider'
+import { Verified } from './Verified'
 import { useSettings } from '../settings/store'
 import { useLibrary } from '../library/store'
 import { usePositions } from '../library/positions'
@@ -26,7 +29,7 @@ function Badge({ children, tone = 'dark' }: { children: React.ReactNode; tone?: 
 /** "355K" becomes "355K views"; text YouTube already worded ("4.5K watching") stays as it is. */
 export function useViews() {
   const t = useT()
-  return (views?: string) => (views && /^[\d.,\s]+[KMBkmb]?$/.test(views.trim()) ? t('views', views.trim()) : views)
+  return (views?: string) => (views && /^[\d.,\s]+(K|M|B|N|Tr|T)?$/i.test(views.trim()) ? t('views', views.trim()) : views)
 }
 
 /** How far this video was watched, as a line at the foot of its picture. */
@@ -45,10 +48,16 @@ function Thumb({ src, layout, children }: { src?: string; layout: Layout; childr
   )
 }
 
+function Owner({ channel, className }: { channel: Video['channel']; className: string }) {
+  return <p className={`flex min-w-0 items-center gap-1 text-muted ${className}`}><span className="truncate">{channel.name}</span>{channel.verified && <Verified size={12} />}</p>
+}
+
 export function VideoCard({ video, list, layout = 'grid', active }: { video: Video; list?: string; layout?: Layout; active?: boolean }) {
   const t = useT()
   const views = useViews()
   const meta = [views(video.views), video.published].filter(Boolean).join(' · ')
+  const { resting, hover } = useResting()
+  const preview = resting && <Preview id={video.id} />
   const avatar = video.channel.avatar && <img src={video.channel.avatar} alt="" loading="lazy" className={`shrink-0 rounded-full bg-fill ${layout === 'rows' ? 'size-6' : 'size-8'}`} />
   const href = video.isShort && !list ? links.short(video.id) : links.watch(video.id, list)
   const badge = video.isLive ? <Badge tone="live">{t('live')}</Badge> : video.duration > 0 ? <Badge>{clock(video.duration)}</Badge> : video.isShort ? <Badge>{t('short')}</Badge> : null
@@ -56,13 +65,18 @@ export function VideoCard({ video, list, layout = 'grid', active }: { video: Vid
   if (layout === 'grid') {
     return (
       <div className="group/card relative">
-        <a href={href} className="card flex flex-col gap-2.5">
-          <Thumb src={video.thumbnail} layout={layout}>{badge}<Progress id={video.id} /></Thumb>
+        <a href={href} {...hover} className="card flex flex-col gap-2.5">
+          <Thumb src={video.thumbnail} layout={layout}>{preview}{badge}<Progress id={video.id} /></Thumb>
           <div className="flex gap-3 pr-7">
-            {avatar}
+            {video.channel.partner ? (
+              <span className="relative size-8 shrink-0">
+                <img src={video.channel.partner} alt="" loading="lazy" className="absolute bottom-0 right-0 size-[22px] rounded-full bg-fill" />
+                <img src={video.channel.avatar} alt="" loading="lazy" className="absolute left-0 top-0 size-[22px] rounded-full bg-fill ring-2 ring-bg" />
+              </span>
+            ) : avatar}
             <div className="min-w-0">
               <h3 className="line-clamp-2 text-[14.5px] font-semibold leading-[1.35]">{video.title}</h3>
-              <p className="mt-1 truncate text-[13px] text-muted">{video.channel.name}</p>
+              <Owner channel={video.channel} className="mt-1 text-[13px]" />
               {meta && <p className="truncate text-[13px] text-muted">{meta}</p>}
             </div>
           </div>
@@ -73,18 +87,19 @@ export function VideoCard({ video, list, layout = 'grid', active }: { video: Vid
   }
   return (
     <div className="group/card relative">
-    <a href={href} className={`card flex pr-8 ${layout === 'rows' ? 'gap-4' : 'gap-2.5'} ${active ? 'rounded-xl bg-fill' : ''}`}>
-      <Thumb src={video.thumbnail} layout={layout}>{badge}<Progress id={video.id} /></Thumb>
+    {/* Not beside the player: it has the line and the ear to itself. */}
+    <a href={href} {...(layout === 'rows' ? hover : {})} className={`card flex pr-8 ${layout === 'rows' ? 'gap-4' : 'gap-2.5'} ${active ? 'rounded-xl bg-fill' : ''}`}>
+      <Thumb src={video.thumbnail} layout={layout}>{preview}{badge}<Progress id={video.id} /></Thumb>
       <div className="min-w-0 flex-1">
         <h3 className={`line-clamp-2 font-semibold leading-[1.35] ${layout === 'rows' ? 'text-[18px] font-medium' : 'text-[14px]'}`}>{video.title}</h3>
         {layout === 'rows' ? (
           <>
             {meta && <p className="mt-1 text-[12.5px] text-muted">{meta}</p>}
-            <p className="mt-3 flex items-center gap-2 text-[12.5px] text-muted">{avatar}{video.channel.name}</p>
+            <p className="mt-3 flex items-center gap-2 text-[12.5px] text-muted">{avatar}{video.channel.name}{video.channel.verified && <Verified size={12} />}</p>
           </>
         ) : (
           <>
-            <p className="mt-1 truncate text-[12.5px] text-muted">{video.channel.name}</p>
+            <Owner channel={video.channel} className="mt-1 text-[12.5px]" />
             {meta && <p className="truncate text-[12.5px] text-muted">{meta}</p>}
           </>
         )}
@@ -158,10 +173,12 @@ function VideoMenuRows({ video }: { video: Video }) {
 /** A Short standing up, as it was filmed. */
 export function ShortCard({ video }: { video: Video }) {
   const views = useViews()(video.views)
+  const { resting, hover } = useResting()
   return (
-    <a href={links.short(video.id)} className="card flex flex-col gap-2.5">
+    <a href={links.short(video.id)} {...hover} className="card flex flex-col gap-2.5">
       <div className="thumb relative aspect-[9/16] overflow-hidden rounded-xl bg-fill">
         <img src={video.thumbnail} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+        {resting && <Preview id={video.id} />}
       </div>
       <div>
         <h3 className="line-clamp-2 text-[14px] font-semibold leading-[1.35]">{video.title}</h3>
@@ -205,7 +222,11 @@ export function PlaylistCard({ playlist, layout = 'grid' }: { playlist: Playlist
   const href = playlist.seed ? links.watch(playlist.seed, playlist.id) : links.playlist(playlist.id)
   return (
     <a href={href} className={`card flex ${layout === 'grid' ? 'flex-col gap-3' : layout === 'rows' ? 'gap-4' : 'gap-2.5'}`}>
-      <Thumb src={playlist.thumbnail} layout={layout}>{playlist.count && <Badge>{playlist.count}</Badge>}</Thumb>
+      <div className="relative shrink-0">
+        {/* More behind the first: the edges of two pictures under it. */}
+        {layout === 'grid' && <><span className="absolute inset-x-5 -top-[7px] h-3 rounded-t-xl bg-fg/15" /><span className="absolute inset-x-2.5 -top-[3.5px] h-3 rounded-t-xl bg-fg/30 ring-[1.5px] ring-bg" /></>}
+        <Thumb src={playlist.thumbnail} layout={layout}>{playlist.count && <Badge><span className="flex items-center gap-1"><Icon name="playlist" size={13} strokeWidth={2.2} />{playlist.count}</span></Badge>}</Thumb>
+      </div>
       <div className="min-w-0">
         <h3 className={`line-clamp-2 leading-[1.35] ${layout === 'rows' ? 'text-[18px] font-medium' : layout === 'compact' ? 'text-[14px] font-semibold' : 'text-[15px] font-semibold'}`}>{playlist.title}</h3>
         {playlist.channel?.name && <p className="mt-1 truncate text-[12.5px] text-muted">{playlist.channel.name}</p>}
@@ -258,8 +279,8 @@ export function useFiltered(items: FeedItem[], browsing = false) {
 /** Nothing but Shorts: they are shown standing. */
 export const allShorts = (items: FeedItem[]): items is Video[] => items.length > 0 && items.every((item) => item.kind === 'video' && item.isShort)
 
-/** Videos, channels and playlists in a grid that fills the width. */
-export function FeedGrid({ items, browsing }: { items: FeedItem[]; browsing?: boolean }) {
+/** Videos, channels and playlists in a grid that fills the width, with [shelves] across it. */
+export function FeedGrid({ items, browsing, shelves = [] }: { items: FeedItem[]; browsing?: boolean; shelves?: HomePage['shelves'] }) {
   const shown = useFiltered(items, browsing)
   if (allShorts(shown)) {
     return (
@@ -268,9 +289,17 @@ export function FeedGrid({ items, browsing }: { items: FeedItem[]; browsing?: bo
       </div>
     )
   }
+  const rows = (from: number, to = from + 1) => shelves.filter((s) => s.at >= from && s.at < to).map((s) => <div key={`row:${s.at}`} className="col-span-full min-w-0 empty:hidden"><Slider title={s.title} items={s.items} browsing={browsing} /></div>)
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-5 gap-y-9">
-      {shown.map((item) => <div key={keyOf(item)} className="lazy [contain-intrinsic-size:auto_270px]"><FeedCard item={item} /></div>)}
+    // Dense: the cards after a full row fill the places left open before it.
+    <div className="grid grid-flow-row-dense grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-5 gap-y-9">
+      {shown.map((item, i) => (
+        <Fragment key={keyOf(item)}>
+          {rows(i)}
+          <div className="lazy -mt-2 pt-2 [contain-intrinsic-size:auto_270px]"><FeedCard item={item} /></div>
+        </Fragment>
+      ))}
+      {rows(shown.length, Infinity)}
     </div>
   )
 }
