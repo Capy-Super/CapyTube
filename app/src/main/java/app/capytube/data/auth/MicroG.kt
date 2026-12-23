@@ -119,7 +119,7 @@ class MicroG(private val context: Context) {
 /** Capy Manager installs and updates CapyTube and Capycro-G. Opens it, or its download page when it is not installed. */
 object CapyManager {
     const val PACKAGE = "app.capytube.manager"
-    private const val DOWNLOAD = "https://github.com/CodeForFee/CapyTube/releases/latest"
+    private const val DOWNLOAD = "https://github.com/Capy-Super/CapyTube/releases/latest"
 
     fun installed(context: Context) = context.packageManager.getLaunchIntentForPackage(PACKAGE) != null
 

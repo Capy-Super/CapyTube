@@ -21,10 +21,10 @@ import java.net.URL
 object CapyApps {
     const val TUBE = "app.capytube"
     const val MANAGER = "app.capytube.manager"
-    const val REPOSITORY = "https://github.com/CodeForFee/CapyTube"
+    const val REPOSITORY = "https://github.com/Capy-Super/CapyTube"
     const val RELEASES = "$REPOSITORY/releases/latest"
     const val ISSUES = "$REPOSITORY/issues"
-    private const val API = "https://api.github.com/repos/CodeForFee/CapyTube/releases/latest"
+    private const val API = "https://api.github.com/repos/Capy-Super/CapyTube/releases/latest"
     private val asset = Regex("""Capycro-G-(\d[0-9.]*)\.apk""")
 
     fun installed(context: Context, packageName: String): Boolean =

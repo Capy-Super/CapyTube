@@ -95,7 +95,7 @@ public class GmsCoreSupportPatch {
      * instead of the GitHub API, which has a low rate limit for requests without a login.
      */
     private static final String MICROG_LATEST_RELEASE_URL =
-            "https://raw.githubusercontent.com/CodeForFee/CapyTube/main/capycro-g/app-release.json";
+            "https://raw.githubusercontent.com/Capy-Super/CapyTube/main/capycro-g/app-release.json";
 
     /**
      * SHA-256 digest of the signing certificate used by official MicroG-RE releases.
@@ -348,7 +348,7 @@ public class GmsCoreSupportPatch {
                 // opening another activity), then on some devices such as Pixel phone Android 10
                 // no toast will be shown and the app will continually relaunch
                 // with the appearance of a hung app.
-                open(context, "https://github.com/CodeForFee/CapyTube");
+                open(context, "https://github.com/Capy-Super/CapyTube");
                 return;
             }
 
@@ -1033,7 +1033,7 @@ public class GmsCoreSupportPatch {
     private static String getGmsCoreDownload() {
         //noinspection SwitchStatementWithTooFewBranches
         return switch (getGmsCoreVendorGroupId()) {
-            case "app.capytube" -> "https://github.com/CodeForFee/CapyTube/releases/latest";
+            case "app.capytube" -> "https://github.com/Capy-Super/CapyTube/releases/latest";
             default -> getGmsCoreVendorGroupId() + ".android.gms";
         };
     }

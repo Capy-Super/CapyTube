@@ -1,7 +1,7 @@
 import { useT } from '../../i18n'
 import { Logo } from '../../ui/Logo'
 
-const RELEASES = 'https://github.com/CodeForFee/CapyTube/releases/latest'
+const RELEASES = 'https://github.com/Capy-Super/CapyTube/releases/latest'
 
 /** Shown when CapyTube Bridge is not in this browser: what it is, why, and how to add it. */
 export function InstallBridge({ checking, onCheck }: { checking: boolean; onCheck(): void }) {

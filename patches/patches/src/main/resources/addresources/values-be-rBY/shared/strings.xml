@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Выкарыстоўвайце праграму на іншай мове, чым на тэлефоне</string>
   <string name="morphe_language_user_dialog_message">"Пераклады для некаторых моў могуць адсутнічаць або быць няпоўнымі.
 
-Каб перакласці новыя мовы або палепшыць існуючыя пераклады, наведзіцеся па адрасе github.com/CodeForFee/CapyTube"</string>
+Каб перакласці новыя мовы або палепшыць існуючыя пераклады, наведзіцеся па адрасе github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Мова праграмы</string>
   <string name="morphe_pref_import_export_title">Імпарт / Экспарт</string>
   <string name="morphe_pref_import_export_summary">Імпартаваць / Экспартаваць налады CapyTube</string>

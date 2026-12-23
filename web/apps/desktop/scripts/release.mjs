@@ -41,7 +41,7 @@ const out = path.join(desktop, 'release')
 mkdirSync(out, { recursive: true })
 copyFileSync(built, path.join(out, name))
 copyFileSync(built, path.join(out, 'CapyTube-Desktop-setup.exe'))
-const url = `https://github.com/CodeForFee/CapyTube/releases/download/${tag}/${name}`
+const url = `https://github.com/Capy-Super/CapyTube/releases/download/${tag}/${name}`
 const latest = {
   version,
   // The app shows three plain lines: the opening paragraph, before any headings and lists.

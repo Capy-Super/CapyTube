@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Қосымшаны телефон тілінен өзге тілде қолданыңыз</string>
   <string name="morphe_language_user_dialog_message">"Кейбір тілдер үшін аудармалар жоқ немесе толық емес болуы мүмкін.
 
-Жаңа тілдерді аудару немесе қолданыстағы аудармаларды жақсарту үшін github.com/CodeForFee/CapyTube бетіне өтіңіз"</string>
+Жаңа тілдерді аудару немесе қолданыстағы аудармаларды жақсарту үшін github.com/Capy-Super/CapyTube бетіне өтіңіз"</string>
   <string name="morphe_language_DEFAULT">Қолданба тілі</string>
   <string name="morphe_pref_import_export_title">Импорт / Экспорт</string>
   <string name="morphe_pref_import_export_summary">CapyTube баптауларын импорттау / экспорттау</string>

@@ -35,7 +35,7 @@ class AboutRoutes {
      * Links to use if fetch links api call fails.
      */
     private static final List<MorpheAboutPreference.WebLink> NO_CONNECTION_STATIC_LINKS = List.of(
-            new MorpheAboutPreference.WebLink("GitHub", "https://github.com/CodeForFee/CapyTube")
+            new MorpheAboutPreference.WebLink("GitHub", "https://github.com/Capy-Super/CapyTube")
     );
 
     private static final String API_URL = "https://api.morphe.software/v2";
@@ -45,8 +45,8 @@ class AboutRoutes {
     private static final String GITHUB_URL = "https://raw.githubusercontent.com";
     private static final Route.CompiledRoute GITHUB_ROUTE_PATCHES = new Route(Route.Method.GET,
             (Utils.isPreReleasePatches()
-                    ? "/CodeForFee/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json"
-                    : "/CodeForFee/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json")
+                    ? "/Capy-Super/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json"
+                    : "/Capy-Super/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json")
     ).compile();
 
     @Nullable

@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">App in einer anderen Sprache als das Telefon verwenden</string>
   <string name="morphe_language_user_dialog_message">"Übersetzungen für einige Sprachen fehlen möglicherweise oder sind unvollständig.
 
-Um neue Sprachen zu übersetzen oder die vorhandenen Übersetzungen zu verbessern, besuche github.com/CodeForFee/CapyTube"</string>
+Um neue Sprachen zu übersetzen oder die vorhandenen Übersetzungen zu verbessern, besuche github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">App-Sprache</string>
   <string name="morphe_pref_import_export_title">Import/Export</string>
   <string name="morphe_pref_import_export_summary">CapyTube-Einstellungen importieren/exportieren</string>

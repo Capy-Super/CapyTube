@@ -120,7 +120,7 @@ public abstract class AbstractAboutFragment extends Fragment {
     }
 
     /** Where the Capy apps live: one repository, one release with all three apps. */
-    private static final String URL_REPOSITORY = "https://github.com/CodeForFee/CapyTube";
+    private static final String URL_REPOSITORY = "https://github.com/Capy-Super/CapyTube";
     private static final String PACKAGE_MANAGER = "app.capytube.manager";
     private static final String PACKAGE_TUBE = "app.capytube";
 

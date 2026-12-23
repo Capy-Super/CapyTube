@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">გამოიყენეთ აპლიკაცია სხვა ენაზე, ვიდრე ტელეფონზეა დაყენებული logarithms</string>
   <string name="morphe_language_user_dialog_message">"ზოგიერთი ენის თარგმანები შესაძლოა იყოს ნაკლულები ან არასრული.
 
-ახალი ენების თარგმნისთვის ან არსებული თარგმანების გასაუმჯობესებლად, ეწვიეთ github.com/CodeForFee/CapyTube"</string>
+ახალი ენების თარგმნისთვის ან არსებული თარგმანების გასაუმჯობესებლად, ეწვიეთ github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">აპლიკაციის ენა</string>
   <string name="morphe_pref_import_export_title">იმპორტი / ექსპორტი</string>
   <string name="morphe_pref_import_export_summary">CapyTube-ის პარამეტრების იმპორტი / ექსპორტი</string>

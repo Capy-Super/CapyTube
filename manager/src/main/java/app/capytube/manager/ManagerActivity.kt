@@ -391,7 +391,7 @@ private fun SettingsCard(manager: Manager, backdrop: Backdrop) {
             SwitchRow(Icons.Following, stringResource(R.string.daily), stringResource(R.string.daily_about), daily) { daily = it; manager.daily = it }
             RowDivider()
             SettingRow(
-                Icons.Code, stringResource(R.string.source_code), Modifier.pressable(scale = 0.98f) { uri.openUri("https://github.com/CodeForFee/CapyTube") },
+                Icons.Code, stringResource(R.string.source_code), Modifier.pressable(scale = 0.98f) { uri.openUri("https://github.com/Capy-Super/CapyTube") },
                 "GPL-3.0 · ${BuildConfig.VERSION_NAME}",
             ) { Icon(Icons.Next, null, Modifier.size(19.dp), MaterialTheme.colorScheme.onSurfaceVariant) }
         }

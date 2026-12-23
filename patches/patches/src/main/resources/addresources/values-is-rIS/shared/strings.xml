@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Notað appið á öðru tungumáli en síminn</string>
   <string name="morphe_language_user_dialog_message">"Þýðingar fyrir sum tungumál gætu vantað eða verið ófullkomnar.
 
-Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækja github.com/CodeForFee/CapyTube"</string>
+Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækja github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Tungumál forrits</string>
   <string name="morphe_pref_import_export_title">Innflutningur / Útflutningur</string>
   <string name="morphe_pref_import_export_summary">Flytja inn / út CapyTube stillingar</string>

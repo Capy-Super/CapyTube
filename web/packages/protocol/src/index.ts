@@ -10,7 +10,7 @@
 export const PROTOCOL_VERSION = 1
 
 /** Pages that may talk to the bridge: the published site and local development. */
-export const SITE_ORIGINS = ['https://codeforfee.github.io', 'http://localhost:5173', 'http://127.0.0.1:5173'] as const
+export const SITE_ORIGINS = ['https://capy-super.github.io', 'http://localhost:5173', 'http://127.0.0.1:5173'] as const
 
 /** Hosts the bridge opens to the site. */
 export const YOUTUBE_HOSTS = ['youtube.com', 'googlevideo.com', 'ytimg.com', 'ggpht.com', 'google.com', 'googleapis.com'] as const

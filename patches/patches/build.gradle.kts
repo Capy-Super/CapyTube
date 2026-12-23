@@ -29,10 +29,10 @@ patches {
         // Pull request builds pass -PpatchesName to tell test builds apart from releases.
         name = providers.gradleProperty("patchesName").getOrElse("CapyTube Patches")
         description = "Patches for CapyTube"
-        source = "git@github.com:CodeForFee/CapyTube.git"
+        source = "git@github.com:Capy-Super/CapyTube.git"
         author = "CapyTube"
         contact = "na"
-        website = "https://github.com/CodeForFee/CapyTube"
+        website = "https://github.com/Capy-Super/CapyTube"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }

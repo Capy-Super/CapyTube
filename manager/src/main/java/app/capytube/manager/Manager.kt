@@ -44,7 +44,7 @@ enum class Capy(
     Manager(BuildConfig.APPLICATION_ID, "Capy Manager", "CapyManager", R.string.about_manager, R.drawable.logo_manager);
 
     companion object {
-        const val REPOSITORY = "CodeForFee/CapyTube"
+        const val REPOSITORY = "Capy-Super/CapyTube"
         const val RELEASES = "https://github.com/$REPOSITORY/releases/latest"
     }
 }

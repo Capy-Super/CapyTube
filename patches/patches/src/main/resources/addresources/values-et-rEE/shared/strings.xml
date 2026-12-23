@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Kasuta rakendust teises keeles kui telefonil</string>
   <string name="morphe_language_user_dialog_message">"Mõne keele tõlked võivad puududa või olla mittäielikud.
 
-Uute keelte tõlkimiseks või olemasolevate tõlgete parandamiseks külastage github.com/CodeForFee/CapyTube"</string>
+Uute keelte tõlkimiseks või olemasolevate tõlgete parandamiseks külastage github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Rakenduse keel</string>
   <string name="morphe_pref_import_export_title">Import / Eksport</string>
   <string name="morphe_pref_import_export_summary">CapyTube seadete importimine / eksportimine</string>

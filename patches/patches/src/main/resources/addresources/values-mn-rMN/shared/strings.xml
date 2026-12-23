@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Аппликейшний хэлийг утасны хэлнээс өөрөөр ашиглах</string>
   <string name="morphe_language_user_dialog_message">"Зарим хэлний орчуулга дутуу эсвэл бүрэн бус байж болзошгүй.
 
-Шинэ хэл дээр орчуулах эсвэл байгаа орчуулгаа сайжруулахын тулд github.com/CodeForFee/CapyTube хаягаар зочилно уу"</string>
+Шинэ хэл дээр орчуулах эсвэл байгаа орчуулгаа сайжруулахын тулд github.com/Capy-Super/CapyTube хаягаар зочилно уу"</string>
   <string name="morphe_language_DEFAULT">Аппликейшний хэл</string>
   <string name="morphe_pref_import_export_title">Импорт / Экспорт</string>
   <string name="morphe_pref_import_export_summary">CapyTube тохиргоог импортлох / экспортлох</string>

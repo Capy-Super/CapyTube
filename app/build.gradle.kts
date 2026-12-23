@@ -20,7 +20,7 @@ android {
         // 1.2.3 becomes 10203, so a newer version always has the higher number.
         versionCode = version.split('.').fold(0) { sum, part -> sum * 100 + part.toInt() }
         versionName = version
-        buildConfigField("String", "REPOSITORY", "\"CodeForFee/CapyTube\"")
+        buildConfigField("String", "REPOSITORY", "\"Capy-Super/CapyTube\"")
     }
 
     signingConfigs {

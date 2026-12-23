@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Ilovadan telefon tilidan boshqacha tilda foydalaning</string>
   <string name="morphe_language_user_dialog_message">"Ba'zi tillar uchun tarjimalar yo'q yoki chala bo'lishi mumkin.
 
-Yangi tillarni tarjima qilish yoki mavjud tarjimalarni yaxshilash uchun github.com/CodeForFee/CapyTube sahifasiga tashrif buyuring"</string>
+Yangi tillarni tarjima qilish yoki mavjud tarjimalarni yaxshilash uchun github.com/Capy-Super/CapyTube sahifasiga tashrif buyuring"</string>
   <string name="morphe_language_DEFAULT">Ilova tili</string>
   <string name="morphe_pref_import_export_title">Import / Eksport</string>
   <string name="morphe_pref_import_export_summary">CapyTube sozlamalarini import / eksport qilish</string>

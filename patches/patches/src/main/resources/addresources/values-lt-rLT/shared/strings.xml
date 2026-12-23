@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Naudokite programėlę kita kalba nei telefone</string>
   <string name="morphe_language_user_dialog_message">"Kai kurių kalbų vertimai gali būti trūkstami arba neišsamūs.
 
-Norėdami išversti naujas kalbas ar pagerinti esamus vertimus, apsilankykite github.com/CodeForFee/CapyTube"</string>
+Norėdami išversti naujas kalbas ar pagerinti esamus vertimus, apsilankykite github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Programėlės kalba</string>
   <string name="morphe_pref_import_export_title">Importas / eksportas</string>
   <string name="morphe_pref_import_export_summary">Importuoti / eksportuoti CapyTube nustatymus</string>

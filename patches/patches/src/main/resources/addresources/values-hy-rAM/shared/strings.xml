@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Օգտագործեք հավելվածը այլ լեզվով, քան հեռախոսինը</string>
   <string name="morphe_language_user_dialog_message">"Որոշ լեզուների թարգմանությունները կարող են բացակայել կամ լինել թերի:
 
-Թարգմանել նոր լեզուներ կամ բարելավել գոյություն ունեցող թարգմանությունները, այցելեք github.com/CodeForFee/CapyTube"</string>
+Թարգմանել նոր լեզուներ կամ բարելավել գոյություն ունեցող թարգմանությունները, այցելեք github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Հավելվածի լեզուն</string>
   <string name="morphe_pref_import_export_title">Ներմուծում / Արտահանում</string>
   <string name="morphe_pref_import_export_summary">Ներմուծել / Արտահանել CapyTube կարգավորումները</string>

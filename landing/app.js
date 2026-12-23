@@ -1,6 +1,6 @@
 // CapyTube's site: language, the newest downloads from GitHub, the install guide tabs, and a
 // little motion. No framework; the page reads fine without this file.
-const REPO = 'CodeForFee/CapyTube'
+const REPO = 'Capy-Super/CapyTube'
 
 /* Language: Vietnamese in the page, English in data-en / data-en-html, chosen by the browser or the button. */
 const nodes = [...document.querySelectorAll('[data-en], [data-en-html], [data-en-label]')]

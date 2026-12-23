@@ -39,7 +39,7 @@ CODE = [
      "        if (true) return // CapyTube has no push server.\n        val messaging = FirebaseMessaging.getInstance()\n"),
 
     # Where updates, patches and links come from: this repository.
-    (CONST, 'MORPHE_GITHUB_ORG = "MorpheApp"', 'MORPHE_GITHUB_ORG = "CodeForFee"'),
+    (CONST, 'MORPHE_GITHUB_ORG = "MorpheApp"', 'MORPHE_GITHUB_ORG = "Capy-Super"'),
     (CONST, 'MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/morphe-manager"', 'MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/CapyTube"'),
     (CONST, 'SOURCE_REPO_URL = "$MORPHE_GITHUB_URL/morphe-patches"', 'SOURCE_REPO_URL = "$MORPHE_GITHUB_URL/CapyTube"'),
     (CONST, 'SOURCE_NAME = "Morphe Patches"', 'SOURCE_NAME = "CapyTube Patches"'),
@@ -54,7 +54,7 @@ CODE = [
     (CONST, 'MANAGER_PRERELEASE_JSON_URL = "$MANAGER_RAW_URL/dev/app-release.json"', 'MANAGER_PRERELEASE_JSON_URL = MANAGER_RELEASE_JSON_URL'),
     (CONST, 'BRANCH_DEV = "dev"', 'BRANCH_DEV = "main"'),
     (CONST, 'DEFAULT_BUNDLE_FILE = "patches-bundle.json"', 'DEFAULT_BUNDLE_FILE = "patches/capytube/patches-bundle.json"'),
-    (CONST, 'MORPHE_WEBSITE_URL = "https://$MORPHE_WEBSITE_HOST"', 'MORPHE_WEBSITE_URL = "https://github.com/CodeForFee/CapyTube"'),
+    (CONST, 'MORPHE_WEBSITE_URL = "https://$MORPHE_WEBSITE_HOST"', 'MORPHE_WEBSITE_URL = "https://github.com/Capy-Super/CapyTube"'),
     # No upstream API: people, blocked sources and the API fallback all go nowhere.
     (CONST, 'MORPHE_API_URL = "https://api.$MORPHE_WEBSITE_HOST"', 'MORPHE_API_URL = "https://capytube.invalid"'),
     (CONST, 'MORPHE_USER_AGENT = "Morphe-Manager/', 'MORPHE_USER_AGENT = "Capy-Manager/'),
@@ -132,7 +132,7 @@ REGEX = [
 TEXT_SUBS = [
     ("Morphe Patches", "CapyTube Patches"), ("Morphe patches", "CapyTube patches"),
     ("Morphe source", "CapyTube source"), ("Morphe Manager", "Capy Manager"),
-    ("morphe.software", "github.com/CodeForFee/CapyTube"),
+    ("morphe.software", "github.com/Capy-Super/CapyTube"),
     ("MicroG-RE", "Capycro-G"), ("MicroG RE", "Capycro-G"),
     ("Morphe", "Capy Manager"),
 ]

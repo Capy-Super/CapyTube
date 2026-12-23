@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">使用与手机不同的语言运行应用</string>
   <string name="morphe_language_user_dialog_message">"某些语言的翻译可能缺失或不完整。
 
-要翻译新语言或改进现有翻译，请访问 github.com/CodeForFee/CapyTube"</string>
+要翻译新语言或改进现有翻译，请访问 github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">应用语言</string>
   <string name="morphe_pref_import_export_title">导入/导出</string>
   <string name="morphe_pref_import_export_summary">导入/导出 CapyTube 设置</string>

@@ -78,36 +78,36 @@ CODE = [
      '        appendTile(html, MorpheCreditsDialog.LICENSES_LINK_PLACEHOLDER_URL, getString("morphe_settings_about_links_licenses"),\n'
      '                AboutDialogStyle.linkIcon(MorpheCreditsDialog.LICENSES_LINK_PLACEHOLDER_URL), false);\n'),
     (ABOUT + "AboutRoutes.java", 'new MorpheAboutPreference.WebLink("Website", "https://morphe.software")',
-     'new MorpheAboutPreference.WebLink("GitHub", "https://github.com/CodeForFee/CapyTube")'),
+     'new MorpheAboutPreference.WebLink("GitHub", "https://github.com/Capy-Super/CapyTube")'),
     (ABOUT + "AboutRoutes.java", "            if (hasFetchedLinks()) return fetchedLinks;\n",
      "            if (true) return NO_CONNECTION_STATIC_LINKS; // CapyTube's links are fixed.\n"
      "            if (hasFetchedLinks()) return fetchedLinks;\n"),
     (ABOUT + "AboutRoutes.java", '"/MorpheApp/morphe-patches/refs/heads/dev/patches-bundle.json"',
-     '"/CodeForFee/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json"'),
+     '"/Capy-Super/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json"'),
     (ABOUT + "AboutRoutes.java", '"/MorpheApp/morphe-patches/refs/heads/main/patches-bundle.json"',
-     '"/CodeForFee/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json"'),
+     '"/Capy-Super/CapyTube/refs/heads/main/patches/capytube/patches-bundle.json"'),
     (ABOUT + "LicensesDialog.java", 'new License("Morphe", List.of(', 'new License("CapyTube", List.of('),
 
     # Capy Manager patches the app and keeps it up to date, so it is the one app to open.
     (SHARED + "patches/PatchesUpdateNoticePatch.java", '"app.morphe.manager"', '"app.capytube.manager"'),
     (SHARED + "patches/PatchesUpdateNoticePatch.java", 'WEBSITE_URL = "https://morphe.software"',
-     'WEBSITE_URL = "https://github.com/CodeForFee/CapyTube/releases/latest"'),
+     'WEBSITE_URL = "https://github.com/Capy-Super/CapyTube/releases/latest"'),
     (SHARED + "patches/PatchesUpdateNoticePatch.java", "    public static void showNoticeIfNeeded(Activity activity) {\n",
      "    public static void showNoticeIfNeeded(Activity activity) {\n"
      "        if (true) return; // Capy Manager updates the patches by itself.\n"),
     (SHARED + "checks/CheckEnvironmentPatch.java", 'MANAGER("app.morphe.manager",\n                "app.morphe.manager.debug")',
      'MANAGER("app.capytube.manager",\n                "app.capytube.manager.debug")'),
     (SHARED + "patches/ExperimentalAppNoticePatch.java", 'Utils.openLink("https://morphe.software");',
-     'Utils.openLink("https://github.com/CodeForFee/CapyTube");'),
+     'Utils.openLink("https://github.com/Capy-Super/CapyTube");'),
 
     # Sign-in: Capycro-G, signed with the CapyTube key, updated from this repository.
     (GMS, '"https://raw.githubusercontent.com/MorpheApp/MicroG-RE/main/app-release.json"',
-     '"https://raw.githubusercontent.com/CodeForFee/CapyTube/main/capycro-g/app-release.json"'),
+     '"https://raw.githubusercontent.com/Capy-Super/CapyTube/main/capycro-g/app-release.json"'),
     (GMS, '"0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7"',
      '"f0ef0dbe75c03fab800c502d8e3fb4cb1886a3c88d15b737e52ca33768f4df37"'),
-    (GMS, 'open(context, "https://morphe.software");', 'open(context, "https://github.com/CodeForFee/CapyTube");'),
+    (GMS, 'open(context, "https://morphe.software");', 'open(context, "https://github.com/Capy-Super/CapyTube");'),
     (GMS, 'case "app.revanced" -> "https://morphe.software/microg";',
-     'case "app.capytube" -> "https://github.com/CodeForFee/CapyTube/releases/latest";'),
+     'case "app.capytube" -> "https://github.com/Capy-Super/CapyTube/releases/latest";'),
 
     # Names people see outside the settings: Discord status, the download folders, the cast server.
     (EXT + "shared-youtube/library/src/main/java/app/morphe/extension/shared/discordrpc/DiscordRpcPatch.java",
@@ -269,16 +269,16 @@ REGEX = [
 GRADLE = [
     ('getOrElse("Morphe Patches")', 'getOrElse("CapyTube Patches")'),
     ('description = "Patches for Morphe"', 'description = "Patches for CapyTube"'),
-    ('source = "git@github.com:MorpheApp/morphe-patches.git"', 'source = "git@github.com:CodeForFee/CapyTube.git"'),
+    ('source = "git@github.com:MorpheApp/morphe-patches.git"', 'source = "git@github.com:Capy-Super/CapyTube.git"'),
     ('author = "MorpheApp"', 'author = "CapyTube"'),
-    ('website = "https://morphe.software"', 'website = "https://github.com/CodeForFee/CapyTube"'),
+    ('website = "https://morphe.software"', 'website = "https://github.com/Capy-Super/CapyTube"'),
 ]
 
 # Nothing in the app may name the upstream project, so no string is kept as it is.
 KEEP_STRINGS: set[str] = set()
 
 TEXT_SUBS = [
-    ("morphe.software/translate", "github.com/CodeForFee/CapyTube"),
+    ("morphe.software/translate", "github.com/Capy-Super/CapyTube"),
     # The patched app is called CapyTube by default, not "YouTube CapyTube".
     ("YouTube Morphe", "CapyTube"), ("YouTube CapyTube", "CapyTube"),
     ("Morphe", "CapyTube"),

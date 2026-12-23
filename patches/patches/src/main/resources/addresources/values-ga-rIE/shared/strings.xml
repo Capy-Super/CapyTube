@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Úsáid an aip i dteanga dhifriúil ón teanga atá ar an bhfón</string>
   <string name="morphe_language_user_dialog_message">"D’fhéadfadh aistriúcháin do roinnt teangacha a bheith ar iarraidh nó neamhiomlán.
 
-Chun teangacha nua a aistriú nó chun na haistriúcháin atá ann cheana a fheabhsú, tabhair cuairt ar github.com/CodeForFee/CapyTube"</string>
+Chun teangacha nua a aistriú nó chun na haistriúcháin atá ann cheana a fheabhsú, tabhair cuairt ar github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Teanga an aip</string>
   <string name="morphe_pref_import_export_title">Iompórtáil / Easpórtáil</string>
   <string name="morphe_pref_import_export_summary">Socruithe CapyTube a Iompórtáil / Easpórtáil</string>

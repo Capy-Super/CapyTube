@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Koristite aplikaciju na jeziku koji se razlikuje od jezika telefona</string>
   <string name="morphe_language_user_dialog_message">"Prijevodi za neke jezike mogu nedostajati ili biti nepotpuni.
 
-Za prevođenje novih jezika ili poboljšanje postojećih prijevoda posjetite github.com/CodeForFee/CapyTube"</string>
+Za prevođenje novih jezika ili poboljšanje postojećih prijevoda posjetite github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Jezik aplikacije</string>
   <string name="morphe_pref_import_export_title">Uvoz / Izvoz</string>
   <string name="morphe_pref_import_export_summary">Uvoz / Izvoz CapyTube postavki</string>

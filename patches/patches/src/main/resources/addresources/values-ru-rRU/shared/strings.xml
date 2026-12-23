@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Использовать приложение на языке, отличном от языка телефона</string>
   <string name="morphe_language_user_dialog_message">"Переводы для некоторых языков могут быть неполными или отсутствовать.
 
-Чтобы перевести новые языки или улучшить существующие переводы, посетите github.com/CodeForFee/CapyTube"</string>
+Чтобы перевести новые языки или улучшить существующие переводы, посетите github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Язык приложения YouTube</string>
   <string name="morphe_pref_import_export_title">Резервное копирование настроек</string>
   <string name="morphe_pref_import_export_summary">Создание и восстановление резервной копии настроек CapyTube</string>

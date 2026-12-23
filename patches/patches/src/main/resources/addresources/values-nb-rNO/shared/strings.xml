@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Bruk appen på et annet språk enn telefonen</string>
   <string name="morphe_language_user_dialog_message">"Oversettelser for noen språk kan mangle eller være ufullstendige.
 
-For å oversette nye språk eller forbedre de eksisterende oversettelsene, besøk github.com/CodeForFee/CapyTube"</string>
+For å oversette nye språk eller forbedre de eksisterende oversettelsene, besøk github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Appspråk</string>
   <string name="morphe_pref_import_export_title">Importer / Eksporter</string>
   <string name="morphe_pref_import_export_summary">Importer / Eksporter CapyTube-innstillinger</string>

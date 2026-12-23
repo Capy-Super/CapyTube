@@ -39,7 +39,7 @@ const val DEFAULT_BUNDLE_FILE = "patches/capytube/patches-bundle.json"
 
 // Morphe on GitHub
 
-const val MORPHE_GITHUB_ORG = "CodeForFee"
+const val MORPHE_GITHUB_ORG = "Capy-Super"
 const val MORPHE_GITHUB_URL = "https://$GITHUB_HOST/$MORPHE_GITHUB_ORG"
 const val MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/CapyTube"
 const val SOURCE_REPO_URL = "$MORPHE_GITHUB_URL/CapyTube"
@@ -72,7 +72,7 @@ const val USE_PATCHES_DIRECT_JSON = true
 // Morphe website and API
 
 const val MORPHE_WEBSITE_HOST = "morphe.software"
-const val MORPHE_WEBSITE_URL = "https://github.com/CodeForFee/CapyTube"
+const val MORPHE_WEBSITE_URL = "https://github.com/Capy-Super/CapyTube"
 const val MORPHE_API_URL = "https://capytube.invalid"
 const val COMMUNITY_PATCHES_URL = "https://morphe-patches.software"
 

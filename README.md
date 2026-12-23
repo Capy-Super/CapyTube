@@ -8,11 +8,11 @@
 
 CapyTube is the official YouTube app for Android, patched on your phone by Capy Manager: everything YouTube does, without the ads, with dozens of features YouTube does not have.
 
-[![Latest release](https://img.shields.io/github/v/release/CodeForFee/CapyTube?color=E78E48&label=release)](https://github.com/CodeForFee/CapyTube/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/Capy-Super/CapyTube?color=E78E48&label=release)](https://github.com/Capy-Super/CapyTube/releases/latest)
 [![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-E78E48)](LICENSE)
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-E78E48)
 
-[**Download**](https://github.com/CodeForFee/CapyTube/releases/latest) · [How it works](#how-it-works) · [Features](#features) · [Signing in](#signing-in) · [Privacy](#privacy) · [Building](#building-from-source)
+[**Download**](https://github.com/Capy-Super/CapyTube/releases/latest) · [How it works](#how-it-works) · [Features](#features) · [Signing in](#signing-in) · [Privacy](#privacy) · [Building](#building-from-source)
 
 </div>
 
@@ -20,7 +20,7 @@ CapyTube is the official YouTube app for Android, patched on your phone by Capy 
 
 ## Getting started
 
-1. Open the [latest release](https://github.com/CodeForFee/CapyTube/releases/latest) and install `CapyManager-<version>.apk`.
+1. Open the [latest release](https://github.com/Capy-Super/CapyTube/releases/latest) and install `CapyManager-<version>.apk`.
 2. Open Capy Manager and tap **Install CapyTube**. That is all: Capy Manager does the rest.
 3. Android asks you to confirm the first installs of Capycro-G and CapyTube. From then on Capy Manager keeps both up to date; Android 11 also asks to confirm each update.
 

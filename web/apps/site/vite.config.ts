@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// The web page is published at https://codeforfee.github.io/CapyTube/ (SITE_BASE=/CapyTube/ in CI).
+// The web page is published at https://capy-super.github.io/CapyTube/ (SITE_BASE=/CapyTube/ in CI).
 // `--mode desktop` builds the same site for CapyTube Desktop (apps/desktop), on its own port.
 export default defineConfig(({ mode }) => {
   const desktop = mode === 'desktop'

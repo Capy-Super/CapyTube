@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.0.3](https://github.com/CodeForFee/CapyTube/releases/tag/v1.0.3) (2026-12-15)
+## [2.0.3](https://github.com/Capy-Super/CapyTube/releases/tag/v1.0.3) (2026-12-15)
 
 CapyTube 1.0.3 gọn và dễ nhìn hơn:
 
@@ -26,7 +26,7 @@ CapyTube 1.0.3 is cleaner and easier to read:
 - Capy Manager 2.0.3 checks for updates every day and tells you with a notification, with nothing to turn on; on Android 13 and later it asks for the notification permission once
 - CapyTube can be installed again from Capy Manager after it was uninstalled (the button used to say "Open CapyTube" only)
 
-## [2.0.2](https://github.com/CodeForFee/CapyTube/releases/tag/v1.0.2) (2026-12-15)
+## [2.0.2](https://github.com/Capy-Super/CapyTube/releases/tag/v1.0.2) (2026-12-15)
 
 CapyTube 1.0.2 bật sẵn cử chỉ vuốt khi xem video toàn màn hình:
 
@@ -50,7 +50,7 @@ CapyTube 1.0.2 turns on swipe gestures in the fullscreen player:
 - CapyTube no longer needs Capycro-G running in the background: no "Active in background" notification, no battery optimization reminders, no need to keep Capycro-G in recents or let it autostart. CapyTube wakes Capycro-G when it needs it (Capycro-G 7.6.1.4)
 - In exchange, CapyTube gets no YouTube push notifications (such as a channel's new video); turn them back on in Capycro-G → Cloud Messaging
 
-## [2.0.1](https://github.com/CodeForFee/CapyTube/releases/tag/v1.0.1) (2026-12-14)
+## [2.0.1](https://github.com/Capy-Super/CapyTube/releases/tag/v1.0.1) (2026-12-14)
 
 CapyTube 1.0.1 ẩn thanh điều hướng trong Shorts và sửa Capy Manager (2.0.1): nếu CapyTube đã có trên điện thoại, Capy Manager nhận ra ngay và hiện **Mở CapyTube** hoặc **Cập nhật CapyTube**, thay vì mời cài lại từ đầu.
 
@@ -64,7 +64,7 @@ CapyTube 1.0.1 hides the navigation bar in Shorts and fixes Capy Manager (2.0.1)
 - In Shorts, the navigation bar is hidden so it no longer covers the title and buttons of a Short; press back to leave Shorts (turn it back on under **Settings → CapyTube → Shorts → Shorts player**)
 - Capy Manager updates itself to 2.0.1
 
-## [2.0.0](https://github.com/CodeForFee/CapyTube/releases/tag/v1.0.0) (2026-12-14)
+## [2.0.0](https://github.com/Capy-Super/CapyTube/releases/tag/v1.0.0) (2026-12-14)
 
 CapyTube 1.0 là ứng dụng YouTube chính chủ được vá ngay trên điện thoại: mọi thứ YouTube có, không quảng cáo, thêm rất nhiều tính năng. Bản này gồm Capy Manager 2.0.0, Capycro-G và bộ vá CapyTube 1.0.0.
 

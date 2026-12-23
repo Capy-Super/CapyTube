@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">Käytä sovellusta eri kielellä kuin puhelimessa</string>
   <string name="morphe_language_user_dialog_message">"Joidenkin kielten käännökset saattavat puuttua tai olla puutteellisia.
 
-Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä, vieraile osoitteessa github.com/CodeForFee/CapyTube"</string>
+Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä, vieraile osoitteessa github.com/Capy-Super/CapyTube"</string>
   <string name="morphe_language_DEFAULT">Sovelluksen kieli</string>
   <string name="morphe_pref_import_export_title">Tuonti/vienti</string>
   <string name="morphe_pref_import_export_summary">Tuo/vie CapyTube-asetukset</string>

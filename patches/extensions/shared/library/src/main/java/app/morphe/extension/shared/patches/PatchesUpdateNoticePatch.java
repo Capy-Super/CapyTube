@@ -79,7 +79,7 @@ public final class PatchesUpdateNoticePatch {
     private static final String DEV_CHANGELOG_URL =
             "https://raw.githubusercontent.com/MorpheApp/morphe-patches/dev/CHANGELOG.md";
     private static final String MANAGER_PACKAGE = "app.capytube.manager";
-    private static final String WEBSITE_URL = "https://github.com/CodeForFee/CapyTube/releases/latest";
+    private static final String WEBSITE_URL = "https://github.com/Capy-Super/CapyTube/releases/latest";
 
     private static final int CONNECT_TIMEOUT_MS = 5000;
     private static final int READ_TIMEOUT_MS = 10000;
