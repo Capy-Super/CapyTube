@@ -18,7 +18,7 @@ export function Posts({ id }: { id: string }) {
   if (feed.isPending) return <PostsSkeleton />
   if (feed.items.length === 0) return <Message text={t('nothingHere')} />
   return (
-    <div className="w-full max-w-2xl">
+    <div className="w-full max-w-2xl animate-[ambient_260ms_ease-out]">
       <ul className="flex flex-col gap-4">{feed.items.map((post) => <li key={post.id}><PostCard post={post} /></li>)}</ul>
       <FeedEnd feed={feed} skeleton={<PostsSkeleton count={1} />} />
     </div>

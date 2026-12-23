@@ -178,6 +178,9 @@ body::before {
   .btn:disabled { opacity: 0.4; }
   .btn-main { background: var(--fg); color: var(--bg); }
   .btn-main:hover { background: color-mix(in srgb, var(--fg) 86%, transparent); }
+  /* Already done, nothing to press for: no rim and no shadow. */
+  .btn-quiet { background: var(--fill); box-shadow: none; }
+  .btn-quiet:hover { background: color-mix(in srgb, var(--fg) 14%, transparent); }
   .btn-danger { background: #d92d20; color: #fff; }
   .btn-danger:hover { background: #b42318; }
   /* A choice that opens a glass list, as on a Mac; without base-select, the browser's own list. */

@@ -1,8 +1,7 @@
 /** A row of choices, one picked: the picked one sits on a raised pill. */
 export function Segmented<T extends string>({ options, value, onChange, label }: {
   options: { value: T; label: string }[]
-  /** None is picked when undefined. */
-  value: T | undefined
+  value: T
   onChange(value: T): void
   label: string
 }) {

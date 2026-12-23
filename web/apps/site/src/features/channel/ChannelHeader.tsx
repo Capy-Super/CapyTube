@@ -52,9 +52,9 @@ function About({ id, name, preview }: { id: string; name: string; preview?: stri
   const d = about.data
   return (
     <>
-      <button onClick={() => { setOpen(true); dialog.current?.showModal() }} className="flex max-w-3xl min-w-0 self-stretch text-left text-[14px] text-muted hover:text-fg">
+      <button onClick={() => { setOpen(true); dialog.current?.showModal() }} className="flex max-w-3xl min-w-0 self-stretch text-left transition-colors duration-200 text-[14px] text-muted hover:text-fg">
         <span className="truncate">{preview || t('aboutChannel')}</span>
-        <span className="ml-1.5 shrink-0 font-semibold text-fg">{t('showMore')}</span>
+        {preview ? <span className="ml-1.5 shrink-0 font-semibold text-fg">{t('showMore')}</span> : <Icon name="chevronRight" size={15} className="ml-0.5 shrink-0 self-center" />}
       </button>
       {/* A press on the shade around it, or on a link inside, closes it, as Escape does. */}
       <dialog ref={dialog} aria-label={t('aboutChannel')} onClose={() => setOpen(false)} onClick={(e) => { if (e.target === dialog.current || (e.target as Element).closest('a')) dialog.current?.close() }}
