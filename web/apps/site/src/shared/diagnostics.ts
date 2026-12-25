@@ -3,7 +3,7 @@
  * video stands still on a computer nobody here can look at. Only kinds of events and numbers:
  * never an address, a video, an account or a cookie. Kept in memory, sent nowhere.
  */
-const lines: string[] = []
+const lines: { at: string; text: string; times: number }[] = []
 const pieces: { first: number; total: number; bytes: number }[] = []
 
 const keep = <T>(list: T[], item: T, most: number) => { list.push(item); if (list.length > most) list.shift() }
@@ -11,7 +11,11 @@ const keep = <T>(list: T[], item: T, most: number) => { list.push(item); if (lis
 const clean = (text: string) => text.replace(/[a-z]+:\/\/\S+/gi, '<address>').replace(/[\w-]{24,}/g, '<key>').slice(0, 200)
 
 export function note(line: string) {
-  keep(lines, `${new Date().toISOString().slice(11, 19)} ${clean(line)}`, 60)
+  const text = clean(line)
+  // Trouble repeats itself: counted, so it does not push out how it began.
+  const same = lines.slice(-4).find((l) => l.text === text)
+  if (same) same.times++
+  else keep(lines, { at: new Date().toISOString().slice(11, 19), text, times: 1 }, 60)
 }
 
 /** One request to the video servers: ms to its first byte, ms in all, and its size. */
@@ -36,6 +40,6 @@ export async function report(version: string): Promise<string> {
     `AV1 ${av1}; VP9 ${vp9}; H.264 ${avc}`,
     `video requests ${pieces.length}: first byte ${middle(pieces.map((p) => p.first))} ms (slowest tenth ${middle(pieces.map((p) => p.first), 0.9)}), ${middle(pieces.filter((p) => p.bytes > 50_000).map((p) => (p.bytes * 8) / p.total / 1000))} Mbit/s`,
     video ? `player ${video.videoWidth}x${video.videoHeight}, ready ${video.readyState}, paused ${video.paused}, dropped ${quality?.droppedVideoFrames}/${quality?.totalVideoFrames}` : 'no player open',
-    ...lines,
+    ...lines.map((l) => `${l.at} ${l.text}${l.times > 1 ? ` (${l.times} times)` : ''}`),
   ].join('\n')
 }

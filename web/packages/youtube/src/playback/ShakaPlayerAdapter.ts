@@ -76,6 +76,19 @@ export class ShakaPlayerAdapter implements SabrPlayerAdapter {
   /** Bytes of video received so far: whether the network still answers. */
   received = 0;
 
+  /**
+   * YouTube answered with no video: it does not trust this session with more ([refused]), or named
+   * an error. Told by the protection status: 1 is trusted; with 2 the first minute comes and then
+   * empty answers, with 3 nothing.
+   */
+  onTrouble?: (refused: boolean, error?: string) => void;
+  private noVideo(requestMetadata: SabrRequestMetadata) {
+    const error = requestMetadata.error?.sabrError;
+    const refused = (requestMetadata.streamInfo?.streamProtectionStatus?.status ?? 0) >= 2;
+    if (refused || error) this.onTrouble?.(refused, error && `${error.type} ${error.code}`);
+  }
+
+
   /** [apiFetch] reaches YouTube's API; [mediaFetch] reaches googlevideo for the segments. */
   constructor(private readonly apiFetch: typeof fetch, private readonly mediaFetch: typeof fetch = fetch) {}
   private requestMetadataManager?: RequestMetadataManager;
@@ -219,6 +232,7 @@ export class ShakaPlayerAdapter implements SabrPlayerAdapter {
     const sabrUmpReader = new SabrUmpProcessor(requestMetadata, this.cacheManager);
 
     const checkResultIntegrity = (result: UmpProcessingResult) => {
+      if (!result.data) this.noVideo(requestMetadata);
       if (!result.data && ((!!requestMetadata.error || requestMetadata.streamInfo?.streamProtectionStatus?.status === 3) && !requestMetadata.streamInfo?.sabrContextUpdate)) {
         throw createRecoverableError('Server streaming error', requestMetadata);
       }
@@ -277,6 +291,7 @@ export class ShakaPlayerAdapter implements SabrPlayerAdapter {
             if (shouldReturnEmptyResponse()) {
               return this.createShakaResponse({ uri, request, requestType, response, arrayBuffer: undefined });
             }
+            this.noVideo(requestMetadata);
             throw createRecoverableError('Empty response with no redirect information', requestMetadata);
           }
 

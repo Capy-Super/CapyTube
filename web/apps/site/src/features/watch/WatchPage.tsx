@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate, useRouter, useSearch } from '@tanstack/react-router'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { clock, type Chapter, type Queue, type Video, type VideoDetails } from '@capytube/core'
 import { details, dislikes } from '@capytube/youtube'
-import { useYouTube } from '../../shared/youtube'
+import { useWatchLater, useYouTube } from '../../shared/youtube'
 import { links } from '../../ui/links'
 import { useT } from '../../i18n'
 import { FeedList, useViews } from '../../ui/Cards'
@@ -12,6 +12,7 @@ import { VideoListSkeleton } from '../../ui/Skeleton'
 import { Icon } from '../../ui/Icon'
 import { Player } from './Player'
 import { useLibrary } from '../../library/store'
+import { useQueue } from '../../library/queue'
 import { resumeAt, usePositions } from '../../library/positions'
 import { useSettings } from '../../settings/store'
 import { SubscribeButton } from '../../ui/SubscribeButton'
@@ -45,16 +46,22 @@ export function WatchPage() {
     return !on
   }), [])
 
-  // Next: the following video of the list being played, else YouTube's own pick when autoplay is on.
+  // What the viewer lined up; a video leaves the line as it starts.
+  const waiting = useQueue((s) => s.videos)
+  const unqueue = useQueue((s) => s.remove)
+  useEffect(() => unqueue(v), [v, unqueue])
+  const lined = waiting.find((video) => video.id !== v)
+
+  // Next: the first in that line, the following video of the list being played, else YouTube's own pick when autoplay is on.
   const queue = info.data?.queue
   const fromQueue = queue?.videos[queue.index + 1]
   const pick = info.data?.autoplay
-  const next: Video | undefined = fromQueue ?? (autoplay && pick
+  const next: Video | undefined = lined ?? fromQueue ?? (autoplay && pick
     ? info.data?.related.find((item): item is Video => item.kind === 'video' && item.id === pick) ?? info.data?.related.find((item): item is Video => item.kind === 'video' && !item.isLive)
     : undefined)
   const playNext = useCallback(() => {
-    if (next) void navigate({ to: '/watch', search: { v: next.id, list: fromQueue ? queue?.id : undefined } })
-  }, [navigate, next, fromQueue, queue?.id])
+    if (next) void navigate({ to: '/watch', search: { v: next.id, list: !lined && fromQueue ? queue?.id : undefined } })
+  }, [navigate, next, lined, fromQueue, queue?.id])
 
   // Read once for each video: the place it was left, unless the link names a time.
   const left = useMemo(() => (start === undefined ? resumeAt(usePositions.getState().videos[v]) : undefined), [v, start])
@@ -65,7 +72,7 @@ export function WatchPage() {
   const router = useRouter()
   useEffect(() => router.subscribe('onRendered', () => column.current?.scrollTo(0, 0)), [router])
 
-  const wide = !hideRelated || Boolean(queue)
+  const wide = !hideRelated || Boolean(queue) || waiting.length > 0
   // One tree for both layouts, so switching to theatre never starts the player again; the
   // player's box glides to its new size (motion layout), the rest settles in after it.
   const glide = { type: 'spring', stiffness: 300, damping: 34, mass: 0.9 } as const
@@ -86,6 +93,7 @@ export function WatchPage() {
       {wide && (
         <motion.aside layout="position" transition={glide} aria-label={t('related')}
           className={`flex min-w-0 flex-col gap-4 pb-10 ${theatre ? 'col-start-2 row-span-2 row-start-2' : ''}`}>
+          {waiting.length > 0 && <WaitingPanel videos={waiting} onRemove={unqueue} />}
           {queue && <QueuePanel queue={queue} current={v} />}
           {!hideRelated && (info.data ? <FeedList items={info.data.related} layout="compact" /> : <VideoListSkeleton small count={10} />)}
         </motion.aside>
@@ -113,22 +121,51 @@ function QueuePanel({ queue, current }: { queue: Queue; current: string }) {
           const here = video.id === current
           return (
             <li key={`${video.id}:${i}`} aria-current={here}>
-              <a href={links.watch(video.id, queue.id)} className={`flex items-center gap-2.5 rounded-lg p-1.5 ${here ? 'bg-fill' : 'hover:bg-fill'}`}>
-                <span className="w-5 shrink-0 text-center text-[12px] text-muted">{here ? <Icon name="play" solid size={12} className="mx-auto text-accent" /> : i + 1}</span>
-                <span className="relative w-[100px] shrink-0 overflow-hidden rounded-lg">
-                  <img src={video.thumbnail} alt="" loading="lazy" className="aspect-video w-full bg-fill object-cover" />
-                  {video.duration > 0 && <span className="absolute bottom-1 right-1 rounded bg-black/75 px-1 text-[11px] font-semibold text-white">{clock(video.duration)}</span>}
-                </span>
-                <span className="min-w-0">
-                  <span className={`line-clamp-2 text-[13.5px] font-semibold leading-snug`}>{video.title}</span>
-                  <span className="block truncate text-[12px] text-muted">{video.channel.name}</span>
-                </span>
-              </a>
+              <QueueRow video={video} href={links.watch(video.id, queue.id)} className={here ? 'bg-fill' : 'hover:bg-fill'}
+                place={here ? <Icon name="play" solid size={12} className="mx-auto text-accent" /> : i + 1} />
             </li>
           )
         })}
       </ol>
       {queue.videos.length === 0 && <p className="p-4 text-[13px] text-muted">{t('nothingHere')}</p>}
+    </section>
+  )
+}
+
+/** One video of a list beside the player, with its [place] in it. */
+function QueueRow({ video, href, place, className }: { video: Video; href: string; place: ReactNode; className: string }) {
+  return (
+    <a href={href} className={`flex items-center gap-2.5 rounded-lg p-1.5 ${className}`}>
+      <span className="w-5 shrink-0 text-center text-[12px] text-muted">{place}</span>
+      <span className="relative w-[100px] shrink-0 overflow-hidden rounded-lg">
+        <img src={video.thumbnail} alt="" loading="lazy" className="aspect-video w-full bg-fill object-cover" />
+        {video.duration > 0 && <span className="absolute bottom-1 right-1 rounded bg-black/75 px-1 text-[11px] font-semibold text-white">{clock(video.duration)}</span>}
+      </span>
+      <span className="min-w-0">
+        <span className="line-clamp-2 text-[13.5px] font-semibold leading-snug">{video.title}</span>
+        <span className="block truncate text-[12px] text-muted">{video.channel.name}</span>
+      </span>
+    </a>
+  )
+}
+
+/** What the viewer lined up from the ⋯ menus: plays in this order before anything else. */
+function WaitingPanel({ videos, onRemove }: { videos: Video[]; onRemove(id: string): void }) {
+  const t = useT()
+  return (
+    <section className="shrink-0 overflow-hidden rounded-3xl border border-line bg-card">
+      <h2 className="flex items-center gap-2 border-b border-line px-4 py-3 text-[16px] font-bold"><Icon name="queue" size={18} />{t('queue')}<span className="text-[13px] font-medium text-muted">{videos.length}</span></h2>
+      <ol className="quiet-scroll max-h-[320px] overflow-y-auto p-1.5">
+        {videos.map((video, i) => (
+          <li key={video.id} className="group/row relative">
+            <QueueRow video={video} href={links.watch(video.id)} place={i + 1} className="pr-10 hover:bg-fill" />
+            <button onClick={() => onRemove(video.id)} aria-label={t('removeFromQueue')} title={t('removeFromQueue')}
+              className="press absolute right-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted opacity-0 hover:bg-fill hover:text-fg focus-visible:opacity-100 group-hover/row:opacity-100">
+              <Icon name="close" size={15} />
+            </button>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
@@ -140,8 +177,7 @@ function About({ details: d }: { details: VideoDetails }) {
   const views = useViews()
   const showDislikes = useSettings((s) => s.dislikes)
   const { data: against } = useQuery({ queryKey: ['dislikes', d.video.id], queryFn: () => dislikes(d.video.id), enabled: showDislikes, staleTime: 10 * 60_000, retry: false })
-  const saved = useLibrary((s) => s.watchLater.some((v) => v.id === d.video.id))
-  const toggleSaved = useLibrary((s) => s.toggleWatchLater)
+  const { saved, toggle: toggleSaved, busy } = useWatchLater(d.video)
   const share = () => void navigator.clipboard.writeText(`https://youtu.be/${d.video.id}`).then(() => {
     setCopied(true)
     setTimeout(() => setCopied(false), 1800)
@@ -163,7 +199,7 @@ function About({ details: d }: { details: VideoDetails }) {
         <div className="ml-auto flex shrink-0 gap-2">
           <VideoRating details={d} dislikes={showDislikes ? against : undefined} title={showDislikes ? t('dislikesAbout') : undefined} />
           <button onClick={share} className={pill}><Icon name={copied ? 'check' : 'share'} size={16} />{t(copied ? 'copied' : 'share')}</button>
-          <button onClick={() => toggleSaved(d.video)} aria-pressed={saved} className={pill}>
+          <button onClick={toggleSaved} disabled={busy} aria-pressed={saved} className={pill}>
             <Icon name="bookmark" size={16} solid={saved} className={saved ? 'text-accent' : ''} />{t(saved ? 'saved' : 'save')}
           </button>
         </div>

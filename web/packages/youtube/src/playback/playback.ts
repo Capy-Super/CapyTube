@@ -6,7 +6,7 @@ import { createColdStartToken } from 'bgutils-js/webpo'
 import type { YouTube } from '../client'
 import { ShakaPlayerAdapter } from './ShakaPlayerAdapter'
 import { ownSound } from './formats'
-import { retryAfter, StallWatch } from './recovery'
+import { loadedAhead, retryAfter, StallWatch } from './recovery'
 
 /**
  * Plays a video the way YouTube's own player does: SABR streaming with the VisionOS client, a
@@ -65,8 +65,9 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
   const ask = async () => new YT.VideoInfo([await unless(signal, request())], innertube.actions, cpn)
   let info = await ask()
   // YouTube wants to know who is watching ("confirm you're not a bot", an age limit): the viewer's
-  // own account, when there is one, as youtube.com would use.
-  if (info.playability_status?.status === 'LOGIN_REQUIRED') {
+  // own account, when there is one, as youtube.com would use. The same when it lets a visitor see
+  // only the first minute.
+  if (info.playability_status?.status === 'LOGIN_REQUIRED' || yt.guestRefused) {
     const account = await unless(signal, yt.innertube())
     if (account.session.logged_in) {
       innertube = account
@@ -112,6 +113,9 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
 
   try {
     let failures = 0
+    let reloads = 0
+    let refused = false
+    const ahead = () => loadedAhead(element.buffered, element.currentTime)
     player.configure({
       // No sharper than the player shows (full screen raises it), as YouTube does: no 4K for a small window.
       abr: { enabled: true, restrictToElementSize: true, ...(options.bandwidth ? { defaultBandwidthEstimate: options.bandwidth } : {}) },
@@ -120,12 +124,20 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
         // Little is enough to begin; after that, two seconds, so a slow line does not stutter.
         rebufferingGoal: 0.8,
         retryParameters: { maxAttempts: 2, baseDelay: 400, backoffFactor: 2, fuzzFactor: 0.5, timeout: 30_000, stallTimeout: 0, connectionTimeout: 0 },
+        // Shaka would set aside each quality that failed for 30 s, though all come from one address.
+        // With none left, a request names no sound or picture and YouTube refuses it (sabr.no_audio_selected).
+        maxDisabledTime: 0,
         // Left alone, Shaka stops for good at the first piece of a recorded video that fails.
         failureCallback: (error: shaka.util.Error) => {
-          const wait = retryAfter(failures++, error.code === shaka.util.Error.Code.BAD_HTTP_STATUS ? (error.data[1] as number) : undefined)
-          options.onNote?.(`piece failed (${error.code}), ${wait === null ? 'giving up' : `again in ${wait} s`}`)
-          if (wait === null) lost(`error ${error.code}`)
-          else player.retryStreaming(wait)
+          const wait = retryAfter(failures++, error.code === shaka.util.Error.Code.BAD_HTTP_STATUS ? (error.data[1] as number) : undefined, ahead())
+          options.onNote?.(`piece failed (${error.code}), ${wait === null ? 'giving up' : `again in ${wait.toFixed(1)} s`}`)
+          if (wait === null) {
+            if (refused) {
+              yt.guestRefused = true
+              yt.forgetGuest()
+            }
+            lost(refused ? 'refused by YouTube' : `error ${error.code}`)
+          } else player.retryStreaming(wait)
         },
       },
       // A codec this computer decodes in hardware, as YouTube's own player does. Left to itself
@@ -149,8 +161,32 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
       }
       return token ?? createColdStartToken(videoId)
     })
+    // YouTube stops after the first minute: this visitor will not get more, of any video. Another
+    // one takes over while what is loaded plays on; if that is refused too, the account (above).
+    let renewed = false
+    media.onTrouble = (isRefused, error) => {
+      if (error) options.onNote?.(`YouTube's error: ${error}`)
+      if (!isRefused || over) return
+      refused = true
+      if (renewed || as !== 'VISIONOS') return
+      renewed = true
+      options.onNote?.(`YouTube refuses more video, ${Math.round(ahead())} s left: a new session`)
+      yt.forgetGuest()
+      void (async () => {
+        innertube = await yt.guest()
+        const { streaming_data, player_config } = await ask()
+        const url = await innertube.session.player!.decipher(streaming_data?.server_abr_streaming_url)
+        if (over) return
+        adapter.setStreamingURL(url)
+        adapter.setUstreamerConfig(player_config?.media_common_config.media_ustreamer_request_config?.video_playback_ustreamer_config)
+        refused = false
+        player.retryStreaming()
+      })().catch((error: unknown) => options.onNote?.(`no new session: ${error instanceof Error ? error.message : String(error)}`))
+    }
     adapter.onReloadPlayerResponse(async (context) => {
       options.onNote?.('YouTube asked for a reload')
+      // One reload can lead to the next for ever, with no video in between.
+      if (++reloads > 6) throw new Error('reloads without video')
       const again = new YT.VideoInfo([await request(context)], innertube.actions, cpn)
       adapter.setStreamingURL(await innertube.session.player!.decipher(again.streaming_data?.server_abr_streaming_url))
       adapter.setUstreamerConfig(again.player_config?.media_common_config.media_ustreamer_request_config?.video_playback_ustreamer_config)
@@ -161,8 +197,15 @@ export async function play(yt: YouTube, videoId: string, element: HTMLVideoEleme
     const watch = new StallWatch()
     let loading = true
     let at = element.currentTime
+    let loaded = 0
     timer = setInterval(() => {
-      if (element.currentTime !== at && element.readyState >= 3) failures = 0
+      // Only new video counts as well again: what was loaded before plays on through any trouble.
+      const end = element.currentTime + ahead()
+      if (end > loaded + 0.5) {
+        failures = reloads = 0
+        refused = false
+      }
+      loaded = end
       at = element.currentTime
       if (watch.stuck(performance.now(), { wanted: loading || (!element.paused && !element.ended), at, bytes: media.received })) lost('stood still')
     }, 1000)

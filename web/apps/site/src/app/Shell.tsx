@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { SearchButton } from '../features/search'
 import { SideList } from './SideList'
 import { UpdateNotice } from './UpdateNotice'
+import { Toast } from './Toast'
 import { useT } from '../i18n'
 import { Icon } from '../ui/Icon'
 import { Logo } from '../ui/Logo'
@@ -59,6 +60,7 @@ export function Shell() {
       </div>
 
       <UpdateNotice />
+      <Toast />
       <main className={`pt-[76px] ${watching ? 'px-6' : 'pl-[256px] pr-6'} ${fitted ? '' : 'pb-16'}`}>
         {/* Each page fades in; going from one video to the next keeps the player in place. */}
         <motion.div key={path} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}>

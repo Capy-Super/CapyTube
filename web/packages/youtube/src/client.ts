@@ -35,6 +35,9 @@ Parser.addRuntimeParser('ShortsLockupView', ShortsLockupView)
 export class YouTube {
   private session: Promise<Innertube> | null = null
   private guestSession: Promise<Innertube> | null = null
+  private forgotten: Promise<unknown> = Promise.resolve()
+  /** YouTube refused video to the session with no account, twice: play with the account, when there is one. */
+  guestRefused = false
 
   constructor(readonly transport: Transport, private _language: string) {}
 
@@ -61,11 +64,20 @@ export class YouTube {
    * account without Premium wait some seconds. The account follows when YouTube asks for one (play()).
    */
   guest(): Promise<Innertube> {
-    this.guestSession ??= Innertube.create({ fetch: this.transport.fetch, lang: this._language, cache: new UniversalCache(true) }).catch((error: unknown) => {
+    this.guestSession ??= this.forgotten.then(() => Innertube.create({ fetch: this.transport.fetch, lang: this._language, cache: new UniversalCache(true) })).catch((error: unknown) => {
       this.guestSession = null
       throw error
     })
     return this.guestSession
+  }
+
+  /**
+   * Forgets the session with no account, also the copy kept on disk. YouTube lets about one in
+   * eight see only the first minute of any video, and the copy would bring that one back for ever.
+   */
+  forgetGuest() {
+    this.guestSession = null
+    this.forgotten = new UniversalCache(true).remove('innertube_session_data').catch(() => undefined)
   }
 
   /** After signing in or out, or a language change. */

@@ -318,8 +318,12 @@ function UpNext({ video, onPlay, label, cancel }: { video: Video; onPlay(): void
   const [stopped, setStopped] = useState(false)
   useEffect(() => {
     if (stopped) return
-    if (left <= 0) { onPlay(); return }
-    const timer = setTimeout(() => setLeft(left - 1), 1000)
+    const timer = setTimeout(() => {
+      if (left > 1) return setLeft(left - 1)
+      // Once: the video after it is "next" as soon as this one opens.
+      setStopped(true)
+      onPlay()
+    }, 1000)
     return () => clearTimeout(timer)
   }, [left, stopped, onPlay])
   if (stopped) return null

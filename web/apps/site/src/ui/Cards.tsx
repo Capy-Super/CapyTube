@@ -8,6 +8,9 @@ import { Slider } from './Slider'
 import { Verified } from './Verified'
 import { useSettings } from '../settings/store'
 import { useLibrary } from '../library/store'
+import { useQueue } from '../library/queue'
+import { toast } from '../shared/toast'
+import { useWatchLater } from '../shared/youtube'
 import { usePositions } from '../library/positions'
 
 /**
@@ -111,7 +114,7 @@ export function VideoCard({ video, list, layout = 'grid', active }: { video: Vid
 }
 
 /**
- * The ⋯ beside a video: save it for later, or never see its channel again. The menu is a popover,
+ * The ⋯ beside a video: play it next, save it for later, or never see its channel again. The menu is a popover,
  * so it lies over every card and closes by itself.
  */
 function VideoMenu({ video, className = '' }: { video: Video; className?: string }) {
@@ -129,7 +132,7 @@ function VideoMenu({ video, className = '' }: { video: Video; className?: string
   }, [open])
   const place = () => {
     const box = button.current!.getBoundingClientRect()
-    const up = box.bottom + 130 > window.innerHeight
+    const up = box.bottom + 175 > window.innerHeight
     Object.assign(menu.current!.style, {
       left: `${Math.max(8, box.right - 232)}px`, top: up ? 'auto' : `${box.bottom + 4}px`, bottom: up ? `${window.innerHeight - box.top + 4}px` : 'auto',
       transformOrigin: up ? 'bottom right' : 'top right',
@@ -151,7 +154,13 @@ function VideoMenu({ video, className = '' }: { video: Video; className?: string
 
 function VideoMenuRows({ video }: { video: Video }) {
   const t = useT()
-  const saved = useLibrary((s) => s.watchLater.some((v) => v.id === video.id))
+  const { saved, toggle, busy } = useWatchLater(video)
+  const queued = useQueue((s) => s.videos.some((v) => v.id === video.id))
+  const queue = () => {
+    if (queued) return useQueue.getState().remove(video.id)
+    useQueue.getState().add(video)
+    toast(t('queued'))
+  }
   const { id, name } = video.channel
   const block = () => {
     const { blockedChannels, update } = useSettings.getState()
@@ -159,10 +168,13 @@ function VideoMenuRows({ video }: { video: Video }) {
   }
   return (
     <>
-      <button role="menuitem" className="menu-row" onClick={() => useLibrary.getState().toggleWatchLater(video)}>
+      {!video.isLive && (
+        <button role="menuitem" className="menu-row" onClick={queue}><Icon name="queue" size={16} />{t(queued ? 'removeFromQueue' : 'addToQueue')}</button>
+      )}
+      <button role="menuitem" className="menu-row" onClick={toggle} disabled={busy}>
         <Icon name="bookmark" size={16} solid={saved} />{t(saved ? 'removeWatchLater' : 'saveWatchLater')}
       </button>
-      <button role="menuitem" className="menu-row" onClick={() => void navigator.clipboard.writeText(`https://youtu.be/${video.id}`)}>
+      <button role="menuitem" className="menu-row" onClick={() => void navigator.clipboard.writeText(`https://youtu.be/${video.id}`).then(() => toast(t('copied')))}>
         <Icon name="share" size={16} />{t('copyLink')}
       </button>
       {id && <button role="menuitem" className="menu-row" onClick={block}><Icon name="block" size={16} />{t('blockChannel')}</button>}
