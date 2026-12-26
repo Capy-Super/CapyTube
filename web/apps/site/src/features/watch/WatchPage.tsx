@@ -46,6 +46,10 @@ export function WatchPage() {
     return !on
   }), [])
 
+  // The player takes the picture's own shape; filled, it is 16:9 and the picture is cut to it.
+  const [picture, setPicture] = useState(16 / 9)
+  const shape = useSettings((s) => s.fill) ? 16 / 9 : picture
+
   // What the viewer lined up; a video leaves the line as it starts.
   const waiting = useQueue((s) => s.videos)
   const unqueue = useQueue((s) => s.remove)
@@ -84,8 +88,8 @@ export function WatchPage() {
       {/* Side by side: pinned under the top bar, with its own scroll for the description and
           comments. In theatre its children join the page's grid instead (display: contents). */}
       <div ref={column} className={theatre ? 'contents' : 'quiet-scroll sticky top-[76px] flex h-[calc(100dvh-76px)] min-w-0 flex-col gap-5 self-start overflow-y-auto pb-10 pr-2 *:shrink-0'}>
-        <motion.div layout transition={glide} className={theatre ? `${wide ? 'col-span-2' : ''} mx-auto w-full max-w-[calc((100dvh-100px)*16/9)]` : 'w-full'}>
-          <Player videoId={v} about={video} start={start ?? left} resumed={left !== undefined} storyboard={info.data?.storyboard} chapters={info.data?.chapters ?? []} theatre={theatre} onTheatre={toggleTheatre} next={next} onNext={next ? playNext : undefined} />
+        <motion.div layout transition={glide} style={{ maxWidth: `calc((100dvh - 100px) * ${shape})` }} className={`mx-auto w-full ${theatre && wide ? 'col-span-2' : ''}`}>
+          <Player videoId={v} about={video} start={start ?? left} resumed={left !== undefined} storyboard={info.data?.storyboard} chapters={info.data?.chapters ?? []} theatre={theatre} onTheatre={toggleTheatre} next={next} onNext={next ? playNext : undefined} shape={shape} onShape={setPicture} />
         </motion.div>
         <motion.div layout="position" transition={glide} className="min-w-0">{info.data ? <About details={info.data} /> : <AboutSkeleton />}</motion.div>
         {!hideComments && v && <motion.div layout="position" transition={glide} className={`min-w-0 ${theatre ? 'pb-10' : ''}`}><Comments key={v} videoId={v} /></motion.div>}

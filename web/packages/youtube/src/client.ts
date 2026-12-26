@@ -31,6 +31,11 @@ class ShortsLockupView extends YTNodes.ShortsLockupView {
 }
 Parser.addRuntimeParser('ShortsLockupView', ShortsLockupView)
 
+/** What is always answered for the account when it is signed in: its Home, its lists, its name. */
+const FOR_ACCOUNT = /^\/$|\/(browse|guide|accounts_list)$/
+/** YouTube does not refuse a sign-in it no longer takes: it answers 200, as to a guest. */
+const AS_GUEST = /"key":"logged_in","value":"0"/
+
 /** One YouTube session for the whole site, made on first use. */
 export class YouTube {
   private session: Promise<Innertube> | null = null
@@ -38,6 +43,11 @@ export class YouTube {
   private forgotten: Promise<unknown> = Promise.resolve()
   /** YouTube refused video to the session with no account, twice: play with the account, when there is one. */
   guestRefused = false
+  private hear: (state: 'renewed' | 'ended') => void = () => {}
+  /** The sign-in is over: go on as a guest until reset(). */
+  private ended = false
+  private renewals = 0
+  private renewing: Promise<void> | null = null
 
   constructor(readonly transport: Transport, private _language: string) {}
 
@@ -45,13 +55,49 @@ export class YouTube {
     return this._language
   }
 
+  /** [hear] is told when YouTube had dropped the sign-in: it was renewed, or the viewer has to sign in again. */
+  onSignIn(hear: (state: 'renewed' | 'ended') => void) {
+    this.hear = hear
+  }
+
+  /**
+   * The transport's fetch for the signed-in account. An answer meant for a guest is not passed on
+   * as the account's (an empty Home, no channels): the sign-in is renewed and the call made again.
+   */
+  readonly fetch: typeof fetch = async (input, init) => {
+    const { fetch, renew } = this.transport
+    const cookie = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined)).get('cookie')
+    const { pathname } = new URL(input instanceof Request ? input.url : input)
+    if (!renew || !cookie?.includes('SAPISID=') || !FOR_ACCOUNT.test(pathname)) return fetch(input, init)
+    if (this.ended) throw new Error('YouTube ended the sign-in')
+    const sent = this.renewals
+    const answer = await fetch(input, init)
+    if (!AS_GUEST.test(await answer.clone().text())) return answer
+    if (sent === this.renewals) {
+      this.renewing ??= renew().catch(() => false).then((renewed) => {
+        this.renewals++
+        this.renewing = null
+        if (renewed) this.hear('renewed')
+      })
+      await this.renewing
+    }
+    const again = await fetch(input, init)
+    if (!AS_GUEST.test(await again.clone().text())) return again
+    if (!this.ended) {
+      this.ended = true
+      this.session = null
+      this.hear('ended')
+    }
+    throw new Error('YouTube ended the sign-in')
+  }
+
   innertube(): Promise<Innertube> {
     this.session ??= (async () => Innertube.create({
-      fetch: this.transport.fetch,
+      fetch: this.fetch,
       lang: this._language,
       cache: new UniversalCache(true),
       // Signed in: YouTube answers for the account (its Home, subscriptions, history).
-      cookie: (await this.transport.cookie?.()) ?? undefined,
+      cookie: (this.ended ? undefined : await this.transport.cookie?.()) ?? undefined,
     }))().catch((error: unknown) => {
       this.session = null
       throw error
@@ -86,6 +132,7 @@ export class YouTube {
     if (language === this._language) return
     this.session = null
     this.guestSession = null
+    this.ended = false
     if (language) this._language = language
   }
 }

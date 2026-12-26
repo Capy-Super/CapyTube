@@ -11,4 +11,6 @@ export interface Transport {
   mint(bindings: string[]): Promise<string[]>
   /** The signed-in account's YouTube cookies, when there is one (CapyTube Desktop only). */
   cookie?: () => Promise<string | null | undefined>
+  /** Has Google sign the account in to YouTube again, unseen; false when it wants the viewer for that. */
+  renew?: () => Promise<boolean>
 }

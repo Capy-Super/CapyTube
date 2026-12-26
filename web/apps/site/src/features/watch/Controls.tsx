@@ -46,6 +46,8 @@ export function Controls({ video, playback, media, chapters, segments, storyboar
   const [page, setPage] = useState<Page | null>(null)
   const audioOnly = useSettings((s) => s.audioOnly)
   const setAudioOnly = useSettings((s) => s.setAudioOnly)
+  const fill = useSettings((s) => s.fill)
+  const update = useSettings((s) => s.update)
   useEffect(() => onMenu(page !== null), [page, onMenu])
   if (!video) return null
 
@@ -73,6 +75,7 @@ export function Controls({ video, playback, media, chapters, segments, storyboar
               <Row icon="speed" label={t('speed')} value={media.rate === 1 ? t('normal') : `${media.rate}×`} onClick={() => setPage('speed')} />
               {heights.length > 0 && <Row icon="sparkle" label={t('quality')} value={quality} onClick={() => setPage('quality')} />}
               {texts.length > 0 && <Row icon="captions" label={t('captions')} value={shownText ? shownText.label || shownText.language : t('off')} onClick={() => setPage('captions')} />}
+              {!short && !audioOnly && <Toggle icon="maximize" label={t('fill')} on={fill} onClick={() => update({ fill: !fill })} />}
               {!short && <Toggle icon="loop" label={t('loop')} on={loop} onClick={onLoop} />}
               <Row icon="moon" label={t('sleepTimer')} value={sleepLabel} onClick={() => setPage('sleep')} />
               <Toggle icon="headphones" label={t('audioOnly')} on={audioOnly} onClick={() => setAudioOnly(!audioOnly)} />

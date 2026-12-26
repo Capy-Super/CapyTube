@@ -24,6 +24,16 @@ export function YouTubeProvider({ children }: { children: ReactNode }) {
     })
     return () => void off?.then((stop) => stop())
   }, [youtube, client])
+  // YouTube dropped the sign-in by itself. Over for good, every list loads again as for nobody, and the way in shows.
+  const t = useT()
+  useEffect(() => {
+    youtube.onSignIn((state) => {
+      note(`sign-in ${state}`)
+      if (state === 'renewed') return
+      toast(t('signedOutByYouTube'))
+      void client.resetQueries()
+    })
+  }, [youtube, client, t])
   return <Context.Provider value={youtube}>{children}</Context.Provider>
 }
 
@@ -46,7 +56,7 @@ const ACCOUNT_CHANNELS = ['guide-channels']
 export function useAccountChannels() {
   const yt = useYouTube()
   const { profile } = useAccount()
-  return useQuery({ queryKey: ACCOUNT_CHANNELS, queryFn: () => guideChannels(yt), enabled: Boolean(profile), staleTime: 10 * 60_000 })
+  return useQuery({ queryKey: ACCOUNT_CHANNELS, queryFn: async () => { const channels = await guideChannels(yt); note(`side list: ${channels.length} channels`); return channels }, enabled: Boolean(profile), staleTime: 10 * 60_000 })
 }
 
 /** Whether the signed-in account is subscribed to a channel; undefined for nobody, or not known yet. */

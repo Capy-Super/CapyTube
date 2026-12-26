@@ -92,6 +92,38 @@ async fn sign_in(app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+/// Signs in to YouTube again without the viewer, when YouTube no longer takes its cookies: Google's
+/// sign-in in a hidden window goes straight through while Google itself still knows the account.
+/// False when it does not (it would ask for a password), or nothing came of it in time.
+#[tauri::command]
+async fn renew_account(app: AppHandle, window: WebviewWindow) -> Result<bool, String> {
+    if window.label() != "main" || app.get_webview_window("renew").is_some() {
+        return Ok(false);
+    }
+    let (done, over) = std::sync::mpsc::channel();
+    let hidden = WebviewWindowBuilder::new(&app, "renew", WebviewUrl::External(SIGN_IN.parse::<Url>().map_err(|e| e.to_string())?))
+        .visible(false)
+        .skip_taskbar(true)
+        .additional_browser_args(BROWSER_ARGS)
+        .on_page_load(move |_, payload| {
+            if payload.event() != PageLoadEvent::Finished {
+                return;
+            }
+            let url = payload.url();
+            if url.host_str() == Some("www.youtube.com") {
+                let _ = done.send(true);
+            } else if url.path().contains("/identifier") || url.path().contains("/challenge") {
+                let _ = done.send(false);
+            }
+        })
+        .build()
+        .map_err(|e| e.to_string())?;
+    let back = tauri::async_runtime::spawn_blocking(move || over.recv_timeout(std::time::Duration::from_secs(20)).unwrap_or(false)).await.unwrap_or(false);
+    let renewed = back && account_cookies(&hidden).is_some();
+    let _ = hidden.close();
+    Ok(renewed)
+}
+
 /// Forgets the account: YouTube's cookies, and Google's own sign-in in the web views (a hidden
 /// window opens Google's sign-out page). Clearing all browsing data instead would also wipe the
 /// page's own storage: the local subscriptions, history and settings.
@@ -127,7 +159,7 @@ pub fn run() {
         // Updates: latest.json on the "desktop-latest" release, signed with CapyTube's updater key.
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
-        .invoke_handler(tauri::generate_handler![account_cookie, sign_in, sign_out, reload_minter, net::net_open, net::net_read, net::net_close])
+        .invoke_handler(tauri::generate_handler![account_cookie, sign_in, renew_account, sign_out, reload_minter, net::net_open, net::net_read, net::net_close])
         .setup(|app| {
             // Up to 0.2.2 a copy of the account's cookies was kept here; it is not to lie around.
             if let Ok(dir) = app.path().app_data_dir() {

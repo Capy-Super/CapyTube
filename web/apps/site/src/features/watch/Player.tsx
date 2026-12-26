@@ -24,7 +24,7 @@ const CATEGORY: Record<SegmentCategory, Key> = {
  * The video with CapyTube's controls: SABR playback, sponsor segments skipped, YouTube's keyboard
  * shortcuts, controls that step aside while the video plays.
  */
-export function Player({ videoId, about, start, resumed = false, storyboard, chapters, theatre, onTheatre, next, onNext, short = false }: {
+export function Player({ videoId, about, start, resumed = false, storyboard, chapters, theatre, onTheatre, next, onNext, short = false, shape = 16 / 9, onShape }: {
   videoId: string
   /** Its title and channel, once known, for Windows' media panel. */
   about?: Video
@@ -40,6 +40,9 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
   onNext?(): void
   /** A Short: tall, and it plays round and round. */
   short?: boolean
+  /** The box's width over its height, and what the picture would like it to be: no black bars around it. */
+  shape?: number
+  onShape?(shape: number): void
 }) {
   const t = useT()
   const box = useRef<HTMLDivElement>(null)
@@ -49,6 +52,7 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
   const { playback, failure, loading, retry } = usePlayback(element, videoId, start)
   const { available, profile, signIn } = useAccount()
   const audioOnly = useSettings((s) => s.audioOnly)
+  const fill = useSettings((s) => s.fill)
   const sponsorBlock = useSettings((s) => s.sponsorBlock)
   const sponsorCategories = useSettings((s) => s.sponsorCategories)
   const exitFullscreenAtEnd = useSettings((s) => s.exitFullscreenAtEnd)
@@ -99,6 +103,14 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
     video.addEventListener('volumechange', save)
     return () => video.removeEventListener('volumechange', save)
   }, [])
+
+  // The picture's own shape. Tall ones keep some bars: the page below must stay in sight.
+  useEffect(() => {
+    if (!video || !onShape) return
+    const read = () => { if (video.videoWidth) onShape(Math.min(2.4, Math.max(4 / 3, Math.round((video.videoWidth / video.videoHeight) * 100) / 100))) }
+    video.addEventListener('resize', read)
+    return () => video.removeEventListener('resize', read)
+  }, [video, onShape])
 
   // Where it was left, every few seconds and on leaving; not for Shorts, live streams or a paused history.
   useEffect(() => {
@@ -245,9 +257,9 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
 
   const showControls = active || !media.playing || menuOpen
   return (
-    <div ref={box} onPointerMove={wake} onPointerDown={wake} onPointerLeave={leave} onAnimationEnd={(e) => e.target === e.currentTarget && setSettle('')}
-      className={`${settle} group/player relative w-full overflow-hidden bg-black ${fullscreen ? 'h-dvh' : short ? 'aspect-[9/16] rounded-3xl' : 'aspect-video rounded-3xl'} transition-[border-radius] duration-300 ${showControls ? '' : 'cursor-none'}`}>
-      <video ref={(el) => { element.current = el; setVideo(el) }} playsInline className="capy-video size-full" onClick={() => video && control.toggle(video)}
+    <div ref={box} onPointerMove={wake} onPointerDown={wake} onPointerLeave={leave} onAnimationEnd={(e) => e.target === e.currentTarget && setSettle('')} style={fullscreen || short ? undefined : { aspectRatio: shape }}
+      className={`${settle} group/player relative w-full overflow-hidden bg-black ${fullscreen ? 'h-dvh' : short ? 'aspect-[9/16] rounded-3xl' : 'rounded-3xl'} transition-[border-radius] duration-300 ${showControls ? '' : 'cursor-none'}`}>
+      <video ref={(el) => { element.current = el; setVideo(el) }} playsInline className={`capy-video size-full ${fill && !short ? 'object-cover' : ''}`} onClick={() => video && control.toggle(video)}
         onDoubleClick={toggleFullscreen} />
       {/* The picture of the video until it moves, instead of black. */}
       {loading && !failure && !audioOnly && <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" className="pointer-events-none absolute inset-0 size-full object-cover" />}
@@ -276,7 +288,7 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
       )}
       {notice && <p role="status" className="glass-video pop-in absolute left-3 top-3 rounded-lg px-3 py-1.5 text-[13px] font-semibold">{notice}</p>}
       <Controls video={video} playback={playback} media={media} chapters={chapters} segments={segments} storyboard={storyboard}
-        fullscreen={fullscreen} theatre={theatre} visible={showControls && !counting} onFullscreen={toggleFullscreen} onTheatre={onTheatre} onMenu={setMenuOpen}
+        fullscreen={fullscreen} theatre={theatre} visible={showControls} onFullscreen={toggleFullscreen} onTheatre={onTheatre} onMenu={setMenuOpen}
         loop={loop} onLoop={() => setLoop(!loop)} sleep={sleep} onSleep={setSleep} short={short} onNext={next && onNext} />
     </div>
   )

@@ -129,6 +129,7 @@ export const desktopTransport: Transport = {
   mint,
   // From the web views' own cookie store (src-tauri), handed only to this window.
   cookie: () => invoke<string | null>('account_cookie'),
+  renew: () => invoke<boolean>('renew_account'),
 }
 
 /**

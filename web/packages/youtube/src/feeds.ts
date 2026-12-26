@@ -54,7 +54,7 @@ async function openHome(yt: YouTube, tube: Innertube): Promise<HomeFeed> {
   if (cookie) {
     try {
       // persist_hl=0: the account's own language on YouTube stays as it is.
-      const page = await yt.transport.fetch(`https://www.youtube.com/?hl=${yt.language}&persist_hl=0`, { headers: { cookie, 'accept-language': yt.language } })
+      const page = await yt.fetch(`https://www.youtube.com/?hl=${yt.language}&persist_hl=0`, { headers: { cookie, 'accept-language': yt.language } })
       const data = /ytInitialData\s*=\s*(\{.+?\});<\/script>/s.exec(await page.text())?.[1]
       const feed = data && (new YT.HomeFeed(tube.actions, { success: true, status_code: 200, data: JSON.parse(data) }) as unknown as HomeFeed)
       if (feed && (field(feed, 'contents', 'contents', 'length') as number) > 1) return feed

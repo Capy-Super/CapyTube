@@ -233,7 +233,7 @@ dependencies = [
 
 [[package]]
 name = "capytube-desktop"
-version = "0.2.8"
+version = "0.2.9"
 dependencies = [
  "futures-util",
  "reqwest 0.12.28",

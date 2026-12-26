@@ -93,6 +93,8 @@ export const vi: Dictionary = {
   fullscreen: 'Toàn màn hình',
   exitFullscreen: 'Thoát toàn màn hình',
   theatre: 'Chế độ rạp',
+  fill: 'Lấp đầy màn hình',
+  signedOutByYouTube: 'YouTube đã kết thúc phiên đăng nhập. Đăng nhập lại để thấy các kênh của bạn.',
   seek: 'Tua',
   skipped: 'Đã bỏ qua: {0}',
   catSponsor: 'quảng cáo của nhà tài trợ',
