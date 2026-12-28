@@ -19,7 +19,7 @@ import { Player } from './Player'
 
 /**
  * Shorts, one at a time: a tall player in the middle, the wheel or ↑ ↓ for the next one, who made
- * it and its comments beside it. Shorts play round and round.
+ * it and its comments beside it. A finger swipes from one to the next. Shorts play round and round.
  */
 export function ShortsPage() {
   const t = useT()
@@ -59,14 +59,23 @@ export function ShortsPage() {
     go(e.deltaY > 0 ? 1 : -1)
   }
 
+  const touched = useRef<number | null>(null)
+  const swipe = {
+    onTouchStart: (e: React.TouchEvent) => { touched.current = (e.target as Element).closest('[role=slider], [role=menu]') ? null : e.touches[0]!.clientY },
+    onTouchEnd: (e: React.TouchEvent) => {
+      const moved = touched.current === null ? 0 : touched.current - e.changedTouches[0]!.clientY
+      if (Math.abs(moved) > 60) go(moved > 0 ? 1 : -1)
+    },
+  }
+
   if (feed.failed && !current) return <Message text={t('loadError')} onRetry={() => void feed.refetch()} />
   if (!current) return <div className="skeleton mx-auto aspect-[9/16] h-[calc(100dvh-104px)] rounded-2xl" />
   return (
     // Three columns, the outer two equal, so the Short sits in the very middle of the window.
-    <div className="grid h-[calc(100dvh-104px)] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-6" onWheel={showComments ? undefined : wheel}>
-      <div />
+    <div className="grid h-[calc(100dvh-104px)] grid-cols-[minmax(0,1fr)_minmax(0,250px)] gap-6 desk:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]" onWheel={showComments ? undefined : wheel}>
+      <div className="max-desk:hidden" />
       {/* Its width comes from the window's height: a grid sizes columns before rows, so h-full alone would not hold. */}
-      <div className="h-full w-[calc((100dvh-104px)*9/16)]">
+      <div {...swipe} className="h-full w-[min(100%,calc((100dvh-104px)*9/16))] touch-none justify-self-end desk:w-[calc((100dvh-104px)*9/16)]">
         <Player key={current} videoId={current} chapters={[]} theatre={false} onTheatre={() => undefined} short />
       </div>
       <div className="flex min-h-0 w-full max-w-[380px] flex-col gap-4">

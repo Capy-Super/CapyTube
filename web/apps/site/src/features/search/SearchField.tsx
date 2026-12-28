@@ -92,7 +92,7 @@ function SearchOverlay({ initial, onClose }: { initial: string; onClose(): void 
               <Icon name="close" size={18} />
             </button>
           )}
-          <kbd className="mr-1.5 rounded-md border border-line px-1.5 py-0.5 text-[11px] font-medium text-muted">Esc</kbd>
+          <kbd className="mr-1.5 pointer-coarse:hidden rounded-md border border-line px-1.5 py-0.5 text-[11px] font-medium text-muted">Esc</kbd>
         </label>
         {rows.length > 0 && (
           <motion.ul layout className="glass-float overflow-hidden rounded-3xl p-1.5" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}>
@@ -104,12 +104,12 @@ function SearchOverlay({ initial, onClose }: { initial: string; onClose(): void 
                 </button>
                 {row.recent && (
                   <button type="button" onClick={() => removeSearch(row.text)} aria-label={t('remove')}
-                    className="mr-1.5 grid size-7 place-items-center rounded-md text-muted opacity-0 hover:bg-[var(--line)] hover:text-fg group-hover:opacity-100">
+                    className="mr-1.5 grid size-7 place-items-center rounded-md text-muted opacity-0 hover:bg-[var(--line)] hover:text-fg group-hover:opacity-100 any-pointer-coarse:opacity-100">
                     <Icon name="close" size={15} />
                   </button>
                 )}
                 <button type="button" onClick={() => setText(row.text)} aria-label={t('fillIn')}
-                  className="mr-1.5 grid size-7 place-items-center rounded-md text-muted opacity-0 hover:bg-[var(--line)] hover:text-fg group-hover:opacity-100">
+                  className="mr-1.5 grid size-7 place-items-center rounded-md text-muted opacity-0 hover:bg-[var(--line)] hover:text-fg group-hover:opacity-100 any-pointer-coarse:opacity-100">
                   <Icon name="up" size={15} className="-rotate-45" />
                 </button>
               </li>

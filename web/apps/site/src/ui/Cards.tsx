@@ -19,7 +19,7 @@ import { usePositions } from '../library/positions'
  */
 export type Layout = 'grid' | 'rows' | 'compact'
 
-const thumbWidth: Record<Layout, string> = { grid: 'w-full', rows: 'w-[360px] shrink-0', compact: 'w-[168px] shrink-0' }
+const thumbWidth: Record<Layout, string> = { grid: 'w-full', rows: 'w-[240px] shrink-0 desk:w-[360px]', compact: 'w-[140px] shrink-0 desk:w-[168px]' }
 
 function Badge({ children, tone = 'dark' }: { children: React.ReactNode; tone?: 'dark' | 'live' }) {
   return (
@@ -141,7 +141,7 @@ function VideoMenu({ video, className = '' }: { video: Video; className?: string
   return (
     <div className={className}>
       <button ref={button} popoverTarget={id} aria-label={t('more')} aria-expanded={open}
-        className={`press grid size-7 place-items-center rounded-md text-muted hover:bg-fill hover:text-fg ${open ? 'bg-fill' : 'opacity-0 group-hover/card:opacity-100 focus-visible:opacity-100'}`}>
+        className={`press grid size-7 place-items-center rounded-md text-muted hover:bg-fill hover:text-fg ${open ? 'bg-fill' : 'opacity-0 group-hover/card:opacity-100 focus-visible:opacity-100 any-pointer-coarse:opacity-100'}`}>
         <Icon name="more" size={17} solid />
       </button>
       <div ref={menu} id={id} popover="auto" role="menu" onBeforeToggle={(e) => { if (e.newState === 'open') { place(); setOpen(true) } }} onToggle={(e) => setOpen(e.newState === 'open')}
@@ -211,7 +211,7 @@ export function ChannelCard({ channel, layout = 'grid' }: { channel: Channel; la
   if (layout === 'rows') {
     return (
       <a href={links.channel(channel.id)} className="card flex items-center gap-4">
-        <span className="grid w-[360px] shrink-0 place-items-center"><img src={channel.avatar} alt="" loading="lazy" className="size-[136px] rounded-full bg-fill" /></span>
+        <span className="grid w-[240px] shrink-0 desk:w-[360px] place-items-center"><img src={channel.avatar} alt="" loading="lazy" className="size-[136px] rounded-full bg-fill" /></span>
         <span className="min-w-0">
           <h3 className="truncate text-[18px] font-medium">{channel.name}</h3>
           {subscribers && <p className="mt-1 text-[12.5px] text-muted">{subscribers}</p>}

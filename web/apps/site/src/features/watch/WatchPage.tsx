@@ -23,7 +23,8 @@ import { RichText, seekTo } from '../../ui/RichText'
 /**
  * The watch page. Side by side, the player column stays put while the list on the right scrolls
  * with the page; the player column scrolls on its own (description, comments) when the pointer is
- * over it. In theatre mode the video takes the whole width and everything flows below it.
+ * over it. In theatre mode the video takes the whole width and everything flows below it. In a
+ * narrow window it always does, with the comments and the list side by side at the end.
  */
 export function WatchPage() {
   const t = useT()
@@ -84,19 +85,19 @@ export function WatchPage() {
     <>
     {/* The video's own colours, far out of focus, behind the page and its glass. */}
     {v && <img key={v} src={`https://i.ytimg.com/vi/${v}/mqdefault.jpg`} alt="" className="ambient pointer-events-none fixed inset-0 -z-1 size-full object-cover" />}
-    <div className={`mx-auto grid max-w-[1760px] gap-x-6 gap-y-5 ${wide ? 'grid-cols-[minmax(0,1fr)_402px]' : 'max-w-[1280px]'}`}>
+    <div className={`mx-auto grid max-w-[1760px] gap-x-6 gap-y-5 ${wide ? 'grid-cols-[minmax(0,1fr)_minmax(0,42%)] desk:grid-cols-[minmax(0,1fr)_402px]' : 'max-w-[1280px]'}`}>
       {/* Side by side: pinned under the top bar, with its own scroll for the description and
           comments. In theatre its children join the page's grid instead (display: contents). */}
-      <div ref={column} className={theatre ? 'contents' : 'quiet-scroll sticky top-[76px] flex h-[calc(100dvh-76px)] min-w-0 flex-col gap-5 self-start overflow-y-auto pb-10 pr-2 *:shrink-0'}>
-        <motion.div layout transition={glide} style={{ maxWidth: `calc((100dvh - 100px) * ${shape})` }} className={`mx-auto w-full ${theatre && wide ? 'col-span-2' : ''}`}>
+      <div ref={column} className={theatre ? 'contents' : 'max-desk:contents quiet-scroll sticky top-[76px] flex h-[calc(100dvh-76px)] min-w-0 flex-col gap-5 self-start overflow-y-auto pb-10 pr-2 *:shrink-0'}>
+        <motion.div layout transition={glide} style={{ maxWidth: `calc((100dvh - 100px) * ${shape})` }} className={`mx-auto w-full ${!wide ? '' : theatre ? 'col-span-2' : 'max-desk:col-span-2'}`}>
           <Player videoId={v} about={video} start={start ?? left} resumed={left !== undefined} storyboard={info.data?.storyboard} chapters={info.data?.chapters ?? []} theatre={theatre} onTheatre={toggleTheatre} next={next} onNext={next ? playNext : undefined} shape={shape} onShape={setPicture} />
         </motion.div>
-        <motion.div layout="position" transition={glide} className="min-w-0">{info.data ? <About details={info.data} /> : <AboutSkeleton />}</motion.div>
+        <motion.div layout="position" transition={glide} className={`min-w-0 ${wide ? 'max-desk:col-span-2' : ''}`}>{info.data ? <About details={info.data} /> : <AboutSkeleton />}</motion.div>
         {!hideComments && v && <motion.div layout="position" transition={glide} className={`min-w-0 ${theatre ? 'pb-10' : ''}`}><Comments key={v} videoId={v} /></motion.div>}
       </div>
       {wide && (
         <motion.aside layout="position" transition={glide} aria-label={t('related')}
-          className={`flex min-w-0 flex-col gap-4 pb-10 ${theatre ? 'col-start-2 row-span-2 row-start-2' : ''}`}>
+          className={`flex min-w-0 flex-col gap-4 pb-10 ${theatre ? 'desk:col-start-2 desk:row-span-2 desk:row-start-2' : ''} ${hideComments ? 'max-desk:col-span-2' : 'max-desk:col-start-2 max-desk:row-start-3'}`}>
           {waiting.length > 0 && <WaitingPanel videos={waiting} onRemove={unqueue} />}
           {queue && <QueuePanel queue={queue} current={v} />}
           {!hideRelated && (info.data ? <FeedList items={info.data.related} layout="compact" /> : <VideoListSkeleton small count={10} />)}
@@ -164,7 +165,7 @@ function WaitingPanel({ videos, onRemove }: { videos: Video[]; onRemove(id: stri
           <li key={video.id} className="group/row relative">
             <QueueRow video={video} href={links.watch(video.id)} place={i + 1} className="pr-10 hover:bg-fill" />
             <button onClick={() => onRemove(video.id)} aria-label={t('removeFromQueue')} title={t('removeFromQueue')}
-              className="press absolute right-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted opacity-0 hover:bg-fill hover:text-fg focus-visible:opacity-100 group-hover/row:opacity-100">
+              className="press absolute right-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted opacity-0 hover:bg-fill hover:text-fg focus-visible:opacity-100 group-hover/row:opacity-100 any-pointer-coarse:opacity-100">
               <Icon name="close" size={15} />
             </button>
           </li>
@@ -191,7 +192,7 @@ function About({ details: d }: { details: VideoDetails }) {
   return (
     <section className="flex flex-col gap-3">
       <h1 className="font-display text-[20px] font-bold leading-snug tracking-tight">{d.video.title}</h1>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
         <a href={d.video.channel.id ? links.channel(d.video.channel.id) : undefined} className="press flex min-w-0 items-center gap-3">
           {d.video.channel.avatar && <img src={d.video.channel.avatar} alt="" className="size-10 rounded-full bg-fill" />}
           <span className="min-w-0">

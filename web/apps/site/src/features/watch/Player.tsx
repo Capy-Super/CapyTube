@@ -22,7 +22,8 @@ const CATEGORY: Record<SegmentCategory, Key> = {
 
 /**
  * The video with CapyTube's controls: SABR playback, sponsor segments skipped, YouTube's keyboard
- * shortcuts, controls that step aside while the video plays.
+ * shortcuts, controls that step aside while the video plays. Under a finger, as on a phone: a tap
+ * shows or hides the controls, two on the left or right skip.
  */
 export function Player({ videoId, about, start, resumed = false, storyboard, chapters, theatre, onTheatre, next, onNext, short = false, shape = 16 / 9, onShape }: {
   videoId: string
@@ -198,6 +199,10 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
     setActive(false)
   }
 
+  /** The last press was a finger's, and what it found: a tap must not hide the controls it has just shown. */
+  const finger = useRef(false)
+  const found = useRef(false)
+
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen()
     else void box.current?.requestFullscreen()
@@ -256,11 +261,24 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
   }, [playback, toggleFullscreen, onTheatre, wake, seekStep, short, t])
 
   const showControls = active || !media.playing || menuOpen
+  const tap = () => {
+    if (!video) return
+    if (!finger.current) control.toggle(video)
+    else if (found.current) leave()
+  }
+  const doubleTap = (e: React.MouseEvent) => {
+    const { left, width } = e.currentTarget.getBoundingClientRect()
+    const at = (e.clientX - left) / width
+    if (!video || !finger.current || (at > 0.35 && at < 0.65)) return toggleFullscreen()
+    control.seekBy(video, at < 0.5 ? -seekStep : seekStep)
+    setNotice(`${at < 0.5 ? '−' : '+'}${seekStep} s`)
+  }
   return (
-    <div ref={box} onPointerMove={wake} onPointerDown={wake} onPointerLeave={leave} onAnimationEnd={(e) => e.target === e.currentTarget && setSettle('')} style={fullscreen || short ? undefined : { aspectRatio: shape }}
-      className={`${settle} group/player relative w-full overflow-hidden bg-black ${fullscreen ? 'h-dvh' : short ? 'aspect-[9/16] rounded-3xl' : 'rounded-3xl'} transition-[border-radius] duration-300 ${showControls ? '' : 'cursor-none'}`}>
-      <video ref={(el) => { element.current = el; setVideo(el) }} playsInline className={`capy-video size-full ${fill && !short ? 'object-cover' : ''}`} onClick={() => video && control.toggle(video)}
-        onDoubleClick={toggleFullscreen} />
+    <div ref={box} onPointerMove={wake} onPointerDown={(e) => { finger.current = e.pointerType === 'touch'; found.current = showControls; wake() }}
+      // A finger leaves as soon as it lifts; the controls it asked for stay.
+      onPointerLeave={(e) => e.pointerType === 'mouse' && leave()} onAnimationEnd={(e) => e.target === e.currentTarget && setSettle('')} style={fullscreen || short ? undefined : { aspectRatio: shape }}
+      className={`${settle} group/player relative w-full touch-manipulation overflow-hidden bg-black ${fullscreen ? 'h-dvh' : short ? 'aspect-[9/16] rounded-3xl' : 'rounded-3xl'} transition-[border-radius] duration-300 ${showControls ? '' : 'cursor-none'}`}>
+      <video ref={(el) => { element.current = el; setVideo(el) }} playsInline className={`capy-video size-full ${fill && !short ? 'object-cover' : ''}`} onClick={tap} onDoubleClick={doubleTap} />
       {/* The picture of the video until it moves, instead of black. */}
       {loading && !failure && !audioOnly && <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" className="pointer-events-none absolute inset-0 size-full object-cover" />}
       {audioOnly && !failure && <AudioOnly videoId={videoId} playing={media.playing} label={t('audioOnly')} />}
@@ -271,10 +289,11 @@ export function Player({ videoId, about, start, resumed = false, storyboard, cha
       )}
       <Captions video={video} lifted={showControls} />
       {counting && next && onNext && <UpNext video={next} onPlay={onNext} label={t('upNext')} cancel={t('cancel')} />}
-      {!media.playing && !media.waiting && !failure && !counting && (
-        <button onClick={() => void element.current?.play()} aria-label={t('play')}
-          className="glass-video press absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl">
-          <Icon name="play" solid size={32} />
+      {/* While it plays, only for fingers: the bar's own is small for them. */}
+      {showControls && !menuOpen && !media.waiting && !failure && !counting && (
+        <button onClick={() => video && control.toggle(video)} aria-label={t(media.playing ? 'pause' : 'play')}
+          className={`${media.playing ? 'hidden pointer-coarse:grid' : 'grid'} glass-video press absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl`}>
+          <Icon name={media.playing ? 'pause' : 'play'} solid size={32} />
         </button>
       )}
       {failure && (
@@ -318,7 +337,7 @@ function Captions({ video, lifted }: { video: HTMLVideoElement | null; lifted: b
   }, [video])
   if (!text) return null
   return (
-    <div className={`pointer-events-none absolute inset-x-0 flex justify-center px-[8%] transition-[bottom] duration-300 ${lifted ? 'bottom-28' : 'bottom-[6%]'}`}>
+    <div className={`pointer-events-none absolute inset-x-0 flex justify-center px-[8%] transition-[bottom] duration-300 ${lifted ? 'bottom-28 pointer-coarse:bottom-34' : 'bottom-[6%]'}`}>
       <p className="whitespace-pre-line rounded-lg bg-black/70 px-3 py-1 text-center text-[clamp(15px,2vw,30px)] font-semibold leading-snug text-white">{text}</p>
     </div>
   )

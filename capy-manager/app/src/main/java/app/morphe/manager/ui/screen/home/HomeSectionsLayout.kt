@@ -174,7 +174,11 @@ internal fun SectionsLayout(
         onHeaderHeightChange = onHeaderHeightChange,
         underHeader = alertsFocus
     ) { insets ->
-        app.capytube.manager.CapyHome(apps.visible + apps.hidden, appActions.onAppClick, appActions.onUpdateApp, insets)
+        app.capytube.manager.CapyHome(
+            apps.visible + apps.hidden, appActions.onAppClick, appActions.onUpdateApp,
+            // Between the alerts and the navigation, so the card touches neither on a low screen
+            insets.copy(top = insets.top + alertsHeight(), bottom = maxOf(insets.bottom, bottomBarHeight))
+        )
     }
 }
 

@@ -2,15 +2,15 @@ import { Link } from '@tanstack/react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import type { Profile } from '@capytube/core'
-import { useT } from '../i18n'
+import { useT, type Key } from '../i18n'
 import { TOPICS, type Topic } from '../features/home'
 import { Icon, type IconName } from '../ui/Icon'
 import { useLibrary } from '../library/store'
 import { useSettings, type SideGroup } from '../settings/store'
 import { useAccount, useAccountChannels } from '../shared/youtube'
 
-const item = 'group flex h-8 shrink-0 items-center gap-2.5 rounded-md px-2.5 text-[13.5px] text-fg/85 hover:bg-fill data-[status=active]:bg-fill data-[status=active]:font-semibold data-[status=active]:text-fg'
-const square = 'group grid size-8 shrink-0 place-items-center rounded-md hover:bg-fill data-[status=active]:bg-fill'
+const item = 'group flex h-8 pointer-coarse:h-10 shrink-0 items-center gap-2.5 rounded-md px-2.5 text-[13.5px] text-fg/85 hover:bg-fill data-[status=active]:bg-fill data-[status=active]:font-semibold data-[status=active]:text-fg'
+const square = 'group grid size-8 pointer-coarse:size-10 shrink-0 place-items-center rounded-md hover:bg-fill data-[status=active]:bg-fill'
 const glyph = (name: IconName) => <Icon name={name} size={18} className="shrink-0 text-muted group-data-[status=active]:text-accent" />
 
 /**
@@ -18,12 +18,18 @@ const glyph = (name: IconName) => <Icon name={name} size={18} className="shrink-
  * stay so): "You", the subscribed channels (the account's, else this computer's) and Explore.
  * Nothing is listed twice: liked videos are among the playlists, your channel is behind your name.
  * The account and Settings share one row at its foot while the rest scrolls.
+ * Where the window is narrow a rail of icons stands in for it, and the list opens over the page.
  */
 export function SideList({ reloadHome }: { reloadHome(): void }) {
   const t = useT()
   const { available, profile, loading, signIn } = useAccount()
+  const [over, setOver] = useState(false)
   return (
-    <nav className="glass-bar fixed bottom-2.5 left-2.5 top-[68px] z-30 flex w-[228px] flex-col rounded-3xl" aria-label="CapyTube">
+    <>
+    <Rail reloadHome={reloadHome} onOpen={() => setOver(true)} />
+    {over && <div className="fixed inset-0 z-30 bg-black/25 desk:hidden" onClick={() => setOver(false)} />}
+    <nav onClick={(e) => (e.target as Element).closest('a') && setOver(false)} onKeyDown={(e) => e.key === 'Escape' && setOver(false)}
+      className={`fixed bottom-2.5 left-2.5 top-[68px] z-30 flex w-[228px] flex-col rounded-3xl ${over ? 'glass-float max-desk:pop-in max-desk:w-[264px]' : 'glass-bar max-desk:hidden'}`} aria-label="CapyTube">
       <div className="quiet-scroll flex min-h-0 flex-1 flex-col gap-px overflow-y-auto pb-3 pl-2.5 pt-2.5">
         <Link to="/" activeOptions={{ exact: true, includeSearch: false }} onClick={reloadHome} className={item}>{glyph('home')}{t('home')}</Link>
         <Link to="/shorts" className={item}>{glyph('shorts')}{t('shorts')}</Link>
@@ -56,6 +62,27 @@ export function SideList({ reloadHome }: { reloadHome(): void }) {
           ? <Link to="/settings" aria-label={t('settings')} title={t('settings')} className={`${square} ml-auto`}>{glyph('settings')}</Link>
           : <Link to="/settings" className={`${item} flex-1`}>{glyph('settings')}{t('settings')}</Link>}
       </div>
+    </nav>
+    </>
+  )
+}
+
+/** The side list folded to its main places, for a narrow window: the top one opens all of it. */
+function Rail({ reloadHome, onOpen }: { reloadHome(): void; onOpen(): void }) {
+  const t = useT()
+  const { profile } = useAccount()
+  const place = 'group press grid size-11 shrink-0 place-items-center rounded-lg hover:bg-fill data-[status=active]:bg-fill'
+  const icon = (name: IconName) => <Icon name={name} size={21} className="text-muted group-data-[status=active]:text-accent" />
+  const named = (key: Key) => ({ 'aria-label': t(key), title: t(key), className: place })
+  return (
+    <nav aria-label={t('menu')} className="glass-bar fixed bottom-2.5 left-2.5 top-[68px] z-30 flex w-14 flex-col items-center gap-1 rounded-3xl py-1.5 desk:hidden">
+      <button onClick={onOpen} aria-haspopup="true" {...named('menu')}>{icon('menu')}</button>
+      <Link to="/" activeOptions={{ exact: true, includeSearch: false }} onClick={reloadHome} {...named('home')}>{icon('home')}</Link>
+      <Link to="/shorts" {...named('shorts')}>{icon('shorts')}</Link>
+      <Link to="/subscriptions" {...named('subscriptions')}>{icon('subscriptions')}</Link>
+      <Link to="/history" {...named('history')}>{icon('history')}</Link>
+      {profile ? <Link to="/playlists" {...named('playlists')}>{icon('playlist')}</Link> : <Link to="/library" {...named('watchLater')}>{icon('clock')}</Link>}
+      <Link to="/settings" {...named('settings')} className={`${place} mt-auto`}>{icon('settings')}</Link>
     </nav>
   )
 }

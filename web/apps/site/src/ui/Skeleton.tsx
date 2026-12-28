@@ -24,7 +24,7 @@ export function VideoListSkeleton({ count = 8, small = false }: { count?: number
     <div className={`flex flex-col ${small ? 'gap-2' : 'gap-4'}`} aria-busy="true">
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className={`flex ${small ? 'gap-2.5' : 'gap-4'}`}>
-          <div className={`skeleton aspect-video shrink-0 ${small ? 'w-[168px] rounded-lg' : 'w-[360px] rounded-xl'}`} />
+          <div className={`skeleton aspect-video shrink-0 ${small ? 'w-[140px] rounded-lg desk:w-[168px]' : 'w-[240px] rounded-xl desk:w-[360px]'}`} />
           <div className="flex flex-1 flex-col gap-2 pt-1">
             <div className="skeleton h-3.5 w-11/12 rounded-full" />
             <div className="skeleton h-3 w-1/2 rounded-full" />

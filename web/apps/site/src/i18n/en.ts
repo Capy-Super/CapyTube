@@ -69,6 +69,7 @@ export const en = {
   fullscreen: 'Full screen',
   exitFullscreen: 'Exit full screen',
   theatre: 'Theatre mode',
+  menu: 'Menu',
   fill: 'Fill the screen',
   signedOutByYouTube: 'YouTube ended your sign-in. Sign in again to see your channels.',
   seek: 'Seek',

@@ -46,7 +46,7 @@ export function SeekBar({ video, duration, chapters, segments, storyboard, onSee
   const half = (storyboard ? PICTURE : 60) / 2
 
   return (
-    <div className="group/seek relative h-6 cursor-pointer touch-none select-none rounded-md" ref={bar}
+    <div className="group/seek relative h-6 pointer-coarse:h-9 cursor-pointer touch-none select-none rounded-md" ref={bar}
       role="slider" aria-label={t('seek')} aria-valuemin={0} aria-valuemax={Math.round(duration)} aria-valuenow={Math.round(shown)} aria-valuetext={clock(shown)} tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === 'ArrowLeft') onSeek(Math.max(0, time - 5))

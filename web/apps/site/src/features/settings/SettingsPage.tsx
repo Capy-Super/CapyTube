@@ -319,9 +319,9 @@ function AccountGroup() {
   )
 }
 
-/** Two even columns side by side, so a wide window has no empty half. */
+/** Two even columns side by side, so a wide window has no empty half; one in a narrow window. */
 function Columns({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-2 items-start gap-7">{children}</div>
+  return <div className="mx-auto grid w-full max-w-[720px] items-start gap-7 desk:max-w-none desk:grid-cols-2">{children}</div>
 }
 
 function Group({ title, children }: { title?: string; children: ReactNode }) {

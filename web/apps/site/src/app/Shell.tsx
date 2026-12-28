@@ -40,7 +40,7 @@ export function Shell() {
       {!watching && <SideList reloadHome={reloadHome} />}
 
       <div className="fade-top pointer-events-none fixed inset-x-0 top-0 z-10 h-[84px]" />
-      <header data-tauri-drag-region className={`fixed right-0 top-0 z-20 flex h-[68px] items-center justify-center ${watching ? 'left-0' : 'left-[244px]'}`}>
+      <header data-tauri-drag-region className={`fixed right-0 top-0 z-20 flex h-[68px] items-center justify-center ${watching ? 'left-0' : 'left-0 desk:left-[244px]'}`}>
         {watching && (
           <button onClick={() => window.history.back()} disabled={!canGoBack} aria-label={t('back')} title={t('back')}
             className="press absolute left-[152px] grid size-9 place-items-center rounded-lg hover:bg-fill disabled:opacity-35">
@@ -61,7 +61,7 @@ export function Shell() {
 
       <UpdateNotice />
       <Toast />
-      <main className={`pt-[76px] ${watching ? 'px-6' : 'pl-[256px] pr-6'} ${fitted ? '' : 'pb-16'}`}>
+      <main className={`pt-[76px] ${watching ? 'px-6' : 'pl-[82px] pr-6 desk:pl-[256px]'} ${fitted ? '' : 'pb-16'}`}>
         {/* Each page fades in; going from one video to the next keeps the player in place. */}
         <motion.div key={path} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}>
           <Outlet />
@@ -104,7 +104,7 @@ function WindowButtons() {
   return (
     <div className={`absolute right-3 flex transition-opacity hover:opacity-100 ${front ? '' : 'opacity-50'}`}>
       {LIGHTS.map(({ label, does, color, glyph }) => (
-        <button key={does} aria-label={t(label)} title={t(label)} onClick={() => void windowAction(does)} className="press grid size-8 place-items-center rounded-lg hover:bg-fill">
+        <button key={does} aria-label={t(label)} title={t(label)} onClick={() => void windowAction(does)} className="press grid size-8 place-items-center rounded-lg hover:bg-fill pointer-coarse:size-10">
           <svg width={16} height={16} viewBox="0 0 15 15" aria-hidden="true" fill="none" stroke="rgb(0 0 0 / 0.68)" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round"
             className="rounded-full shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.22)]" style={{ background: color }}>
             <path d={glyph} />

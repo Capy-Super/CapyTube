@@ -37,12 +37,12 @@ export function PlaylistPage() {
     if (pick) void navigate({ to: '/watch', search: { v: pick.id, list } })
   }
   return (
-    <section className="mx-auto grid max-w-[1400px] grid-cols-[360px_minmax(0,1fr)] items-start gap-8">
-      <aside className="sticky top-[76px] overflow-hidden rounded-3xl border border-line">
+    <section className="mx-auto grid max-w-[1400px] items-start desk:grid-cols-[360px_minmax(0,1fr)] gap-8">
+      <aside className="relative overflow-hidden desk:sticky desk:top-[76px] rounded-3xl border border-line">
         {/* The picture, blurred, lights the card from behind. */}
         {d?.playlist.thumbnail && <img src={d.playlist.thumbnail} alt="" className="absolute inset-0 size-full scale-125 object-cover opacity-40 blur-3xl" />}
-        <div className="relative flex flex-col gap-4 bg-card p-4">
-          {d ? <img src={d.playlist.thumbnail} alt="" className="aspect-video w-full rounded-2xl bg-fill object-cover shadow-soft" /> : <div className="skeleton aspect-video rounded-2xl" />}
+        <div className="relative flex flex-col gap-4 bg-card p-4 max-desk:grid max-desk:grid-cols-[260px_minmax(0,1fr)] max-desk:gap-x-5 max-desk:gap-y-2">
+          {d ? <img src={d.playlist.thumbnail} alt="" className="aspect-video w-full rounded-2xl bg-fill object-cover shadow-soft max-desk:row-span-6" /> : <div className="skeleton aspect-video rounded-2xl max-desk:row-span-6" />}
           {d ? <h1 className="font-display text-[20px] font-bold leading-tight tracking-tight">{d.playlist.title}</h1> : <div className="skeleton h-7 w-3/4 rounded-full" />}
           {d?.playlist.channel?.name && (
             <a href={d.playlist.channel.id ? links.channel(d.playlist.channel.id) : undefined} className="text-[14px] font-semibold hover:text-accent">{d.playlist.channel.name}</a>

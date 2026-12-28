@@ -52,14 +52,14 @@ suspend fun PagerState.turnTo(page: MainPage) {
 
 /**
  * The main screen: its [MainPage]s side by side, swiped through or picked on a pill floating over
- * their lower edge, or on a sidebar in landscape. Each page is handed the height of the pill, which
+ * their lower edge, or on a sidebar on a phone in landscape, too low for the pill. Each page is handed the height of the pill, which
  * it leaves clear at the end of its scroll, and runs on under the status bar.
  *
  * Back on a side page returns to the apps, as leaving any other tab returns to the first one.
  *
  * @param navigationCovered Whether something docked over the bottom of a page stands in for the
  *   navigation, such as a selection's action bar. The pill fades out and swiping holds off. The
- *   landscape sidebar stays, as the bars dock beside it.
+ *   sidebar stays, as the bars dock beside it.
  * @param swipeEnabled Whether the pages follow a swipe, rather than only a pick on the navigation.
  * @param settingsIcon The settings page's icon, which marks expert mode.
  * @param settingsDescription What a screen reader says for the settings page, when its icon says more
@@ -116,7 +116,7 @@ fun MainPagerScaffold(
     }
 
     Box(modifier = modifier.fillMaxSize()) {
-        if (isLandscape()) {
+        if (isLandscape() && rememberWindowSize().heightSizeClass == WindowHeightSizeClass.Compact) {
             val sidebarFocus = remember { FocusRequester() }
             Row(modifier = Modifier.fillMaxSize().navigationBarsPadding()) {
                 MainNavigationSidebar(
@@ -181,7 +181,7 @@ private class MainNavItem(
 )
 
 /**
- * The navigation stacked down the side of a landscape screen, every label shown since there is the room.
+ * The navigation stacked down the side of a phone's landscape screen, every label shown since there is the room.
  *
  * @param currentFocus Focuses the [current] page's item, where a remote stepping off the page lands.
  */

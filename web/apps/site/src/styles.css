@@ -50,6 +50,9 @@
   color-scheme: dark;
 }
 
+/* From here on there is room for the whole side list and for a list beside the player; under it (tablets, small windows) both fold. */
+@theme { --breakpoint-desk: 68.75rem; }
+
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -74,8 +77,8 @@
 
 html, body, #root { min-height: 100%; }
 
-/* Made for computers only: the site needs the bridge extension, which phones cannot run. */
-html { min-width: 1064px; } /* the narrowest window, less its scroll bar */
+/* For computers and Windows tablets: the site needs the bridge extension, which phones cannot run. */
+html { min-width: 624px; } /* the narrowest window, less its scroll bar */
 
 body {
   margin: 0;
@@ -243,6 +246,12 @@ body::before {
   .press { transition: transform 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms; }
   .press:active { transform: scale(0.97); }
   .skeleton { background: var(--fill); animation: breathe 1.1s ease-in-out infinite alternate; }
+}
+
+/* Under a finger: the same things, a little larger. */
+@media (pointer: coarse) {
+  .btn { height: 38px; }
+  .menu-row { padding-block: 10px; }
 }
 
 /* Thin scroll bars that keep out of the way, as on a Mac. */

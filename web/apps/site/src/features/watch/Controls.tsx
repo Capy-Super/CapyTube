@@ -68,7 +68,7 @@ export function Controls({ video, playback, media, chapters, segments, storyboar
       {page && <div className="fixed inset-0" onClick={done} />}
       {page && (
         <div role="menu" aria-label={t('settings')} key={page}
-          className="glass-video pop-in absolute bottom-[100px] right-3 z-10 w-64 origin-bottom-right rounded-2xl">
+          className="glass-video pop-in absolute bottom-[100px] pointer-coarse:bottom-[122px] right-3 z-10 w-64 origin-bottom-right rounded-2xl">
           <div className="quiet-scroll max-h-[min(360px,60vh)] overflow-y-auto p-1.5 [scrollbar-gutter:auto]">
           {page === 'main' && (
             <>
@@ -134,12 +134,13 @@ export function Controls({ video, playback, media, chapters, segments, storyboar
           )}
           <div className="relative">
             <button onClick={() => setPage(page ? null : 'main')} aria-label={t('settings')} title={t('settings')} aria-expanded={page !== null}
-              className="press relative grid size-9 place-items-center rounded-lg hover:bg-white/15">
+              className="press relative grid size-9 pointer-coarse:size-11 place-items-center rounded-lg hover:bg-white/15">
               <Icon name="settings" size={20} className={`transition-transform duration-300 ${page ? 'rotate-45' : ''}`} />
               {active && active >= 720 && <span className="absolute -right-0.5 top-0.5 rounded-[3px] bg-white/90 px-[3px] text-[8.5px] font-bold leading-[12px] text-black">{active >= 2160 ? '4K' : 'HD'}</span>}
             </button>
           </div>
-          {!fullscreen && !short && <Button icon="theatre" label={t('theatre')} pressed={theatre} onClick={onTheatre} />}
+          {/* A narrow window has no list beside the player to put away. */}
+          {!fullscreen && !short && <span className="max-desk:hidden"><Button icon="theatre" label={t('theatre')} pressed={theatre} onClick={onTheatre} /></span>}
           <Button icon={fullscreen ? 'fullscreenExit' : 'fullscreen'} label={t(fullscreen ? 'exitFullscreen' : 'fullscreen')} onClick={onFullscreen} />
         </div>
       </div>
@@ -155,7 +156,7 @@ function Time({ video }: { video: HTMLVideoElement }) {
 function Button({ icon, label, onClick, solid, pressed }: { icon: IconName; label: string; onClick(): void; solid?: boolean; pressed?: boolean }) {
   return (
     <button onClick={onClick} aria-label={label} title={label} aria-pressed={pressed}
-      className={`press relative grid size-9 place-items-center rounded-lg transition-colors hover:bg-white/15 ${pressed ? 'text-[var(--tangerine)]' : ''}`}>
+      className={`press relative grid size-9 pointer-coarse:size-11 place-items-center rounded-lg transition-colors hover:bg-white/15 ${pressed ? 'text-[var(--tangerine)]' : ''}`}>
       <Icon name={icon} size={20} solid={solid} />
       {pressed && icon === 'captions' && <span className="absolute bottom-1.5 h-0.5 w-4 rounded-full bg-[var(--tangerine)]" />}
     </button>
