@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.4](https://github.com/Capy-Super/CapyTube/releases/tag/v1.0.4) (2026-12-28)
+
+CapyTube 1.0.4 gọn hơn trên máy tính bảng:
+
+- Capy Manager 2.0.4 xoay ngang trên máy tính bảng không còn cột menu lớn bên trái, thay bằng thanh nhỏ ở dưới như khi cầm dọc
+- Thẻ CapyTube không còn dính vào thông báo cập nhật trên màn hình thấp
+- Bản vá YouTube và Capycro-G giữ nguyên như 1.0.3
+
+---
+
+CapyTube 1.0.4 is tidier on tablets:
+
+- Capy Manager 2.0.4, held sideways on a tablet, no longer has a large menu column on the left; the small bar at the bottom stays, as when held upright
+- The CapyTube card no longer touches the update notice on low screens
+- The YouTube patches and Capycro-G are the same as in 1.0.3
+
 ## [1.0.3](https://github.com/Capy-Super/CapyTube/releases/tag/v1.0.3) (2026-12-15)
 
 CapyTube 1.0.3 gọn và dễ nhìn hơn:
